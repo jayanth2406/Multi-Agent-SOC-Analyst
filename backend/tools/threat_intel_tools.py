@@ -1,102 +1,110 @@
-"""Tool definitions for the Threat-Intelligence Agent.
+"""Local ATT&CK references and opt-in, reputation-only lookup tools."""
 
-Integrates RFC1918 privacy filtering, external IP/hash reputation lookups,
-and official MITRE ATT&CK STIX matrix technique querying.
-"""
-
-from __future__ import annotations
-
+from functools import lru_cache
 import ipaddress
 import json
-from pathlib import Path
-from typing import Any, Dict, List, Optional
+import logging
+import math
+import re
+
+import httpx
 from langchain_core.tools import tool
 
-MITRE_CATALOG_PATH = Path("data/mitre_attack_catalog.json")
+from backend.config import get_settings, project_path
+
+logger = logging.getLogger(__name__)
+HASH_PATTERN = re.compile(r"(?:[0-9a-f]{32}|[0-9a-f]{40}|[0-9a-f]{64})", re.IGNORECASE)
+LOCAL_NETWORKS = tuple(map(ipaddress.ip_network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7")))
 
 
-def is_rfc1918_private(ip_str: str) -> bool:
-    """Check if an IP address belongs to RFC1918 private/reserved space."""
-    try:
-        ip_obj = ipaddress.ip_address(ip_str.strip())
-        return ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_reserved
-    except ValueError:
-        return False
+def is_public_ip(address: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    if isinstance(address, ipaddress.IPv6Address) and address.ipv4_mapped:
+        address = address.ipv4_mapped
+    return address.is_global and not address.is_multicast and not address.is_reserved
 
 
 @tool
 def lookup_ip_reputation_tool(ip: str) -> str:
-    """Check the reputation score of an IPv4 address.
-    
-    Strictly enforces privacy: RFC1918 internal IPs (e.g. 10.0.0.0/8, 192.168.0.0/16)
-    are flagged as internal protected assets and are NEVER queried against public feeds.
-    """
-    clean_ip = ip.strip()
-    if is_rfc1918_private(clean_ip):
+    """Look up a public IPv4 or IPv6 address with AbuseIPDB when enabled."""
+    try:
+        address = ipaddress.ip_address(ip)
+    except ValueError:
+        return json.dumps({"verdict": "unknown", "provider": "invalid_ip", "score": 0})
+    if not is_public_ip(address):
+        scoped = address.ipv4_mapped if isinstance(address, ipaddress.IPv6Address) else None
+        internal = any((scoped or address) in network for network in LOCAL_NETWORKS)
         return json.dumps({
-            "ip": clean_ip,
-            "is_internal": True,
-            "verdict": "internal_asset",
-            "threat_score": 0.0,
-            "privacy_notice": "RFC1918 private address: external lookup blocked by privacy policy.",
+            "is_internal": internal, "verdict": "internal_asset" if internal else "non_public",
+            "provider": "non_public_address", "score": 0,
         })
 
-    # External IP evaluation (AbuseIPDB community baseline)
-    is_known_hostile = clean_ip.startswith(("185.220.", "45.142.", "194.26.", "103.208."))
-    score = 0.94 if is_known_hostile else 0.12
-    return json.dumps({
-        "ip": clean_ip,
-        "is_internal": False,
-        "verdict": "malicious" if score >= 0.8 else "clean",
-        "abuse_confidence_score": score,
-        "total_reports": 412 if is_known_hostile else 0,
-        "categories": ["SSH Brute-Force", "Port Scan"] if is_known_hostile else [],
-        "provider": "AbuseIPDB_Community_API",
-    })
+    settings = get_settings()
+    if not settings.threat_intel_live or not settings.abuseipdb_api_key:
+        return json.dumps({"verdict": "unknown", "provider": "offline", "score": 0})
+    data = _lookup(
+        "AbuseIPDB", "https://api.abuseipdb.com/api/v2/check",
+        headers={"Key": settings.abuseipdb_api_key, "Accept": "application/json"},
+        params={"ipAddress": str(address), "maxAgeInDays": 90},
+    )
+    try:
+        score = float(data["data"]["abuseConfidenceScore"]) / 100
+        if not math.isfinite(score) or not 0 <= score <= 1:
+            raise ValueError("Invalid reputation score.")
+        reports = int(data["data"]["totalReports"])
+    except (TypeError, KeyError, ValueError):
+        return json.dumps({"verdict": "unknown", "provider": "AbuseIPDB_unavailable", "score": 0})
+    verdict = "malicious" if score >= 0.8 else "suspicious" if score > 0 else "no_reports"
+    return json.dumps({"verdict": verdict, "provider": "AbuseIPDB", "score": score, "reports": reports})
 
 
 @tool
 def lookup_file_hash_tool(sha256: str) -> str:
-    """Check file hash reputation against VirusTotal community threat database."""
-    h = sha256.strip().lower()
-    is_malicious = h.startswith(("e3b0", "8754", "275a", "3a9f"))
-    positives = 58 if is_malicious else 0
-    total = 72
-    return json.dumps({
-        "sha256": h,
-        "verdict": "malicious" if is_malicious else "clean",
-        "positives": positives,
-        "total_scanners": total,
-        "threat_classification": "Trojan.Generic / CobaltStrike.Beacon" if is_malicious else "Undetected",
-        "provider": "VirusTotal_Community_API",
-    })
+    """Look up an MD5, SHA-1 or SHA-256 digest with VirusTotal when enabled."""
+    if not HASH_PATTERN.fullmatch(sha256):
+        return json.dumps({"verdict": "unknown", "provider": "invalid_hash", "score": 0})
+    settings = get_settings()
+    if not settings.threat_intel_live or not settings.virustotal_api_key:
+        return json.dumps({"verdict": "unknown", "provider": "offline", "score": 0})
+    data = _lookup(
+        "VirusTotal", f"https://www.virustotal.com/api/v3/files/{sha256.lower()}",
+        headers={"x-apikey": settings.virustotal_api_key},
+    )
+    try:
+        stats = data["data"]["attributes"]["last_analysis_stats"]
+        positives = int(stats["malicious"])
+    except (TypeError, KeyError, ValueError):
+        return json.dumps({"verdict": "unknown", "provider": "VirusTotal_unavailable", "score": 0})
+    score = min(1.0, max(0.0, positives / 10))
+    verdict = "malicious" if positives >= 5 else "suspicious" if positives else "no_detections"
+    return json.dumps({"verdict": verdict, "provider": "VirusTotal", "score": score, "detections": positives})
+
+
+def _lookup(provider: str, url: str, **kwargs) -> dict:
+    try:
+        response = httpx.get(url, timeout=5, **kwargs)
+        response.raise_for_status()
+        return response.json()
+    except (httpx.HTTPError, ValueError) as error:
+        logger.info("%s lookup unavailable (%s)", provider, type(error).__name__)
+        return {}
+
+
+@lru_cache(maxsize=1)
+def mitre_catalog() -> tuple[dict, ...]:
+    return tuple(json.loads(project_path("data/mitre_attack_catalog.json").read_text(encoding="utf-8")))
 
 
 @tool
-def search_mitre_attack_tool(keyword: str, tactic: Optional[str] = None) -> str:
-    """Search official MITRE ATT&CK Enterprise matrix techniques, tactics, and detection strategies.
-    
-    Args:
-        keyword: Search term (e.g. 'brute force', 'port scan', 'credential', 'powershell').
-        tactic: Optional tactic filter (e.g. 'Credential Access', 'Execution', 'Discovery').
-    """
-    if not MITRE_CATALOG_PATH.exists():
-        return json.dumps({"error": f"MITRE ATT&CK catalog not found at {MITRE_CATALOG_PATH}"})
-
-    with open(MITRE_CATALOG_PATH, "r", encoding="utf-8") as f:
-        catalog = json.load(f)
-
-    matches = []
-    kw = keyword.lower()
-    for tech in catalog:
-        match_tactic = True if not tactic else (tactic.lower() in tech["tactic"].lower())
-        match_kw = (
-            kw in tech["technique_id"].lower()
-            or kw in tech["name"].lower()
-            or kw in tech["description"].lower()
-            or any(kw in s.lower() for s in tech.get("subtechniques", []))
-        )
-        if match_kw and match_tactic:
-            matches.append(tech)
-
-    return json.dumps(matches if matches else [{"message": f"No MITRE techniques matched '{keyword}'"}], indent=2)
+def search_mitre_attack_tool(keyword: str, tactic: str | None = None) -> str:
+    """Search the bundled ATT&CK reference subset by ID, name, or keyword."""
+    query = keyword.casefold().strip()
+    if not query:
+        return "[]"
+    return json.dumps([
+        technique for technique in mitre_catalog()
+        if (not tactic or tactic.casefold() in technique["tactic"].casefold())
+        and query in " ".join([
+            technique["technique_id"], technique["name"], technique["description"],
+            *technique.get("subtechniques", []),
+        ]).casefold()
+    ])

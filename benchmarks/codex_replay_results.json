@@ -1,0 +1,191 @@
+{
+  "timestamp_utc": "2026-11-28T15:03:53.849802+00:00",
+  "backend_mode": "llm",
+  "dataset": "Labelled synthetic replay with event-level ground truth",
+  "total_evaluated": 4,
+  "metrics": {
+    "rules_triage_accuracy": 1.0,
+    "rules_triage_mean_seconds": 0.0004824750358238816,
+    "pipeline_triage_accuracy": 1.0,
+    "pipeline_triage_tp_precision": 1.0,
+    "pipeline_triage_tp_recall": 1.0,
+    "disposition_accuracy": 1.0,
+    "ioc_recall": 1.0,
+    "ioc_precision": 1.0,
+    "log_source_recall": 1.0,
+    "log_source_precision": 1.0,
+    "event_recall": 1.0,
+    "event_precision": 1.0,
+    "reports_completed": 4,
+    "pipeline_mean_seconds": 24.401689025049563,
+    "false_action_rate": 0.0,
+    "missing_actions": 0,
+    "reports_with_valid_action_citations": 4,
+    "analyst_measurement_count": 0,
+    "manual_mean_seconds": null,
+    "mean_seconds_saved_vs_manual": null,
+    "human_clarity_mean": null,
+    "human_usefulness_mean": null
+  },
+  "cases": [
+    {
+      "alert_id": "DEMO-MALWARE",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.0007307999767363071,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "confirmed_incident",
+      "disposition": "confirmed_incident",
+      "seconds": 33.547811200027354,
+      "ioc_hits": 4,
+      "iocs_expected": 4,
+      "iocs_retrieved": 4,
+      "source_hits": 3,
+      "sources_expected": 3,
+      "sources_retrieved": 3,
+      "event_hits": 3,
+      "events_expected": 3,
+      "events_retrieved": 3,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "isolate_host",
+          "demo-ws-01"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "log_correlation": "gpt-5.6-luna",
+        "threat_intelligence": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "DEMO-AUTH",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.00046470004599541426,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "suspected_incident",
+      "disposition": "suspected_incident",
+      "seconds": 28.83592470001895,
+      "ioc_hits": 4,
+      "iocs_expected": 4,
+      "iocs_retrieved": 4,
+      "source_hits": 2,
+      "sources_expected": 2,
+      "sources_retrieved": 2,
+      "event_hits": 4,
+      "events_expected": 4,
+      "events_retrieved": 4,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "DEMO-AUTH"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "log_correlation": "gpt-5.6-luna",
+        "threat_intelligence": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "DEMO-CHANGE",
+      "rules_classification": "likely_false_positive",
+      "rules_seconds": 0.0003649001009762287,
+      "classification": "likely_false_positive",
+      "expected_classification": "likely_false_positive",
+      "expected_disposition": "false_positive",
+      "disposition": "false_positive",
+      "seconds": 21.79532920010388,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 2,
+      "sources_expected": 2,
+      "sources_retrieved": 2,
+      "event_hits": 2,
+      "events_expected": 2,
+      "events_retrieved": 2,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "close_benign",
+          "DEMO-CHANGE"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "log_correlation": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "DEMO-UNKNOWN",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.0003695000195875764,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 13.427691000048071,
+      "ioc_hits": 0,
+      "iocs_expected": 0,
+      "iocs_retrieved": 0,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "DEMO-UNKNOWN"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {
+        "log_correlation": "The alert contained no entity or SHA-256 usable for telemetry retrieval.",
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    }
+  ],
+  "suite": "demo"
+}

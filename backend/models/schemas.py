@@ -5,6 +5,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+Classification = Literal["likely_true_positive", "likely_false_positive", "needs_investigation"]
+Severity = Literal["low", "medium", "high", "critical"]
 
 class Alert(BaseModel):
     """A normalized security alert received by the triage service."""
@@ -29,13 +31,9 @@ class TriageResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     alert_id: str
-    classification: Literal[
-        "likely_true_positive",
-        "likely_false_positive",
-        "needs_investigation",
-    ]
+    classification: Classification
     category: str
-    severity: Literal["low", "medium", "high", "critical"]
+    severity: Severity
     confidence: float = Field(ge=0.0, le=1.0)
     reasoning_summary: str
     extracted_iocs: list[str]

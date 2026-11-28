@@ -6,6 +6,7 @@ import pytest
 
 from backend.agents.triage import DeterministicTriageAgent
 from backend.config import Settings
+from backend.providers.llm_provider import CodexError
 from backend.models.schemas import Alert
 from backend.services.triage_service import TriageService
 
@@ -111,15 +112,11 @@ def test_iocs_include_structured_fields_and_hash(agent: DeterministicTriageAgent
     ]
 
 
-def test_unavailable_llm_mode_falls_back_to_rules() -> None:
-    service = TriageService(Settings(triage_mode="llm", llm_api_key="test-only"))
+def test_unavailable_llm_mode_reports_the_error() -> None:
+    class UnavailableProvider:
+        def complete(self, *args, **kwargs):
+            raise CodexError("Requested model unavailable.")
 
-    result = service.triage(
-        make_alert(
-            description="20 failed SSH attempts followed by successful login",
-            failed_attempts=20,
-            metadata={"login_success_after_failures": True},
-        )
-    )
-
-    assert result.category == "brute_force"
+    service = TriageService(Settings(triage_mode="llm"), UnavailableProvider(), None)
+    with pytest.raises(CodexError, match="unavailable"):
+        service.triage(make_alert())

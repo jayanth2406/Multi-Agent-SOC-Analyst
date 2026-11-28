@@ -1,207 +1,147 @@
-"""Human-in-the-Loop SOC Analyst Review Dashboard (Streamlit).
-
-Allows security analysts to review multi-agent investigation findings,
-inspect chronological timelines across UNSW-NB15, LANL, and BETH telemetry,
-and approve, edit, or reject proposed remediation actions before simulated execution.
-"""
+"""Streamlit client for the shared investigations and review API."""
 
 import json
-import sqlite3
-import sys
-from datetime import datetime, timezone
+import os
 from pathlib import Path
 
-# Ensure project root is in sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
+import httpx
 import streamlit as st
-from backend.models.schemas import Alert
-from backend.orchestration.graph import soc_orchestrator
-from backend.services.hitl_simulator import ReviewDecision, hitl_service
 
-st.set_page_config(
-    page_title="Multi-Agent SOC Analyst Dashboard",
-    page_icon="🛡️",
-    layout="wide",
-)
+API_URL = os.getenv("SOC_API_URL", "http://127.0.0.1:8000").rstrip("/")
+DEMO_PATH = Path(__file__).resolve().parents[1] / "data" / "demo_cases.json"
 
-st.title("🛡️ Multi-Agent SOC Analyst — Analyst Review Dashboard")
-st.markdown(
-    "Autonomous security alert triage, cross-source log correlation, threat intelligence, "
-    "and human-in-the-loop remediation gate."
-)
 
-# Sidebar: System Telemetry Status
-st.sidebar.header("Telemetry Database Status")
-db_path = Path("data/soc_telemetry.db") if Path("data/soc_telemetry.db").exists() else Path("locals/data/soc_telemetry.db")
-if db_path.exists():
-    conn = sqlite3.connect(db_path)
-    cur = conn.cursor()
-    n_net = cur.execute("SELECT COUNT(*) FROM network_flows").fetchone()[0]
-    n_auth = cur.execute("SELECT COUNT(*) FROM auth_logs").fetchone()[0]
-    n_end = cur.execute("SELECT COUNT(*) FROM endpoint_logs").fetchone()[0]
-    conn.close()
-    st.sidebar.metric("Network Flows (UNSW-NB15)", f"{n_net:,}")
-    st.sidebar.metric("Auth Telemetry (LANL)", f"{n_auth:,}")
-    st.sidebar.metric("Endpoint Telemetry (BETH)", f"{n_end:,}")
-else:
-    st.sidebar.warning("soc_telemetry.db not found. Run dataset ingestion first.")
+def request(method: str, endpoint: str, **kwargs):
+    try:
+        response = httpx.request(method, f"{API_URL}{endpoint}", timeout=400, **kwargs)
+        if response.is_error:
+            st.error(str(response.json().get("detail", "The SOC API returned an error.")))
+            return None
+        return response.json()
+    except (httpx.HTTPError, ValueError):
+        st.error("The SOC API could not be reached or returned an invalid response.")
+        return None
 
-st.sidebar.markdown("---")
-reviewer_id = st.sidebar.text_input("Current Analyst Identity", value="analyst_lead_01")
 
-# Load sample alerts
-benchmark_path = Path("benchmarks/golden_soc_benchmark.json") if Path("benchmarks/golden_soc_benchmark.json").exists() else Path("locals/benchmarks/golden_soc_benchmark.json")
-sample_alerts = []
-if benchmark_path.exists():
-    with open(benchmark_path, "r", encoding="utf-8") as f:
-        sample_alerts = json.load(f)
-
-# Main Tab Layout
-tab_investigate, tab_pending, tab_audit = st.tabs([
-    "🔍 Alert Investigation",
-    "⏳ Pending Review Queue",
-    "📜 Immutable Audit Trail",
-])
-
-with tab_investigate:
-    st.subheader("1. Select or Submit Security Alert")
-    col1, col2 = st.columns([2, 1])
-
-    with col1:
-        if sample_alerts:
-            alert_titles = [f"{a['alert_id']} — {a['event_type']} ({a['description'][:60]}...)" for a in sample_alerts]
-            selected_idx = st.selectbox("Choose Sample Alert from Golden Benchmark", range(len(sample_alerts)), format_func=lambda i: alert_titles[i])
-            chosen_alert_dict = sample_alerts[selected_idx]
+def show_report(report: dict) -> None:
+    st.subheader(report["alert_id"])
+    st.caption(f"{report['disposition'].replace('_', ' ').title()} · {report['severity'].title()} · {report['report_id']}")
+    st.text(report["executive_summary"])
+    if report.get("narrative"):
+        with st.expander("Model assessment", expanded=True):
+            st.text(report["narrative"]["summary"])
+            for limitation in report["narrative"]["limitations"]:
+                st.text(limitation)
+    with st.expander("Evidence and timeline", expanded=True):
+        correlation = report.get("correlation") or {}
+        if correlation.get("timeline"):
+            st.dataframe(correlation["timeline"], hide_index=True, column_order=(
+                "timestamp", "source_type", "action", "evidence_id", "match_basis",
+                "host", "user", "source_ip", "destination_ip", "details", "raw_source",
+            ))
+        elif "log_correlation" in report.get("skipped_agents", {}):
+            st.info(report["skipped_agents"]["log_correlation"])
         else:
-            chosen_alert_dict = {
-                "alert_id": "AL-001",
-                "timestamp": datetime.now(timezone.utc).isoformat(),
-                "source_ip": "185.220.101.5",
-                "destination_ip": "10.0.0.12",
-                "user": "alice.smith",
-                "host": "dc-01.corp",
-                "event_type": "authentication_failure",
-                "description": "Repeated failed SSH logins followed by successful login from hostile IP.",
-                "failed_attempts": 20,
-                "metadata": {"login_success_after_failures": True},
-            }
+            st.info("No matching telemetry was found.")
+        for source in correlation.get("missing_log_sources", []):
+            st.caption(f"No matching events in {source.replace('_', ' ')}")
+    with st.expander("Proposed actions"):
+        for action in report["proposed_actions"]:
+            label = action["action_type"].replace("_", " ").title()
+            st.text(f"{label} · {action['target_entity']}")
+            st.text(action["rationale"])
+    with st.expander("Threat intelligence and ATT&CK"):
+        intel = report.get("threat_intelligence") or {}
+        if "threat_intelligence" in report.get("skipped_agents", {}):
+            st.info(report["skipped_agents"]["threat_intelligence"])
+        if intel.get("enriched_iocs"):
+            st.dataframe(intel["enriched_iocs"], hide_index=True)
+        for technique in report["mitre_techniques"]:
+            st.text(technique)
+    if report.get("evidence_assessment"):
+        with st.expander("Local decision model assessment"):
+            if report["evidence_assessment_accepted"] is False:
+                st.info("The local model abstained at the configured confidence threshold.")
+            st.json(report["evidence_assessment"])
+    st.caption(" · ".join(f"{stage.replace('_', ' ')} {model}" for stage, model in report["agent_models"].items()))
 
-        st.json(chosen_alert_dict, expanded=False)
 
-    with col2:
-        st.info("The Coordinator invokes Triage, Log Correlation (UNSW-NB15/BETH/LANL), Threat Intel (MITRE ATT&CK), and Report Generation.")
-        run_btn = st.button("🚀 Run Multi-Agent Investigation", type="primary", use_container_width=True)
+st.set_page_config(page_title="SOC Analyst", layout="wide")
+st.title("SOC Analyst")
+new_tab, queue_tab, audit_tab = st.tabs(["Investigate", "Review queue", "Audit history"])
 
-    if run_btn:
-        with st.spinner("Multi-Agent Coordinator orchestrating specialist agents..."):
-            alert_obj = Alert(**chosen_alert_dict)
-            state = {
-                "alert": alert_obj,
-                "triage_finding": None,
-                "correlation_finding": None,
-                "threat_intel_finding": None,
-                "incident_report": None,
-                "system1_used": False,
-                "status": "started",
-                "errors": [],
-            }
-            res = soc_orchestrator.invoke(state)
-            report = res.get("incident_report")
-            if report:
-                case_id = hitl_service.submit_for_review(report)
-                st.session_state["active_report"] = report
-                st.session_state["active_case_id"] = case_id
-                st.success(f"Investigation complete! Queued for review under Case ID: `{case_id}`")
-
-    if "active_report" in st.session_state:
-        rep = st.session_state["active_report"]
-        st.markdown("---")
-        st.subheader("2. Investigation Findings & Incident Report")
-
-        # Top Summary Badges
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Disposition", rep.disposition.upper())
-        c2.metric("Severity", rep.severity.upper())
-        c3.metric("Confidence Score", f"{rep.confidence_score * 100:.1f}%")
-        c4.metric("Evidence Citations", len(rep.evidence_citations))
-
-        st.markdown(f"**Executive Summary:** {rep.executive_summary}")
-
-        # Columns: Timeline & MITRE Techniques
-        col_time, col_ti = st.columns([3, 2])
-        with col_time:
-            st.markdown("#### Chronological Telemetry Timeline")
-            for t_item in rep.timeline_summary:
-                st.code(t_item, language="text")
-
-        with col_ti:
-            st.markdown("#### MITRE ATT&CK Mappings")
-            for m in rep.mitre_techniques:
-                st.info(m)
-            st.markdown("#### External Hostile Entities")
-            if rep.external_threat_indicators:
-                for ext in rep.external_threat_indicators:
-                    st.error(f"Hostile Public IOC: `{ext}`")
-            else:
-                st.caption("No public hostile external entities found.")
-
-        # Human-in-the-Loop Approval Gate
-        st.markdown("---")
-        st.subheader("3. Human-in-the-Loop Remediation Approval Gate")
-        st.markdown(
-            "Analysts must authorize, modify, or reject any response actions before simulation. "
-            "Zero automated changes occur without cryptographic authorization."
+with new_tab:
+    samples = [case["alert"] for case in json.loads(DEMO_PATH.read_text(encoding="utf-8"))]
+    selection = st.selectbox("Alert source", ["Paste alert JSON", *[item["alert_id"] for item in samples]], index=1)
+    sample = next((item for item in samples if item["alert_id"] == selection), {})
+    with st.expander("Alert details", expanded=not sample):
+        raw = st.text_area(
+            "Alert JSON", value=json.dumps(sample, indent=2) if sample else "", height=255, key=f"alert-{selection}",
         )
-
-        for idx, act in enumerate(rep.proposed_actions):
-            with st.expander(f"Proposed Action #{idx+1}: {act.action_type.upper()} ({act.target_entity})", expanded=True):
-                st.markdown(f"**Target:** `{act.target_entity}` | **Risk Level:** `{act.risk_level.upper()}`")
-                st.markdown(f"**Rationale:** {act.rationale}")
-
-                decision_choice = st.radio(
-                    f"Action #{idx+1} Decision",
-                    ["Approve", "Reject", "Modify"],
-                    horizontal=True,
-                    key=f"dec_{idx}",
-                )
-                notes = st.text_input("Reviewer Justification / Notes", key=f"notes_{idx}", value="Verified incident telemetry and confirmed containment action.")
-
-                if st.button(f"Commit Decision for Action #{idx+1}", key=f"commit_{idx}"):
-                    dec_type = "approved" if decision_choice == "Approve" else ("rejected" if decision_choice == "Reject" else "modified")
-                    dec_obj = ReviewDecision(
-                        case_id=st.session_state["active_case_id"],
-                        action_index=idx,
-                        decision=dec_type,
-                        reviewer_id=reviewer_id,
-                        reviewer_notes=notes,
-                    )
-                    audit = hitl_service.record_decision(dec_obj)
-                    st.success(f"Decision recorded! Execution ID: `{audit.execution_id}` | Status: `{audit.status}`")
-                    st.balloons()
-
-with tab_pending:
-    st.subheader("Pending Analyst Review Queue")
-    if hitl_service.pending_reviews:
-        for cid, r in hitl_service.pending_reviews.items():
-            st.markdown(f"- **Case `{cid}`** — Alert `{r.alert_id}` | Disposition: `{r.disposition}` | Proposed Actions: {len(r.proposed_actions)}")
-    else:
-        st.info("No investigations currently pending review.")
-
-with tab_audit:
-    st.subheader("Immutable Simulation Audit Trail")
-    audit_file = Path("locals/logs/audit_trail.jsonl")
-    if audit_file.exists():
-        records = []
-        with open(audit_file, "r", encoding="utf-8") as f:
-            for line in f:
-                if line.strip():
-                    records.append(json.loads(line))
-        if records:
-            st.dataframe(records, use_container_width=True)
+    if st.button("Run investigation", type="primary"):
+        try:
+            payload = json.loads(raw)
+            if not isinstance(payload, dict):
+                raise ValueError("Expected an alert object.")
+        except ValueError:
+            st.error("Enter a valid JSON alert object.")
         else:
-            st.caption("Audit log is currently empty.")
-    else:
-        st.caption("Audit trail log file not yet created.")
+            with st.spinner("Investigating alert…"):
+                report = request("POST", "/alerts/investigate", json=payload)
+            if report:
+                st.session_state["last_report"] = report
+    if last_report := st.session_state.get("last_report"):
+        show_report(last_report)
+
+with queue_tab:
+    queue = request("GET", "/reviews/pending")
+    if queue == {}:
+        st.info("No pending review actions.")
+    if queue:
+        case_id = st.selectbox("Case", list(queue), format_func=lambda key: f"{queue[key]['alert_id']} · {key}")
+        report = queue[case_id]
+        show_report(report)
+        unresolved = [
+            index for index in range(len(report["proposed_actions"]))
+            if index not in report["resolved_action_indices"]
+        ]
+        index = st.selectbox(
+            "Pending action", unresolved,
+            format_func=lambda item: report["proposed_actions"][item]["action_type"].replace("_", " ").title(),
+        )
+        original = report["proposed_actions"][index]
+        st.write(original)
+        form_key = f"review-{case_id}-{index}"
+        decision = st.selectbox("Decision", ["approved", "rejected", "modified"], key=f"{form_key}-decision")
+        with st.form(form_key):
+            reviewer_id = st.text_input("Reviewer ID")
+            notes = st.text_area("Review notes")
+            action = None
+            if decision == "modified":
+                change = st.selectbox("Edit", ["Revise rationale", "Continue investigation"])
+                rationale = st.text_area("Revised rationale", value=original["rationale"])
+                action = {**original, "rationale": rationale}
+                if change == "Continue investigation":
+                    action.update(
+                        action_type="continue_investigation", target_entity=report["alert_id"], risk_level="low",
+                    )
+            if st.form_submit_button("Submit decision"):
+                result = request("POST", "/reviews/decision", json={
+                    "case_id": case_id, "action_index": index, "decision": decision,
+                    "reviewer_id": reviewer_id, "reviewer_notes": notes, "modified_action": action,
+                })
+                if result:
+                    st.session_state["review_status"] = result["status"]
+                    st.rerun()
+    if status := st.session_state.pop("review_status", None):
+        st.success(f"Decision recorded ({status.replace('_', ' ').lower()}).")
+
+with audit_tab:
+    audit = request("GET", "/reviews/audit")
+    if audit:
+        st.dataframe(audit, hide_index=True, column_order=(
+            "status", "is_simulation", "action_type", "target_entity", "decision", "reviewer_id",
+            "timestamp", "case_id", "action_index", "execution_id", "reviewer_notes",
+        ))
+    if audit == []:
+        st.info("No decisions have been recorded.")

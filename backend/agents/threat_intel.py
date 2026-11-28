@@ -1,152 +1,125 @@
-"""Threat-Intelligence Agent with MITRE ATT&CK Mapping and RFC1918 Privacy Guard.
+"""Enrich observed IOCs and identify possible ATT&CK techniques."""
 
-Enriches public IOCs (IPs, hashes), respects privacy by strictly filtering internal/RFC1918
-entities, maps behavior to MITRE ATT&CK techniques, and flags reputation anomalies.
-"""
-
-from __future__ import annotations
-
+import ipaddress
 import json
-from pathlib import Path
-from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, Field
 
+from pydantic import BaseModel, ConfigDict, Field
+
+from backend.agents.log_correlation import CorrelationResult
 from backend.models.schemas import Alert
 from backend.tools.threat_intel_tools import (
-    is_rfc1918_private,
+    HASH_PATTERN,
     lookup_file_hash_tool,
     lookup_ip_reputation_tool,
-    search_mitre_attack_tool,
+    mitre_catalog,
 )
-
-MITRE_CATALOG_PATH = Path("data/mitre_attack_catalog.json")
 
 
 class MitreTechnique(BaseModel):
-    """MITRE ATT&CK technique reference."""
     technique_id: str
     technique_name: str
     tactic: str
     evidence: str
-    subtechniques: List[str] = Field(default_factory=list)
+    subtechniques: list[str] = Field(default_factory=list)
 
 
 class EnrichedIOC(BaseModel):
-    """Normalized IOC with reputation score and classification."""
     ioc_value: str
-    ioc_type: str  # ipv4, domain, sha256, md5, user, host
+    ioc_type: str
     is_internal: bool
-    reputation_score: float  # 0.0 (clean) to 1.0 (confirmed malicious)
-    verdict: str  # malicious, suspicious, clean, internal_asset, unknown
+    reputation_score: float
+    verdict: str
     provider: str
 
 
 class ThreatIntelResult(BaseModel):
-    """Structured output from Threat-Intelligence Agent."""
     alert_id: str
-    enriched_iocs: List[EnrichedIOC]
-    mitre_attack_mappings: List[MitreTechnique]
+    enriched_iocs: list[EnrichedIOC]
+    mitre_attack_mappings: list[MitreTechnique]
     highest_threat_score: float
     threat_summary: str
 
 
+class IntelAssessment(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    summary: str
+    applicable_technique_ids: list[str]
+
+
 class ThreatIntelligenceAgent:
-    """Enriches indicators of compromise and correlates with MITRE ATT&CK framework."""
-
-    def investigate(self, alert: Alert, extracted_iocs: List[str]) -> ThreatIntelResult:
-        """Enrich extracted IOCs using threat intelligence tools and map to MITRE ATT&CK."""
-        enriched: List[EnrichedIOC] = []
-        max_threat = 0.0
-
-        for ioc in extracted_iocs:
-            ioc_clean = ioc.strip()
-
-            # Check if IP
-            if any(char.isdigit() for char in ioc_clean) and "." in ioc_clean and not any(c.isalpha() for c in ioc_clean):
-                raw_res = json.loads(lookup_ip_reputation_tool.invoke({"ip": ioc_clean}))
-                score = raw_res.get("threat_score", raw_res.get("abuse_confidence_score", 0.0))
-                max_threat = max(max_threat, score)
-                enriched.append(EnrichedIOC(
-                    ioc_value=ioc_clean,
-                    ioc_type="ipv4",
-                    is_internal=raw_res.get("is_internal", False),
-                    reputation_score=score,
-                    verdict=raw_res.get("verdict", "unknown"),
-                    provider=raw_res.get("provider", "Internal_Network_Policy"),
-                ))
-            elif len(ioc_clean) in (32, 64) and all(c in "0123456789abcdefABCDEF" for c in ioc_clean):
-                # Hash lookup
-                raw_res = json.loads(lookup_file_hash_tool.invoke({"sha256": ioc_clean}))
-                score = 0.95 if raw_res.get("verdict") == "malicious" else 0.0
-                max_threat = max(max_threat, score)
-                enriched.append(EnrichedIOC(
-                    ioc_value=ioc_clean,
-                    ioc_type="sha256" if len(ioc_clean) == 64 else "md5",
-                    is_internal=False,
-                    reputation_score=score,
-                    verdict=raw_res.get("verdict", "unknown"),
-                    provider=raw_res.get("provider", "VirusTotal_Community_API"),
-                ))
-            else:
-                # User account or Host entity (strictly internal)
-                enriched.append(EnrichedIOC(
-                    ioc_value=ioc_clean,
-                    ioc_type="identity_or_host",
-                    is_internal=True,
-                    reputation_score=0.0,
-                    verdict="internal_asset",
-                    provider="Active_Directory_Inventory",
-                ))
-
-        # Query MITRE ATT&CK STIX database
-        mappings: List[MitreTechnique] = []
-        search_terms = []
-        if alert.failed_attempts and alert.failed_attempts > 3:
-            search_terms.append("brute force")
-        if "scan" in alert.event_type.lower() or "port" in alert.description.lower():
-            search_terms.append("network service discovery")
-        if "powershell" in alert.description.lower() or "cmd.exe" in alert.description.lower() or "exec" in alert.description.lower():
-            search_terms.append("command and script")
-        if "outbound" in alert.description.lower() or "beacon" in alert.description.lower():
-            search_terms.append("application layer protocol")
-        if "account" in alert.description.lower() or "off-hours" in alert.description.lower():
-            search_terms.append("valid accounts")
-
-        if not search_terms:
-            search_terms.append("brute force")
-
-        for term in search_terms:
-            raw_match = json.loads(search_mitre_attack_tool.invoke({"keyword": term}))
-            for item in raw_match:
-                if "technique_id" in item:
-                    mappings.append(MitreTechnique(
-                        technique_id=item["technique_id"],
-                        technique_name=item["name"],
-                        tactic=item["tactic"],
-                        evidence=f"Observed behavioral match with alert description: {alert.description[:90]}...",
-                        subtechniques=item.get("subtechniques", []),
-                    ))
-
-        # Deduplicate techniques
-        seen = set()
-        dedup_mappings = []
-        for m in mappings:
-            if m.technique_id not in seen:
-                seen.add(m.technique_id)
-                dedup_mappings.append(m)
-
-        summary = (
-            f"Enriched {len(enriched)} IOCs. Found {sum(1 for e in enriched if e.verdict == 'malicious')} "
-            f"malicious public entities. Mapped {len(dedup_mappings)} MITRE ATT&CK techniques from STIX catalog."
-        )
-
+    def investigate(
+        self, alert: Alert, extracted_iocs: list[str], correlation: CorrelationResult | None = None
+    ) -> ThreatIntelResult:
+        enriched = [self._enrich(ioc) for ioc in dict.fromkeys(extracted_iocs)]
+        candidates = self.behavioral_candidates(alert, correlation)
+        mappings = [
+            MitreTechnique(
+                technique_id=technique["technique_id"],
+                technique_name=technique["name"],
+                tactic=technique["tactic"],
+                evidence=candidates[technique["technique_id"]],
+                subtechniques=technique.get("subtechniques", []),
+            )
+            for technique in mitre_catalog()
+            if technique["technique_id"] in candidates
+        ]
+        unknown = sum(item.verdict == "unknown" for item in enriched)
         return ThreatIntelResult(
             alert_id=alert.alert_id,
             enriched_iocs=enriched,
-            mitre_attack_mappings=dedup_mappings,
-            highest_threat_score=max_threat,
-            threat_summary=summary,
+            mitre_attack_mappings=mappings,
+            highest_threat_score=max((item.reputation_score for item in enriched), default=0),
+            threat_summary=(
+                f"Examined {len(enriched)} indicators. Reputation is unknown for {unknown}. "
+                f"Identified {len(mappings)} candidate ATT&CK techniques."
+            ),
         )
+
+    @staticmethod
+    def _enrich(ioc: str) -> EnrichedIOC:
+        try:
+            address = ipaddress.ip_address(ioc)
+        except ValueError:
+            address = None
+        if address is not None:
+            kind = f"ipv{address.version}"
+            data = json.loads(lookup_ip_reputation_tool.invoke({"ip": ioc}))
+        elif HASH_PATTERN.fullmatch(ioc):
+            kind = {32: "md5", 40: "sha1", 64: "sha256"}[len(ioc)]
+            data = json.loads(lookup_file_hash_tool.invoke({"sha256": ioc}))
+        else:
+            kind = "identity_or_host"
+            data = {"is_internal": True, "verdict": "internal_asset", "provider": "alert_context", "score": 0}
+        return EnrichedIOC(
+            ioc_value=ioc, ioc_type=kind, is_internal=data.get("is_internal", False),
+            reputation_score=data["score"], verdict=data["verdict"], provider=data["provider"],
+        )
+
+    @staticmethod
+    def behavioral_candidates(alert: Alert, correlation: CorrelationResult | None = None) -> dict[str, str]:
+        text = f"{alert.event_type} {alert.description}".casefold()
+        indicators = correlation.suspicious_indicators_found if correlation else []
+        if correlation and "change_authorizations" in correlation.covered_log_sources:
+            return {}
+        matches = {}
+        if (alert.failed_attempts or 0) >= 5 or any(
+            word in text for word in ("brute force", "password spray", "repeated failed")
+        ) or "repeated_auth_failures" in indicators:
+            matches["T1110"] = "Repeated authentication failures or a password-guessing pattern."
+        if any(word in text for word in ("port scan", "many ports", "network service discovery", "network_scan")):
+            matches["T1046"] = "Alert describes multi-port or service discovery behavior."
+        if any(word in text for word in ("powershell", "cmd.exe", "scripting engine", "script interpreter")):
+            matches["T1059"] = "Alert describes invocation of a command or scripting interpreter."
+        if any(word in text for word in ("beacon", "command-and-control", "periodic egress")):
+            matches["T1071"] = "Alert describes possible command-and-control traffic."
+        if any(word in text for word in ("off-hours login", "unusual login", "unfamiliar login")):
+            matches["T1078"] = "Alert describes potentially anomalous account use."
+        if "phishing" in text:
+            matches["T1566"] = "Alert describes a suspected phishing event."
+        if any(word in text for word in ("credential dumping", "lsass")):
+            matches["T1003"] = "Alert describes a possible credential access event."
+        return matches
 
 
 threat_intel_agent = ThreatIntelligenceAgent()

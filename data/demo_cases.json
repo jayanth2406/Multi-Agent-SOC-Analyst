@@ -1,0 +1,238 @@
+[
+  {
+    "alert": {
+      "alert_id": "DEMO-MALWARE",
+      "timestamp": "2026-11-21T10:00:00Z",
+      "event_type": "edr_detection",
+      "description": "Endpoint sensor reported a malware detection on demo-ws-01 after a new script interpreter started.",
+      "source_ip": "192.0.2.10",
+      "destination_ip": "198.51.100.20",
+      "host": "demo-ws-01",
+      "user": "demo.operator",
+      "metadata": {
+        "process": "powershell.exe"
+      }
+    },
+    "telemetry": {
+      "auth_logs": [
+        {
+          "offset": -8,
+          "auth_service": "workstation",
+          "status": "LOGON_SUCCESS",
+          "ref": "demo-malware-auth-1"
+        }
+      ],
+      "network_flows": [
+        {
+          "offset": -2,
+          "protocol": "tcp",
+          "dst_port": 443,
+          "bytes_sent": 8192,
+          "bytes_received": 3200,
+          "ref": "demo-malware-network-1"
+        }
+      ],
+      "endpoint_logs": [
+        {
+          "offset": -1,
+          "process_name": "powershell.exe",
+          "process_id": 1450,
+          "parent_process": "explorer.exe",
+          "action": "MALWARE_DETECTED",
+          "ref": "demo-malware-endpoint-1"
+        }
+      ]
+    },
+    "expected": {
+      "classification": "likely_true_positive",
+      "disposition": "confirmed_incident",
+      "actions": [
+        {
+          "action_type": "isolate_host",
+          "target_entity": "demo-ws-01"
+        }
+      ],
+      "log_sources": [
+        "authentication_logs",
+        "network_firewall_flows",
+        "endpoint_edr_telemetry"
+      ],
+      "iocs": [
+        "192.0.2.10",
+        "198.51.100.20",
+        "demo-ws-01",
+        "demo.operator"
+      ],
+      "events": [
+        "demo-malware-auth-1",
+        "demo-malware-network-1",
+        "demo-malware-endpoint-1"
+      ],
+      "action_evidence": [
+        "demo-malware-endpoint-1"
+      ]
+    }
+  },
+  {
+    "alert": {
+      "alert_id": "DEMO-AUTH",
+      "timestamp": "2026-11-21T11:00:00Z",
+      "event_type": "authentication_failure",
+      "description": "Repeated failed SSH login attempts followed by a successful sign-in. Authorization is unknown.",
+      "source_ip": "192.0.2.31",
+      "destination_ip": "10.7.0.10",
+      "user": "demo.service",
+      "host": "demo-auth-01",
+      "failed_attempts": 12,
+      "metadata": {
+        "login_success_after_failures": true
+      }
+    },
+    "telemetry": {
+      "auth_logs": [
+        {
+          "offset": -4,
+          "auth_service": "ssh",
+          "status": "LOGON_FAILURE",
+          "failure_reason": "Credentials rejected",
+          "ref": "demo-auth-auth-1"
+        },
+        {
+          "offset": -2,
+          "auth_service": "ssh",
+          "status": "LOGON_FAILURE",
+          "failure_reason": "Credentials rejected",
+          "ref": "demo-auth-auth-2"
+        },
+        {
+          "offset": 0,
+          "auth_service": "ssh",
+          "status": "LOGON_SUCCESS",
+          "ref": "demo-auth-auth-3"
+        }
+      ],
+      "network_flows": [
+        {
+          "offset": -1,
+          "protocol": "tcp",
+          "dst_port": 22,
+          "bytes_sent": 724,
+          "bytes_received": 1900,
+          "ref": "demo-auth-network-1"
+        }
+      ]
+    },
+    "expected": {
+      "classification": "likely_true_positive",
+      "disposition": "suspected_incident",
+      "actions": [
+        {
+          "action_type": "continue_investigation",
+          "target_entity": "DEMO-AUTH"
+        }
+      ],
+      "log_sources": [
+        "authentication_logs",
+        "network_firewall_flows"
+      ],
+      "iocs": [
+        "192.0.2.31",
+        "10.7.0.10",
+        "demo.service",
+        "demo-auth-01"
+      ],
+      "events": [
+        "demo-auth-auth-1",
+        "demo-auth-auth-2",
+        "demo-auth-auth-3",
+        "demo-auth-network-1"
+      ],
+      "action_evidence": []
+    }
+  },
+  {
+    "alert": {
+      "alert_id": "DEMO-CHANGE",
+      "timestamp": "2026-11-21T12:00:00Z",
+      "event_type": "network_scan",
+      "description": "Approved internal vulnerability scanner ran in the scheduled maintenance window.",
+      "source_ip": "10.7.0.30",
+      "destination_ip": "10.7.0.40",
+      "host": "demo-db-01",
+      "metadata": {
+        "approved_activity": true,
+        "change_ticket": "DEMO-CHANGE-005",
+        "ports_contacted": 26
+      }
+    },
+    "telemetry": {
+      "network_flows": [
+        {
+          "offset": -1,
+          "protocol": "tcp",
+          "dst_port": 443,
+          "bytes_sent": 600,
+          "bytes_received": 300,
+          "ref": "demo-change-network-1"
+        }
+      ],
+      "change_authorizations": [
+        {
+          "offset": -15,
+          "expires": 30,
+          "ticket": "DEMO-CHANGE-005",
+          "ref": "demo-change-change-1"
+        }
+      ]
+    },
+    "expected": {
+      "classification": "likely_false_positive",
+      "disposition": "false_positive",
+      "actions": [
+        {
+          "action_type": "close_benign",
+          "target_entity": "DEMO-CHANGE"
+        }
+      ],
+      "log_sources": [
+        "network_firewall_flows",
+        "change_authorizations"
+      ],
+      "iocs": [
+        "10.7.0.30",
+        "10.7.0.40",
+        "demo-db-01"
+      ],
+      "events": [
+        "demo-change-network-1",
+        "demo-change-change-1"
+      ],
+      "action_evidence": [
+        "demo-change-change-1"
+      ]
+    }
+  },
+  {
+    "alert": {
+      "alert_id": "DEMO-UNKNOWN",
+      "timestamp": "2026-11-21T13:00:00Z",
+      "event_type": "anomaly",
+      "description": "One anomaly score exceeded its threshold. The event has no entities or supporting telemetry."
+    },
+    "telemetry": {},
+    "expected": {
+      "classification": "needs_investigation",
+      "disposition": "inconclusive",
+      "actions": [
+        {
+          "action_type": "continue_investigation",
+          "target_entity": "DEMO-UNKNOWN"
+        }
+      ],
+      "log_sources": [],
+      "iocs": [],
+      "events": [],
+      "action_evidence": []
+    }
+  }
+]

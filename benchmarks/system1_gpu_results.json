@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-11-21T18:13:56.411113+00:00",
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "device": "directml",
+  "torch": "2.4.1+cpu",
+  "seed": 22,
+  "parameters": 17396494,
+  "seconds": 48.13,
+  "cuda_peak_memory_mib": null,
+  "splits": {
+    "train": {
+      "alerts": 489,
+      "template_families": 10
+    },
+    "val": {
+      "alerts": 364,
+      "template_families": 7
+    },
+    "test": {
+      "alerts": 347,
+      "template_families": 7
+    }
+  },
+  "evidence_provenance": "Synthetic replay features derived from observed fields and seeded noise.",
+  "selection": "Mean validation classification macro-F1 across both feature phases.",
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "mean_train_loss": 2.439625543932761,
+      "val_macro_f1": 0.4821455938697318
+    },
+    {
+      "epoch": 2,
+      "mean_train_loss": 0.1410530442672391,
+      "val_macro_f1": 0.4821455938697318
+    },
+    {
+      "epoch": 3,
+      "mean_train_loss": 0.012958887333591138,
+      "val_macro_f1": 0.4821455938697318
+    },
+    {
+      "epoch": 4,
+      "mean_train_loss": 0.0073963026365926185,
+      "val_macro_f1": 0.4821455938697318
+    },
+    {
+      "epoch": 5,
+      "mean_train_loss": 0.005464298169939748,
+      "val_macro_f1": 0.4821455938697318
+    }
+  ],
+  "test": {
+    "alert_only": {
+      "classification": {
+        "accuracy": 0.8126801152737753,
+        "macro_f1": 0.5695710121685611,
+        "true_positive_precision": 1.0,
+        "true_positive_recall": 0.9852216748768473,
+        "coverage_at_threshold": 0.21325647830963135,
+        "accepted_accuracy": 1.0
+      },
+      "category": {
+        "accuracy": 0.5561959654178674,
+        "macro_f1": 0.5265351932018599
+      },
+      "severity": {
+        "accuracy": 0.6657060518731989,
+        "macro_f1": 0.7176001397298557
+      }
+    },
+    "enriched": {
+      "classification": {
+        "accuracy": 0.8213256484149856,
+        "macro_f1": 0.5752212389380531,
+        "true_positive_precision": 1.0,
+        "true_positive_recall": 1.0,
+        "coverage_at_threshold": 0.1786743551492691,
+        "accepted_accuracy": 1.0
+      },
+      "category": {
+        "accuracy": 0.5446685878962536,
+        "macro_f1": 0.5176419965576592
+      },
+      "severity": {
+        "accuracy": 0.6657060518731989,
+        "macro_f1": 0.7176001397298557
+      }
+    },
+    "rules": {
+      "classification": {
+        "accuracy": 0.6858789625360231,
+        "macro_f1": 0.6380649136355773
+      },
+      "category": {
+        "accuracy": 0.5302593659942363,
+        "macro_f1": 0.44869778476794714
+      },
+      "severity": {
+        "accuracy": 0.7146974063400576,
+        "macro_f1": 0.5396015667536183
+      }
+    }
+  }
+}

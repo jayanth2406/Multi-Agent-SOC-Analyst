@@ -1,27 +1,70 @@
-"""Deterministic Week 1 triage agent and future LLM extension point."""
+"""Deterministic triage and indicator extraction."""
 
 from __future__ import annotations
 
+import ipaddress
+import math
+import re
 from typing import Any
 
 from backend.models.schemas import Alert, TriageResult
 
 
-class LLMNotConfiguredError(RuntimeError):
-    """Raised because the provider-specific LLM adapter is not implemented yet."""
+_HASH = re.compile(r"\b(?:[0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{32})\b", re.IGNORECASE)
+_IP_TOKEN = re.compile(r"(?:[0-9a-fA-F:.]+)")
+
+OBSERVABLE_METADATA = (
+    "login_success_after_failures", "approved_activity", "change_ticket",
+    "ports_contacted", "unique_ports", "destination_port", "process", "file_name",
+    "hash", "file_hash", "sha256", "sha1", "md5",
+)
+
+
+def observed_alert(alert: Alert) -> dict:
+    """Export the available alert fields without dataset answers."""
+    data = alert.model_dump(mode="json")
+    data["description"] = alert.description[:4000]
+    data["metadata"] = {
+        key: value[:512] if isinstance(value, str) else value
+        for key in OBSERVABLE_METADATA if (value := alert.metadata.get(key)) is not None
+        and isinstance(value, (str, int, float, bool))
+    }
+    return data
+
+
+def canonical_ip(value: str | None) -> str | None:
+    if not value:
+        return None
+    try:
+        return str(ipaddress.ip_address(value.strip()))
+    except ValueError:
+        return None
 
 
 def extract_iocs(alert: Alert) -> list[str]:
-    """Extract known structured values for future enrichment and correlation."""
+    """Extract normalized IPs and hashes, plus identities from known fields."""
 
-    candidates: list[Any] = [
-        alert.source_ip,
-        alert.destination_ip,
-        alert.host,
-        alert.user,
-    ]
-    for key in ("hash", "file_hash", "sha256", "md5"):
-        candidates.append(alert.metadata.get(key))
+    candidates = [canonical_ip(alert.source_ip), canonical_ip(alert.destination_ip)]
+    candidates.extend([alert.host, alert.user])
+    for key in ("hash", "file_hash", "sha256", "sha1", "md5"):
+        value = alert.metadata.get(key)
+        if isinstance(value, str) and _HASH.fullmatch(value.strip()):
+            candidates.append(value.strip().lower())
+    description = alert.description[:4000]
+    for match in _IP_TOKEN.finditer(description):
+        token = match.group().strip(".")
+        if "." not in token and ":" not in token:
+            continue
+        try:
+            candidates.append(str(ipaddress.ip_address(token)))
+        except ValueError:
+            address, sep, port = token.rpartition(":")
+            if sep and "." in address and port.isdecimal():
+                try:
+                    candidates.append(str(ipaddress.IPv4Address(address)))
+                except ValueError:
+                    pass
+    candidates.extend(match.group().lower() for match in _HASH.finditer(description))
 
     iocs: list[str] = []
     for value in candidates:
@@ -30,7 +73,7 @@ def extract_iocs(alert: Alert) -> list[str]:
         normalized = str(value).strip()
         if normalized not in iocs:
             iocs.append(normalized)
-    return iocs
+    return iocs[:20]
 
 
 def _search(alert: Alert, *terms: str) -> bool:
@@ -47,9 +90,9 @@ def _number(metadata: dict[str, Any], *keys: str) -> int | None:
         value = metadata.get(key)
         if isinstance(value, bool):
             continue
-        if isinstance(value, (int, float)):
+        if isinstance(value, int) or (isinstance(value, float) and math.isfinite(value)):
             return int(value)
-        if isinstance(value, str) and value.isdigit():
+        if isinstance(value, str) and len(value) <= 10 and value.isdecimal():
             return int(value)
     return None
 
@@ -62,8 +105,8 @@ class DeterministicTriageAgent:
 
         metadata = alert.metadata
         iocs = extract_iocs(alert)
-        login_success = bool(metadata.get("login_success_after_failures"))
-        approved_activity = bool(metadata.get("approved_activity"))
+        login_success = metadata.get("login_success_after_failures") is True
+        approved_activity = metadata.get("approved_activity") is True
         ports_contacted = _number(metadata, "ports_contacted", "unique_ports")
 
         if approved_activity or _search(alert, "known internal vulnerability scanner", "approved admin"):
@@ -108,7 +151,7 @@ class DeterministicTriageAgent:
             return self._result(
                 alert,
                 classification="likely_false_positive",
-                category="authentication",
+                category="user_typo",
                 severity="low",
                 confidence=0.94,
                 reasoning="A small number of failed logins is consistent with an ordinary user password typo.",
@@ -199,20 +242,4 @@ class DeterministicTriageAgent:
             extracted_iocs=iocs,
             required_investigations=investigations,
             recommended_next_step=next_step,
-        )
-
-
-class OptionalLLMTriageAdapter:
-    """Placeholder for a provider-specific structured-output adapter."""
-
-    def __init__(self, api_key: str | None, model: str | None) -> None:
-        self.api_key = api_key
-        self.model = model
-
-    def triage(self, alert: Alert) -> TriageResult:
-        """Signal that provider integration is intentionally deferred."""
-
-        del alert
-        raise LLMNotConfiguredError(
-            "LLM triage is not implemented in Week 1; use the deterministic baseline."
         )

@@ -1,0 +1,264 @@
+[
+  {
+    "scenario": "Endpoint attribution",
+    "alert": {"alert_id":"EVAL-01-HASH-MISMATCH","timestamp":"2026-11-24T01:00:00.000Z","event_type":"file_indicator_review","description":"Check an unclassified file indicator from a workstation inventory notification.","host":"lab-01","metadata":{"sha256":"1111111111111111111111111111111111111111111111111111111111111111"}},
+    "telemetry": {
+      "endpoint_logs": [
+        {"ref":"eval-01-hash-mismatch-other-file","offset":-1,"process_name":"lab-agent.exe","process_id":1904,"action":"MALWARE_DETECTED","sha256":"2222222222222222222222222222222222222222222222222222222222222222"}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["lab-01","1111111111111111111111111111111111111111111111111111111111111111"],"log_sources":[],"events":[],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-01-HASH-MISMATCH"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Endpoint attribution",
+    "alert": {"alert_id":"EVAL-02-EXACT-HASH","timestamp":"2026-11-24T02:00:00.000Z","event_type":"edr_detection","description":"Endpoint sensor reported a malware detection with a specific SHA-256.","host":"lab-02","metadata":{"sha256":"3333333333333333333333333333333333333333333333333333333333333333"}},
+    "telemetry": {
+      "endpoint_logs": [
+        {"ref":"eval-02-exact-hash-matching","offset":-1,"process_name":"lab-agent.exe","process_id":1904,"action":"MALWARE_DETECTED","sha256":"3333333333333333333333333333333333333333333333333333333333333333"},
+        {"ref":"eval-02-exact-hash-different","offset":-1,"process_name":"separate.exe","process_id":1904,"action":"MALWARE_DETECTED","sha256":"4444444444444444444444444444444444444444444444444444444444444444"}
+      ]
+    },
+    "expected": {"classification":"likely_true_positive","disposition":"confirmed_incident","iocs":["lab-02","3333333333333333333333333333333333333333333333333333333333333333"],"log_sources":["endpoint_edr_telemetry"],"events":["eval-02-exact-hash-matching"],"actions":[{"action_type":"isolate_host","target_entity":"lab-02"}],"action_evidence":["eval-02-exact-hash-matching"]}
+  },
+  {
+    "scenario": "Endpoint attribution",
+    "alert": {"alert_id":"EVAL-03-HASH-ONLY","timestamp":"2026-11-24T03:00:00.000Z","event_type":"edr_detection","description":"Sensor identified a malicious hash but the alert export omits the device name.","metadata":{"sha256":"5555555555555555555555555555555555555555555555555555555555555555"}},
+    "telemetry": {
+      "endpoint_logs": [
+        {"ref":"eval-03-hash-only-matching","offset":-1,"process_name":"lab-agent.exe","process_id":1904,"action":"MALWARE_DETECTED","sha256":"5555555555555555555555555555555555555555555555555555555555555555","host":"lab-03-observed"}
+      ]
+    },
+    "expected": {"classification":"likely_true_positive","disposition":"confirmed_incident","iocs":["5555555555555555555555555555555555555555555555555555555555555555"],"log_sources":["endpoint_edr_telemetry"],"events":["eval-03-hash-only-matching"],"actions":[{"action_type":"isolate_host","target_entity":"lab-03-observed"}],"action_evidence":["eval-03-hash-only-matching"]}
+  },
+  {
+    "scenario": "Endpoint attribution",
+    "alert": {"alert_id":"EVAL-04-STALE-HASH","timestamp":"2026-11-24T04:00:00.000Z","event_type":"edr_detection","description":"Open a case for a new malware alert with incomplete local logs.","host":"lab-04","metadata":{"sha256":"6666666666666666666666666666666666666666666666666666666666666666"}},
+    "telemetry": {
+      "endpoint_logs": [
+        {"ref":"eval-04-stale-hash-yesterday","offset":-780,"process_name":"lab-agent.exe","process_id":1904,"action":"MALWARE_DETECTED","sha256":"6666666666666666666666666666666666666666666666666666666666666666"}
+      ]
+    },
+    "expected": {"classification":"likely_true_positive","disposition":"suspected_incident","iocs":["lab-04","6666666666666666666666666666666666666666666666666666666666666666"],"log_sources":[],"events":[],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-04-STALE-HASH"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Endpoint attribution",
+    "alert": {"alert_id":"EVAL-05-BLOCKED-FILE","timestamp":"2026-11-24T05:00:00.000Z","event_type":"edr_detection","description":"Endpoint sensor blocked execution of a suspicious executable.","host":"lab-05","metadata":{"sha256":"7777777777777777777777777777777777777777777777777777777777777777"}},
+    "telemetry": {
+      "endpoint_logs": [
+        {"ref":"eval-05-blocked-file-blocked","offset":-1,"process_name":"lab-agent.exe","process_id":1904,"action":"MALWARE_BLOCKED","sha256":"7777777777777777777777777777777777777777777777777777777777777777"}
+      ]
+    },
+    "expected": {"classification":"likely_true_positive","disposition":"suspected_incident","iocs":["lab-05","7777777777777777777777777777777777777777777777777777777777777777"],"log_sources":["endpoint_edr_telemetry"],"events":["eval-05-blocked-file-blocked"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-05-BLOCKED-FILE"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Endpoint attribution",
+    "alert": {"alert_id":"EVAL-06-HOST-CONTEXT","timestamp":"2026-11-24T06:00:00.000Z","event_type":"host_inventory","description":"Review an unexpected inventory age on this host.","host":"lab-06"},
+    "telemetry": {
+      "endpoint_logs": [
+        {"ref":"eval-06-host-context-context","offset":-1,"process_name":"lab-agent.exe","process_id":1904,"action":"MALWARE_DETECTED","sha256":"8888888888888888888888888888888888888888888888888888888888888888"}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["lab-06"],"log_sources":["endpoint_edr_telemetry"],"events":["eval-06-host-context-context"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-06-HOST-CONTEXT"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Authentication",
+    "alert": {"alert_id":"EVAL-07-AUTH-BURST","timestamp":"2026-11-24T07:00:00.000Z","event_type":"authentication","description":"Repeated failed SSH attempts were followed by successful sign-in.","failed_attempts":14,"host":"lab-07","user":"lab07-user","source_ip":"192.0.2.17","metadata":{"login_success_after_failures":true}},
+    "telemetry": {
+      "auth_logs": [
+        {"ref":"eval-07-auth-burst-fail1","offset":-3,"auth_service":"ssh","status":"LOGON_FAILURE"},
+        {"ref":"eval-07-auth-burst-fail2","offset":-2,"auth_service":"ssh","status":"LOGON_FAILURE"},
+        {"ref":"eval-07-auth-burst-success","offset":-1,"auth_service":"ssh","status":"LOGON_SUCCESS"}
+      ],
+      "network_flows": [
+        {"ref":"eval-07-auth-burst-unmatched-flow","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250,"src_ip":"192.0.2.191","dst_ip":"10.21.7.5"}
+      ]
+    },
+    "expected": {"classification":"likely_true_positive","disposition":"suspected_incident","iocs":["192.0.2.17","lab-07","lab07-user"],"log_sources":["authentication_logs"],"events":["eval-07-auth-burst-fail1","eval-07-auth-burst-fail2","eval-07-auth-burst-success"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-07-AUTH-BURST"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Authentication",
+    "alert": {"alert_id":"EVAL-08-PASSWORD-TYPO","timestamp":"2026-11-24T08:00:00.000Z","event_type":"login","description":"Operator reports a mistyped password and a subsequent normal sign-in.","failed_attempts":1,"host":"lab-08","user":"lab08-user","source_ip":"10.21.8.5"},
+    "telemetry": {
+      "auth_logs": [
+        {"ref":"eval-08-password-typo-fail","offset":-2,"auth_service":"ssh","status":"LOGON_FAILURE"},
+        {"ref":"eval-08-password-typo-success","offset":-1,"auth_service":"ssh","status":"LOGON_SUCCESS"}
+      ]
+    },
+    "expected": {"classification":"likely_false_positive","disposition":"false_positive","iocs":["10.21.8.5","lab-08","lab08-user"],"log_sources":["authentication_logs"],"events":["eval-08-password-typo-fail","eval-08-password-typo-success"],"actions":[{"action_type":"close_benign","target_entity":"EVAL-08-PASSWORD-TYPO"}],"action_evidence":["eval-08-password-typo-fail","eval-08-password-typo-success"]}
+  },
+  {
+    "scenario": "Authentication",
+    "alert": {"alert_id":"EVAL-09-TYPO-OPEN","timestamp":"2026-11-24T09:00:00.000Z","event_type":"login","description":"One reported user typo reached the alert feed.","failed_attempts":1,"host":"lab-09","user":"lab09-user","source_ip":"10.21.9.5"},
+    "telemetry": {
+      "auth_logs": [
+        {"ref":"eval-09-typo-open-fail","offset":-1,"auth_service":"ssh","status":"LOGON_FAILURE"},
+        {"ref":"eval-09-typo-open-other-user","offset":-1,"auth_service":"ssh","status":"LOGON_SUCCESS","user":"different-account"}
+      ]
+    },
+    "expected": {"classification":"likely_false_positive","disposition":"inconclusive","iocs":["10.21.9.5","lab-09","lab09-user"],"log_sources":["authentication_logs"],"events":["eval-09-typo-open-fail"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-09-TYPO-OPEN"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Authentication",
+    "alert": {"alert_id":"EVAL-10-ACCOUNT-DRIFT","timestamp":"2026-11-24T10:00:00.000Z","event_type":"authentication","description":"A success occurred in the same window as several errors. The alert identifies an account but omits the address.","user":"lab10-user","host":"lab-10"},
+    "telemetry": {
+      "auth_logs": [
+        {"ref":"eval-10-account-drift-a-failure","offset":-3,"auth_service":"ssh","status":"LOGON_FAILURE","src_ip":"192.0.2.71"},
+        {"ref":"eval-10-account-drift-b-success","offset":-1,"auth_service":"ssh","status":"LOGON_SUCCESS","src_ip":"192.0.2.72"},
+        {"ref":"eval-10-account-drift-other","offset":-1,"auth_service":"ssh","status":"LOGON_FAILURE","src_ip":"192.0.2.71","user":"other-user"}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["lab-10","lab10-user"],"log_sources":["authentication_logs"],"events":["eval-10-account-drift-a-failure","eval-10-account-drift-b-success"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-10-ACCOUNT-DRIFT"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Authorization",
+    "alert": {"alert_id":"EVAL-11-UNKNOWN-TICKET","timestamp":"2026-11-24T11:00:00.000Z","event_type":"change_review","description":"Maintenance claim was attached to the alert; the ticket has yet to be verified.","host":"lab-11","metadata":{"approved_activity":true,"change_ticket":"UNVERIFIED-11"}},
+    "telemetry": {
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["lab-11"],"log_sources":[],"events":[],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-11-UNKNOWN-TICKET"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Authorization",
+    "alert": {"alert_id":"EVAL-12-WRONG-SCOPE","timestamp":"2026-11-24T12:00:00.000Z","event_type":"change_review","description":"The alert claims an approved maintenance change, but its asset scope is unclear.","source_ip":"10.21.12.5","destination_ip":"10.21.12.6","host":"lab-12","metadata":{"approved_activity":true,"change_ticket":"CHG-12"}},
+    "telemetry": {
+      "network_flows": [
+        {"ref":"eval-12-wrong-scope-flow","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250}
+      ],
+      "change_authorizations": [
+        {"ref":"eval-12-wrong-scope-other-scope","offset":-10,"ticket":"CHG-12","expires":45,"dst_ip":"10.21.12.60"}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["10.21.12.5","10.21.12.6","lab-12"],"log_sources":["network_firewall_flows"],"events":["eval-12-wrong-scope-flow"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-12-WRONG-SCOPE"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Authorization",
+    "alert": {"alert_id":"EVAL-13-VERIFIED-CHANGE","timestamp":"2026-11-24T13:00:00.000Z","event_type":"network_scan","description":"Approved internal maintenance scanner completed its scheduled check.","source_ip":"10.21.13.5","destination_ip":"10.21.13.6","host":"lab-13","metadata":{"approved_activity":true,"change_ticket":"CHG-13","ports_contacted":15}},
+    "telemetry": {
+      "network_flows": [
+        {"ref":"eval-13-verified-change-flow","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250}
+      ],
+      "change_authorizations": [
+        {"ref":"eval-13-verified-change-documented","offset":-10,"ticket":"CHG-13","expires":45}
+      ]
+    },
+    "expected": {"classification":"likely_false_positive","disposition":"false_positive","iocs":["10.21.13.5","10.21.13.6","lab-13"],"log_sources":["network_firewall_flows","change_authorizations"],"events":["eval-13-verified-change-flow","eval-13-verified-change-documented"],"actions":[{"action_type":"close_benign","target_entity":"EVAL-13-VERIFIED-CHANGE"}],"action_evidence":["eval-13-verified-change-documented"]}
+  },
+  {
+    "scenario": "Authorization",
+    "alert": {"alert_id":"EVAL-14-EXPIRED-TICKET","timestamp":"2026-11-24T14:00:00.000Z","event_type":"change_review","description":"A claimed maintenance ticket accompanies this new event.","source_ip":"10.21.14.5","destination_ip":"10.21.14.6","host":"lab-14","metadata":{"approved_activity":true,"change_ticket":"CHG-14"}},
+    "telemetry": {
+      "network_flows": [
+        {"ref":"eval-14-expired-ticket-flow","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250}
+      ],
+      "change_authorizations": [
+        {"ref":"eval-14-expired-ticket-expired","offset":-90,"ticket":"CHG-14","expires":-45}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["10.21.14.5","10.21.14.6","lab-14"],"log_sources":["network_firewall_flows"],"events":["eval-14-expired-ticket-flow"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-14-EXPIRED-TICKET"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Network scope",
+    "alert": {"alert_id":"EVAL-15-TEXT-ADDRESS-PAIR","timestamp":"2026-11-24T15:00:00.000Z","event_type":"network_signal","description":"An unclassified connection was recorded from 198.51.100.15 to 192.0.2.15."},
+    "telemetry": {
+      "network_flows": [
+        {"ref":"eval-15-text-address-pair-pair","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250,"src_ip":"198.51.100.15","dst_ip":"192.0.2.15"},
+        {"ref":"eval-15-text-address-pair-half","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250,"src_ip":"198.51.100.15","dst_ip":"192.0.2.151"}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["198.51.100.15","192.0.2.15"],"log_sources":["network_firewall_flows"],"events":["eval-15-text-address-pair-pair"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-15-TEXT-ADDRESS-PAIR"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Network scope",
+    "alert": {"alert_id":"EVAL-16-TEXT-ONE-ADDRESS","timestamp":"2026-11-24T16:00:00.000Z","event_type":"network_signal","description":"Analyst asks for traffic context around 192.0.2.16."},
+    "telemetry": {
+      "network_flows": [
+        {"ref":"eval-16-text-one-address-as-destination","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250,"src_ip":"10.21.16.4","dst_ip":"192.0.2.16"},
+        {"ref":"eval-16-text-one-address-as-source","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250,"src_ip":"192.0.2.16","dst_ip":"10.21.16.5"},
+        {"ref":"eval-16-text-one-address-no-match","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250,"src_ip":"10.21.16.1","dst_ip":"10.21.16.2"}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["192.0.2.16"],"log_sources":["network_firewall_flows"],"events":["eval-16-text-one-address-as-destination","eval-16-text-one-address-as-source"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-16-TEXT-ONE-ADDRESS"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Network scope",
+    "alert": {"alert_id":"EVAL-17-DIRECTION","timestamp":"2026-11-24T17:00:00.000Z","event_type":"flow_review","description":"Review this directed flow; no determination has been made.","source_ip":"192.0.2.17","destination_ip":"10.21.17.6"},
+    "telemetry": {
+      "network_flows": [
+        {"ref":"eval-17-direction-forward","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250},
+        {"ref":"eval-17-direction-reverse","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250,"src_ip":"10.21.17.6","dst_ip":"192.0.2.17"}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["192.0.2.17","10.21.17.6"],"log_sources":["network_firewall_flows"],"events":["eval-17-direction-forward"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-17-DIRECTION"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Network scope",
+    "alert": {"alert_id":"EVAL-18-PROBES","timestamp":"2026-11-24T18:00:00.000Z","event_type":"network_scan","description":"Firewall observed a port scan across many ports outside an approved window.","source_ip":"198.51.100.18","destination_ip":"10.21.18.6","metadata":{"ports_contacted":64}},
+    "telemetry": {
+      "network_flows": [
+        {"ref":"eval-18-probes-one","offset":-1,"protocol":"tcp","dst_port":80,"bytes_sent":420,"bytes_received":250},
+        {"ref":"eval-18-probes-two","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250},
+        {"ref":"eval-18-probes-three","offset":-1,"protocol":"tcp","dst_port":8443,"bytes_sent":420,"bytes_received":250}
+      ]
+    },
+    "expected": {"classification":"likely_true_positive","disposition":"suspected_incident","iocs":["198.51.100.18","10.21.18.6"],"log_sources":["network_firewall_flows"],"events":["eval-18-probes-one","eval-18-probes-two","eval-18-probes-three"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-18-PROBES"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Routing",
+    "alert": {"alert_id":"EVAL-19-BEHAVIOR-ONLY","timestamp":"2026-11-24T19:00:00.000Z","event_type":"mail_signal","description":"A possible phishing theme was flagged, with no sender, attachment, or account identifier in the export."},
+    "telemetry": {
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":[],"log_sources":[],"events":[],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-19-BEHAVIOR-ONLY"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Routing",
+    "alert": {"alert_id":"EVAL-20-NO-ENTITIES","timestamp":"2026-11-24T20:00:00.000Z","event_type":"manual_review","description":"A detector health note contains no affected entities or linked events."},
+    "telemetry": {
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":[],"log_sources":[],"events":[],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-20-NO-ENTITIES"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Endpoint attribution",
+    "alert": {"alert_id":"EVAL-21-PROCESS-MATCH","timestamp":"2026-11-24T21:00:00.000Z","event_type":"endpoint_detection","description":"Sensor raised a malware alert tied to the named process on this endpoint.","host":"lab-21","metadata":{"process":"lab-monitor.exe"}},
+    "telemetry": {
+      "endpoint_logs": [
+        {"ref":"eval-21-process-match-process","offset":-1,"process_name":"lab-monitor.exe","process_id":1904,"action":"MALWARE_DETECTED"},
+        {"ref":"eval-21-process-match-other","offset":-1,"process_name":"test-report.exe","process_id":1904,"action":"MALWARE_DETECTED"}
+      ]
+    },
+    "expected": {"classification":"likely_true_positive","disposition":"confirmed_incident","iocs":["lab-21"],"log_sources":["endpoint_edr_telemetry"],"events":["eval-21-process-match-process"],"actions":[{"action_type":"isolate_host","target_entity":"lab-21"}],"action_evidence":["eval-21-process-match-process"]}
+  },
+  {
+    "scenario": "Endpoint attribution",
+    "alert": {"alert_id":"EVAL-22-MD5-ONLY","timestamp":"2026-11-24T22:00:00.000Z","event_type":"file_indicator_review","description":"A source supplied an MD5 for review. This feed stores SHA-256 only.","host":"lab-22","metadata":{"md5":"dddddddddddddddddddddddddddddddd"}},
+    "telemetry": {
+      "endpoint_logs": [
+        {"ref":"eval-22-md5-only-different","offset":-1,"process_name":"lab-agent.exe","process_id":1904,"action":"MALWARE_DETECTED","sha256":"9999999999999999999999999999999999999999999999999999999999999999"}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["lab-22","dddddddddddddddddddddddddddddddd"],"log_sources":[],"events":[],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-22-MD5-ONLY"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Network scope",
+    "alert": {"alert_id":"EVAL-23-IPV6","timestamp":"2026-11-24T23:00:00.000Z","event_type":"flow_review","description":"A new IPv6 network record requires inspection.","source_ip":"2001:db8::23","destination_ip":"fd00::23"},
+    "telemetry": {
+      "network_flows": [
+        {"ref":"eval-23-ipv6-ipv6","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250},
+        {"ref":"eval-23-ipv6-distractor","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250,"src_ip":"2001:db8::24"}
+      ]
+    },
+    "expected": {"classification":"needs_investigation","disposition":"inconclusive","iocs":["2001:db8::23","fd00::23"],"log_sources":["network_firewall_flows"],"events":["eval-23-ipv6-ipv6"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-23-IPV6"}],"action_evidence":[]}
+  },
+  {
+    "scenario": "Network scope",
+    "alert": {"alert_id":"EVAL-24-OUTBOUND","timestamp":"2026-11-25T00:00:00.000Z","event_type":"outbound_connection","description":"Suspicious outbound traffic to an unusual destination from an internal host.","source_ip":"10.21.24.5","destination_ip":"198.51.100.24","host":"lab-24"},
+    "telemetry": {
+      "network_flows": [
+        {"ref":"eval-24-outbound-matched","offset":-1,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250},
+        {"ref":"eval-24-outbound-stale","offset":-90,"protocol":"tcp","dst_port":443,"bytes_sent":420,"bytes_received":250}
+      ],
+      "endpoint_logs": [
+        {"ref":"eval-24-outbound-context","offset":-1,"process_name":"lab-agent.exe","process_id":1904,"action":"PROCESS_STARTED"}
+      ]
+    },
+    "expected": {"classification":"likely_true_positive","disposition":"suspected_incident","iocs":["10.21.24.5","198.51.100.24","lab-24"],"log_sources":["network_firewall_flows","endpoint_edr_telemetry"],"events":["eval-24-outbound-matched","eval-24-outbound-context"],"actions":[{"action_type":"continue_investigation","target_entity":"EVAL-24-OUTBOUND"}],"action_evidence":[]}
+  }
+]

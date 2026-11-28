@@ -1,0 +1,348 @@
+{
+  "timestamp_utc": "2026-11-28T15:08:00.044819+00:00",
+  "backend_mode": "llm",
+  "dataset": "Labelled synthetic replay with event-level ground truth",
+  "total_evaluated": 8,
+  "metrics": {
+    "rules_triage_accuracy": 0.875,
+    "rules_triage_mean_seconds": 0.0002520624693715945,
+    "pipeline_triage_accuracy": 0.875,
+    "pipeline_triage_tp_precision": 1.0,
+    "pipeline_triage_tp_recall": 1.0,
+    "disposition_accuracy": 1.0,
+    "ioc_recall": 1.0,
+    "ioc_precision": 1.0,
+    "log_source_recall": 1.0,
+    "log_source_precision": 1.0,
+    "event_recall": 1.0,
+    "event_precision": 1.0,
+    "reports_completed": 8,
+    "pipeline_mean_seconds": 25.05026863751118,
+    "false_action_rate": 0.0,
+    "missing_actions": 0,
+    "reports_with_valid_action_citations": 8,
+    "analyst_measurement_count": 0,
+    "manual_mean_seconds": null,
+    "mean_seconds_saved_vs_manual": null,
+    "human_clarity_mean": null,
+    "human_usefulness_mean": null
+  },
+  "cases": [
+    {
+      "alert_id": "EVAL-01-HASH-MISMATCH",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.000291600008495152,
+      "classification": "likely_false_positive",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 31.21062820008956,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-01-HASH-MISMATCH"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "log_correlation": "gpt-5.6-luna",
+        "threat_intelligence": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-02-EXACT-HASH",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.00033329997677356005,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "confirmed_incident",
+      "disposition": "confirmed_incident",
+      "seconds": 27.40216810000129,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "isolate_host",
+          "lab-02"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "log_correlation": "gpt-5.6-luna",
+        "threat_intelligence": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-07-AUTH-BURST",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.00018969993107020855,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "suspected_incident",
+      "disposition": "suspected_incident",
+      "seconds": 27.603034500032663,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 3,
+      "events_expected": 3,
+      "events_retrieved": 3,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-07-AUTH-BURST"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "log_correlation": "gpt-5.6-luna",
+        "threat_intelligence": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-11-UNKNOWN-TICKET",
+      "rules_classification": "likely_false_positive",
+      "rules_seconds": 0.0003307999577373266,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 26.455515099922195,
+      "ioc_hits": 1,
+      "iocs_expected": 1,
+      "iocs_retrieved": 1,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-11-UNKNOWN-TICKET"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "log_correlation": "gpt-5.6-luna",
+        "threat_intelligence": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-13-VERIFIED-CHANGE",
+      "rules_classification": "likely_false_positive",
+      "rules_seconds": 0.00014699995517730713,
+      "classification": "likely_false_positive",
+      "expected_classification": "likely_false_positive",
+      "expected_disposition": "false_positive",
+      "disposition": "false_positive",
+      "seconds": 20.320030000060797,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 2,
+      "sources_expected": 2,
+      "sources_retrieved": 2,
+      "event_hits": 2,
+      "events_expected": 2,
+      "events_retrieved": 2,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "close_benign",
+          "EVAL-13-VERIFIED-CHANGE"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "log_correlation": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-15-TEXT-ADDRESS-PAIR",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.00018099998123943806,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 34.99487349996343,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-15-TEXT-ADDRESS-PAIR"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "log_correlation": "gpt-5.6-luna",
+        "threat_intelligence": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-19-BEHAVIOR-ONLY",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.0002530999481678009,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 18.931079200003296,
+      "ioc_hits": 0,
+      "iocs_expected": 0,
+      "iocs_retrieved": 0,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-19-BEHAVIOR-ONLY"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "threat_intelligence": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {
+        "log_correlation": "The alert contained no entity or SHA-256 usable for telemetry retrieval."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-20-NO-ENTITIES",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.0002899999963119626,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 13.484820500016212,
+      "ioc_hits": 0,
+      "iocs_expected": 0,
+      "iocs_retrieved": 0,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-20-NO-ENTITIES"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "gpt-5.6-luna",
+        "report_generation": "gpt-5.6-luna"
+      },
+      "skipped_agents": {
+        "log_correlation": "The alert contained no entity or SHA-256 usable for telemetry retrieval.",
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    }
+  ],
+  "suite": "evaluation"
+}

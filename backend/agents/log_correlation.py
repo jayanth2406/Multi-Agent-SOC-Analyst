@@ -1,166 +1,156 @@
-"""Log-Correlation Agent.
+"""Correlate alert entities with timestamped SOC telemetry."""
 
-Queries authentication (LANL), network/firewall (UNSW-NB15), and endpoint (BETH)
-telemetry around alert IOCs using structured query tools, reconstructs chronological
-event timelines, and identifies coverage gaps.
-"""
-
-from __future__ import annotations
-
-import json
 from datetime import datetime
-from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, Field
+from typing import Literal
 
+from pydantic import BaseModel, ConfigDict, Field
+
+from backend.agents.triage import canonical_ip, extract_iocs
 from backend.models.schemas import Alert
 from backend.storage.db import (
-    query_auth_logs_db,
-    query_endpoint_logs_db,
-    query_network_flows_db,
+    query_auth_logs_db, query_change_authorization, query_endpoint_logs_db,
+    query_network_flows_db, utc_timestamp,
 )
+from backend.tools.threat_intel_tools import HASH_PATTERN
 
 
 class LogEvent(BaseModel):
-    """Normalized security log event from telemetry database."""
     timestamp: str
-    source_type: str  # auth, network, endpoint
+    source_type: Literal["auth", "network", "endpoint", "change"]
     event_id: str
-    host: Optional[str] = None
-    user: Optional[str] = None
-    source_ip: Optional[str] = None
-    destination_ip: Optional[str] = None
+    host: str | None = None
+    user: str | None = None
+    source_ip: str | None = None
+    destination_ip: str | None = None
     action: str
     details: str
     evidence_id: str
     raw_source: str
+    match_basis: Literal["entity", "sha256", "host_process", "host_context", "authorized_scope"] = "entity"
 
 
 class CorrelationResult(BaseModel):
-    """Structured correlation findings and chronological timeline."""
     alert_id: str
     correlated_events_count: int
-    timeline: List[LogEvent]
-    covered_log_sources: List[str]
-    missing_log_sources: List[str]
+    timeline: list[LogEvent]
+    covered_log_sources: list[str]
+    missing_log_sources: list[str]
     correlation_summary: str
-    suspicious_indicators_found: List[str]
+    suspicious_indicators_found: list[str]
+    highlighted_evidence_ids: list[str] = Field(default_factory=list)
+
+
+class CorrelationAssessment(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    summary: str
+    relevant_evidence_ids: list[str]
 
 
 class LogCorrelationAgent:
-    """Investigates and correlates telemetry across Auth, Network, and Endpoint logs in soc_telemetry.db."""
-
-    def investigate(self, alert: Alert) -> CorrelationResult:
-        """Execute cross-source telemetry correlation by querying the log database."""
-        timeline: List[LogEvent] = []
-        covered_sources: List[str] = []
-        missing_sources: List[str] = []
-        indicators: List[str] = []
-
-        # 1. Query Authentication Telemetry (LANL-style)
-        auth_rows = query_auth_logs_db(
-            user=alert.user,
-            host=alert.host,
-            src_ip=alert.source_ip,
-            limit=10,
-        )
-        if not auth_rows and alert.source_ip:
-            # Broader lookup by source IP
-            auth_rows = query_auth_logs_db(src_ip=alert.source_ip, limit=10)
-
-        if auth_rows:
-            covered_sources.append("authentication_logs (LANL)")
-            for idx, row in enumerate(auth_rows):
-                timeline.append(LogEvent(
-                    timestamp=str(row["timestamp"]),
-                    source_type="auth",
-                    event_id=f"AUTH-{idx+1:03d}",
-                    host=row.get("host"),
-                    user=row.get("user"),
-                    source_ip=row.get("src_ip"),
-                    action=str(row.get("status")),
-                    details=f"Service: {row.get('auth_service')} | Reason: {row.get('failure_reason')}",
-                    evidence_id=f"EVID-AUTH-{idx+1:03d}",
-                    raw_source=str(row.get("dataset_source")),
-                ))
-                if row.get("status") == "LOGON_FAILURE":
-                    indicators.append(f"Auth failure detected for {row.get('user')} from {row.get('src_ip')}")
+    def investigate(self, alert: Alert, iocs: list[str] | None = None) -> CorrelationResult:
+        """Return only rows with matching entities inside the alert window."""
+        scope = {"around": alert.timestamp, "limit": 10}
+        indicators = extract_iocs(alert) if iocs is None else iocs
+        src_ip, dst_ip = canonical_ip(alert.source_ip), canonical_ip(alert.destination_ip)
+        peer_ips = tuple(value for value in indicators if canonical_ip(value))
+        auth = query_auth_logs_db(user=alert.user, host=alert.host, src_ip=src_ip, **scope)
+        network = query_network_flows_db(src_ip=src_ip, dst_ip=dst_ip, peer_ips=peer_ips, **scope)
+        hashes = [value for value in indicators if HASH_PATTERN.fullmatch(value)]
+        process = alert.metadata.get("process") or alert.metadata.get("file_name")
+        if hashes:
+            basis = "sha256"
+            endpoint = [
+                row for value in hashes if len(value) == 64
+                for row in query_endpoint_logs_db(host=alert.host, sha256=value, **scope)
+            ]
+        elif alert.host and isinstance(process, str) and process.strip():
+            basis = "host_process"
+            endpoint = query_endpoint_logs_db(host=alert.host, process_name=process.strip(), **scope)
         else:
-            missing_sources.append("authentication_logs")
+            basis = "host_context"
+            endpoint = query_endpoint_logs_db(host=alert.host, **scope)
+        ticket = alert.metadata.get("change_ticket")
+        changes = []
+        if network and isinstance(ticket, str) and ticket.strip() and src_ip and dst_ip:
+            for row in query_change_authorization(ticket.strip(), src_ip, dst_ip, alert.timestamp):
+                start = utc_timestamp(datetime.fromisoformat(row["timestamp"]))
+                end = utc_timestamp(datetime.fromisoformat(row["valid_until"]))
+                if any(start <= utc_timestamp(datetime.fromisoformat(flow["timestamp"])) <= end for flow in network):
+                    changes.append(row)
 
-        # 2. Query Network Flow Telemetry (UNSW-NB15)
-        net_rows = query_network_flows_db(
-            src_ip=alert.source_ip,
-            dst_ip=alert.destination_ip,
-            limit=10,
+        timeline = [
+            self._event(
+                "auth", "AUTH", row, str(row["status"] or "unknown"),
+                f"Service {row['auth_service'] or 'unknown'}. {row['failure_reason'] or ''}".strip(),
+                host=row["host"], user=row["user"], source_ip=row["src_ip"],
+            )
+            for row in auth
+        ]
+        timeline.extend(
+            self._event(
+                "network", "NET", row, "FLOW_OBSERVED",
+                f"{row['protocol']} to port {row['dst_port']}. "
+                f"Bytes sent {row['bytes_sent']}, received {row['bytes_received']}.",
+                source_ip=row["src_ip"], destination_ip=row["dst_ip"],
+            )
+            for row in network
         )
-        if not net_rows and alert.source_ip:
-            net_rows = query_network_flows_db(src_ip=alert.source_ip, limit=10)
-
-        if net_rows:
-            covered_sources.append("network_firewall_flows (UNSW-NB15)")
-            for idx, row in enumerate(net_rows):
-                attack_cat = row.get("attack_cat", "Normal")
-                timeline.append(LogEvent(
-                    timestamp=str(row["timestamp"]),
-                    source_type="network",
-                    event_id=f"NET-{idx+1:03d}",
-                    source_ip=row.get("src_ip"),
-                    destination_ip=row.get("dst_ip"),
-                    action=f"FLOW_{attack_cat.upper()}",
-                    details=f"Protocol {row.get('protocol')} to port {row.get('dst_port')} ({row.get('bytes_sent')} sent, {row.get('bytes_received')} recvd).",
-                    evidence_id=f"EVID-NET-{idx+1:03d}",
-                    raw_source=str(row.get("dataset_source")),
-                ))
-                if attack_cat != "Normal" or row.get("label") == 1:
-                    indicators.append(f"Intrusion flow ({attack_cat}) recorded in UNSW-NB15 telemetry")
-        else:
-            missing_sources.append("network_firewall_flows")
-
-        # 3. Query Endpoint Telemetry (BETH dataset)
-        endpoint_rows = query_endpoint_logs_db(
-            host=alert.host,
-            sha256=alert.metadata.get("sha256"),
-            limit=10,
+        timeline.extend(
+            self._event(
+                "endpoint", "EDR", row, str(row["action"] or "unknown"),
+                f"Process {row['process_name']} (PID {row['process_id']}). "
+                f"Parent {row['parent_process'] or 'unknown'}.",
+                host=row["host"], user=row["user"], match_basis=basis,
+            )
+            for row in endpoint
         )
-        if not endpoint_rows:
-            # Fallback to general endpoint events on host
-            endpoint_rows = query_endpoint_logs_db(host="ws-eng-402", limit=5)
-
-        if endpoint_rows:
-            covered_sources.append("endpoint_edr_telemetry (BETH)")
-            for idx, row in enumerate(endpoint_rows):
-                timeline.append(LogEvent(
-                    timestamp=str(row["timestamp"]),
-                    source_type="endpoint",
-                    event_id=f"EDR-{idx+1:03d}",
-                    host=row.get("host"),
-                    user=str(row.get("user")),
-                    action=str(row.get("action")),
-                    details=f"Process: {row.get('process_name')} (PID: {row.get('process_id')}) spawned by {row.get('parent_process')} with args: {row.get('command_line')}",
-                    evidence_id=f"EVID-EDR-{idx+1:03d}",
-                    raw_source=str(row.get("dataset_source")),
-                ))
-                if "powershell" in str(row.get("process_name", "")).lower() or "cmd.exe" in str(row.get("command_line", "")).lower():
-                    indicators.append(f"Suspicious scripting invocation: {row.get('process_name')} ({row.get('command_line')})")
-        else:
-            missing_sources.append("endpoint_edr_telemetry")
-
-        # Sort timeline chronologically
-        timeline.sort(key=lambda x: x.timestamp)
-
-        summary = (
-            f"Correlated {len(timeline)} events from {len(covered_sources)} log sources ({', '.join(covered_sources)}). "
-            f"Extracted {len(indicators)} behavioral security indicators."
+        timeline.extend(
+            self._event(
+                "change", "CHANGE", row, "CHANGE_AUTHORIZED",
+                f"Ticket {row['ticket']} approved this flow through {row['valid_until']}.",
+                source_ip=row["src_ip"], destination_ip=row["dst_ip"], match_basis="authorized_scope",
+            )
+            for row in changes
         )
+        timeline.sort(key=lambda event: (event.timestamp, event.evidence_id))
+        indicators = []
+        if sum(event.action == "LOGON_FAILURE" for event in timeline) >= 2:
+            indicators.append("repeated_auth_failures")
+        if any(event.action == "LOGON_FAILURE" for event in timeline) and any(
+            event.action == "LOGON_SUCCESS" for event in timeline
+        ):
+            indicators.append("failures_and_success_observed")
+        if any(event.source_type == "endpoint" and event.match_basis != "host_context"
+               and event.action.upper() in {"MALWARE_DETECTED", "MALWARE_BLOCKED"} for event in timeline):
+            indicators.append("endpoint_malware_detection")
 
+        sources = {
+            "authentication_logs": auth,
+            "network_firewall_flows": network,
+            "endpoint_edr_telemetry": endpoint,
+        }
+        covered = [source for source, rows in sources.items() if rows]
+        if changes:
+            covered.append("change_authorizations")
         return CorrelationResult(
             alert_id=alert.alert_id,
             correlated_events_count=len(timeline),
             timeline=timeline,
-            covered_log_sources=covered_sources,
-            missing_log_sources=missing_sources,
-            correlation_summary=summary,
+            covered_log_sources=covered,
+            missing_log_sources=[source for source, rows in sources.items() if not rows],
+            correlation_summary=f"Matched {len(timeline)} events across {len(covered)} log sources.",
             suspicious_indicators_found=indicators,
+        )
+
+    @staticmethod
+    def _event(source: str, prefix: str, row: dict, action: str, details: str, **entities) -> LogEvent:
+        event_id = f"{prefix}-{row['id']}"
+        return LogEvent(
+            timestamp=utc_timestamp(datetime.fromisoformat(row["timestamp"])).isoformat(),
+            source_type=source, event_id=event_id, action=action, details=details,
+            evidence_id=f"EVID-{event_id}", raw_source=row["dataset_source"] or "unattributed",
+            **entities,
         )
 
 

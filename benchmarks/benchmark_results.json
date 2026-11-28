@@ -1,23 +1,977 @@
 {
-  "timestamp": "2026-11-20T22:12:15Z",
-  "total_evaluated": 49,
+  "timestamp_utc": "2026-11-28T15:02:16.582273+00:00",
+  "backend_mode": "rules",
+  "dataset": "Labelled synthetic replay with event-level ground truth",
+  "total_evaluated": 24,
   "metrics": {
-    "rules_baseline": {
-      "classification_accuracy": 59.18,
-      "category_accuracy": 14.29,
-      "avg_latency_ms": 0.016
+    "rules_triage_accuracy": 0.875,
+    "rules_triage_mean_seconds": 0.00024890417989809066,
+    "pipeline_triage_accuracy": 0.875,
+    "pipeline_triage_tp_precision": 1.0,
+    "pipeline_triage_tp_recall": 1.0,
+    "disposition_accuracy": 1.0,
+    "ioc_recall": 1.0,
+    "ioc_precision": 1.0,
+    "log_source_recall": 1.0,
+    "log_source_precision": 1.0,
+    "event_recall": 1.0,
+    "event_precision": 1.0,
+    "reports_completed": 24,
+    "pipeline_mean_seconds": 0.01416521665911811,
+    "false_action_rate": 0.0,
+    "missing_actions": 0,
+    "reports_with_valid_action_citations": 24,
+    "analyst_measurement_count": 0,
+    "manual_mean_seconds": null,
+    "mean_seconds_saved_vs_manual": null,
+    "human_clarity_mean": null,
+    "human_usefulness_mean": null
+  },
+  "cases": [
+    {
+      "alert_id": "EVAL-01-HASH-MISMATCH",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.0013986000558361411,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.039738499908708036,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-01-HASH-MISMATCH"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
     },
-    "system1_decision_model": {
-      "classification_accuracy": 100.0,
-      "category_accuracy": 100.0,
-      "avg_latency_ms": 7.286
+    {
+      "alert_id": "EVAL-02-EXACT-HASH",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.000444800010882318,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "confirmed_incident",
+      "disposition": "confirmed_incident",
+      "seconds": 0.010851699975319207,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "isolate_host",
+          "lab-02"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
     },
-    "multi_agent_pipeline": {
-      "disposition_accuracy": 83.67,
-      "avg_latency_ms": 44.655,
-      "total_evidence_citations": 180,
-      "avg_evidence_per_incident": 3.7,
-      "total_remediation_actions": 112
+    {
+      "alert_id": "EVAL-03-HASH-ONLY",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.0001078000059351325,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "confirmed_incident",
+      "disposition": "confirmed_incident",
+      "seconds": 0.007429399993270636,
+      "ioc_hits": 1,
+      "iocs_expected": 1,
+      "iocs_retrieved": 1,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "isolate_host",
+          "lab-03-observed"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-04-STALE-HASH",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.00021279999054968357,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "suspected_incident",
+      "disposition": "suspected_incident",
+      "seconds": 0.009988100035116076,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-04-STALE-HASH"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-05-BLOCKED-FILE",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.00010639999527484179,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "suspected_incident",
+      "disposition": "suspected_incident",
+      "seconds": 0.008645699941553175,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-05-BLOCKED-FILE"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-06-HOST-CONTEXT",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.00012600002810359,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.00932980002835393,
+      "ioc_hits": 1,
+      "iocs_expected": 1,
+      "iocs_retrieved": 1,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-06-HOST-CONTEXT"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-07-AUTH-BURST",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.00012590002734214067,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "suspected_incident",
+      "disposition": "suspected_incident",
+      "seconds": 0.018464499968104064,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 3,
+      "events_expected": 3,
+      "events_retrieved": 3,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-07-AUTH-BURST"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-08-PASSWORD-TYPO",
+      "rules_classification": "likely_false_positive",
+      "rules_seconds": 0.0002050000475719571,
+      "classification": "likely_false_positive",
+      "expected_classification": "likely_false_positive",
+      "expected_disposition": "false_positive",
+      "disposition": "false_positive",
+      "seconds": 0.01315489993430674,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 2,
+      "events_expected": 2,
+      "events_retrieved": 2,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "close_benign",
+          "EVAL-08-PASSWORD-TYPO"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-09-TYPO-OPEN",
+      "rules_classification": "likely_false_positive",
+      "rules_seconds": 0.00020910007879137993,
+      "classification": "likely_false_positive",
+      "expected_classification": "likely_false_positive",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.014166100067086518,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-09-TYPO-OPEN"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-10-ACCOUNT-DRIFT",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.00018039997667074203,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.012151300092227757,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 2,
+      "events_expected": 2,
+      "events_retrieved": 2,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-10-ACCOUNT-DRIFT"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-11-UNKNOWN-TICKET",
+      "rules_classification": "likely_false_positive",
+      "rules_seconds": 0.00012079998850822449,
+      "classification": "likely_false_positive",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.009689099970273674,
+      "ioc_hits": 1,
+      "iocs_expected": 1,
+      "iocs_retrieved": 1,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-11-UNKNOWN-TICKET"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-12-WRONG-SCOPE",
+      "rules_classification": "likely_false_positive",
+      "rules_seconds": 0.0002071000635623932,
+      "classification": "likely_false_positive",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.017660899902693927,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-12-WRONG-SCOPE"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-13-VERIFIED-CHANGE",
+      "rules_classification": "likely_false_positive",
+      "rules_seconds": 0.0001694000093266368,
+      "classification": "likely_false_positive",
+      "expected_classification": "likely_false_positive",
+      "expected_disposition": "false_positive",
+      "disposition": "false_positive",
+      "seconds": 0.016234299982897937,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 2,
+      "sources_expected": 2,
+      "sources_retrieved": 2,
+      "event_hits": 2,
+      "events_expected": 2,
+      "events_retrieved": 2,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "close_benign",
+          "EVAL-13-VERIFIED-CHANGE"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-14-EXPIRED-TICKET",
+      "rules_classification": "likely_false_positive",
+      "rules_seconds": 0.00015540001913905144,
+      "classification": "likely_false_positive",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.016223200014792383,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-14-EXPIRED-TICKET"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-15-TEXT-ADDRESS-PAIR",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.00020649994257837534,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.012597199995070696,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-15-TEXT-ADDRESS-PAIR"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-16-TEXT-ONE-ADDRESS",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.000175100052729249,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.013550500036217272,
+      "ioc_hits": 1,
+      "iocs_expected": 1,
+      "iocs_retrieved": 1,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 2,
+      "events_expected": 2,
+      "events_retrieved": 2,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-16-TEXT-ONE-ADDRESS"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-17-DIRECTION",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.00019489997066557407,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.01529320003464818,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-17-DIRECTION"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-18-PROBES",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.00019809999503195286,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "suspected_incident",
+      "disposition": "suspected_incident",
+      "seconds": 0.013927299994975328,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 3,
+      "events_expected": 3,
+      "events_retrieved": 3,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-18-PROBES"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-19-BEHAVIOR-ONLY",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.00015119998715817928,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.005710299941711128,
+      "ioc_hits": 0,
+      "iocs_expected": 0,
+      "iocs_retrieved": 0,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-19-BEHAVIOR-ONLY"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {
+        "log_correlation": "The alert contained no entity or SHA-256 usable for telemetry retrieval."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-20-NO-ENTITIES",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.00017330003902316093,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.004282300011254847,
+      "ioc_hits": 0,
+      "iocs_expected": 0,
+      "iocs_retrieved": 0,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-20-NO-ENTITIES"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {
+        "log_correlation": "The alert contained no entity or SHA-256 usable for telemetry retrieval.",
+        "threat_intelligence": "Triage and available evidence did not call for enrichment."
+      },
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-21-PROCESS-MATCH",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.0002609000075608492,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "confirmed_incident",
+      "disposition": "confirmed_incident",
+      "seconds": 0.015564799890853465,
+      "ioc_hits": 1,
+      "iocs_expected": 1,
+      "iocs_retrieved": 1,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "isolate_host",
+          "lab-21"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-22-MD5-ONLY",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.00013539998326450586,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.011949500069022179,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 0,
+      "sources_expected": 0,
+      "sources_retrieved": 0,
+      "event_hits": 0,
+      "events_expected": 0,
+      "events_retrieved": 0,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-22-MD5-ONLY"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-23-IPV6",
+      "rules_classification": "needs_investigation",
+      "rules_seconds": 0.0003288000589236617,
+      "classification": "needs_investigation",
+      "expected_classification": "needs_investigation",
+      "expected_disposition": "inconclusive",
+      "disposition": "inconclusive",
+      "seconds": 0.016346000018529594,
+      "ioc_hits": 2,
+      "iocs_expected": 2,
+      "iocs_retrieved": 2,
+      "source_hits": 1,
+      "sources_expected": 1,
+      "sources_retrieved": 1,
+      "event_hits": 1,
+      "events_expected": 1,
+      "events_retrieved": 1,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-23-IPV6"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
+    },
+    {
+      "alert_id": "EVAL-24-OUTBOUND",
+      "rules_classification": "likely_true_positive",
+      "rules_seconds": 0.00037999998312443495,
+      "classification": "likely_true_positive",
+      "expected_classification": "likely_true_positive",
+      "expected_disposition": "suspected_incident",
+      "disposition": "suspected_incident",
+      "seconds": 0.027016600011847913,
+      "ioc_hits": 3,
+      "iocs_expected": 3,
+      "iocs_retrieved": 3,
+      "source_hits": 2,
+      "sources_expected": 2,
+      "sources_retrieved": 2,
+      "event_hits": 2,
+      "events_expected": 2,
+      "events_retrieved": 2,
+      "missed_evidence": [],
+      "unrelated_evidence": [],
+      "false_actions": [],
+      "missing_actions": [],
+      "proposed_actions": [
+        [
+          "continue_investigation",
+          "EVAL-24-OUTBOUND"
+        ]
+      ],
+      "proposal_count": 1,
+      "citation_integrity": true,
+      "model_per_stage": {
+        "triage": "rules",
+        "log_correlation": "rules",
+        "threat_intelligence": "rules",
+        "report_generation": "rules"
+      },
+      "skipped_agents": {},
+      "error": null
     }
-  }
+  ],
+  "suite": "evaluation"
 }
