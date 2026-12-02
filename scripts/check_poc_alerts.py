@@ -13,8 +13,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from poc_rubric import investigation_depth, severity  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from backend.triage.rubric import investigation_depth, severity  # noqa: E402
 
 SPLITS = ("train", "val", "test")
 CATEGORIES = ("C1", "C2", "C3", "C4", "C5", "C6", "C7", "B1", "B2")

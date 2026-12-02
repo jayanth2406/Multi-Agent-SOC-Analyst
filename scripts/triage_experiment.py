@@ -204,11 +204,11 @@ def pick_threshold(alerts, truth, cats, disps, confs, ctx):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", type=Path, default=ROOT / "data" / "poc_alerts")
+    ap.add_argument("--data", type=Path, default=ROOT / "data" / "poc_alerts_large")
     ap.add_argument("--inventory", type=Path, default=ROOT / "data" / "poc" / "asset_inventory.yaml")
     ap.add_argument("--split", choices=["val", "test"], default="val")
     ap.add_argument("--out", type=Path, default=ROOT / "results")
-    ap.add_argument("--model-out", type=Path, default=ROOT / "models" / "triage_poc.joblib",
+    ap.add_argument("--model-out", type=Path, default=ROOT / "models" / "triage_poc_large.joblib",
                     help="where to save the hybrid model the Triage agent loads")
     ap.add_argument("--bootstrap", type=int, default=1000, help="resamples for the 95%% intervals")
     args = ap.parse_args(argv)

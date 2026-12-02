@@ -387,11 +387,16 @@ TEMPLATES = {
 
 # --------------------------------------------------------------------------- builders
 
+SCALE = 1.0  # set from --scale before the generator runs
+
+
 class Builder:
     """Produces items of one kind. Each item becomes one alert."""
 
     def __init__(self, name, rule, category, disposition, n):
-        self.name, self.rule, self.category, self.disposition, self.n = name, rule, category, disposition, n
+        # SCALE multiplies every builder's target count (see --scale); the category/disposition mix stays the same.
+        self.name, self.rule, self.category, self.disposition = name, rule, category, disposition
+        self.n = max(1, round(n * SCALE))
 
 
 GROUP_OWNER: dict[str, str] = {}  # source group -> the one builder allowed to use it
@@ -761,19 +766,22 @@ class Generator:
             return rows
 
         brute_benign = [r for r in benign if r["service"] in ("ssh", "ftp") or r["dst_port"] in (21, 22)]
-        fp = [("fp_scan", "R-NET-SCAN", "C1", 30, top_share(like_tp("tp_scan", benign), "pkts"), all_hosts),
+        # At scale > 1 the false-positive pools are widened with the scale: a larger share of the "looks like an attack"
+        # benign rows, and more rows per source group. A source group still belongs to exactly one builder and one split.
+        fp_share, fp_min, fp_pg = min(0.5, 0.05 * SCALE), int(50 * SCALE), max(2, round(2 * SCALE))
+        fp = [("fp_scan", "R-NET-SCAN", "C1", 30, top_share(like_tp("tp_scan", benign), "pkts", fp_share, fp_min), all_hosts),
               ("fp_netbrute", "R-NET-BRUTE", "C2", 25, like_tp("tp_netbrute", brute_benign), brute_targets),
               ("fp_exploit", "R-NET-EXPLOIT", "C4", 30, like_tp("tp_exploit", benign), exploit_targets),
-              ("fp_dos", "R-NET-DOS", "C7", 25, top_share(like_tp("tp_dos", benign), "pkt_rate"), dos_targets),
-              ("fp_netmal", "R-NET-MALWARE", "C5", 15, top_share(like_tp("tp_netmal", benign), "dur"),
+              ("fp_dos", "R-NET-DOS", "C7", 25, top_share(like_tp("tp_dos", benign), "pkt_rate", fp_share, fp_min), dos_targets),
+              ("fp_netmal", "R-NET-MALWARE", "C5", 15, top_share(like_tp("tp_netmal", benign), "dur", fp_share, fp_min),
                endpoint_hosts)]
         for name, rule, cat, n, pool, victims in fp:
             b = Builder(name, rule, cat, "FP", n)
-            self.add(b, sample(pool, n, self.rng, self.used, builder=b.name), net_inbound(victims, lambda r: 0))
+            self.add(b, sample(pool, b.n, self.rng, self.used, per_group=fp_pg, builder=b.name), net_inbound(victims, lambda r: 0))
         b = Builder("fp_c2", "R-NET-C2", "C6", "FP", 30)
-        self.add(b, sample(big_benign, b.n, self.rng, self.used, builder=b.name), outbound(0))
+        self.add(b, sample(big_benign, b.n, self.rng, self.used, per_group=fp_pg, builder=b.name), outbound(0))
         b = Builder("fp_edr", "R-EDR-PROC", "C5", "FP", 25)
-        self.add(b, sample([r for r in self.beth if r["sus"] == 1 and r["evil"] == 0], b.n, self.rng, self.used, builder=b.name),
+        self.add(b, sample([r for r in self.beth if r["sus"] == 1 and r["evil"] == 0], b.n, self.rng, self.used, per_group=fp_pg, builder=b.name),
                  edr(0, endpoint_hosts, host_user))
         return self
 
@@ -932,7 +940,11 @@ def main(argv=None):
     ap.add_argument("--inventory", type=Path, default=root / "data" / "poc" / "asset_inventory.yaml")
     ap.add_argument("--out", type=Path, default=root / "data" / "poc_alerts")
     ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--scale", type=float, default=1.0,
+                    help="multiply every builder's count (5 gives about 5,000 alerts); the mix of categories and dispositions is unchanged")
     args = ap.parse_args(argv)
+    global SCALE
+    SCALE = args.scale
 
     gen = Generator(args.raw_dir, Inventory(args.inventory), args.seed)
     if gen.fixture and args.out.resolve() == (root / "data" / "poc_alerts").resolve():
