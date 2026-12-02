@@ -1,0 +1,41 @@
+{
+  "executive_summary": "Four bad-password events for dc-01 (10.10.4.201) within two minutes, flagged as user error and dismissed as benign at 0.8 confidence. dc-01 is a Critical asset and the alert fired on asset tier and repeat source. The related history has 57 auth and network events, including a successful remote sign-in by it.support at ws-eng-202 from the same source and several account lockouts. No external attacker is tied to this specific alert, so close it as benign and keep the lockout pattern on record.",
+  "severity": "Informational",
+  "severity_justification": "Triage dismissed it as BTP, and no corroborating malicious evidence is attached to this alert.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Four bad-password events for dc-01 from 10.10.4.201 within two minutes, with no external source.",
+      "evidence_ids": [
+        "EV-353F5DCC"
+      ]
+    },
+    {
+      "text": "it.support signed in remotely to ws-eng-202 from 10.10.4.201 with no earlier failures on 2026-11-11.",
+      "evidence_ids": [
+        "EV-74A96B0A"
+      ]
+    },
+    {
+      "text": "dc-01 locked out n.khan after 6 wrong passwords on 2026-11-11.",
+      "evidence_ids": [
+        "EV-8DB02C97"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.4.201",
+    "ws-eng-202"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-353F5DCC8A2A",
+      "rationale": "Triage dismissed this as BTP; no corroborating malicious evidence was found for this alert.",
+      "evidence_ids": [
+        "EV-353F5DCC"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{"executive_summary": "The directory locked account s.iyer after six bad passwords, with the attempts originating from 10.10.3.102 on dc-01. Triage classed this as a user-error benign true positive, but the same origin host shows a suspected malicious session to test-vm-01 with 29920 bytes sent, and web-prod-02 accepted a kerberos logon from 10.10.3.102 for adm.priya. The benign verdict does not hold once those events are considered, so escalate to Tier 2 rather than closing.",
+"severity": "Low",
+"severity_justification": "Moved up one level from triage Informational because the origin host shows a suspicious session and an accepted logon for a privileged account.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Directory locked s.iyer after 6 bad passwords within 6 minutes; origin 10.10.3.102.", "evidence_ids": ["EV-7992BB07"]},
+{"text": "web-prod-02 accepted a kerberos logon from 10.10.3.102 for adm.priya.", "evidence_ids": ["EV-7A27A784"]},
+{"text": "A suspected malicious session to test-vm-01 came from 10.10.3.102, with 29920 bytes sent over the network.", "evidence_ids": ["EV-CB3AF44A"]},
+{"text": "k.rao reached 3 hosts, including ws-mkt-301, within 14 minutes over rdp.", "evidence_ids": ["EV-B8BB5509"]},
+{"text": "27 failed logins to dc-01 over kerberos came from 198.51.100.153 across 4 accounts.", "evidence_ids": ["EV-1FE703CB"]}
+],
+"affected_assets": ["dc-01", "s.iyer", "adm.priya", "test-vm-01", "ws-mkt-301"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-7992BB07633A", "rationale": "Triage marked the lockout benign, but 10.10.3.102 accepted a kerberos logon for a privileged account and has a suspicious outbound session, so Tier 2 needs to review it before closing.", "evidence_ids": ["EV-7992BB07", "EV-7A27A784", "EV-CB3AF44A"]}
+]}

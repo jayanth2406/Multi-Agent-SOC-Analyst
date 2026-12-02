@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Alert ALR-B5B091602D54 reports that possible service discovery against ws-eng-202: 198.51.100.103 -> 10.10.4.202, tcp/port 43, 2 pkts against ws-eng-202 from external address 198.51.100.103, timed 2026-11-13 22:42:54 UTC. Triage rated it Low on a Standard asset with disposition TP at confidence 1.00, and 7 related events in the same entity history were correlated. Recommended response: block 198.51.100.103 at the perimeter; hand off to Tier 2 with this report. External reputation for 198.51.100.103 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 7 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-13 22:42:54 UTC: Possible service discovery against ws-eng-202: 198.51.100.103 -> 10.10.4.202, tcp/port 43, 2 pkts.",
+   "evidence_ids": [
+    "EV-B5B09160"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 17:04:33 UTC: High packet rate toward dev-lab-02 (10.10.9.11) from 10.10.4.202: 0.2 packets/s on http.",
+   "evidence_ids": [
+    "EV-B6B49899"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 17:05:44 UTC: Malware-like traffic between 203.0.113.207 and ws-eng-202 (10.10.4.202) on port 21554: 18 packets.",
+   "evidence_ids": [
+    "EV-EA979319"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 21:56:28 UTC: Too many authentication exchanges: 203.0.113.54 to ws-eng-202 over ftp, 14 bytes out.",
+   "evidence_ids": [
+    "EV-F21486E3"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 7 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B5B09160"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-eng-202"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B5B091602D54",
+   "rationale": "Escalate so a Tier 2 analyst can confirm the affected hosts and accounts.",
+   "evidence_ids": [
+    "EV-B5B09160"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.103",
+   "rationale": "External source 198.51.100.103 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-B5B09160"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "executive_summary": "A sustained 500,000 packets-per-second burst from 10.10.3.102 (ws-fin-102) targeted mail-01 (10.10.2.30). Triage rated it a false positive at confidence 0.64. The same internal source also has an exploit signature against web-prod-01, possible password guessing against ws-eng-202, and a possible beacon to external 203.0.113.26 in the window. Because the confidence is low and the corroborating events share the same source, do not close it automatically. Tier-2 should check ws-fin-102 first.",
+  "severity": "Low",
+  "severity_justification": "Triage gave a false positive at confidence 0.643, with low_confidence and repeat_source safeguards. Low, not Informational, because the same internal source has several attack-pattern events.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "10.10.3.102 sent sustained tcp traffic at 500,000 packets per second toward mail-01 (10.10.2.30).",
+      "evidence_ids": [
+        "EV-92F1CBE7"
+      ]
+    },
+    {
+      "text": "An exploit signature from 10.10.3.102 to web-prod-01 over http lasted 115.98 seconds.",
+      "evidence_ids": [
+        "EV-EBDCCE48"
+      ]
+    },
+    {
+      "text": "Possible password guessing against ws-eng-202 over ssh from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-60377EB2"
+      ]
+    },
+    {
+      "text": "Possible beaconing or data transfer from ws-fin-102 (10.10.3.102) to external 203.0.113.26.",
+      "evidence_ids": [
+        "EV-598CB797"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01 (10.10.2.30)",
+    "ws-fin-102 (10.10.3.102)",
+    "ws-eng-202",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-92F1CBE7305D",
+      "rationale": "Triage says false positive at low confidence, but the same source has several attack-pattern events. Tier-2 should check ws-fin-102 first.",
+      "evidence_ids": [
+        "EV-92F1CBE7",
+        "EV-60377EB2"
+      ]
+    }
+  ]
+}

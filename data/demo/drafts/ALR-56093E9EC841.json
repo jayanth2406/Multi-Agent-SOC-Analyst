@@ -1,0 +1,54 @@
+{
+  "executive_summary": "Suspicious process execution alert ALR-56093E9EC841 concerns ws-hr-104: EDR alert for ws-hr-104: k.rao ran grep (security_file_open) with [{'name': 'pathname', 'type': 'const char*', 'value': '/usr/lib/locale/C.UTF-8/LC_ADDRESS'}, {'name': 'flags', 'type': '. Triage rated it High severity with disposition TP (C5 Malware and malicious execution), and 5 related events in the same entity history were reviewed. Confidence is high: triage reported 0.999 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: isolate host ws-hr-104.",
+  "severity": "High",
+  "severity_justification": "Triage severity High with disposition TP; asset tier Standard; safeguards []. Set to High because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Suspicious process execution trigger: EDR alert for ws-hr-104: k.rao ran grep (security_file_open) with [{'name': 'pathname', 'type': 'const char*', 'value': '/usr/lib/locale/C.UTF-8/LC_ADDRESS'}, {'name': 'flags', 'type': '. Triage category C5 (Malware and malicious execution) with disposition TP.",
+      "evidence_ids": [
+        "EV-56093E9E"
+      ]
+    },
+    {
+      "text": "5 related events were found in the same entities' history (network). Closest matches: EV-830A4F0F Scanning behaviour from 10.10.3.102 toward 10.10.3.104; 2 packets observed against port 64680; EV-E2C466E4 Unusual outbound traffic from ws-hr-104 to 198.51.100.104 on port 8080.",
+      "evidence_ids": [
+        "EV-830A4F0F",
+        "EV-E2C466E4"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts ws-hr-104; users k.rao.",
+      "evidence_ids": [
+        "EV-56093E9E"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1059 Command and Scripting Interpreter by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-56093E9E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-hr-104",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-56093E9E"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-56093E9EC841",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-56093E9E"
+      ]
+    }
+  ]
+}

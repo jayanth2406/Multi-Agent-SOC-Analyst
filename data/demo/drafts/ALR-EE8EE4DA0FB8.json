@@ -1,0 +1,49 @@
+{
+  "executive_summary": "mail-01 saw a short HTTP load spike from 198.51.100.164, which triage marked as a false positive at 0.995 confidence. The same external IP also has a malware-pattern indicator with internal 10.10.3.101 over 106 packets, and mail-01 was flooded or probed by several other sources. Triage did not address that indicator, so escalate at Low for Tier 2 to confirm 198.51.100.164 before closing. The trigger alone is not enough to close this alert.",
+  "severity": "Low",
+  "severity_justification": "Triage marked FP, but the malware-pattern indicator on the same IP needs a check before closure.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: 2 packets to mail-01 from 198.51.100.164 caused an HTTP heavy-load event at 04:32Z.",
+      "evidence_ids": [
+        "EV-EE8EE4DA"
+      ]
+    },
+    {
+      "text": "198.51.100.164 and internal 10.10.3.101 had a malware-pattern indicator over 106 packets on tcp.",
+      "evidence_ids": [
+        "EV-F752927E"
+      ]
+    },
+    {
+      "text": "mail-01 received floods and reconnaissance from several sources, including 203.0.113.155 (7 packets in 0.7 s) and 198.51.100.196 (70 packets).",
+      "evidence_ids": [
+        "EV-E006CEDB",
+        "EV-7F4CF511"
+      ]
+    },
+    {
+      "text": "Credential guessing on ftp against mail-01 came from 198.51.100.175.",
+      "evidence_ids": [
+        "EV-DEEB3155"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01 (10.10.2.30)",
+    "10.10.3.101",
+    "198.51.100.164"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EE8EE4DA0FB8",
+      "rationale": "Tier 2 should confirm the malware-pattern traffic between 10.10.3.101 and 198.51.100.164 before the alert is closed.",
+      "evidence_ids": [
+        "EV-EE8EE4DA",
+        "EV-F752927E"
+      ]
+    }
+  ]
+}

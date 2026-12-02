@@ -1,0 +1,47 @@
+{
+  "executive_summary": "Triage marked this as benign (BTP, confidence 0.8), but the dossier shows a broader authentication pattern on dc-01 from 10.10.5.31 and several other internal sources. Account lockouts for k.rao and a.mehta and Kerberos failure bursts across many accounts do not fit a single user mistake. The alert needs a Tier-2 look before it is closed, given the Critical asset tier. Escalate with Low severity and check the lockouts and the r.das account.",
+  "severity": "Low",
+  "severity_justification": "The triage severity is Informational with confidence 0.8. Lockouts on a Critical domain controller and several failure bursts from different internal sources raise it one level to Low.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Three failed logons to dc-01 from 10.10.5.31 include the r.das account, and the account has a threat-intel lookup that returned an error rather than a verdict.",
+      "evidence_ids": [
+        "EV-70E48BF5"
+      ]
+    },
+    {
+      "text": "Account lockouts were recorded for k.rao (after 6 failures from 10.10.3.104) and a.mehta (after 5 failures from 10.10.3.101), and the same account set was hit again later.",
+      "evidence_ids": [
+        "EV-A6569008",
+        "EV-BD7A9D1E"
+      ]
+    },
+    {
+      "text": "Kerberos failure bursts and bad-password events against dc-01 came from several internal sources (10.10.3.102, 10.10.4.201, 10.10.4.202, 10.10.3.104), which is a spread that a single user error would not explain.",
+      "evidence_ids": [
+        "EV-75C7DA79",
+        "EV-C2E0C4A1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.5.31",
+    "r.das",
+    "k.rao",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-70E48BF583A5",
+      "rationale": "Triage marked it benign at 0.8 confidence, but the lockout and multi-source failure pattern on a Critical domain controller needs a human check before closure.",
+      "evidence_ids": [
+        "EV-70E48BF5",
+        "EV-A6569008",
+        "EV-BD7A9D1E"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "executive_summary": "ws-eng-202 had a suspected malicious session with 10.10.9.10 on TCP port 4444, and the same host sent 8682 bytes to 198.51.100.135 over HTTP. The host also shows sshd file activity under n.khan and malware-pattern traffic with 198.51.100.33. Confidence is high that ws-eng-202 is compromised. Isolate the host, block the external peer, and escalate to Tier 2 to review n.khan.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High. The host has a command-channel-like session, malware-pattern traffic and user-level shell activity, so High is kept.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Trigger: suspected malicious session to ws-eng-202 from 10.10.9.10 on TCP port 4444, 620 bytes.",
+      "evidence_ids": [
+        "EV-7F4D1E35"
+      ]
+    },
+    {
+      "text": "10.10.9.10 flooded 10.10.1.10 with 84 packets over 0.021 seconds.",
+      "evidence_ids": [
+        "EV-B5680AB7"
+      ]
+    },
+    {
+      "text": "ws-eng-202 reported sshd file activity under n.khan.",
+      "evidence_ids": [
+        "EV-8CAA1575"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator on the wire between 198.51.100.33 and 10.10.4.202, 16 packets.",
+      "evidence_ids": [
+        "EV-310A645E"
+      ]
+    },
+    {
+      "text": "Suspected malicious session from 198.51.100.135 to ws-eng-202, 8682 bytes over HTTP.",
+      "evidence_ids": [
+        "EV-7C2D65A1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "n.khan",
+    "10.10.4.202",
+    "10.10.9.10"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "Host shows a command-channel-like session and malware-pattern traffic; isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-7F4D1E35"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.135",
+      "rationale": "External peer of the 8682-byte malicious session with ws-eng-202.",
+      "evidence_ids": [
+        "EV-7C2D65A1"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7F4D1E358828",
+      "rationale": "Hand over to Tier 2 to check the n.khan sshd activity and the flood from 10.10.9.10.",
+      "evidence_ids": [
+        "EV-8CAA1575",
+        "EV-B5680AB7"
+      ]
+    }
+  ]
+}

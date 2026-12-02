@@ -1,0 +1,42 @@
+{
+  "executive_summary": "Internal host 10.10.1.50 made a short port-scan style probe of port 3801 at 10.10.9.10 (dev-lab-01), lasting 0.0 seconds. Triage classed this as authorised activity (BTP, confidence 0.95) with only the repeat_source safeguard applied, and no external address is involved. Close it as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with a BTP disposition, and the probe is internal and very short.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "10.10.1.50 probed port 3801 on 10.10.9.10 (dev-lab-01) for 0.0 seconds, which matches the B1 port-scan trigger.",
+      "evidence_ids": [
+        "EV-A50A903B"
+      ]
+    },
+    {
+      "text": "Triage dismissed the alert as authorised activity and applied only the repeat_source safeguard.",
+      "evidence_ids": [
+        "EV-0402E4E2"
+      ]
+    },
+    {
+      "text": "All addresses in the alert are internal and the correlated history shows no external indicator.",
+      "evidence_ids": [
+        "EV-05683EC2",
+        "EV-1BC48394"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "10.10.9.10",
+    "10.10.1.50"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A50A903B8F5B",
+      "rationale": "Triage dismissed this as authorised internal activity with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A50A903B"
+      ]
+    }
+  ]
+}

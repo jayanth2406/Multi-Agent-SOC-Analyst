@@ -1,0 +1,49 @@
+{
+  "executive_summary": "External 198.51.100.123 probed port 617 on dev-lab-02 (10.10.9.11) at 14:12 UTC on 2026-11-04 for 0.0 seconds. Triage marked it a true positive at full confidence with Low severity on a Low asset tier. The dev host had 10 related events that day, including ssh login-service floods from external 198.51.100.144, so block the probing address and escalate.",
+  "severity": "Low",
+  "severity_justification": "Matches triage Low: a brief probe on a Low-tier dev host, with related floods to review.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C1 reconnaissance, true positive at confidence 1.0.",
+      "evidence_ids": [
+        "EV-D2737FD0"
+      ]
+    },
+    {
+      "text": "A login-service flood on ssh toward dev-lab-02 came from external 198.51.100.144.",
+      "evidence_ids": [
+        "EV-989B4FD0"
+      ]
+    },
+    {
+      "text": "External 203.0.113.161 flooded 10.10.9.11 with 4 packets over 3.9 seconds.",
+      "evidence_ids": [
+        "EV-500AA14F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "10.10.9.11",
+    "198.51.100.123"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.123",
+      "rationale": "Block the external source of the reconnaissance probe.",
+      "evidence_ids": [
+        "EV-D2737FD0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D2737FD0A2CF",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D2737FD0"
+      ]
+    }
+  ]
+}

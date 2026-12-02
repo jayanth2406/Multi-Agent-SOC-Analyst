@@ -1,0 +1,46 @@
+{
+ "executive_summary": "Triage marked a port-knock from internal 10.10.1.50 against test-vm-01 (10.10.9.20) as benign true positive. The same source probed many internal hosts within about 15 minutes, and test-vm-01 shows possible beaconing to 198.51.100.192. The dossier does not confirm the scan was authorised. Escalate to Tier 2 with low severity to verify the activity.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational; the broad probing from one internal host justifies Low until authorisation is confirmed.",
+ "confidence": 0.6,
+ "key_findings": [
+  {
+   "text": "Trigger: 10.10.1.50 knocked on port 32785 at 10.10.9.20 (test-vm-01).",
+   "evidence_ids": [
+    "EV-953C772D"
+   ]
+  },
+  {
+   "text": "10.10.1.50 continued probing internal hosts, including app-prod-01, dev-lab-01, web-prod-01 and dev-lab-02.",
+   "evidence_ids": [
+    "EV-8EEF33D2",
+    "EV-E8929404",
+    "EV-05683EC2"
+   ]
+  },
+  {
+   "text": "test-vm-01 shows a possible beaconing pattern to external 198.51.100.192, 6 packets.",
+   "evidence_ids": [
+    "EV-5A9BB70D"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "test-vm-01",
+  "app-prod-01",
+  "dev-lab-01",
+  "web-prod-01",
+  "dev-lab-02"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-953C772D1B78",
+   "rationale": "Confirm with the owner that the probing from 10.10.1.50 was authorised, and review the beaconing from test-vm-01.",
+   "evidence_ids": [
+    "EV-953C772D",
+    "EV-8EEF33D2"
+   ]
+  }
+ ]
+}

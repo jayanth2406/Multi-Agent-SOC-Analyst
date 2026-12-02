@@ -1,0 +1,49 @@
+{
+  "executive_summary": "A sustained TCP flood against dc-01 at 10.10.1.10 was flagged as a denial-of-service risk, and triage confirmed it as a true positive at High severity. The domain controller is a critical asset, and it was hit by several other floods and probes from external addresses in the same period, including a sustained 54,000 packets-per-second flow. Tier 2 should take over the response.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High and the asset is a critical domain controller under several concurrent floods.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Availability risk for 10.10.1.10: sustained TCP traffic from internal 10.10.9.10 at 4.9 packets per second triggered the alert.",
+      "evidence_ids": [
+        "EV-8207F276"
+      ]
+    },
+    {
+      "text": "198.51.100.221 sent sustained TCP traffic at about 54,054 packets per second to 10.10.1.10.",
+      "evidence_ids": [
+        "EV-A28D78DA"
+      ]
+    },
+    {
+      "text": "203.0.113.79 flooded 10.10.1.10 with 14 packets over 84 seconds.",
+      "evidence_ids": [
+        "EV-64C51582"
+      ]
+    },
+    {
+      "text": "Rate threshold exceeded on HTTP at dc-01 from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-4484ED44"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "dev-lab-01",
+    "web-prod-02"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "dc-01",
+      "rationale": "Hand over to Tier 2 to coordinate the response to the floods against the domain controller and the source hosts.",
+      "evidence_ids": [
+        "EV-8207F276",
+        "EV-A28D78DA",
+        "EV-64C51582"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{"executive_summary": "An exploit signature matched tcp/ssl traffic between ws-eng-202 (10.10.4.202) and app-prod-01 for more than 1 second, and a second signature followed for about 2.9 seconds. The same workstation sent 40 packets of malformed input to web-prod-01 and had an external session to 198.51.100.73 with no upload. Triage classed the alert as a benign user error, but the exploit matches and the outbound session are more than a single misfire. Confidence is moderate because no payload result is in the dossier. Block 198.51.100.73 and have Tier 2 confirm the exploit traffic before the alert is closed.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the workstation generated repeated exploit matches against two servers and an outbound session in the same window.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "An exploit signature matched tcp/ssl traffic from 10.10.4.202 to app-prod-01 for 1.338 seconds on 2026-11-04 at 14:45 UTC.", "evidence_ids": ["EV-9F489AF8"]},
+{"text": "A second exploit signature on tcp/http ran from 10.10.4.202 to app-prod-01 for 2.9 seconds.", "evidence_ids": ["EV-E7D87329"]},
+{"text": "Malformed or hostile input of 40 packets reached web-prod-01 over ssl from 10.10.4.202.", "evidence_ids": ["EV-E7E833E5"]},
+{"text": "ws-eng-202 talked to external address 198.51.100.73 for 1.015 seconds with no bytes uploaded.", "evidence_ids": ["EV-D7424317"]},
+{"text": "10.10.4.201 was hammering ssh on 10.10.4.202 with 54 packets and 2008 bytes sent.", "evidence_ids": ["EV-71EAEDE0"]}
+],
+"affected_assets": ["app-prod-01", "web-prod-01", "ws-eng-202", "j.thomas", "svc_deploy"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.73", "rationale": "External destination of the one-second session from ws-eng-202; blocking it stops a possible command channel without disconnecting the host.", "evidence_ids": ["EV-D7424317"]},
+{"action": "escalate_tier2", "target": "ALR-9F489AF85F9B", "rationale": "Tier 2 should confirm whether the two exploit matches and the malformed input were authorised testing and check ws-eng-202 for the process behind the outbound session.", "evidence_ids": ["EV-9F489AF8", "EV-E7E833E5", "EV-D7424317"]}
+]}

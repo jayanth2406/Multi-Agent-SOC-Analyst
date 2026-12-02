@@ -1,0 +1,17 @@
+{"executive_summary": "The directory locked a.mehta on dc-01 on 2026-11-12 after 20 bad passwords within 4 minutes, with origin 198.51.100.12. The domain controller shows the same pattern across several accounts, including lockouts of r.das from 198.51.100.3, 54 failed kerberos logons from 203.0.113.70, and 30 attempts from 203.0.113.215 across three accounts. Confidence is high that this is an active credential attack against a Critical asset. Reset a.mehta's credentials, block the external origins, and escalate, because the spread across accounts is wider than one user.",
+"severity": "High",
+"severity_justification": "Raised one level from Medium because dc-01 is a Critical asset and the attack spans several accounts and external sources.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Directory lockout of a.mehta after 20 bad passwords within 4 minutes, origin 198.51.100.12, at 04:58 UTC on 2026-11-12.", "evidence_ids": ["EV-2C0F91FB"]},
+{"text": "Account r.das was locked out on dc-01 after 13 failures from 198.51.100.3.", "evidence_ids": ["EV-C22EC118"]},
+{"text": "kerberos logins to dc-01 kept failing, 54 times in 18 minutes, from 203.0.113.70.", "evidence_ids": ["EV-E18265CD"]},
+{"text": "Failed sign-ins from 203.0.113.215 totalled 30 attempts against dc-01 across three accounts.", "evidence_ids": ["EV-D1C3FFEB"]}
+],
+"affected_assets": ["dc-01", "a.mehta", "r.das"],
+"actions": [
+{"action": "reset_credentials", "target": "a.mehta", "rationale": "The account was locked out after a sustained guessing run. Reset its password and review recent sessions before unlocking.", "evidence_ids": ["EV-2C0F91FB"]},
+{"action": "block_ip", "target": "198.51.100.12", "rationale": "Origin of the directory lockout on dc-01.", "evidence_ids": ["EV-2C0F91FB"]},
+{"action": "block_ip", "target": "203.0.113.215", "rationale": "Source of 30 failed sign-ins across three accounts on dc-01.", "evidence_ids": ["EV-D1C3FFEB"]},
+{"action": "escalate_tier2", "target": "ALR-2C0F91FB9842", "rationale": "The attack covers several accounts on a domain controller, so Tier 2 should review the domain controller and the accounts affected before reopening access.", "evidence_ids": ["EV-C22EC118", "EV-E18265CD"]}
+]}

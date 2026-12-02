@@ -1,0 +1,68 @@
+{
+  "executive_summary": "Source 203.0.113.182 probed ws-fin-102 (10.10.3.102) on port 1801, which is a reconnaissance attempt. The host is also showing more concerning activity: it made password-guessing attempts against ws-eng-202 over ssh, sent an exploit-matching request to web-prod-01, and has beaconing and malware-like sessions with external addresses. We are fairly confident the host is compromised and this probe is part of that activity. Block the probing address and escalate with the host behaviour.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated this Low. The internal host shows password guessing, an exploit signature and beacon-like sessions, which is one level above Low. The probe itself is only reconnaissance.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger probe from 203.0.113.182 reached ws-fin-102 on port 1801 with two packets.",
+      "evidence_ids": [
+        "EV-E93DEB28",
+        "EV-9083151F"
+      ]
+    },
+    {
+      "text": "ws-fin-102 made password-guessing attempts against ws-eng-202 over ssh.",
+      "evidence_ids": [
+        "EV-60377EB2"
+      ]
+    },
+    {
+      "text": "An exploit signature matched traffic from 10.10.3.102 to web-prod-01 for about 116 seconds.",
+      "evidence_ids": [
+        "EV-EBDCCE48"
+      ]
+    },
+    {
+      "text": "The host has a suspected beaconing session to 203.0.113.26 and a suspected malicious session with 198.51.100.227.",
+      "evidence_ids": [
+        "EV-598CB797",
+        "EV-906CEE5E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "ws-eng-202",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.182",
+      "rationale": "Source of the reconnaissance probe on ws-fin-102. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-E93DEB28"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.227",
+      "rationale": "Malicious-looking session with the internal host.",
+      "evidence_ids": [
+        "EV-906CEE5E"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E93DEB28A662",
+      "rationale": "Tier 2 should check ws-fin-102 for compromise, including the password guessing and the exploit traffic to web-prod-01.",
+      "evidence_ids": [
+        "EV-60377EB2",
+        "EV-EBDCCE48",
+        "EV-598CB797"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "executive_summary": "The directory locked n.khan out of dc-01 on 2026-11-06 after six bad passwords within seven minutes, with the attempts coming from 10.10.4.202. The same source and several other internal and external addresses generated Kerberos failures against dc-01 and other hosts that day. Triage classed the lockout as authorised activity (BTP) with 0.8 confidence and no compromise evidence is recorded for the account. Close as benign, but confirm with n.khan that the bad passwords were mistakes.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational; the lockout pattern is a user-error signature and no successful malicious logon is recorded.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "n.khan was locked out on dc-01 after six bad passwords within seven minutes, with origin 10.10.4.202.",
+      "evidence_ids": [
+        "EV-12256AD0",
+        "EV-F10C24B1"
+      ]
+    },
+    {
+      "text": "Kerberos failures against dc-01 from 10.10.4.202 and 10.10.4.201 on the same morning are small bursts and not tied to the account.",
+      "evidence_ids": [
+        "EV-A2149D72",
+        "EV-B28FC252"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.4.202",
+    "n.khan"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-12256AD03F38",
+      "rationale": "Triage dismissed this as BTP; the lockout matches a user-error pattern with no malicious logon.",
+      "evidence_ids": [
+        "EV-12256AD0"
+      ]
+    }
+  ]
+}

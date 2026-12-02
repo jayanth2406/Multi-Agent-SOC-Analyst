@@ -1,0 +1,61 @@
+{
+  "executive_summary": "dc-01 locked s.iyer after 28 bad passwords within five minutes, with the origin at 10.10.4.202 (ws-eng-202). The same window shows an ssh session from ws-eng-202 onto ws-mkt-301 for it.support, a suspected beaconing flow from ws-eng-202 to 198.51.100.22, and a separate Kerberos lockout of svc_sql from 198.51.100.93. The lockout is a credential attack, and the workstation may be part of it, so the TP call holds at Medium. Reset s.iyer's credentials and escalate to Tier 2 to check ws-eng-202 for the outbound flow.",
+  "severity": "Medium",
+  "severity_justification": "Matches triage Medium. A lockout on a Critical-tier directory account, plus beaconing from the origin host, justifies Medium but not High without further evidence.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Directory lockout of s.iyer after 28 bad passwords in 5 minutes, origin 10.10.4.202 (triage category C2, TP).",
+      "evidence_ids": [
+        "EV-263B8264"
+      ]
+    },
+    {
+      "text": "Possible beaconing from ws-eng-202 (10.10.4.202) to external 198.51.100.22 over tcp.",
+      "evidence_ids": [
+        "EV-C8F74249"
+      ]
+    },
+    {
+      "text": "An ssh session was opened on ws-mkt-301 for it.support, coming from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-9D6151E3"
+      ]
+    },
+    {
+      "text": "svc_sql was locked out after 28 bad passwords from 198.51.100.93, a separate credential attack on the same directory.",
+      "evidence_ids": [
+        "EV-44E2301B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "ws-eng-202",
+    "10.10.4.202",
+    "ws-mkt-301",
+    "s.iyer",
+    "it.support",
+    "svc_sql",
+    "198.51.100.22"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "s.iyer",
+      "rationale": "Account locked by 28 bad passwords. Reset once the source is confirmed.",
+      "evidence_ids": [
+        "EV-263B8264"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-263B82642496",
+      "rationale": "Tier 2 to check ws-eng-202 for the beaconing flow and the it.support session onto ws-mkt-301.",
+      "evidence_ids": [
+        "EV-263B8264",
+        "EV-C8F74249"
+      ]
+    }
+  ]
+}

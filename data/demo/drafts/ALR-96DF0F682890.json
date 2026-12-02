@@ -1,0 +1,48 @@
+{
+ "executive_summary": "Internal host 10.10.5.31 (ws-mkt-301) sent 114 bytes of dns-service attack traffic to app-prod-01 (10.10.2.20), and triage confirmed it as a true positive at Low severity. The same workstation shows beaconing to 203.0.113.110 and a large ssl exchange with 203.0.113.10 (13259 bytes up, 458652 bytes down). Confidence that the workstation is involved in suspicious activity is moderate to high. Escalate to Tier 2 and raise the severity to Medium to review ws-mkt-301.",
+ "severity": "Medium",
+ "severity_justification": "Triage rated it Low; the beaconing and large ssl transfer from the same internal workstation justify one level up.",
+ "confidence": 0.7,
+ "key_findings": [
+  {
+   "text": "Trigger: attack traffic from internal 10.10.5.31 to app-prod-01 over dns, 114 bytes in and 0 bytes back.",
+   "evidence_ids": [
+    "EV-96DF0F68"
+   ]
+  },
+  {
+   "text": "Possible beaconing or data transfer from 10.10.5.31 (ws-mkt-301) to external 203.0.113.110, 8 packets.",
+   "evidence_ids": [
+    "EV-D3B9FB99"
+   ]
+  },
+  {
+   "text": "ws-mkt-301 reached 203.0.113.10 over ssl: 13259 bytes uploaded and 458652 bytes downloaded.",
+   "evidence_ids": [
+    "EV-0D558572"
+   ]
+  },
+  {
+   "text": "A session from 10.10.9.10 to ws-mkt-301 fits a worm or backdoor profile, 1540 bytes transferred.",
+   "evidence_ids": [
+    "EV-3CFEB3C6"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-mkt-301",
+  "app-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-96DF0F682890",
+   "rationale": "Hand over to a Tier-2 analyst to review the beaconing and large ssl transfer from ws-mkt-301.",
+   "evidence_ids": [
+    "EV-96DF0F68",
+    "EV-D3B9FB99",
+    "EV-0D558572"
+   ]
+  }
+ ]
+}

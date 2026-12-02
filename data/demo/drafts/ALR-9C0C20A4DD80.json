@@ -1,0 +1,16 @@
+{"executive_summary": "External address 203.0.113.217 sent 4714 bytes to app-prod-01 (10.10.2.20) on port 143 and received about 724 KB back, which is a large response for an attack probe. app-prod-01 also sent 111 KB to external address 198.51.100.231 on port 8080 and received an exploit-like payload from internal host 10.10.4.202 on dns. Confidence is moderate because the large response could be a normal mail or data read, but the outbound volume and the attack classification together justify containment. Block both external addresses and have Tier 2 confirm what the large response contained.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because the large response to an external source and the 111 KB outbound transfer from the application server are more serious than a single exploit match.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Attack traffic from 203.0.113.217 reached app-prod-01 on port 143 with 4714 bytes in and about 724 KB back, on 2026-11-05 at 23:45 UTC.", "evidence_ids": ["EV-9C0C20A4"]},
+{"text": "app-prod-01 sent 111108 bytes to external address 198.51.100.231 over port 8080.", "evidence_ids": ["EV-B4FD5A9A"]},
+{"text": "An inspection flag showed 1182 bytes sent from 198.51.100.90 to app-prod-01 over tcp.", "evidence_ids": ["EV-D8571505"]},
+{"text": "An exploit-like payload of 114 bytes was sent from 10.10.4.202 to app-prod-01 over dns.", "evidence_ids": ["EV-A9152605"]}
+],
+"affected_assets": ["app-prod-01", "lab.tester", "svc_deploy"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.217", "rationale": "External source of the attack with the large response; reputation is unknown and blocking it stops further exchanges.", "evidence_ids": ["EV-9C0C20A4"]},
+{"action": "block_ip", "target": "198.51.100.231", "rationale": "External destination of the 111 KB outbound transfer from app-prod-01; blocking it stops a possible data leak.", "evidence_ids": ["EV-B4FD5A9A"]},
+{"action": "escalate_tier2", "target": "ALR-9C0C20A4DD80", "rationale": "Tier 2 should review what the 724 KB response contained and whether the 111 KB outbound transfer was expected for app-prod-01.", "evidence_ids": ["EV-9C0C20A4", "EV-B4FD5A9A"]}
+]}

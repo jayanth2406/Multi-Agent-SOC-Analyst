@@ -1,0 +1,51 @@
+{
+ "executive_summary": "A udp/dns exploit signature from 203.0.113.191 hit web-prod-01 (10.10.2.10) for a fraction of a second, and triage closed it as a false positive. The same host shows repeated exploitation attempts from 198.51.100.77 across http, ftp, ssl and ports 179 and 445. Confidence that the trigger alone is benign is moderate. Escalate to Tier 2 with low severity to review the repeated attempts from 198.51.100.77.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational; the repeated exploitation from one source on a High-tier web server justifies Low.",
+ "confidence": 0.5,
+ "key_findings": [
+  {
+   "text": "Trigger: exploit signature matched on udp/dns from 203.0.113.191 toward web-prod-01 for 0.001 seconds.",
+   "evidence_ids": [
+    "EV-959F3FCB"
+   ]
+  },
+  {
+   "text": "198.51.100.77 made repeated exploitation attempts against web-prod-01 over http, ftp, ssl and ports 445 and 179, including 70 packets on port 445.",
+   "evidence_ids": [
+    "EV-6716C1D5",
+    "EV-F28A92A1",
+    "EV-11DF9955",
+    "EV-48EFC888"
+   ]
+  },
+  {
+   "text": "Attack indicators from 198.51.100.77 on port 179 appeared twice more.",
+   "evidence_ids": [
+    "EV-A9C707B9",
+    "EV-EA5B443C"
+   ]
+  },
+  {
+   "text": "Internal host 10.10.3.102 also sent an attack-signature request to web-prod-01.",
+   "evidence_ids": [
+    "EV-725E83CC",
+    "EV-AA92E367"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-959F3FCB6373",
+   "rationale": "Triage closed this as FP, but the repeated exploitation from 198.51.100.77 needs a Tier-2 check.",
+   "evidence_ids": [
+    "EV-959F3FCB",
+    "EV-F28A92A1"
+   ]
+  }
+ ]
+}

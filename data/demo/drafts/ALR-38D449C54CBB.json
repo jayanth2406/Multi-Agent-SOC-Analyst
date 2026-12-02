@@ -1,0 +1,34 @@
+{
+  "executive_summary": "Attack-like http traffic from internal 10.10.3.102 to web-prod-01 (10.10.2.10), 1338 bytes in and 5328 back, flagged as user error and dismissed as benign at full confidence. web-prod-01 is a High-tier asset and the alert fired on asset tier and repeat source. The related history has IDS hits on web-prod-01 from external 198.51.100.77, which are separate alerts. Close this alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage dismissed it as BTP at full confidence, and the source is internal.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Traffic from internal 10.10.3.102 to web-prod-01 on http, 1338 bytes in and 5328 back, triaged as BTP at full confidence.",
+      "evidence_ids": [
+        "EV-38D449C5"
+      ]
+    },
+    {
+      "text": "An IDS hit on web-prod-01 from external 198.51.100.77 on 2026-11-09 is a separate alert.",
+      "evidence_ids": [
+        "EV-11DF9955"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)",
+    "10.10.3.102"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-38D449C54CBB",
+      "rationale": "Triage dismissed this as BTP at full confidence; the source is internal and no corroborating malicious evidence was found.",
+      "evidence_ids": [
+        "EV-38D449C5"
+      ]
+    }
+  ]
+}

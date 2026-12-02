@@ -1,0 +1,82 @@
+{
+  "executive_summary": "ws-fin-101 exchanged traffic with external address 203.0.113.237 on tcp/8080, mostly outbound. The same host shows a shell (sh) started by a.mehta after an sshd event, a clone through sshd, and a 1.09 MB high-volume session with 198.51.100.81. This looks like command-and-control or exfiltration from a finance workstation. Isolate ws-fin-101, block the external IP and escalate.",
+  "severity": "High",
+  "severity_justification": "Triage rated High, a true positive with confidence 1.0. The endpoint activity (shell and sshd clone by a.mehta) and the large external session support keeping it High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "The trigger is ws-fin-101 exchanging 6 packets with 203.0.113.237 on tcp/8080, mostly outbound.",
+      "evidence_ids": [
+        "EV-1E75736E"
+      ]
+    },
+    {
+      "text": "On ws-fin-101 a shell (sh) was started by a.mehta after an sshd event, and sshd cloned a process from a.mehta's session, both suspicious.",
+      "evidence_ids": [
+        "EV-4EF5D8A1",
+        "EV-472C33A1",
+        "EV-B81323F8"
+      ]
+    },
+    {
+      "text": "ws-fin-101 had a 1,087,890-byte session with 198.51.100.81 over HTTP, which is consistent with bulk transfer.",
+      "evidence_ids": [
+        "EV-E1447BAB"
+      ]
+    },
+    {
+      "text": "Earlier the same host showed port-111 scanning toward 10.10.2.30 and an external ftp-data attack attempt from 203.0.113.237, which backs the malicious read.",
+      "evidence_ids": [
+        "EV-824355C5",
+        "EV-9C1FE75E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "mail-01",
+    "dev-lab-01",
+    "siem-01",
+    "a.mehta",
+    "203.0.113.237",
+    "198.51.100.81"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Containment default for this category. Host shows active C2-like traffic and suspicious shell activity by a.mehta.",
+      "evidence_ids": [
+        "EV-1E75736E",
+        "EV-4EF5D8A1"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.237",
+      "rationale": "External C2 candidate with no public reputation. Block at the edge.",
+      "evidence_ids": [
+        "EV-1E75736E",
+        "EV-9C1FE75E"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "a.mehta",
+      "rationale": "The account ran the suspicious shell and sshd activity. Reset the credentials after the host is contained.",
+      "evidence_ids": [
+        "EV-4EF5D8A1",
+        "EV-B81323F8"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1E75736E87D5",
+      "rationale": "Hand over to Tier 2 for memory and process review on ws-fin-101 and scope of the 198.51.100.81 session.",
+      "evidence_ids": [
+        "EV-1E75736E",
+        "EV-E1447BAB"
+      ]
+    }
+  ]
+}

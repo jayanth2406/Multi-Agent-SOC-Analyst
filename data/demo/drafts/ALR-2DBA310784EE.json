@@ -1,0 +1,16 @@
+{"executive_summary": "Attack traffic from external address 198.51.100.251 targeted mail-01 (10.10.2.30) on port 19988 at 18:21 UTC on 2026-11-15, with 828 bytes in and 268 bytes back. The mail server's history that day shows high-rate floods from several sources, including 5785.5 packets per second from 198.51.100.59 and a sustained 500000 packets per second availability event from internal host 10.10.3.102. Confidence is moderate because the trigger is short and reputation for 198.51.100.251 is unknown. Block the external source and escalate, including the internal availability event.",
+"severity": "Low",
+"severity_justification": "Kept at Low, matching triage, because the trigger is a single short exchange, although the surrounding availability events on the same host are large.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Attack traffic from 198.51.100.251 toward 10.10.2.30 on port 19988, 828 bytes in and 268 bytes back, at 18:21 UTC on 2026-11-15.", "evidence_ids": ["EV-2DBA3107"]},
+{"text": "Availability risk for 10.10.2.30: sustained tcp traffic from internal host 10.10.3.102 at 500000.0 packets per second.", "evidence_ids": ["EV-92F1CBE7"]},
+{"text": "Load spike on mail-01 port 16694 from 198.51.100.59 at 5785.5 packets per second.", "evidence_ids": ["EV-68B2138A"]},
+{"text": "A request from 198.51.100.76 to dns on mail-01 looked like an injection or overflow attempt.", "evidence_ids": ["EV-727AF3D5"]}
+],
+"affected_assets": ["mail-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.251", "rationale": "External source of the flagged attack traffic toward mail-01.", "evidence_ids": ["EV-2DBA3107"]},
+{"action": "block_ip", "target": "198.51.100.59", "rationale": "Source of the 5785.5 packets per second load spike on mail-01.", "evidence_ids": ["EV-68B2138A"]},
+{"action": "escalate_tier2", "target": "ALR-2DBA310784EE", "rationale": "The 500000 packets per second event from internal host 10.10.3.102 is larger than the trigger and needs a Tier 2 check of that host.", "evidence_ids": ["EV-92F1CBE7", "EV-2DBA3107"]}
+]}

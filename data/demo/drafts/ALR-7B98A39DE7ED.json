@@ -1,0 +1,72 @@
+{
+  "executive_summary": "svc_deploy opened a new rdp session on ws-mkt-301 from internal 10.10.4.201 after 11 failed tries, and triage confirmed a true positive at Critical severity. The same source has a long chain of failed logons against dc-01, a lockout of j.thomas, and rdp logons by it.support across several hosts. Treat this as lateral movement with a compromised service credential. Reset and disable svc_deploy, isolate ws-mkt-301, and escalate to Tier 2.",
+  "severity": "Critical",
+  "severity_justification": "Triage severity is Critical with confirmed true-positive disposition. Successful rdp use of a service account after 11 failures, with a lateral chain across hosts, supports Critical.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "svc_deploy opened a new rdp session on ws-mkt-301 via 10.10.4.201 after 11 failed tries.",
+      "evidence_ids": [
+        "EV-7B98A39D"
+      ]
+    },
+    {
+      "text": "10.10.4.201 caused a series of kerberos failures against dc-01, and j.thomas was locked out after six failed attempts from that source.",
+      "evidence_ids": [
+        "EV-A1F67464",
+        "EV-69C33AAB"
+      ]
+    },
+    {
+      "text": "it.support made rdp logons from 10.10.4.201 to ws-mkt-301, ws-hr-104 and ws-fin-102 within about an hour.",
+      "evidence_ids": [
+        "EV-3A456852",
+        "EV-FD9ECC15"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.4.201",
+    "svc_deploy",
+    "j.thomas",
+    "it.support",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "svc_deploy",
+      "rationale": "Service credential used for a remote session after 11 failed tries from an internal source.",
+      "evidence_ids": [
+        "EV-7B98A39D"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "svc_deploy",
+      "rationale": "Disable until the rdp session and the lateral chain are reviewed.",
+      "evidence_ids": [
+        "EV-7B98A39D"
+      ]
+    },
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Host of the unauthorised rdp session from a source with a wider lateral chain.",
+      "evidence_ids": [
+        "EV-7B98A39D",
+        "EV-FD9ECC15"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7B98A39DE7ED",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-7B98A39D",
+        "EV-A1F67464"
+      ]
+    }
+  ]
+}

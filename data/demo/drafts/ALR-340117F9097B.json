@@ -1,0 +1,43 @@
+{
+  "executive_summary": "External address 198.51.100.213 probed port 1521 on backup-01 (10.10.2.40), and triage rated it a Low true positive on a High-tier asset. A second external source, 198.51.100.111, ran a reconnaissance pattern against the same server earlier. The activity is reconnaissance only, with no logon or exploit evidence in the dossier. Block the scanner and escalate for routine Tier-2 review.",
+  "severity": "Low",
+  "severity_justification": "Matches triage Low; reconnaissance only, with no exploit or logon evidence.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "198.51.100.213 probed port 1521 on 10.10.2.40 (backup-01).",
+      "evidence_ids": [
+        "EV-340117F9"
+      ]
+    },
+    {
+      "text": "198.51.100.111 ran a network reconnaissance pattern against backup-01 earlier in the day.",
+      "evidence_ids": [
+        "EV-376ADC7E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.2.40"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.213",
+      "rationale": "Block the external scanner.",
+      "evidence_ids": [
+        "EV-340117F9"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-340117F9097B",
+      "rationale": "Routine Tier-2 review of the reconnaissance against backup-01.",
+      "evidence_ids": [
+        "EV-340117F9",
+        "EV-376ADC7E"
+      ]
+    }
+  ]
+}

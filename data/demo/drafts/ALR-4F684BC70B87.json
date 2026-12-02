@@ -1,0 +1,51 @@
+{
+  "executive_summary": "A sustained low-rate TCP load of 0.2 packets per second from internal 10.10.5.31 toward app-prod-01 (10.10.2.20) was triaged as a true positive denial-of-service risk at full confidence. It is one of many availability and attack hits on app-prod-01 that day, from internal sources 10.10.3.104, 10.10.4.202 and 10.10.9.20 and external sources 198.51.100.245 and 203.0.113.60. A possible beacon from app-prod-01 to 198.51.100.161 is also present. The volume is low, but the pattern warrants Tier 2 review of 10.10.5.31 and the beacon before closing.",
+  "severity": "Medium",
+  "severity_justification": "Kept at Medium as triage set: several sources on a high-tier application server, with a possible beacon.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Sustained TCP from 10.10.5.31 toward app-prod-01 at 0.2 packets per second, classed as C7 denial of service.",
+      "evidence_ids": [
+        "EV-4F684BC7"
+      ]
+    },
+    {
+      "text": "Other attack hits on app-prod-01 came from internal 10.10.3.104 (malware signature over HTTP) and 10.10.9.11 (IDS exploit hit on DNS).",
+      "evidence_ids": [
+        "EV-BDABDCEF",
+        "EV-F9CFC391"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent traffic to external 198.51.100.161 that looks like a possible beacon.",
+      "evidence_ids": [
+        "EV-7229DD7A"
+      ]
+    },
+    {
+      "text": "10.10.5.31 also probed port 44501 on 10.10.2.40 and sent traffic at 3.3 packets per second to web-prod-01.",
+      "evidence_ids": [
+        "EV-D2A1ED0E",
+        "EV-5D54D219"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)",
+    "10.10.5.31",
+    "web-prod-01",
+    "198.51.100.161 (external)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-4F684BC70B87",
+      "rationale": "Multi-source load on app-prod-01 with a possible beacon; Tier 2 to review 10.10.5.31.",
+      "evidence_ids": [
+        "EV-4F684BC7",
+        "EV-7229DD7A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{"executive_summary": "An exploit signature matched on tcp/http from external 203.0.113.235 toward web-prod-01 for 0.3 seconds, and triage marked it FP at 1.0. The same host has repeated floods from 198.51.100.128 and 198.51.100.160, an ssh hammering burst from 10.10.4.202 with 83 packets, and high-volume port 6881 traffic. The volume goes beyond a single false match, so Tier-2 should review web-prod-01 and block 198.51.100.128.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the host has sustained floods and an ssh burst in the same history, although the trigger itself is short.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Exploit signature on tcp/http from external 203.0.113.235 to web-prod-01 for 0.301 seconds (trigger alert).", "evidence_ids": ["EV-5DFF2D78"]},
+{"text": "198.51.100.128 flooded 10.10.2.10 with 15 packets over about 100 seconds.", "evidence_ids": ["EV-F8A0AD44"]},
+{"text": "Flood-like traffic: 15 packets from 198.51.100.160 hit 10.10.2.10 within 83 seconds.", "evidence_ids": ["EV-69286776"]},
+{"text": "10.10.4.202 hammered ssh on 10.10.2.10 with 83 packets and 2710 bytes sent.", "evidence_ids": ["EV-9AF9D40C"]}
+],
+"affected_assets": ["web-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.128", "rationale": "External flood source against web-prod-01; block at the perimeter pending review.", "evidence_ids": ["EV-F8A0AD44"]},
+{"action": "escalate_tier2", "target": "ALR-5DFF2D788EF5", "rationale": "Tier-2 to confirm that the exploit match did not return a response and to check the 10.10.4.202 ssh burst.", "evidence_ids": ["EV-5DFF2D78"]}
+]}

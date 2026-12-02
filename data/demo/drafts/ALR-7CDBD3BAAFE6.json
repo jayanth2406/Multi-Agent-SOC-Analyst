@@ -1,0 +1,48 @@
+{
+  "executive_summary": "A TCP port 8300 probe from 198.51.100.202 hit dev-lab-02 (10.10.9.11), which is part of a short reconnaissance pattern with other external sources. The probe is low volume, the asset tier is Low, and there is no sign of a successful logon. Confidence is high that this is reconnaissance. Block 198.51.100.202 and hand the alert to Tier 2 for a routine check.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low. The probe is two packets, the asset is a Low-tier lab host, and no compromise is shown.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: possible service discovery against dev-lab-02 from 198.51.100.202 on TCP port 8300, two packets.",
+      "evidence_ids": [
+        "EV-7CDBD3BA"
+      ]
+    },
+    {
+      "text": "Reconnaissance pattern against dev-lab-02 from 198.51.100.71.",
+      "evidence_ids": [
+        "EV-1C1ADA60"
+      ]
+    },
+    {
+      "text": "203.0.113.144 sent 83 packets to ssh on dev-lab-02 over the same window.",
+      "evidence_ids": [
+        "EV-ECD451F4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.202",
+      "rationale": "External source of the port 8300 discovery probe.",
+      "evidence_ids": [
+        "EV-7CDBD3BA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7CDBD3BAAFE6",
+      "rationale": "Hand over to Tier 2 to confirm the ssh traffic from 203.0.113.144 is not an attempt.",
+      "evidence_ids": [
+        "EV-ECD451F4"
+      ]
+    }
+  ]
+}

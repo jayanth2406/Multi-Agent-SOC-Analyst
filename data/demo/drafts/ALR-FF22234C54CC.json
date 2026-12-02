@@ -1,0 +1,49 @@
+{
+  "executive_summary": "Attack traffic from internal host 10.10.5.31 targets db-prod-01 (10.10.1.20) over dns, and triage rated it a true positive at full confidence with Medium severity. The same source appears in exploitation signatures against web-prod-01 and in a flood of about 2,379 packets per second toward web-prod-02, which suggests an internal host that is compromised or scanning. Because the source is internal, blocking does not apply, so the report recommends Tier-2 review of 10.10.5.31 and a check of database access. Hostile intent is highly likely, but the dossier does not identify the host behind 10.10.5.31.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Medium at TP confidence 1.0. The asset tier is Critical for db-prod-01, but the evidence shows attempted attacks rather than confirmed success.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Attack traffic from 10.10.5.31 toward db-prod-01 over dns (114 bytes in, 0 bytes back).",
+      "evidence_ids": [
+        "EV-FF22234C"
+      ]
+    },
+    {
+      "text": "IDS hit for possible exploitation of web-prod-01 over http by 10.10.5.31 (38 packets).",
+      "evidence_ids": [
+        "EV-DA36C47F"
+      ]
+    },
+    {
+      "text": "High packet rate of 2,378.9 packets per second from 10.10.5.31 toward web-prod-02.",
+      "evidence_ids": [
+        "EV-085C5306"
+      ]
+    },
+    {
+      "text": "Password guessing against db-prod-01 over ssh from a separate internal source, 10.10.9.11.",
+      "evidence_ids": [
+        "EV-A3359B74"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "web-prod-01",
+    "web-prod-02",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FF22234C54CC",
+      "rationale": "Review the internal source 10.10.5.31 and check db-prod-01 access logs; blocking does not apply to an internal address.",
+      "evidence_ids": [
+        "EV-FF22234C",
+        "EV-DA36C47F"
+      ]
+    }
+  ]
+}

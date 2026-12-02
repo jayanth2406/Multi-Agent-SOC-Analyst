@@ -1,0 +1,59 @@
+{
+ "executive_summary": "On 2026-11-06 15:05:40 UTC, attack traffic suspected toward 10.10.1.20: source 198.51.100.226, service dns, 114 bytes in, 0 bytes back on db-prod-01 from external address 198.51.100.226. Triage rated it Medium on a Critical asset with disposition TP at confidence 1.00, and 8 related events in the same entity history were correlated. Recommended response: block 198.51.100.226 at the perimeter; hand off to Tier 2 with this report. External reputation for 198.51.100.226 is unknown because the threat feeds returned no verdict.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 8 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-06 15:05:40 UTC: Attack traffic suspected toward 10.10.1.20: source 198.51.100.226, service dns, 114 bytes in, 0 bytes back.",
+   "evidence_ids": [
+    "EV-BF197643"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-06 10:34:32 UTC: IDS signature hit: possible exploitation of db-prod-01 (10.10.1.20) an unknown service by 203.0.113.",
+   "evidence_ids": [
+    "EV-08A20285"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-06 11:52:34 UTC: Possible password guessing against db-prod-01 ssh from 10.10.9.11.",
+   "evidence_ids": [
+    "EV-A3359B74"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-06 13:17:38 UTC: Credential-guessing pattern on ftp: 10.10.3.104 opened session after session to db-prod-01.",
+   "evidence_ids": [
+    "EV-8466775E"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 8 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BF197643"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "db-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BF197643DB65",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-BF197643"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.226",
+   "rationale": "External source 198.51.100.226 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-BF197643"
+   ]
+  }
+ ]
+}

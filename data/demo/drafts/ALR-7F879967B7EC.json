@@ -1,0 +1,42 @@
+{
+  "executive_summary": "A sustained TCP flood of about 5,600 packets per second from internal host 10.10.5.31 toward mail-01 was flagged as a denial-of-service risk. Triage marked it as a false positive with full confidence. The same host also shows possible beaconing to an external address and service discovery, so the host should be checked before the alert is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational, but the same source host shows beaconing and scanning in the same window, which justifies one level up.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Availability risk for mail-01: sustained TCP traffic from internal 10.10.5.31 at 5,592.7 packets per second.",
+      "evidence_ids": [
+        "EV-7F879967"
+      ]
+    },
+    {
+      "text": "10.10.5.31 (ws-mkt-301) made a possible beaconing connection to external 203.0.113.173.",
+      "evidence_ids": [
+        "EV-CE1CE9A4"
+      ]
+    },
+    {
+      "text": "Other floods against mail-01 came from external addresses, including 203.0.113.40 with 13 packets.",
+      "evidence_ids": [
+        "EV-C096B6D7",
+        "EV-014CB428"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "ws-mkt-301"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "10.10.5.31",
+      "rationale": "The source host shows beaconing and scanning activity in addition to the flood. Check its processes before closing.",
+      "evidence_ids": [
+        "EV-CE1CE9A4",
+        "EV-7F879967"
+      ]
+    }
+  ]
+}

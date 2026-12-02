@@ -1,0 +1,60 @@
+{
+ "executive_summary": "Suspicious remote logon on mail-01 was recorded at 2026-11-06 01:18:24 UTC: Logon anomaly for lab.tester: ssh session to mail-01 from 10.10.3.101, 3 host(s) within 30 minutes. Triage rated it Critical on a High asset with disposition TP at confidence 1.00, and 46 related events in the same entity history were correlated. Recommended response: reset the password for lab.tester; hand off to Tier 2 with this report.",
+ "severity": "Critical",
+ "severity_justification": "Kept at triage severity Critical: a TP verdict with 46 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-06 01:18:24 UTC: Logon anomaly for lab.tester: ssh session to mail-01 from 10.10.3.101, 3 host(s) within 30 minutes.",
+   "evidence_ids": [
+    "EV-AD7AEE71"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-05 01:51:59 UTC: Unusual ssh logon for n.khan on db-prod-01 from 10.10.3.101.",
+   "evidence_ids": [
+    "EV-7419F2D0"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-05 05:49:37 UTC: Authentication errors piling up on mail-01: 42 from 198.51.100.227, account svc_sql among them.",
+   "evidence_ids": [
+    "EV-C3C2ABC4"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-05 08:01:43 UTC: Failed sign-ins from 198.51.100.238: 30 attempts against mail-01, 3 account(s) involved.",
+   "evidence_ids": [
+    "EV-DE4EC7F1"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 46 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-AD7AEE71"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "mail-01",
+  "lab.tester"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AD7AEE7194D3",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-AD7AEE71"
+   ]
+  },
+  {
+   "action": "reset_credentials",
+   "target": "lab.tester",
+   "rationale": "Reset the password for lab.tester; the trigger and correlated events show repeated failed or anomalous sign-ins on this account.",
+   "evidence_ids": [
+    "EV-AD7AEE71"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+  "executive_summary": "Rapid FTP logins from 203.0.113.118 hit web-prod-02, and the same host shows large outbound transfers of 37288 and 11613 bytes to external addresses on ports 25 and 52946. Triage rated the brute force as a true positive. The outbound volumes are the bigger concern and need checking. Confidence is high for the brute force and moderate for exfiltration. Block 203.0.113.118 and escalate to Tier 2 at medium severity.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low, but the outbound transfers from a High-tier web host to external addresses are raised one level to Medium pending Tier-2 review.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Trigger: rapid-fire FTP logins from 203.0.113.118 against web-prod-02, three packets so far.",
+      "evidence_ids": [
+        "EV-7EE1DA27"
+      ]
+    },
+    {
+      "text": "web-prod-02 sent 37288 bytes to 198.51.100.199 over port 25 and received 3380 bytes back.",
+      "evidence_ids": [
+        "EV-FAC86955"
+      ]
+    },
+    {
+      "text": "Outbound port 52946 from web-prod-02 sent 11613 bytes to 198.51.100.112.",
+      "evidence_ids": [
+        "EV-A938CDBF"
+      ]
+    },
+    {
+      "text": "s.iyer reached three hosts including web-prod-02 over SSH within 22 minutes.",
+      "evidence_ids": [
+        "EV-49A43189"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "s.iyer",
+    "svc_backup"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.118",
+      "rationale": "External source of the brute-force FTP logins against web-prod-02.",
+      "evidence_ids": [
+        "EV-7EE1DA27"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7EE1DA2723BB",
+      "rationale": "Hand over to Tier 2 to check the outbound transfers from web-prod-02 and the s.iyer SSH sessions.",
+      "evidence_ids": [
+        "EV-FAC86955",
+        "EV-A938CDBF",
+        "EV-49A43189"
+      ]
+    }
+  ]
+}

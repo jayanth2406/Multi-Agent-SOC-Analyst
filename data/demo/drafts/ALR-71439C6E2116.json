@@ -1,0 +1,44 @@
+{
+  "executive_summary": "A recon probe from 10.10.9.11 (dev-lab-02) hit ws-fin-102 on tcp/5222, and triage confirmed it as a true positive at Low severity. The same host and the dev-lab-02 segment show a lot of related traffic, including flooding from external sources 198.51.100.100 and 198.51.100.10 and a malware-like session with 198.51.100.131. Escalate to Tier 2 so the flood and the session can be checked together with this probe.",
+  "severity": "Low",
+  "severity_justification": "The triage severity is Low and the trigger is a two-packet probe. Related floods and a malware-like session in the same history keep it at Low and do not justify going higher on this alert alone.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Two packets from 10.10.9.11 probed ws-fin-102 (10.10.3.102) on tcp/5222, which matches the C1 reconnaissance category.",
+      "evidence_ids": [
+        "EV-71439C6E"
+      ]
+    },
+    {
+      "text": "dev-lab-02 was flooded from external sources 198.51.100.100 (410 packets per second) and 198.51.100.10 in the same window.",
+      "evidence_ids": [
+        "EV-9AD194D7",
+        "EV-87A52C4D"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 198.51.100.131 and ws-fin-102 on an unknown service was seen earlier the same day.",
+      "evidence_ids": [
+        "EV-79784D21"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "dev-lab-02",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-71439C6E2116",
+      "rationale": "Hand over to a Tier-2 analyst with this report so the probe and the related flood and malware-like traffic are reviewed together.",
+      "evidence_ids": [
+        "EV-71439C6E",
+        "EV-79784D21"
+      ]
+    }
+  ]
+}

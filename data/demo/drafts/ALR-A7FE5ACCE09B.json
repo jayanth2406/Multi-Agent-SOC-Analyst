@@ -1,0 +1,57 @@
+{
+  "executive_summary": "Alert ALR-A7FE5ACCE09B is a true positive: an exploit signature matched traffic from 198.51.100.115 to db-prod-01 with no response. The same host saw a 240-packet IDS exploitation hit from 198.51.100.148 and repeated probing from the internal address 10.10.1.50. Block the trigger source and send the case to Tier-2 for the wider exploit pattern.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Medium on a Critical-tier asset. The exploit signatures against db-prod-01 are real but the dossier shows no confirmed compromise, so Medium holds.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched traffic from 198.51.100.115 to db-prod-01 with no response, the alert trigger.",
+      "evidence_ids": [
+        "EV-A7FE5ACC"
+      ]
+    },
+    {
+      "text": "IDS flagged possible exploitation of db-prod-01 over SMTP by 198.51.100.148, 240 packets.",
+      "evidence_ids": [
+        "EV-4090F45B"
+      ]
+    },
+    {
+      "text": "Malformed input reached db-prod-01 over DNS from 203.0.113.64.",
+      "evidence_ids": [
+        "EV-0ACEA650"
+      ]
+    },
+    {
+      "text": "Repeated probes and reconnaissance from internal 10.10.1.50 against db-prod-01.",
+      "evidence_ids": [
+        "EV-CF1ECF84",
+        "EV-DBF02609",
+        "EV-EE6DD1DF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01 (10.10.1.20)",
+    "10.10.1.50"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.115",
+      "rationale": "Block the exploit source in the alert trigger.",
+      "evidence_ids": [
+        "EV-A7FE5ACC"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A7FE5ACCE09B",
+      "rationale": "Hand over to a Tier-2 analyst to review the exploit and probing pattern on db-prod-01.",
+      "evidence_ids": [
+        "EV-A7FE5ACC",
+        "EV-4090F45B"
+      ]
+    }
+  ]
+}

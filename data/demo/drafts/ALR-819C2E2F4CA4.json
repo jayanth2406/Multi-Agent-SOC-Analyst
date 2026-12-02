@@ -1,0 +1,55 @@
+{
+  "executive_summary": "External address 198.51.100.109 probed db-prod-01 on TCP port 44501, which triage confirmed as a reconnaissance true positive. The same host was scanned and sent repeated connection attempts from several external addresses during the day. The database host is a critical asset, so the scanning source is blocked and the case is handed to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Medium and the asset is Critical, with several other scanners nearby, so Medium is kept.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "198.51.100.109 probed db-prod-01 on TCP port 44501 with two packets.",
+      "evidence_ids": [
+        "EV-819C2E2F"
+      ]
+    },
+    {
+      "text": "203.0.113.249 scanned db-prod-01 over SSH with 89 packets.",
+      "evidence_ids": [
+        "EV-AC4A6043"
+      ]
+    },
+    {
+      "text": "198.51.100.26 made repeated FTP connection attempts to db-prod-01 with 24 packets.",
+      "evidence_ids": [
+        "EV-A6EA4C13"
+      ]
+    },
+    {
+      "text": "198.51.100.226 kept logging in over FTP to db-prod-01 earlier that day.",
+      "evidence_ids": [
+        "EV-E67EA458"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.109",
+      "rationale": "Block the external source of the reconnaissance probe on the critical database host.",
+      "evidence_ids": [
+        "EV-819C2E2F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "db-prod-01",
+      "rationale": "Hand over to Tier 2 to review the other scanners and FTP attempts against this critical host.",
+      "evidence_ids": [
+        "EV-AC4A6043",
+        "EV-A6EA4C13",
+        "EV-E67EA458"
+      ]
+    }
+  ]
+}

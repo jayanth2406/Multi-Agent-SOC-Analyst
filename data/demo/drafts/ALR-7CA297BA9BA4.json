@@ -1,0 +1,34 @@
+{
+  "executive_summary": "Three bad-password events hit vpn-01 from 203.0.113.230 within four minutes. Triage classed this as a benign true positive, and no corroborating malicious evidence was found for that source. The separate lockouts of j.thomas from internal host 10.10.4.201 are a different alert and are not part of this closure. Confidence is moderate. Close this alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Three failed VPN logons from one external source with no follow-on access is informational, and triage rated it BTP.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Three bad-password events for vpn-01 from 203.0.113.230 within four minutes, with no successful logon following.",
+      "evidence_ids": [
+        "EV-7CA297BA"
+      ]
+    },
+    {
+      "text": "The only VPN-specific failure burst in the history is from 203.0.113.5 against web-prod-01, not vpn-01, so there is no corroboration.",
+      "evidence_ids": [
+        "EV-B6F4F1AC"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-7CA297BA9BA4",
+      "rationale": "Triage dismissed this as BTP and no corroborating malicious evidence was found for 203.0.113.230.",
+      "evidence_ids": [
+        "EV-7CA297BA"
+      ]
+    }
+  ]
+}

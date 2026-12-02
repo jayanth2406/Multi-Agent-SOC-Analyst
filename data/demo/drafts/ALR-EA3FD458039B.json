@@ -1,0 +1,63 @@
+{
+  "executive_summary": "app-prod-01 (10.10.2.20) is under denial of service pressure. A flood on http came from 203.0.113.22 in the trigger window, and other sources sent abnormal volumes, including 203.0.113.153 at a very high packet rate. We are confident this is an attack against a production web host. Block the main flood sources and escalate to Tier 2 to check availability and the other sources.",
+  "severity": "High",
+  "severity_justification": "Triage rated this Medium. Several sources are sending floods at high rates against a production host, which raises it one level to High.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Service http on app-prod-01 was under heavy load from 203.0.113.22 in the trigger window.",
+      "evidence_ids": [
+        "EV-EA3FD458"
+      ]
+    },
+    {
+      "text": "app-prod-01 was receiving abnormal volume on http, with 203.0.113.226 as the top talker at 8.2 packets per second.",
+      "evidence_ids": [
+        "EV-19C9DCE7"
+      ]
+    },
+    {
+      "text": "High packet-rate traffic from 203.0.113.153 reached 400000 packets per second against app-prod-01.",
+      "evidence_ids": [
+        "EV-737635C0"
+      ]
+    },
+    {
+      "text": "A traffic volume anomaly from 198.51.100.29 was 3819.9 packets per second on tcp/51719.",
+      "evidence_ids": [
+        "EV-0D45C374"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.22",
+      "rationale": "Source of the trigger flood on app-prod-01. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-EA3FD458"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.153",
+      "rationale": "Source of the 400000 packets-per-second flood on app-prod-01.",
+      "evidence_ids": [
+        "EV-737635C0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EA3FD458039B",
+      "rationale": "Tier 2 should confirm app-prod-01 availability and check the other flood sources before blocking more.",
+      "evidence_ids": [
+        "EV-0D45C374",
+        "EV-19C9DCE7"
+      ]
+    }
+  ]
+}

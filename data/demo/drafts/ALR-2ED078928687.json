@@ -1,0 +1,13 @@
+{"executive_summary": "A suspected malicious session to ws-fin-101 was logged on 2026-11-11 at 14:46 UTC, in which internal host 10.10.4.201 sent 7816 bytes over tcp port 143. Triage classed it as authorised activity with confidence 0.95 and flagged it only because of a repeat source. The trigger involves internal addresses only. The history also contains an inbound malware signature from 203.0.113.164 to 10.10.4.201 that is recorded as its own event and is not part of this closure, so the alert is closed as benign with that caveat noted.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because the trigger is an internal-to-internal session with no external address.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Suspected malicious session to ws-fin-101: 10.10.4.201 sent 7816 bytes over tcp port 143 at 14:46 UTC on 2026-11-11.", "evidence_ids": ["EV-2ED07892"]},
+{"text": "Malware signature from external 203.0.113.164 toward 10.10.4.201 (ws-eng-201) is recorded as a separate event.", "evidence_ids": ["EV-F6A3EDA4"]},
+{"text": "10.10.4.201 sent 1296 bytes to ws-fin-102 over tcp/http.", "evidence_ids": ["EV-6C05CC1C"]}
+],
+"affected_assets": ["ws-fin-101", "ws-eng-201"],
+"actions": [
+{"action": "close_benign", "target": "ALR-2ED078928687", "rationale": "Triage dismissed the alert as BTP at confidence 0.95 and the trigger is internal-to-internal. The inbound malware signature is a separate record for review, not part of this trigger.", "evidence_ids": ["EV-2ED07892", "EV-F6A3EDA4"]}
+]}

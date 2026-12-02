@@ -1,0 +1,48 @@
+{
+  "executive_summary": "The trigger is one systemd event run by k.rao on ws-hr-104, which triage rated FP at only 0.514 confidence. The same host also shows a malware-pattern session from 198.51.100.33, possible beaconing to 198.51.100.107, and unusual outbound traffic to 198.51.100.141 and 203.0.113.106 in the same window. Closing this as benign would drop that context, so pass it to Tier-2 at Low severity and check ws-hr-104 for beaconing first.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. Raised one level because the surrounding network signals on ws-hr-104 are not explained by the low-confidence FP label.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "The trigger is a behaviour-rule hit for systemd run by k.rao on ws-hr-104, and triage's own confidence for the FP call was only 0.514.",
+      "evidence_ids": [
+        "EV-97227F0D"
+      ]
+    },
+    {
+      "text": "Possible beaconing or data transfer from ws-hr-104 to external 198.51.100.107 was logged before the trigger.",
+      "evidence_ids": [
+        "EV-0BA65B50"
+      ]
+    },
+    {
+      "text": "A malware traffic pattern from 198.51.100.33 toward ws-hr-104 was logged over tcp.",
+      "evidence_ids": [
+        "EV-4A348A7D"
+      ]
+    },
+    {
+      "text": "ws-hr-104 made unusual outbound connections to 198.51.100.141 on port 3651 and to 203.0.113.106 on port 8080 after the trigger window.",
+      "evidence_ids": [
+        "EV-F27BB927",
+        "EV-1E2542C4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "k.rao"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-97227F0D7F19",
+      "rationale": "Low-confidence FP with unexplained beaconing-like traffic; Tier-2 should check ws-hr-104 before closing.",
+      "evidence_ids": [
+        "EV-97227F0D",
+        "EV-0BA65B50"
+      ]
+    }
+  ]
+}

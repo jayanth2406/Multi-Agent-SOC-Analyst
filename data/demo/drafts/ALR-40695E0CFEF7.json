@@ -1,0 +1,61 @@
+{
+  "executive_summary": "A two-packet FTP login flood from external address 203.0.113.163 hit ws-eng-201 (10.10.4.201) on 2026-11-07. Triage marked it a true positive at full confidence, and the host has 39 related auth and network events in the prior days, including Kerberos lockouts on j.thomas and an FTP login session from another external address. The source is not yet known to be malicious, but the host history is consistent with a credential attack. Block the source and hand the host history to Tier 2.",
+  "severity": "Low",
+  "severity_justification": "Kept at triage severity Low. The alert itself is two packets, but the host history of login and scan activity stops it from being lowered further.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Two-packet FTP login flood from 203.0.113.163 toward ws-eng-201 (10.10.4.201), classed as a credential attack (T1110).",
+      "evidence_ids": [
+        "EV-40695E0C"
+      ]
+    },
+    {
+      "text": "ws-eng-201 has 39 related events in the prior days across auth and network, including an FTP login session from 203.0.113.150 lasting 8.7 s and a Kerberos login burst at dc-01 from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-E258B48D",
+        "EV-DA8E6EE0"
+      ]
+    },
+    {
+      "text": "An exploit signature matched on tcp/http from 10.10.4.201 to web-prod-02 for 7.6 s, so the host may also be sending attack traffic.",
+      "evidence_ids": [
+        "EV-77E4EE1D"
+      ]
+    },
+    {
+      "text": "Account j.thomas was locked out via Kerberos after 6 failed attempts from 10.10.4.201, and the same source produced repeated lockout-threshold events.",
+      "evidence_ids": [
+        "EV-76B4A730",
+        "EV-9A28AC97",
+        "EV-010C4839"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201 (10.10.4.201)",
+    "203.0.113.163 (external source)",
+    "dc-01",
+    "web-prod-02",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.163",
+      "rationale": "External source of the login flood; containment default for this category.",
+      "evidence_ids": [
+        "EV-40695E0C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-40695E0CFEF7",
+      "rationale": "Hand over the host history and the Kerberos lockouts to a Tier-2 analyst.",
+      "evidence_ids": [
+        "EV-40695E0C",
+        "EV-77E4EE1D"
+      ]
+    }
+  ]
+}

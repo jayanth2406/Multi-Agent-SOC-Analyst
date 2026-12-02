@@ -1,0 +1,36 @@
+{
+  "executive_summary": "vpn-01 logged four bad-password events for j.thomas from external 198.51.100.204 within one minute. The wider history shows 48 failed kerberos logins to app-prod-01 from external 203.0.113.141 over 13 minutes, a larger burst than the trigger. Triage marked it benign, but an external burst against a different host justifies a Tier-2 check before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP. Severity is one level up because of the external burst against app-prod-01.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: four bad-password events for j.thomas on vpn-01 from 198.51.100.204 within one minute.",
+      "evidence_ids": [
+        "EV-8EB99FD4"
+      ]
+    },
+    {
+      "text": "Kerberos logins to app-prod-01 failed 48 times over 13 minutes from 203.0.113.141.",
+      "evidence_ids": [
+        "EV-AFFEEBB2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "app-prod-01",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8EB99FD492E7",
+      "rationale": "Triage said benign, but the external burst against app-prod-01 needs a check. Confirm before closing.",
+      "evidence_ids": [
+        "EV-8EB99FD4",
+        "EV-AFFEEBB2"
+      ]
+    }
+  ]
+}

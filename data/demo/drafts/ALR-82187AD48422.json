@@ -1,0 +1,56 @@
+{
+  "executive_summary": "External address 203.0.113.141 produced 51 bad-password events against mail-01 in four minutes, against the accounts a.mehta, j.thomas and r.das, which triage confirmed as a true positive at full confidence. Other RDP, FTP and Kerberos brute-force bursts came from several external sources in the same window. The source is blocked and the case is handed to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low, but the burst against several accounts and the parallel attacks from other sources justify one level up.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "51 bad-password events hit mail-01 from 203.0.113.141 in four minutes.",
+      "evidence_ids": [
+        "EV-82187AD4"
+      ]
+    },
+    {
+      "text": "38 RDP authentication failures came from 203.0.113.27 against mail-01 in three minutes.",
+      "evidence_ids": [
+        "EV-852A6E94"
+      ]
+    },
+    {
+      "text": "A login failure burst on app-prod-01 came from 203.0.113.194 with 22 failures across 8 accounts.",
+      "evidence_ids": [
+        "EV-5DCF7011"
+      ]
+    },
+    {
+      "text": "Rapid-fire FTP logins against mail-01 came from 203.0.113.78.",
+      "evidence_ids": [
+        "EV-0138B1A9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.141",
+      "rationale": "Block the external source of the bad-password burst against mail-01.",
+      "evidence_ids": [
+        "EV-82187AD4"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "mail-01",
+      "rationale": "Hand over to Tier 2 to check the accounts targeted on mail-01 and the parallel brute-force sources.",
+      "evidence_ids": [
+        "EV-82187AD4",
+        "EV-852A6E94",
+        "EV-5DCF7011"
+      ]
+    }
+  ]
+}

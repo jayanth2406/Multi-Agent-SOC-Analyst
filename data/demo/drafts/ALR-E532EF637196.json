@@ -1,0 +1,73 @@
+{
+  "executive_summary": "A possible service-discovery scan from external IP 203.0.113.206 hit ws-hr-104 (10.10.3.104) on tcp/465 on 2026-11-06. Triage rated it a low-severity true positive reconnaissance event. The internal host 10.10.3.104 also sent credential-guessing, injection-like and brute-force traffic toward db-prod-01, dc-01, web-prod-01 and app-prod-01 in the same window, which is a bigger concern than the scan. Block 203.0.113.206, isolate ws-hr-104, and escalate to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "The inbound scan is Low, but ws-hr-104 is itself sending brute-force and credential-guessing traffic to internal servers. That is one level above Low.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "203.0.113.206 probed ws-hr-104 (10.10.3.104) on tcp/465 with 2 packets. Triage classed this as C1 reconnaissance, true positive.",
+      "evidence_ids": [
+        "EV-E532EF63"
+      ]
+    },
+    {
+      "text": "10.10.3.104 sent credential-guessing traffic on ftp to db-prod-01 and brute-force traffic on ssh to dc-01 (1.312s).",
+      "evidence_ids": [
+        "EV-8466775E",
+        "EV-4389BB3E"
+      ]
+    },
+    {
+      "text": "10.10.3.104 sent 12 bytes to web-prod-01 and an injection-like request to app-prod-01, and sent 1135 bytes of traffic to 10.10.2.11 that inspection flagged.",
+      "evidence_ids": [
+        "EV-A277E61E",
+        "EV-3E5BCB67",
+        "EV-9503E509"
+      ]
+    },
+    {
+      "text": "Recon against 10.10.3.104 from external sources 203.0.113.214 and 203.0.113.34 was logged in the same window.",
+      "evidence_ids": [
+        "EV-E505E91E",
+        "EV-2D4064C3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "10.10.3.104",
+    "203.0.113.206",
+    "db-prod-01",
+    "dc-01",
+    "web-prod-01",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.206",
+      "rationale": "Block the external scanner.",
+      "evidence_ids": [
+        "EV-E532EF63"
+      ]
+    },
+    {
+      "action": "isolate_host",
+      "target": "ws-hr-104",
+      "rationale": "Contain the workstation sending brute-force and credential-guessing traffic to internal servers.",
+      "evidence_ids": [
+        "EV-4389BB3E",
+        "EV-8466775E"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E532EF637196",
+      "rationale": "Hand over to Tier 2 to investigate ws-hr-104 as a possible internal attack source.",
+      "evidence_ids": [
+        "EV-E532EF63",
+        "EV-4389BB3E"
+      ]
+    }
+  ]
+}

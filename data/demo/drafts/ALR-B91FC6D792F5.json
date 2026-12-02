@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Malware traffic pattern on ws-hr-104 was recorded at 2026-11-14 00:32:21 UTC: Suspected malicious session to ws-hr-104: 10.10.3.101 sent 11424 bytes over ospf/an unknown service. Triage rated it High on a Standard asset with disposition TP at confidence 1.00, and 18 related events in the same entity history were correlated. Recommended response: isolate ws-hr-104; hand off to Tier 2 with this report.",
+ "severity": "High",
+ "severity_justification": "Kept at triage severity High: a TP verdict with 18 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-14 00:32:21 UTC: Suspected malicious session to ws-hr-104: 10.10.3.101 sent 11424 bytes over ospf/an unknown service.",
+   "evidence_ids": [
+    "EV-B91FC6D7"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 19:49:12 UTC: Outbound session from 10.10.3.104 to 198.51.100.202: 6 bytes out, 6 bytes in, 0.0s.",
+   "evidence_ids": [
+    "EV-4EA051FD"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 21:31:55 UTC: ws-hr-104 (10.10.3.104) sent 208 bytes to external 203.0.113.64 over tcp/port 8080.",
+   "evidence_ids": [
+    "EV-3A82BDBA"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 22:39:40 UTC: Credential-guessing pattern on ftp: 10.10.3.101 opened session after session to dev-lab-01.",
+   "evidence_ids": [
+    "EV-D6753E55"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 18 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B91FC6D7"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-hr-104"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B91FC6D792F5",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-B91FC6D7"
+   ]
+  },
+  {
+   "action": "isolate_host",
+   "target": "ws-hr-104",
+   "rationale": "Isolate ws-hr-104 from the network; the trigger and correlated events show malware-like or command-and-control traffic from this workstation.",
+   "evidence_ids": [
+    "EV-B91FC6D7"
+   ]
+  }
+ ]
+}

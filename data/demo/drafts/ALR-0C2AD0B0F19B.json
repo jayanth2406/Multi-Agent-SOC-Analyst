@@ -1,0 +1,77 @@
+{
+  "executive_summary": "Web-prod-01 took 22 authentication errors from 10.10.3.104, including adm.rahul, and triage rated it a true positive at Medium. The history adds beaconing from ws-hr-104 (10.10.3.104) to 198.51.100.156, a kerberos lockout of adm.rahul from 10.10.3.102, and an rdp logon of n.khan to ws-eng-202. Escalate this to High, reset the adm.rahul credentials, and isolate ws-hr-104 pending Tier-2 review.",
+  "severity": "High",
+  "severity_justification": "Raised from Medium to High because the credential failures are paired with beaconing and an admin account lockout.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger is 22 authentication errors on web-prod-01 from 10.10.3.104, with adm.rahul among the accounts (triage TP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0C2AD0B0"
+      ]
+    },
+    {
+      "text": "Account adm.rahul hit the lockout threshold via kerberos, with attempts from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-2E585A0E"
+      ]
+    },
+    {
+      "text": "Possible beaconing ran from ws-hr-104 (10.10.3.104) to external 198.51.100.156.",
+      "evidence_ids": [
+        "EV-C05D3AB5"
+      ]
+    },
+    {
+      "text": "A large periodic outbound flow from ws-hr-104 went to 198.51.100.166 over 7 packets.",
+      "evidence_ids": [
+        "EV-6ECF0FF3"
+      ]
+    },
+    {
+      "text": "n.khan opened an rdp session from 10.10.3.102 to ws-eng-202 after 2 prior failures.",
+      "evidence_ids": [
+        "EV-6C819150"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "ws-hr-104",
+    "ws-eng-202",
+    "adm.rahul",
+    "n.khan"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "adm.rahul",
+      "rationale": "Admin account hit the lockout threshold with failures from more than one internal host.",
+      "evidence_ids": [
+        "EV-0C2AD0B0",
+        "EV-2E585A0E"
+      ]
+    },
+    {
+      "action": "isolate_host",
+      "target": "ws-hr-104",
+      "rationale": "Beaconing and periodic outbound flows from this host to external addresses need containment while Tier-2 reviews.",
+      "evidence_ids": [
+        "EV-C05D3AB5",
+        "EV-6ECF0FF3"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0C2AD0B0F19B",
+      "rationale": "Hand over to a Tier-2 analyst with this report for the credential and beaconing activity.",
+      "evidence_ids": [
+        "EV-0C2AD0B0",
+        "EV-2E585A0E",
+        "EV-C05D3AB5",
+        "EV-6C819150",
+        "EV-6ECF0FF3"
+      ]
+    }
+  ]
+}

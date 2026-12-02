@@ -1,0 +1,42 @@
+{
+  "executive_summary": "Triage labelled backup-01 (10.10.2.40) transfers to external 203.0.113.50 as benign, but the same address appears across many outbound sessions with 9.6 to 13 KB uploads, including a 118-second session. Backup-01 also shows a port sweep from 10.10.3.104 earlier in the window. Escalate to Tier 2 to confirm whether 203.0.113.50 is an approved backup destination.",
+  "severity": "Low",
+  "severity_justification": "Triage gives benign at 0.95 confidence and the asset tier is High. The repeated uploads to one external address justify a human check, so Low fits the benign label without closing the case.",
+  "confidence": 0.65,
+  "key_findings": [
+    {
+      "text": "backup-01 uploaded 11613 bytes to 203.0.113.50 on port 52769 at 02:41Z on 2026-11-12.",
+      "evidence_ids": [
+        "EV-9012C407"
+      ]
+    },
+    {
+      "text": "An outbound session from 10.10.2.40 to 203.0.113.50 lasted 117.6 seconds with 13132 bytes out.",
+      "evidence_ids": [
+        "EV-8B3C3D25"
+      ]
+    },
+    {
+      "text": "External communication from backup-01 to 203.0.113.50 lasted 118.2 seconds, with 9867 bytes uploaded.",
+      "evidence_ids": [
+        "EV-2126DEF0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.2.40",
+    "203.0.113.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6E52429EF0BF",
+      "rationale": "Triage marked this benign, but the sustained uploads to one external address need a Tier 2 check against approved backup destinations.",
+      "evidence_ids": [
+        "EV-9012C407",
+        "EV-2126DEF0"
+      ]
+    }
+  ]
+}

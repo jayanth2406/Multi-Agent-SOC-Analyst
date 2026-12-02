@@ -1,0 +1,50 @@
+{
+  "executive_summary": "The trigger is three bad-password events against dc-01 from 10.10.4.202, with account n.khan involved. The wider history is noisy, with failures against the domain controller from several internal sources and credential guessing over ssh from external 198.51.100.66. Triage marked the alert benign with 0.8 confidence, and no clear compromise is shown. Keep it open for a short Tier-2 check of dc-01 before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and benign. Severity is one level up because several internal sources and an external ssh guessing pattern touch the same domain controller.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: three bad-password events against dc-01 from 10.10.4.202, with n.khan among the accounts.",
+      "evidence_ids": [
+        "EV-83370CB2"
+      ]
+    },
+    {
+      "text": "Seven accounts failed to log in to dc-01 25 times from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-F8B02DDC"
+      ]
+    },
+    {
+      "text": "Repeated kerberos failures on dc-01 from 10.10.3.102 and 10.10.5.31 in short windows.",
+      "evidence_ids": [
+        "EV-77B3DB48",
+        "EV-3CBBEAC5"
+      ]
+    },
+    {
+      "text": "Credential-guessing pattern over ssh from 198.51.100.66 to dc-01.",
+      "evidence_ids": [
+        "EV-933D0FAC"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.4.202",
+    "10.10.3.102",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-83370CB2302B",
+      "rationale": "Triage said benign, but several sources hit dc-01. Confirm before closing.",
+      "evidence_ids": [
+        "EV-83370CB2",
+        "EV-F8B02DDC"
+      ]
+    }
+  ]
+}

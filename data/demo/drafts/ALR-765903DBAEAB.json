@@ -1,0 +1,14 @@
+{"executive_summary": "The http service on web-prod-02 (10.10.2.11) saw heavy load from internal host 10.10.9.11, with 14 packets over about 84 seconds. Triage classed the alert as an authorised activity with 0.95 confidence and the source is internal, so this looks like expected load rather than an attack. Close the alert as benign and leave the external floods against 10.10.9.11 to their own alerts.",
+"severity": "Informational",
+"severity_justification": "Left at Informational because triage classed the alert as an authorised activity with high confidence and the only source is internal.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Service http on web-prod-02 was under heavy load from 10.10.9.11, with 14 packets over 83.874 seconds.", "evidence_ids": ["EV-765903DB"]},
+{"text": "Triage classed the alert as B1 authorised activity with confidence 0.95.", "evidence_ids": ["EV-765903DB"]},
+{"text": "web-prod-02 was receiving abnormal volume of 70.1 packets per second on http, with 10.10.9.11 as the top talker.", "evidence_ids": ["EV-6D5677C4"]},
+{"text": "A flood-like burst of 12 packets from 203.0.113.140 hit 10.10.9.11 over about 85 seconds.", "evidence_ids": ["EV-752F7528"]}
+],
+"affected_assets": ["web-prod-02"],
+"actions": [
+{"action": "close_benign", "target": "ALR-765903DBAEAB", "rationale": "Triage marked the trigger as authorised activity from an internal source with high confidence; the external flood against 10.10.9.11 is a separate issue and is not attributed to this alert.", "evidence_ids": ["EV-765903DB"]}
+]}

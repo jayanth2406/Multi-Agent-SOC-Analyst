@@ -1,0 +1,56 @@
+{
+  "executive_summary": "Three failed logons on dc-01 from 10.10.5.31 (ws-mkt-301), including r.das, were triaged as user error (BTP, 0.8 confidence). The surrounding 50 related events show Kerberos lockouts for other accounts (k.rao, n.khan, s.iyer, r.das) from 10.10.3.101, 10.10.3.102, 10.10.3.104 and 10.10.4.202 the same morning. ws-mkt-301 also sent data to 198.51.100.50 on port 8080 and exchanged traffic with 203.0.113.220. A lockout pattern on a critical domain controller plus outbound traffic from the same source needs Tier 2 review.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because of several lockouts on a critical domain controller and outbound traffic from the same source.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Failed sign-ins for r.das on dc-01 from 10.10.5.31 (ws-mkt-301), and r.das was locked out after six failures from that source.",
+      "evidence_ids": [
+        "EV-4F5C9B94",
+        "EV-04FD78BC"
+      ]
+    },
+    {
+      "text": "Kerberos lockouts on dc-01 for k.rao, s.iyer and n.khan from 10.10.3.104, 10.10.3.102 and 10.10.4.202 in the same window.",
+      "evidence_ids": [
+        "EV-9318AAFE",
+        "EV-062FB998",
+        "EV-13AAA2CE"
+      ]
+    },
+    {
+      "text": "ws-mkt-301 sent 208 bytes to external 198.51.100.50 on port 8080 and exchanged 7 packets with 203.0.113.220.",
+      "evidence_ids": [
+        "EV-1911191A",
+        "EV-B9A61BAC"
+      ]
+    },
+    {
+      "text": "A malware signature on port 6667 from 10.10.3.101 to ws-mkt-301 (10.10.5.31).",
+      "evidence_ids": [
+        "EV-EBB375E0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "ws-mkt-301 (10.10.5.31)",
+    "r.das",
+    "k.rao",
+    "s.iyer",
+    "n.khan"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-4F5C9B94BA41",
+      "rationale": "Lockouts on a critical domain controller and outbound traffic from ws-mkt-301; Tier 2 to review before closing.",
+      "evidence_ids": [
+        "EV-4F5C9B94",
+        "EV-04FD78BC",
+        "EV-EBB375E0"
+      ]
+    }
+  ]
+}

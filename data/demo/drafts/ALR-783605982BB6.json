@@ -1,0 +1,16 @@
+{"executive_summary": "External address 203.0.113.25 ran a two-packet service discovery scan against test-vm-01 (10.10.9.20) on tcp/5911. The test VM also shows an egress tcp session to 203.0.113.45, a dns exploit-signature payload from 203.0.113.88 and a 48 KB attack-signature transfer from 10.10.4.201, so it is being targeted from several directions. The asset tier is Low, but block the scanning source and escalate to Tier 2 because 10.10.9.20 itself is sending malformed traffic to mail-01.",
+"severity": "Low",
+"severity_justification": "Kept at triage Low because test-vm-01 is a Low-tier asset and the scan itself is two packets, though the related events raise the need for review.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Possible service discovery against test-vm-01 came from 203.0.113.25 on tcp/port 5911, with 2 packets.", "evidence_ids": ["EV-78360598"]},
+{"text": "203.0.113.88 sent 114 bytes to test-vm-01 over udp/dns, matching an attack signature.", "evidence_ids": ["EV-7EB6D728"]},
+{"text": "10.10.4.201 sent 48246 bytes to test-vm-01 over tcp/smtp, matching an attack signature.", "evidence_ids": ["EV-80B1A2BD"]},
+{"text": "Egress anomaly: 10.10.9.20 kept a tcp session open with 203.0.113.45.", "evidence_ids": ["EV-FAB44821"]},
+{"text": "Malformed or hostile input reached mail-01 on port 179 from sender 10.10.9.20, with 318 packets.", "evidence_ids": ["EV-303D8400"]}
+],
+"affected_assets": ["test-vm-01", "mail-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.25", "rationale": "External source of the service discovery scan against the test VM; blocking it stops further probes from this address.", "evidence_ids": ["EV-78360598"]},
+{"action": "escalate_tier2", "target": "ALR-783605982BB6", "rationale": "Tier 2 should review the egress session from 10.10.9.20 to 203.0.113.45 and the malformed traffic sent to mail-01, since the test VM is the source of those events.", "evidence_ids": ["EV-FAB44821", "EV-303D8400"]}
+]}

@@ -1,0 +1,76 @@
+{
+  "executive_summary": "ws-hr-104 (10.10.3.104) made a 1.03-second connection to external 203.0.113.225 with no bytes uploaded, and its history shows suspicious execution under k.rao plus repeated port 8080 sessions to external hosts. Triage rates it a true positive with full confidence, which fits command-and-control or staging from this workstation. Isolate ws-hr-104, block 203.0.113.225, reset k.rao, and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with confidence 1.0. Several small port 8080 sessions and suspicious execution under k.rao fit command-and-control. Kept at High rather than Critical because the dossier shows no bulk data movement.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Suspicious execution on ws-hr-104 (openat by base64 under k.rao) and an unexpected openat by bash under k.rao.",
+      "evidence_ids": [
+        "EV-0C370699",
+        "EV-7EFB8AA1"
+      ]
+    },
+    {
+      "text": "ws-hr-104 sent 206 bytes to 198.51.100.62 over port 8080, and exchanged 207 bytes up and 134 bytes down with 198.51.100.113 on port 8080.",
+      "evidence_ids": [
+        "EV-9866DC7A",
+        "EV-EE084723"
+      ]
+    },
+    {
+      "text": "The triggering connection to 203.0.113.225 lasted 1.03 seconds with 0 bytes uploaded. Unusual outbound traffic on port 8080 to 203.0.113.184 was logged minutes later.",
+      "evidence_ids": [
+        "EV-8F83C3A4",
+        "EV-5D786324"
+      ]
+    },
+    {
+      "text": "10.10.3.104 also sent a malformed input to mail-01 over dns, and 203.0.113.108 probed ws-hr-104 over tcp.",
+      "evidence_ids": [
+        "EV-6A68A25C",
+        "EV-5A2F1CC8"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104 (10.10.3.104)",
+    "mail-01",
+    "dev-lab-01 (10.10.9.10)"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-hr-104",
+      "rationale": "Containment default; suspicious execution and repeated port 8080 sessions point to an active channel from this workstation.",
+      "evidence_ids": [
+        "EV-8F83C3A4",
+        "EV-0C370699"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.225",
+      "rationale": "External destination of the triggering session.",
+      "evidence_ids": [
+        "EV-8F83C3A4"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "k.rao",
+      "rationale": "Suspicious execution ran under this account.",
+      "evidence_ids": [
+        "EV-0C370699"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8F83C3A4CA98",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-8F83C3A4"
+      ]
+    }
+  ]
+}

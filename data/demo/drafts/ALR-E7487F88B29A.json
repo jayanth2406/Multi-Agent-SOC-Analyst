@@ -1,0 +1,54 @@
+{
+  "executive_summary": "Internal host 10.10.5.31 logged three bad-password events against dc-01 on 2026-11-05, which triage classed as a benign true positive (BTP) with 0.8 confidence. The dossier shows several other internal lockouts on dc-01 in the same window, plus an IDS exploitation hit from 10.10.5.31 against web-prod-02. Those are not part of this alert, but they weaken a clean benign close. Escalate to Tier 2 at low severity for a check of 10.10.5.31 and the lockouts, rather than closing it outright.",
+  "severity": "Low",
+  "severity_justification": "The failed logons alone are Informational. The IDS exploitation hit from the same source and repeated lockouts on dc-01 justify one level up.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Three bad-password events against dc-01 from internal 10.10.5.31 within two minutes, against account r.das. Triage classed this as BTP.",
+      "evidence_ids": [
+        "EV-E7487F88"
+      ]
+    },
+    {
+      "text": "IDS flagged possible exploitation of web-prod-02 (10.10.2.11) over ssl by 10.10.5.31 (21 packets).",
+      "evidence_ids": [
+        "EV-50292FCC"
+      ]
+    },
+    {
+      "text": "Accounts k.rao and a.mehta were locked out on dc-01 after 5 to 6 failures from internal hosts 10.10.3.104 and 10.10.3.101 in the same window.",
+      "evidence_ids": [
+        "EV-A6569008",
+        "EV-D5F13AB8",
+        "EV-BD7A9D1E"
+      ]
+    },
+    {
+      "text": "Login failure bursts on dc-01 from 10.10.3.104 and 10.10.4.202 over kerberos, with several accounts involved.",
+      "evidence_ids": [
+        "EV-2E0D85BF",
+        "EV-AE23AC15"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.5.31",
+    "web-prod-02",
+    "r.das",
+    "k.rao",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E7487F88B29A",
+      "rationale": "Hand over to Tier 2 at low severity to check 10.10.5.31 and the dc-01 lockouts, given the IDS exploitation hit from the same source.",
+      "evidence_ids": [
+        "EV-E7487F88",
+        "EV-50292FCC"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Possible exploit or web attack on db-prod-01 was recorded at 2026-11-11 19:58:47 UTC: Exploit signature matched on unas/an unknown service. 10.10.9.10 talking to db-prod-01 for 0.0 seconds. Triage rated it Medium on a Critical asset with disposition TP at confidence 1.00, and 20 related events in the same entity history were correlated. Recommended response: keep the host under watch while Tier 2 confirms scope; hand off to Tier 2 with this report.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 20 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-11 19:58:47 UTC: Exploit signature matched on unas/an unknown service. 10.10.9.10 talking to db-prod-01 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-C0D58B2E"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 15:12:24 UTC: Flood-like traffic: 4 packets from 10.10.9.10 hit 10.10.2.30 within 3.635 seconds.",
+   "evidence_ids": [
+    "EV-DF24A7C6"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 15:21:16 UTC: Network IDS saw a reconnaissance pattern: source 10.10.9.10, target 10.10.3.104 (ws-hr-104), port 42",
+   "evidence_ids": [
+    "EV-7A1CB2D4"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 15:52:26 UTC: Host 198.51.100.195 probed dev-lab-01 (10.10.9.10) on port 19116: 138 packets in 0.114s.",
+   "evidence_ids": [
+    "EV-7B9B80EF"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 20 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C0D58B2E"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "db-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-C0D58B2E16D7",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-C0D58B2E"
+   ]
+  }
+ ]
+}

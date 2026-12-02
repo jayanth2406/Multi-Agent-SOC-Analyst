@@ -1,0 +1,18 @@
+{"executive_summary": "A behaviour rule fired on dev-lab-01 at 08:32 UTC on 2026-11-14 for a close call made under the account j.thomas. The same lab host was hit by IDS exploitation signatures from 203.0.113.49 and 198.51.100.51, password guessing over ftp from 203.0.113.183, and a port sweep from 198.51.100.181 that sent 39 packets. Account j.thomas also shows sshd and file-open activity on ws-eng-201 the same morning. Confidence is high that the lab host is under active attack and that the j.thomas account is involved. Isolate dev-lab-01, reset the account's credentials, block the exploit sources, and escalate.",
+"severity": "High",
+"severity_justification": "Kept at High, matching triage, because the host shows a behaviour rule hit, IDS exploitation signatures and password guessing against the same account.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Behaviour rule hit: tr by j.thomas on dev-lab-01, close call, at 08:32 UTC on 2026-11-14.", "evidence_ids": ["EV-2FFC6D1D"]},
+{"text": "IDS signature hit: possible exploitation of dev-lab-01 (10.10.9.10) over http by 203.0.113.49, 13 packets.", "evidence_ids": ["EV-4D9B8114"]},
+{"text": "Possible password guessing against dev-lab-01 over ftp from 203.0.113.183.", "evidence_ids": ["EV-C105B895"]},
+{"text": "Port sweep suspected: 198.51.100.181 touched dev-lab-01 on port 137 with 39 packets.", "evidence_ids": ["EV-778145E3"]},
+{"text": "j.thomas on ws-eng-201 triggered openat through sshd on 2026-11-14 at 08:40 UTC.", "evidence_ids": ["EV-BF3DB546"]}
+],
+"affected_assets": ["dev-lab-01", "ws-eng-201", "j.thomas"],
+"actions": [
+{"action": "isolate_host", "target": "dev-lab-01", "rationale": "The host has a behaviour rule hit, IDS exploitation signatures and password guessing. Isolate it until the j.thomas activity is understood.", "evidence_ids": ["EV-2FFC6D1D", "EV-4D9B8114", "EV-C105B895"]},
+{"action": "reset_credentials", "target": "j.thomas", "rationale": "The account is tied to the rule hit on dev-lab-01 and to sshd activity on ws-eng-201. Reset its credentials before the host is returned.", "evidence_ids": ["EV-2FFC6D1D", "EV-BF3DB546"]},
+{"action": "block_ip", "target": "203.0.113.49", "rationale": "External source of the IDS exploitation signature against dev-lab-01.", "evidence_ids": ["EV-4D9B8114"]},
+{"action": "escalate_tier2", "target": "ALR-2FFC6D1DAF10", "rationale": "Tier 2 should review the j.thomas activity on ws-eng-201 and dev-lab-01 and the file-open events before the host is restored.", "evidence_ids": ["EV-BF3DB546", "EV-63879D8F"]}
+]}

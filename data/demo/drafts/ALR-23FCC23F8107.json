@@ -1,0 +1,54 @@
+{
+  "executive_summary": "A service-discovery scan hit ws-fin-101 from internal 10.10.4.202 toward 10.10.3.101, which triage marked as a TP at Low severity. The wider history is more serious: ws-eng-202 uploaded 57 KB to external 198.51.100.106, and ws-fin-101 was involved in a session that looks like remote-access malware with peer 198.51.100.232. Escalate to Tier 2 to check ws-fin-101 for remote-access tooling.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low with a TP disposition, but remote-access malware-like traffic on ws-fin-101 and a large outbound upload from a related host justify one level up.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Service discovery from 10.10.4.202 toward 10.10.3.101 (ws-fin-101) with two packets; this is the trigger.",
+      "evidence_ids": [
+        "EV-23FCC23F"
+      ]
+    },
+    {
+      "text": "ws-fin-101 was in a session resembling remote-access malware with peer 198.51.100.232.",
+      "evidence_ids": [
+        "EV-0B4A3DAD"
+      ]
+    },
+    {
+      "text": "Malware-like traffic ran between 203.0.113.109 and ws-eng-202 (10.10.4.202) on an unknown service, 70 packets.",
+      "evidence_ids": [
+        "EV-827FBF24"
+      ]
+    },
+    {
+      "text": "ws-eng-202 uploaded 57,604 bytes to 198.51.100.106.",
+      "evidence_ids": [
+        "EV-AB8190BD"
+      ]
+    },
+    {
+      "text": "10.10.3.101 sent an exploit-like payload to mail-01 (10.10.2.30) over dns.",
+      "evidence_ids": [
+        "EV-AC177FF2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "ws-eng-202",
+    "mail-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-23FCC23F8107",
+      "rationale": "Check ws-fin-101 for remote-access tooling and review the 57 KB upload from ws-eng-202.",
+      "evidence_ids": [
+        "EV-23FCC23F",
+        "EV-0B4A3DAD"
+      ]
+    }
+  ]
+}

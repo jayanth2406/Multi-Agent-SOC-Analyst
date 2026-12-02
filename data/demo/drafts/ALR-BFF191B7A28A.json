@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Possible denial of service on dev-lab-02 from external address 203.0.113.119 was recorded at 2026-11-11 19:57:13 UTC: Service http on dev-lab-02 under heavy load from 203.0.113.119; 13 packets, 98.736s. Triage rated it Low on a Low asset with disposition TP at confidence 1.00, and 4 related events in the same entity history were correlated. Recommended response: block 203.0.113.119 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.119 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 4 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-11 19:57:13 UTC: Service http on dev-lab-02 under heavy load from 203.0.113.119; 13 packets, 98.736s.",
+   "evidence_ids": [
+    "EV-BFF191B7"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 14:08:04 UTC: Possible service discovery against dev-lab-02: 203.0.113.239 -> 10.10.9.11, tcp/port 987, 2 pkts.",
+   "evidence_ids": [
+    "EV-C2CC9E9A"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 20:50:13 UTC: Repeated connection attempts from 203.0.113.95 to ftp on dev-lab-02 (10.10.9.11): 3 packets in 0.0s.",
+   "evidence_ids": [
+    "EV-10F0478D"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 21:27:47 UTC: Port sweep suspected: 10.10.9.11 touched ws-fin-102 port 5087 with 2 packets (0 bytes).",
+   "evidence_ids": [
+    "EV-7DD8C7B9"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 4 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BFF191B7"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dev-lab-02"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BFF191B7A28A",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-BFF191B7"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.119",
+   "rationale": "External source 203.0.113.119 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-BFF191B7"
+   ]
+  }
+ ]
+}

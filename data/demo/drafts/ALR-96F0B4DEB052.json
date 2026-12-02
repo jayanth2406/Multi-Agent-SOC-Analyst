@@ -1,0 +1,83 @@
+{
+  "executive_summary": "Account r.das shows a sustained compromise pattern: 11 failed tries preceded a successful SSH logon to mail-01 from 10.10.4.201, then it reached five hosts including ws-fin-102 within 56 minutes over SMB. Kerberos failures against dc-01 came from 10.10.5.31, and admin account adm.rahul was locked out after 18 bad passwords from the same 10.10.4.201 source. Treat this as a confirmed account compromise: disable and reset r.das, reset adm.rahul, and escalate to Tier-2.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated Critical and disposition TP. Valid-account misuse across five or more hosts, a domain controller and admin lockouts make the risk Critical.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "r.das logged in to mail-01 over SSH from 10.10.4.201 after 11 failed tries, which is the trigger for this alert.",
+      "evidence_ids": [
+        "EV-96F0B4DE"
+      ]
+    },
+    {
+      "text": "r.das reached 5 hosts including ws-fin-102 within 56 minutes over SMB, and the endpoint on ws-mkt-301 logged r.das-driven unlinkat and openat activity.",
+      "evidence_ids": [
+        "EV-24D6017E",
+        "EV-A941A631",
+        "EV-3159125F"
+      ]
+    },
+    {
+      "text": "Kerberos failures for r.das against dc-01 came from 10.10.5.31, with repeated authentication failures from the same source.",
+      "evidence_ids": [
+        "EV-48D29683",
+        "EV-989E82D1"
+      ]
+    },
+    {
+      "text": "adm.rahul was locked out after 18 bad passwords from 10.10.4.201 and then logged on to ws-fin-101 via Kerberos after 6 failed attempts.",
+      "evidence_ids": [
+        "EV-8E6350FF",
+        "EV-E649EFE5",
+        "EV-D091D663"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "ws-fin-101",
+    "ws-fin-102",
+    "ws-mkt-301",
+    "dc-01",
+    "web-prod-01",
+    "10.10.4.201",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "r.das",
+      "rationale": "Containment default for this category; the account is confirmed in use by an attacker.",
+      "evidence_ids": [
+        "EV-96F0B4DE",
+        "EV-24D6017E"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "r.das",
+      "rationale": "Containment default for this category; block further logons while the account is cleaned up.",
+      "evidence_ids": [
+        "EV-96F0B4DE"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "adm.rahul",
+      "rationale": "Privileged account repeatedly targeted and used from the same source IP.",
+      "evidence_ids": [
+        "EV-E649EFE5",
+        "EV-8E6350FF"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-96F0B4DEB052",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-96F0B4DE"
+      ]
+    }
+  ]
+}

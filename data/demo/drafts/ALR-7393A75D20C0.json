@@ -1,0 +1,36 @@
+{
+  "executive_summary": "Attack-like traffic from internal 10.10.4.201 hit web-prod-02 (10.10.2.11) over ssl, and triage marked it as benign user error (BTP, confidence 1.0). The alert is one of many related events on web-prod-02, including floods and IDS hits from both internal and external sources, which are tracked as separate alerts. Close this alert as benign and keep the related events on their own tracks.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with BTP disposition at full confidence. The trigger is a 12-byte attack-like request with no reply.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "The trigger is attack-like traffic from 10.10.4.201 to web-prod-02 over ssl, with 12 bytes in and 0 bytes back.",
+      "evidence_ids": [
+        "EV-7393A75D"
+      ]
+    },
+    {
+      "text": "Related IDS hits on web-prod-02 came from 198.51.100.123 and 10.10.3.102, but these are separate alerts and this alert's disposition is BTP.",
+      "evidence_ids": [
+        "EV-18B0C680",
+        "EV-DCA253BA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.4.201",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-7393A75D20C0",
+      "rationale": "Triage disposition is BTP with confidence 1.0 and no corroborating malicious evidence is tied to this trigger.",
+      "evidence_ids": [
+        "EV-7393A75D"
+      ]
+    }
+  ]
+}

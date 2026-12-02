@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Possible exploit or web attack alert ALR-55B75F85A0FA concerns test-vm-01: Exploit signature matched on udp/dns. 198.51.100.35 talking to test-vm-01 for 0.0 seconds. Triage rated it Low severity with disposition TP (C4 Exploitation), and 11 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: block ip 198.51.100.35.",
+  "severity": "Low",
+  "severity_justification": "Triage severity Low with disposition TP; asset tier Low; safeguards []. Set to Low because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Possible exploit or web attack trigger: Exploit signature matched on udp/dns. 198.51.100.35 talking to test-vm-01 for 0.0 seconds. Triage category C4 (Exploitation) with disposition TP.",
+      "evidence_ids": [
+        "EV-55B75F85"
+      ]
+    },
+    {
+      "text": "11 related events were found in the same entities' history (endpoint, network). Closest matches: EV-797A9F10 Exploit signature matched on tcp/smtp. 203.0.113.250 talking to test-vm-01 for 0.029 seconds; EV-C635FD72 Malware-like traffic between 203.0.113.94 and test-vm-01 (10.10.9.20) on http: 16 packets.",
+      "evidence_ids": [
+        "EV-797A9F10",
+        "EV-C635FD72"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts test-vm-01; internal IPs 10.10.9.20; external IPs 198.51.100.35.",
+      "evidence_ids": [
+        "EV-55B75F85"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1190 Exploit Public-Facing Application by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-55B75F85"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "10.10.9.20"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.35",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-55B75F85"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-55B75F85A0FA",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-55B75F85"
+      ]
+    }
+  ]
+}

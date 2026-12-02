@@ -1,0 +1,43 @@
+{
+  "executive_summary": "A single account lockout hit k.rao on dc-01 after six bad Kerberos passwords in about two minutes, all from internal host 10.10.3.104. Triage marked it a benign true positive caused by user error, and no external indicator is tied to the lockout. The surrounding outbound flows in the history are low volume and not linked to this account. Close as benign and keep the lockout on record; no containment is needed.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with disposition BTP at confidence 0.8. The asset is a Critical domain controller, but the lockout traces to an internal host and matches a user error pattern.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Account k.rao was locked on dc-01 after six failed attempts from 10.10.3.104 over kerberos.",
+      "evidence_ids": [
+        "EV-A6569008",
+        "EV-A7349421"
+      ]
+    },
+    {
+      "text": "Trigger alert: six bad passwords for k.rao within two minutes, origin 10.10.3.104.",
+      "evidence_ids": [
+        "EV-F0B3E6C1"
+      ]
+    },
+    {
+      "text": "Outbound flows from 10.10.3.104 and an outbound flow from ws-hr-104 to external hosts are low volume (2 to 6 packets) and not part of the lockout.",
+      "evidence_ids": [
+        "EV-9D5F3AD0",
+        "EV-8712CAD3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "k.rao",
+    "10.10.3.104"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-F0B3E6C19790",
+      "rationale": "Triage BTP; lockout is consistent with user error from an internal host and no malicious indicator is tied to the account.",
+      "evidence_ids": [
+        "EV-F0B3E6C1"
+      ]
+    }
+  ]
+}

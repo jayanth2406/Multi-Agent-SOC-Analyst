@@ -1,0 +1,75 @@
+{
+ "executive_summary": "203.0.113.24 probed udp/111 on dev-lab-02 (10.10.9.11), and triage rated it a true positive at Low severity. The same host had heavy traffic from several external sources, including 50,000 pps from 203.0.113.33 and a flood of 9 packets from 203.0.113.243. Block the probing source and the two flood sources, then escalate to Tier 2 for the rest of the traffic.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Low and TP with confidence 1.0. The asset tier is Low and the source-level volumes are not against a critical system, so Low holds.",
+ "confidence": 0.7,
+ "key_findings": [
+  {
+   "text": "Possible service discovery against dev-lab-02 from 203.0.113.24 on udp/111, 2 packets (EV-ABEBBE07), and triage marked it a true positive.",
+   "evidence_ids": [
+    "EV-ABEBBE07"
+   ]
+  },
+  {
+   "text": "dev-lab-02 received 50,000 pps from 203.0.113.33 (EV-18F3FED6), and 203.0.113.243 flooded it with 9 packets (EV-536B699A).",
+   "evidence_ids": [
+    "EV-18F3FED6",
+    "EV-536B699A"
+   ]
+  },
+  {
+   "text": "203.0.113.103 made a possible DoS against dev-lab-02 (EV-A6B14C0F).",
+   "evidence_ids": [
+    "EV-A6B14C0F"
+   ]
+  },
+  {
+   "text": "An internal host, 10.10.4.201, produced about 500,000 pps of http load on dev-lab-02 (EV-CA42265F). It is internal, so it is not blocked here.",
+   "evidence_ids": [
+    "EV-CA42265F"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dev-lab-02",
+  "10.10.9.11",
+  "203.0.113.24",
+  "203.0.113.33",
+  "203.0.113.243"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "203.0.113.24",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-ABEBBE07"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.33",
+   "rationale": "High-rate flood against dev-lab-02.",
+   "evidence_ids": [
+    "EV-18F3FED6"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.243",
+   "rationale": "Flood against dev-lab-02.",
+   "evidence_ids": [
+    "EV-536B699A"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-ABEBBE07045D",
+   "rationale": "Hand over to a Tier-2 analyst with this report. The internal high-rate source needs review.",
+   "evidence_ids": [
+    "EV-ABEBBE07",
+    "EV-CA42265F"
+   ]
+  }
+ ]
+}

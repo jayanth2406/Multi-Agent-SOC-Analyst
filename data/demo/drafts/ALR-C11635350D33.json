@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Possible denial of service on app-prod-01 was recorded at 2026-11-08 20:20:54 UTC: Availability risk for 10.10.2.20: sustained tcp traffic from 10.10.9.10 at 2000000.0 pkt/s. Triage rated it Medium on a High asset with disposition TP at confidence 1.00, and 27 related events in the same entity history were correlated. Recommended response: keep the host under watch while Tier 2 confirms scope; hand off to Tier 2 with this report.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 27 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-08 20:20:54 UTC: Availability risk for 10.10.2.20: sustained tcp traffic from 10.10.9.10 at 2000000.0 pkt/s.",
+   "evidence_ids": [
+    "EV-C1163535"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 14:32:45 UTC: Possible beaconing or data transfer: internal 10.10.2.20 (app-prod-01) -> external 198.51.100.87, 17",
+   "evidence_ids": [
+    "EV-BD0A23AA"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 14:33:07 UTC: Possible DoS: target 10.10.2.20 (app-prod-01), source 198.51.100.202, rate 0.1 packets per second.",
+   "evidence_ids": [
+    "EV-8B6E044A"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 14:42:40 UTC: Unusual outbound traffic from app-prod-01 to 198.51.100.110 on port 52579.",
+   "evidence_ids": [
+    "EV-512A4780"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 27 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C1163535"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-C11635350D33",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-C1163535"
+   ]
+  }
+ ]
+}

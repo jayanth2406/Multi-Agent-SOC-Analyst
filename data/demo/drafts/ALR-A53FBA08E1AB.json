@@ -1,0 +1,42 @@
+{
+  "executive_summary": "An RDP session for it.support opened on ws-hr-104 from internal host 10.10.4.201 within a 13-minute window. Triage classed this as authorised activity (BTP, confidence 0.95), and the source is internal with no external indicator in the alert. Close it as benign, while noting that it.support is a support account and should be checked in routine reviews.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with a BTP disposition, and the logon is an internal support session with no failures recorded in the alert.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "An RDP session for it.support opened on ws-hr-104 from 10.10.4.201, the trigger for the B1 logon-anomaly alert.",
+      "evidence_ids": [
+        "EV-A53FBA08"
+      ]
+    },
+    {
+      "text": "Triage applied the asset_tier and repeat_source safeguards and dismissed the activity as authorised.",
+      "evidence_ids": [
+        "EV-01FB13E7"
+      ]
+    },
+    {
+      "text": "The correlated history shows no external source or confirmed malicious indicator for the account or the host.",
+      "evidence_ids": [
+        "EV-0C370699",
+        "EV-10291D57"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "10.10.4.201",
+    "it.support"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A53FBA08E1AB",
+      "rationale": "Triage dismissed this as authorised internal support activity with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A53FBA08"
+      ]
+    }
+  ]
+}

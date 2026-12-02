@@ -1,0 +1,73 @@
+{
+  "executive_summary": "ws-eng-201 (10.10.4.201) exchanged 7 packets with 198.51.100.192 on tcp/8080, mostly outbound, and triage rated it a high-severity command-and-control or exfiltration true positive. The host also has backdoor-like sessions, password guessing, and an 8.9 KB upload to 198.51.100.121. The evidence fits a compromised workstation sending data out. Isolate ws-eng-201, block the external destinations, and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Matches triage severity High; not raised further because the outbound volume is small, though the host history is serious.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "ws-eng-201 exchanged 7 packets with 198.51.100.192 on tcp/8080, mostly outbound.",
+      "evidence_ids": [
+        "EV-3225B003"
+      ]
+    },
+    {
+      "text": "ws-eng-201 uploaded 8928 bytes to 198.51.100.121 in a 0.154-second session.",
+      "evidence_ids": [
+        "EV-7F58F5AA"
+      ]
+    },
+    {
+      "text": "A backdoor or worm-like session reached ws-eng-201 from 198.51.100.107, and its login service saw rapid authentication from 203.0.113.118.",
+      "evidence_ids": [
+        "EV-B99992AE",
+        "EV-B9E990C6"
+      ]
+    },
+    {
+      "text": "Password guessing against ws-eng-201 ftp came from internal host 10.10.3.101, and a j.thomas session on the host ran openat through systemd.",
+      "evidence_ids": [
+        "EV-CB50B227",
+        "EV-6C0DFDF7"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-201",
+      "rationale": "Contain the workstation: it is sending data to external hosts and has backdoor-like traffic.",
+      "evidence_ids": [
+        "EV-3225B003"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.192",
+      "rationale": "Block the outbound command-and-control peer.",
+      "evidence_ids": [
+        "EV-3225B003"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.121",
+      "rationale": "Block the destination of the 8.9 KB upload.",
+      "evidence_ids": [
+        "EV-7F58F5AA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-3225B0030FB7",
+      "rationale": "Hand over to Tier-2 with this report.",
+      "evidence_ids": [
+        "EV-3225B003"
+      ]
+    }
+  ]
+}

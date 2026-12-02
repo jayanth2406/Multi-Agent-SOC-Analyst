@@ -1,0 +1,54 @@
+{
+ "executive_summary": "An http attack trace from 203.0.113.226 reached web-prod-01 (10.10.2.10), and triage closed it as a false positive. The host also shows a heavy HTTP load from 198.51.100.226, an attack indicator from 198.51.100.33, and a payload flag from 203.0.113.46. Internal sources 10.10.3.104 and 10.10.5.31 also touched the host. Confidence that the trigger alone is benign is moderate. Escalate to Tier 2 with low severity to review the surrounding events.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational; the multiple attack indicators on a High-tier web server justify Low.",
+ "confidence": 0.5,
+ "key_findings": [
+  {
+   "text": "Trigger: attack traffic toward 10.10.2.10 from 203.0.113.226 on http, 12 bytes in and 0 bytes back.",
+   "evidence_ids": [
+    "EV-960263AD"
+   ]
+  },
+  {
+   "text": "Attack indicator on web-prod-01 from 198.51.100.33 over http, with an 858-byte response.",
+   "evidence_ids": [
+    "EV-8B674E3F"
+   ]
+  },
+  {
+   "text": "Heavy http load on web-prod-01 from 198.51.100.226, 13 packets over 98.7 seconds.",
+   "evidence_ids": [
+    "EV-F7A68135"
+   ]
+  },
+  {
+   "text": "Payload flagged from 203.0.113.46 on tcp; a udp/dns attack signature from 198.51.100.39.",
+   "evidence_ids": [
+    "EV-2B0EA79C",
+    "EV-6E9A2D9E"
+   ]
+  },
+  {
+   "text": "Internal 10.10.3.104 probed web-prod-01 on port 1309, and 10.10.5.31 sent 2 flood packets.",
+   "evidence_ids": [
+    "EV-C103788A",
+    "EV-04D90351"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-960263ADA98B",
+   "rationale": "Triage closed this as FP, but the multiple attack indicators on web-prod-01 need a Tier-2 check.",
+   "evidence_ids": [
+    "EV-960263AD",
+    "EV-8B674E3F"
+   ]
+  }
+ ]
+}

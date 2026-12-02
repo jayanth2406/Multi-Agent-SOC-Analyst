@@ -1,0 +1,69 @@
+{
+  "executive_summary": "ws-fin-101 made a short external session with 203.0.113.115 that uploaded 208 bytes. The dossier also shows a remote-access malware profile on the same host (peer 203.0.113.5), an uploaded 18.8 KB session to 198.51.100.15, and a systemd behaviour hit by a.mehta. This is a true positive with suspected C2 or exfiltration. Isolate ws-fin-101, block 203.0.113.115 and escalate.",
+  "severity": "High",
+  "severity_justification": "Triage rated High, true positive, confidence 1.0. The remote-access malware profile and multiple external sessions on the same finance host support keeping it High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-fin-101 talked to 203.0.113.115 for 0.08s and uploaded 208 bytes, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-1E88A73C"
+      ]
+    },
+    {
+      "text": "A session on ws-fin-101 matches a remote-access malware profile with peer 203.0.113.5.",
+      "evidence_ids": [
+        "EV-357B25AF"
+      ]
+    },
+    {
+      "text": "ws-fin-101 uploaded 18,786 bytes and downloaded 1,087,890 bytes with 198.51.100.15 over HTTP.",
+      "evidence_ids": [
+        "EV-DFA0682D"
+      ]
+    },
+    {
+      "text": "A behaviour rule fired on systemd run by a.mehta on ws-fin-101, which is consistent with the account being used for suspicious process activity.",
+      "evidence_ids": [
+        "EV-E298F208"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "ws-eng-202",
+    "mail-01",
+    "a.mehta",
+    "203.0.113.115",
+    "203.0.113.5",
+    "198.51.100.15"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Containment default for this category. Multiple external sessions and a remote-access malware match on the host.",
+      "evidence_ids": [
+        "EV-1E88A73C",
+        "EV-357B25AF"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.115",
+      "rationale": "External C2 candidate with no public reputation. Block at the edge.",
+      "evidence_ids": [
+        "EV-1E88A73C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1E88A73C8CEB",
+      "rationale": "Hand over to Tier 2 to confirm the remote-access malware and check the 198.51.100.15 transfer.",
+      "evidence_ids": [
+        "EV-1E88A73C",
+        "EV-DFA0682D"
+      ]
+    }
+  ]
+}

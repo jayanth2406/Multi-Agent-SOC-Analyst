@@ -1,0 +1,60 @@
+{
+  "executive_summary": "External address 198.51.100.48 scanned port 2179 on 10.10.2.50 (vpn-01), and then sent an exploit-like payload of about 6 KB to mail-01 (10.10.2.30). Triage rated the alert a true positive at Low severity, but the follow-on payload to a mail server raises it to Medium. Block the source and escalate to Tier 2 to check mail-01 for compromise. Internal hosts 10.10.3.101 and 10.10.3.102 also probed vpn-01 and need a look.",
+  "severity": "Medium",
+  "severity_justification": "Raised from Low to Medium because the same external source moved from scanning to an exploit-like payload against a mail server.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Port scan: 198.51.100.48 knocked on port 2179 at 10.10.2.50 (triage TP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0DA0DD42"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 198.51.100.48 to mail-01 (10.10.2.30) on an unknown service, about 6 KB sent.",
+      "evidence_ids": [
+        "EV-1401B7EA"
+      ]
+    },
+    {
+      "text": "Internal 10.10.3.101 sent 2 probe packets to vpn-01 on port 49400, and 10.10.3.102 sent 8 probe packets to vpn-01; these are not blocked and need a review.",
+      "evidence_ids": [
+        "EV-2B961392",
+        "EV-7849816E"
+      ]
+    },
+    {
+      "text": "Recon of 10.10.2.50 from internal 10.10.4.201 earlier the same day.",
+      "evidence_ids": [
+        "EV-A9595C73"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "mail-01",
+    "10.10.2.50",
+    "10.10.2.30",
+    "198.51.100.48"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.48",
+      "rationale": "External source of the scan and the exploit-like payload.",
+      "evidence_ids": [
+        "EV-0DA0DD42",
+        "EV-1401B7EA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0DA0DD422D25",
+      "rationale": "Tier 2 should check mail-01 for compromise and review the internal probes of vpn-01.",
+      "evidence_ids": [
+        "EV-0DA0DD42",
+        "EV-1401B7EA"
+      ]
+    }
+  ]
+}

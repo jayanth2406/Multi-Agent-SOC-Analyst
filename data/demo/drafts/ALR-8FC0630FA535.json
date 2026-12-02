@@ -1,0 +1,75 @@
+{
+  "executive_summary": "203.0.113.40 locked out a.mehta on mail-01 after 22 tries, and the same window shows other external sources failing logins against mail-01, web-prod-01, vpn-01 and dc-01. Triage rated it a true positive with full confidence but Low severity, and the spread across sources and accounts points to a wider credential campaign. Block the two most active external sources and escalate to Tier-2 to review the other accounts.",
+  "severity": "Medium",
+  "severity_justification": "Raised one level from Low. The sources span several servers and several accounts, and the lockout hits a High-tier mail server.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "203.0.113.40 caused a lockout of a.mehta on mail-01 after 22 tries.",
+      "evidence_ids": [
+        "EV-8FC0630F"
+      ]
+    },
+    {
+      "text": "198.51.100.150 caused a lockout of n.khan on mail-01 (18 tries) and made 15 failed ssh logins to web-prod-01 across three accounts.",
+      "evidence_ids": [
+        "EV-1E37B73F",
+        "EV-FE4770D2"
+      ]
+    },
+    {
+      "text": "Failed sign-ins to vpn-01 came from 203.0.113.94 (four in one minute) and from 198.51.100.163 (four times).",
+      "evidence_ids": [
+        "EV-7D538CF2",
+        "EV-862E66CD"
+      ]
+    },
+    {
+      "text": "10.10.3.104 produced 22 authentication errors against web-prod-01, with adm.rahul among the accounts.",
+      "evidence_ids": [
+        "EV-0C2AD0B0"
+      ]
+    },
+    {
+      "text": "An exploit-like payload from 203.0.113.157 reached mail-01 over dns.",
+      "evidence_ids": [
+        "EV-E5DFF621"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "web-prod-01",
+    "vpn-01",
+    "dc-01",
+    "a.mehta",
+    "n.khan"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.40",
+      "rationale": "Source of the lockout on a High-tier mail server.",
+      "evidence_ids": [
+        "EV-8FC0630F"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.150",
+      "rationale": "Repeat source against mail-01 and web-prod-01.",
+      "evidence_ids": [
+        "EV-1E37B73F",
+        "EV-FE4770D2"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8FC0630FA535",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-8FC0630F"
+      ]
+    }
+  ]
+}

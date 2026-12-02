@@ -1,0 +1,84 @@
+{
+  "executive_summary": "A port scan from 10.10.3.102 (ws-fin-102) to backup-01 (10.10.2.40) on tcp/2702 was flagged as a true positive at Low severity. The same host shows a malware signature toward dev-lab-01, a suspected malicious session from 198.51.100.76, a long malware-like session with 198.51.100.155, and injection-style requests to web-prod-01 and web-prod-02. Raise to Medium, isolate ws-fin-102 and block the two external sources while Tier-2 reviews.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. The source host has several malware and injection events in the same window, so one level higher is justified.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Possible service discovery from 10.10.3.102 to backup-01 (10.10.2.40) on tcp/2702, 2 packets.",
+      "evidence_ids": [
+        "EV-D5184218"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 198.51.100.155 and ws-fin-102 on port 10558, 138 packets.",
+      "evidence_ids": [
+        "EV-AAEE6C35"
+      ]
+    },
+    {
+      "text": "Malware signature from 10.10.3.102 to dev-lab-01 (10.10.9.10) on http.",
+      "evidence_ids": [
+        "EV-29F89773"
+      ]
+    },
+    {
+      "text": "Suspected malicious session to ws-fin-102 from 198.51.100.76, 2,542 bytes over tcp/48786.",
+      "evidence_ids": [
+        "EV-E8E59E46"
+      ]
+    },
+    {
+      "text": "Injection-style request from 10.10.3.102 to web-prod-01 over ssl.",
+      "evidence_ids": [
+        "EV-EDD329AD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.2.40",
+    "ws-fin-102",
+    "10.10.3.102",
+    "dev-lab-01",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Source of the scan, the malware signature and the malicious session. Isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-AAEE6C35",
+        "EV-29F89773"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.155",
+      "rationale": "Blocks the external side of the malware-like session.",
+      "evidence_ids": [
+        "EV-AAEE6C35"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.76",
+      "rationale": "Blocks the source of the suspected malicious session.",
+      "evidence_ids": [
+        "EV-E8E59E46"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D51842182136",
+      "rationale": "Tier-2 to review the injection attempts against the web servers and the malware signature toward dev-lab-01.",
+      "evidence_ids": [
+        "EV-D5184218",
+        "EV-AAEE6C35",
+        "EV-E8E59E46",
+        "EV-EDD329AD"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "executive_summary": "A login-service flood of 83 packets over about 1.3 seconds on ssh came from external host 198.51.100.12 toward web-prod-01 (10.10.2.10). Triage classed it as a false positive at full confidence, applying only the asset_tier safeguard and finding no corroborating malicious evidence. Close it as benign, while keeping the external address on watch for repeat activity.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with an FP disposition, and the burst is short and no corroborating malicious evidence was found.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "198.51.100.12 sent 83 packets to web-prod-01 over ssh in about 1.3 seconds, the trigger for the C2 credential-attack alert.",
+      "evidence_ids": [
+        "EV-A5961EF5"
+      ]
+    },
+    {
+      "text": "Triage rated the alert as a false positive at 1.0 confidence and applied the asset_tier safeguard only.",
+      "evidence_ids": [
+        "EV-09541C3E"
+      ]
+    },
+    {
+      "text": "The correlated history shows other failures on the same host, but none is linked to a confirmed compromise.",
+      "evidence_ids": [
+        "EV-14A24341",
+        "EV-1E861F51"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "198.51.100.12"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A5961EF5EB31",
+      "rationale": "Triage dismissed this as a false positive with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A5961EF5"
+      ]
+    }
+  ]
+}

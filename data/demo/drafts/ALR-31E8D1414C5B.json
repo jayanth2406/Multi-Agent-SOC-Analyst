@@ -1,0 +1,68 @@
+{
+  "executive_summary": "External source 203.0.113.53 made 37 bad-password attempts against web-prod-01 within 15 minutes, a true positive against a critical asset. In the same window, Kerberos failures from internal host 10.10.4.201 locked out j.thomas on dc-01, and exploit-like traffic came from 10.10.4.202 toward web-prod-01. This looks like a coordinated credential attack that may be using internal hosts. Block the external source, reset j.thomas, and escalate.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium on a Critical asset; raised to High because the attack is paired with account lockouts and exploit-like traffic toward web-prod-01.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "203.0.113.53 made 37 bad-password attempts against web-prod-01 within 15 minutes.",
+      "evidence_ids": [
+        "EV-31E8D141"
+      ]
+    },
+    {
+      "text": "j.thomas was locked out of dc-01 after repeated Kerberos failures from 10.10.4.201, with a second lockout later in the window.",
+      "evidence_ids": [
+        "EV-7CD387F2",
+        "EV-BCE90AA9",
+        "EV-45E53F20"
+      ]
+    },
+    {
+      "text": "10.10.4.202 sent exploit-like payloads to web-prod-01 over http and ssl that matched an attack signature.",
+      "evidence_ids": [
+        "EV-1ABE66FF",
+        "EV-FB3F6AFF",
+        "EV-928CDDC4"
+      ]
+    },
+    {
+      "text": "Injection or overflow-style requests reached web-prod-01 from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-EDD329AD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "dc-01",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.53",
+      "rationale": "Block the external source of the bad-password attempts on the critical web server.",
+      "evidence_ids": [
+        "EV-31E8D141"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "j.thomas",
+      "rationale": "Account was locked out after repeated Kerberos failures from 10.10.4.201; reset before it is used for access.",
+      "evidence_ids": [
+        "EV-45E53F20"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-31E8D1414C5B",
+      "rationale": "Tier-2 to review 10.10.4.201 and 10.10.4.202 as possible internal pivots and check web-prod-01 for successful logons.",
+      "evidence_ids": [
+        "EV-31E8D141",
+        "EV-928CDDC4"
+      ]
+    }
+  ]
+}

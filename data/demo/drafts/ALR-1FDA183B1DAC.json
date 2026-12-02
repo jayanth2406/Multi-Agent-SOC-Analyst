@@ -1,0 +1,75 @@
+{
+  "executive_summary": "dc-01 took an HTTP service load event from 203.0.113.203 (10 packets over 1.56 seconds). The dossier shows the domain controller also received floods from 203.0.113.151 and 10.10.9.10, a probe sweep from 203.0.113.15, and an SSH brute-force attempt from 198.51.100.240. Triage rated it a true positive at High severity. Block the external sources and escalate, since dc-01 is a critical asset.",
+  "severity": "High",
+  "severity_justification": "Triage rated High with a critical-tier asset. The domain controller is hit by several external floods and a brute-force attempt, so High stands.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "203.0.113.203 drove an HTTP service load event on dc-01 (10 packets over 1.558s), the trigger for this alert.",
+      "evidence_ids": [
+        "EV-1FDA183B"
+      ]
+    },
+    {
+      "text": "Several sources flooded dc-01 in the same period: 203.0.113.151 (14 packets over 95.6s), 198.51.100.47 (24 packets in 0.004s), and 10.10.9.10 (7 packets).",
+      "evidence_ids": [
+        "EV-BA4AAECD",
+        "EV-51625BBE",
+        "EV-6938D80A"
+      ]
+    },
+    {
+      "text": "A probe of 98 packets on tcp/36238 came from 203.0.113.15, and an SSH brute-force signature came from 198.51.100.240 against dc-01.",
+      "evidence_ids": [
+        "EV-6DF31339",
+        "EV-6B7686B2"
+      ]
+    },
+    {
+      "text": "Reconnaissance against dc-01 from 198.51.100.238 and FTP hammering from 10.10.5.31 appear in the same window.",
+      "evidence_ids": [
+        "EV-77A7ED7C",
+        "EV-872AF10C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.1.10",
+    "10.10.9.10",
+    "10.10.5.31",
+    "203.0.113.203",
+    "203.0.113.151",
+    "203.0.113.15",
+    "198.51.100.240",
+    "198.51.100.238",
+    "198.51.100.47"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.203",
+      "rationale": "Containment default for this category. External source hitting the domain controller.",
+      "evidence_ids": [
+        "EV-1FDA183B"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.240",
+      "rationale": "External SSH brute-force source against dc-01.",
+      "evidence_ids": [
+        "EV-6B7686B2"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1FDA183B1DAC",
+      "rationale": "Hand over to Tier 2 for the domain controller. Check service health and whether the SSH brute force reached an account.",
+      "evidence_ids": [
+        "EV-1FDA183B",
+        "EV-6B7686B2"
+      ]
+    }
+  ]
+}

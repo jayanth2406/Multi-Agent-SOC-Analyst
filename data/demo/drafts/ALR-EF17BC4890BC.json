@@ -1,0 +1,58 @@
+{
+  "executive_summary": "web-prod-02 (10.10.2.11) was hit by an HTTP heavy-load event from external IP 203.0.113.180, which triage classed as a denial-of-service true positive at 0.999 confidence. The same host also saw exploit-signature matches, a 2669 packets/s flood from 203.0.113.106, and rapid ssh logins from 198.51.100.45. Internal hosts 10.10.3.101 and 10.10.3.102 also appear in exploit matches against this server. Block the trigger source and escalate so Tier 2 can review the internal hosts.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium with TP at 0.999 confidence. Several external floods and exploit matches against a High-tier web server support Medium, and the dossier records no outage.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Trigger: 3 packets from 203.0.113.180 to web-prod-02 under heavy HTTP load, classified C7 with TP at 0.999 confidence.",
+      "evidence_ids": [
+        "EV-EF17BC48"
+      ]
+    },
+    {
+      "text": "Exploit signature matches against web-prod-02: from 198.51.100.63 on http, and from internal 10.10.3.101 on ssl (116 s) and 10.10.3.102 on http (2.8 s).",
+      "evidence_ids": [
+        "EV-AA6E8C3A",
+        "EV-01A97A18",
+        "EV-B6F54801"
+      ]
+    },
+    {
+      "text": "High-rate floods hit web-prod-02, including 2669 packets/s from 203.0.113.106 on port 54815.",
+      "evidence_ids": [
+        "EV-DDDA2E8E"
+      ]
+    },
+    {
+      "text": "Rapid ssh logins from 198.51.100.45 reached 83 packets against web-prod-02.",
+      "evidence_ids": [
+        "EV-61A5AEB3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "10.10.3.101",
+    "10.10.3.102"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.180",
+      "rationale": "Block the trigger source.",
+      "evidence_ids": [
+        "EV-EF17BC48"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EF17BC4890BC",
+      "rationale": "Tier 2 should review the internal 10.10.3.101 and 10.10.3.102 exploit matches against web-prod-02.",
+      "evidence_ids": [
+        "EV-EF17BC48",
+        "EV-01A97A18"
+      ]
+    }
+  ]
+}

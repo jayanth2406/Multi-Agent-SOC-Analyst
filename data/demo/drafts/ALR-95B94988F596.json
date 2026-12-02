@@ -1,0 +1,46 @@
+{
+ "executive_summary": "Authentication errors on dc-01 from internal 10.10.3.104 involved k.rao, and triage marked it as benign true positive with 0.8 confidence. The domain controller also saw a 40-failure Kerberos burst from 203.0.113.37 across four accounts, 32 failed sign-ins from 10.10.4.202, and a k.rao lockout. The pattern looks broader than one user error. Escalate to Tier 2 with low severity to review the failure sources.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational; the multi-account failure bursts against a Critical-tier domain controller justify Low.",
+ "confidence": 0.6,
+ "key_findings": [
+  {
+   "text": "Trigger: 3 authentication errors on dc-01 from 10.10.3.104, with k.rao among the accounts.",
+   "evidence_ids": [
+    "EV-95B94988"
+   ]
+  },
+  {
+   "text": "Login failure burst on dc-01 from 203.0.113.37: 40 Kerberos failures across 4 accounts in about 10 minutes.",
+   "evidence_ids": [
+    "EV-5C86515B"
+   ]
+  },
+  {
+   "text": "32 failed sign-ins from 10.10.4.202 against dc-01 across 5 accounts.",
+   "evidence_ids": [
+    "EV-AC390EBA"
+   ]
+  },
+  {
+   "text": "k.rao was locked out after 6 failed attempts from 10.10.3.104.",
+   "evidence_ids": [
+    "EV-867E6BA9"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-95B94988F596",
+   "rationale": "Triage marked this BTP, but the multi-account failure bursts on dc-01 need a Tier-2 check.",
+   "evidence_ids": [
+    "EV-95B94988",
+    "EV-5C86515B"
+   ]
+  }
+ ]
+}

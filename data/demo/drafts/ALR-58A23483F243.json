@@ -1,0 +1,16 @@
+{"executive_summary": "Auth monitoring recorded 24 bad-password events against app-prod-01 from internal host 10.10.9.20 within 13 minutes, spread across six accounts including the privileged adm.priya. The same window shows k.rao reaching three hosts over rdp and malware-like traffic touching app-prod-01. Confidence is high that this is a credential attack from an internal foothold, so Tier-2 should check the source host and rotate the targeted credentials.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium as triage set: the dossier shows repeated failures against a Critical-tier host but no confirmed successful logon for the trigger events.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "24 bad-password events hit app-prod-01 from 10.10.9.20 within 13 minutes (trigger alert).", "evidence_ids": ["EV-58A23483"]},
+{"text": "k.rao reached 3 hosts, including ws-mkt-301, over rdp within 14 minutes.", "evidence_ids": ["EV-B8BB5509"]},
+{"text": "rdp logins to web-prod-01 failed 40 times over 18 minutes from external 203.0.113.60.", "evidence_ids": ["EV-C5C76E09"]},
+{"text": "21 bad-password events for svc_backup and other accounts were seen on dc-01 from external 203.0.113.1.", "evidence_ids": ["EV-FF85C3F3"]},
+{"text": "A malicious-software indicator was seen on the wire between 198.51.100.102 and app-prod-01 (10.10.2.20), 16 packets over tcp. Reputation for that address is unknown.", "evidence_ids": ["EV-0E7224A4"]}
+],
+"affected_assets": ["app-prod-01", "k.rao", "adm.priya", "svc_sql", "s.iyer", "j.thomas", "a.mehta"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-58A23483F243", "rationale": "Hand over to Tier-2 to check 10.10.9.20 for a local foothold and to trace the k.rao rdp spread to ws-mkt-301.", "evidence_ids": ["EV-58A23483"]},
+{"action": "reset_credentials", "target": "adm.priya", "rationale": "Privileged account in the targeted set; reset after the source host is cleared.", "evidence_ids": ["EV-58A23483"]}
+]}

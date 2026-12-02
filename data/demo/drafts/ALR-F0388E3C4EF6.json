@@ -1,0 +1,72 @@
+{
+  "executive_summary": "ws-fin-102 had a threat-pattern match: 434 HTTP packets with external IP 203.0.113.138, with 482 KB returned. Triage rated this a High true positive at 0.992 confidence. The same host shows malware-signature traffic from 198.51.100.229, a suspicious session with 198.51.100.227, and an endpoint alert for sh under user s.iyer. Isolate the host, block the external peer, reset s.iyer's credentials after containment, and escalate to Tier 2 to review the endpoint process.",
+  "severity": "High",
+  "severity_justification": "Triage rated High with TP at 0.992. Malware-signature traffic and an endpoint alert on the same host support High, and the dossier has no benign explanation.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Trigger: 434 packets with 203.0.113.138 over http, with 482261 bytes returned to ws-fin-102.",
+      "evidence_ids": [
+        "EV-F0388E3C"
+      ]
+    },
+    {
+      "text": "Malware signature traffic from 198.51.100.229 to ws-fin-102 over http at 08:05Z.",
+      "evidence_ids": [
+        "EV-002D0DC6"
+      ]
+    },
+    {
+      "text": "The endpoint agent flagged sh on ws-fin-102 under user s.iyer.",
+      "evidence_ids": [
+        "EV-BC6450C1"
+      ]
+    },
+    {
+      "text": "A suspected malicious session with 198.51.100.227 (1402 bytes over http) and 20 packets with 198.51.100.186 on ftp-data.",
+      "evidence_ids": [
+        "EV-906CEE5E",
+        "EV-2F54A748"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102 (10.10.3.102)",
+    "s.iyer (user)"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Contain the host while the malware-pattern traffic and the sh process are reviewed.",
+      "evidence_ids": [
+        "EV-F0388E3C"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.138",
+      "rationale": "Block the trigger peer.",
+      "evidence_ids": [
+        "EV-F0388E3C"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "s.iyer",
+      "rationale": "The endpoint alert ran under this account. Reset the credentials after containment.",
+      "evidence_ids": [
+        "EV-BC6450C1"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-F0388E3C4EF6",
+      "rationale": "Tier 2 should review the sh process and the external sessions.",
+      "evidence_ids": [
+        "EV-F0388E3C",
+        "EV-BC6450C1"
+      ]
+    }
+  ]
+}

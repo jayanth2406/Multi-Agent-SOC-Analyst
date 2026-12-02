@@ -1,0 +1,48 @@
+{
+  "executive_summary": "An exploit signature on tcp/8300 linked internal 10.10.3.101 to test-vm-01 (10.10.9.20) at 12:45 UTC on 2026-11-04, lasting 1.3 seconds. Triage classed it as a true positive at full confidence with Low severity on a Low asset tier. The dossier lists 25 related events, including an unexpected getdents64 by sshd under the lab.tester account on test-vm-01. Escalate to Tier 2 to review the internal source and the lab account.",
+  "severity": "Low",
+  "severity_justification": "Matches triage Low: the asset tier is Low, but the internal source and account activity need review.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C4 exploitation, true positive at confidence 1.0.",
+      "evidence_ids": [
+        "EV-D12455A9"
+      ]
+    },
+    {
+      "text": "Unexpected getdents64 by sshd on test-vm-01 under the account lab.tester.",
+      "evidence_ids": [
+        "EV-52413B4D"
+      ]
+    },
+    {
+      "text": "Exploit-like and attack traffic from internal 10.10.3.101 hit several hosts, including web-prod-02 and dev-lab-01.",
+      "evidence_ids": [
+        "EV-C053E499",
+        "EV-5AE3228D"
+      ]
+    },
+    {
+      "text": "test-vm-01 sent 206 bytes to external 203.0.113.200 over a short session.",
+      "evidence_ids": [
+        "EV-40DEBC6B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "10.10.3.101",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D12455A94E19",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D12455A9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "executive_summary": "Triage marked a suspected malicious session from ws-fin-102 as benign, but the surrounding history shows scanning from internal host 10.10.4.201 across several internal hosts, unusual outbound traffic from ws-fin-102 to 198.51.100.45, 198.51.100.97 and 198.51.100.101 on port 8080, and a 48 KB attack-signature transfer to test-vm-01. Escalate to Tier 2 to review the scanning host and the outbound sessions before closing.",
+  "severity": "Low",
+  "severity_justification": "The trigger is benign by triage, but the same internal address is scanning and sending data to several external hosts. That corroboration stops an automatic close.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Suspected malicious session from 10.10.4.201 to ws-fin-102 sent 1296 bytes over tcp/http.",
+      "evidence_ids": [
+        "EV-6C05CC1C"
+      ]
+    },
+    {
+      "text": "10.10.4.201 sent 48246 bytes to test-vm-01 over smtp, matching an attack signature.",
+      "evidence_ids": [
+        "EV-80B1A2BD"
+      ]
+    },
+    {
+      "text": "ws-fin-102 uploaded data to 198.51.100.45 over port 8080, and to 198.51.100.97 and 198.51.100.101 on the same port.",
+      "evidence_ids": [
+        "EV-27E09C1D",
+        "EV-71764266",
+        "EV-6FEB4BB9"
+      ]
+    },
+    {
+      "text": "10.10.4.201 scanned 10.10.1.20 and touched dc-01 on port 1524.",
+      "evidence_ids": [
+        "EV-C9C7D524",
+        "EV-E8082390"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "ws-eng-201",
+    "test-vm-01",
+    "dc-01",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6C05CC1C9865",
+      "rationale": "Triage marked this benign, but 10.10.4.201 is scanning internal hosts and sending data to several external addresses. Tier 2 should review before closing.",
+      "evidence_ids": [
+        "EV-6C05CC1C",
+        "EV-C9C7D524"
+      ]
+    }
+  ]
+}

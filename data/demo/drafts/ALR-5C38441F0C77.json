@@ -1,0 +1,15 @@
+{"executive_summary": "dev-lab-01 (10.10.9.10) knocked on port 17877 of dc-01 and also shows possible beaconing to external 203.0.113.180, with six packets, alongside malware-like traffic with 10.10.4.202. Triage rated it a true positive at Medium on a Critical-tier domain controller. Tier-2 should block 203.0.113.180 now and review dev-lab-01 before deciding on isolation, since the dossier does not confirm a compromise.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium as triage set; the beaconing is possible rather than confirmed.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Port scan from 10.10.9.10 against dc-01 (10.10.1.10) on port 17877 (trigger alert).", "evidence_ids": ["EV-5C38441F"]},
+{"text": "Possible beaconing from dev-lab-01 (10.10.9.10) to external 203.0.113.180, 6 packets.", "evidence_ids": ["EV-7D2B1BEC"]},
+{"text": "Malware-like traffic between 10.10.4.202 and dev-lab-01 over http, 18 packets.", "evidence_ids": ["EV-0269EA74"]},
+{"text": "Port sweep suspected from 10.10.4.201 touching dc-01 on port 1524, 2 packets.", "evidence_ids": ["EV-E8082390"]}
+],
+"affected_assets": ["dc-01", "dev-lab-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.180", "rationale": "Possible beacon destination for dev-lab-01; block while the host is reviewed.", "evidence_ids": ["EV-7D2B1BEC"]},
+{"action": "escalate_tier2", "target": "ALR-5C38441F0C77", "rationale": "Tier-2 to review dev-lab-01 for the beacon and to decide on isolation after the review.", "evidence_ids": ["EV-5C38441F"]}
+]}

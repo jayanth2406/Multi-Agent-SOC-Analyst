@@ -1,0 +1,17 @@
+{"executive_summary": "An attack signature hit test-vm-01 (10.10.9.20) from external address 198.51.100.209 on port 514, with 2048 bytes in and none back. The same test VM showed a sshd capability event under svc_deploy, malware-like traffic with web-prod-02 on port 1099, and repeated ftp logins to mail-01. A scan from 198.51.100.71 hit the VM with 82 packets earlier. Confidence is moderate because none of the attacks shows a successful outcome, but the svc_deploy activity on a test host is unexpected. Block the two external sources and escalate to Tier 2 to check the svc_deploy activity.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because the test VM has malware-like traffic and a privileged-capability event under a service account in addition to the exploit match.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "An attack traffic signature targeted test-vm-01 from 198.51.100.209 on service port 514, 2048 bytes in and none back, on 2026-11-11 at 01:04 UTC.", "evidence_ids": ["EV-9F05C0B0"]},
+{"text": "Host test-vm-01 reported sshd activity with a cap_capable call under the svc_deploy account.", "evidence_ids": ["EV-2C54FC19"]},
+{"text": "Malware-like traffic ran between 10.10.9.20 and web-prod-02 (10.10.2.11) on port 1099, 16 packets.", "evidence_ids": ["EV-F313912E"]},
+{"text": "Scanning from 198.51.100.71 hit test-vm-01 with 82 packets against port 23286.", "evidence_ids": ["EV-7ECFC1E3"]},
+{"text": "test-vm-01 made repeated ftp logins to mail-01 from 10.10.9.20 over tcp.", "evidence_ids": ["EV-D499BA97"]}
+],
+"affected_assets": ["test-vm-01", "web-prod-02", "mail-01", "svc_deploy"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.209", "rationale": "External source of the attack signature on test-vm-01; reputation is unknown.", "evidence_ids": ["EV-9F05C0B0"]},
+{"action": "block_ip", "target": "198.51.100.71", "rationale": "External source of the 82-packet scan against the test VM.", "evidence_ids": ["EV-7ECFC1E3"]},
+{"action": "escalate_tier2", "target": "ALR-9F05C0B0EE7C", "rationale": "Tier 2 should review the svc_deploy capability event and the malware-like session with web-prod-02 before deciding whether the test VM needs isolation.", "evidence_ids": ["EV-2C54FC19", "EV-F313912E"]}
+]}

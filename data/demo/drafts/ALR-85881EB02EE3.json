@@ -1,0 +1,71 @@
+{
+  "executive_summary": "ws-fin-102 shows several signs of command and control. sshd ran as s.iyer, a 32-packet threat-pattern exchange with 198.51.100.99 returned about 10 KB, and steady outbound flows went to 198.51.100.4 and 198.51.100.151. The trigger, two packets to 203.0.113.165 on tcp port 3390, is small on its own but fits the same host's pattern. Isolate ws-fin-102, block the external destinations, and escalate to Tier-2 to check s.iyer activity and host processes.",
+  "severity": "High",
+  "severity_justification": "Triage rated High. Several independent external contacts and a suspicious sshd run as a user support the rating.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: two packets to 203.0.113.165 on tcp port 3390, mostly outbound.",
+      "evidence_ids": [
+        "EV-85881EB0"
+      ]
+    },
+    {
+      "text": "Threat pattern match: 32 packets between 198.51.100.99 and ws-fin-102 over http, with 10,168 bytes returned.",
+      "evidence_ids": [
+        "EV-A4C6B158"
+      ]
+    },
+    {
+      "text": "sshd ran on ws-fin-102 as s.iyer, with openat activity.",
+      "evidence_ids": [
+        "EV-C4978849"
+      ]
+    },
+    {
+      "text": "Outbound exchanges from ws-fin-102 with 198.51.100.4 (7 packets, tcp 8080) and an egress session to 198.51.100.151.",
+      "evidence_ids": [
+        "EV-72EEC328",
+        "EV-F0A02CA5"
+      ]
+    },
+    {
+      "text": "systemd lstat activity on ws-fin-102 under s.iyer.",
+      "evidence_ids": [
+        "EV-63AFFD7D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "s.iyer"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Containment for the suspected command and control on this host.",
+      "evidence_ids": [
+        "EV-85881EB0",
+        "EV-A4C6B158"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.165",
+      "rationale": "Block the external destination of the trigger traffic.",
+      "evidence_ids": [
+        "EV-85881EB0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-85881EB02EE3",
+      "rationale": "Hand over to Tier-2 to check s.iyer activity and host processes.",
+      "evidence_ids": [
+        "EV-85881EB0"
+      ]
+    }
+  ]
+}

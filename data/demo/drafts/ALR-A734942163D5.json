@@ -1,0 +1,41 @@
+{
+  "executive_summary": "Alert ALR-A734942163D5 is a benign true positive: 10.10.3.104 caused a six-try lockout of k.rao on dc-01. The wider history for 10.10.3.104 is not benign, though. It includes a very high-rate flood against dc-01 and a malware-signature hit. The lockout alone can be closed, but the host needs a Tier-2 look because of the flood.",
+  "severity": "Low",
+  "severity_justification": "Triage rates it Informational. Raised to Low because the same source produced a very high-rate DoS against dc-01 and a malware signature in the same timeframe.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Six failed tries caused the k.rao lockout on dc-01, which triage treats as user error.",
+      "evidence_ids": [
+        "EV-A7349421"
+      ]
+    },
+    {
+      "text": "10.10.3.104 sent about 666667 packets per second toward dc-01 (10.10.1.10), a DoS-style flow.",
+      "evidence_ids": [
+        "EV-5DB83183"
+      ]
+    },
+    {
+      "text": "Malware signature with source 10.10.3.104 and destination 10.10.9.20 over http.",
+      "evidence_ids": [
+        "EV-54DACA26"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "10.10.3.104"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A734942163D5",
+      "rationale": "Hand over to Tier-2 to review 10.10.3.104 against dc-01; the lockout alone is benign but the DoS and malware signature are not.",
+      "evidence_ids": [
+        "EV-A7349421",
+        "EV-5DB83183"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "executive_summary": "app-prod-01 took 37 failed logins from 198.51.100.225 on the s.iyer account, and the dossier shows 6 accounts failing 56 times from 198.51.100.204 in the same period. The host also has a 111 KB outbound transfer to 198.51.100.231 on port 8080 and a possible beaconing pattern toward 203.0.113.10. Triage rated it a true positive at Low severity. Block the source, reset the account and escalate.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. Raised one level because the host has outbound bulk transfer and beacon-like traffic in addition to the credential attack, and the asset is High tier.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "198.51.100.225 made 37 failed logins against app-prod-01 on the s.iyer account, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-1FAEE4F0"
+      ]
+    },
+    {
+      "text": "Six accounts failed 56 times on app-prod-01 from 198.51.100.204, a separate credential source against the same host.",
+      "evidence_ids": [
+        "EV-53E7F178"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent 111,108 bytes outbound on port 8080 to 198.51.100.231, and showed possible beaconing toward 203.0.113.10.",
+      "evidence_ids": [
+        "EV-B4FD5A9A",
+        "EV-A6AC6AC4"
+      ]
+    },
+    {
+      "text": "The lockout of it.support on mail-01 (10 failures in 3 minutes) was in the same window and suggests a wider credential campaign.",
+      "evidence_ids": [
+        "EV-BB836092"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "mail-01",
+    "s.iyer",
+    "it.support",
+    "k.rao",
+    "lab.tester",
+    "198.51.100.225",
+    "198.51.100.231",
+    "203.0.113.10"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.225",
+      "rationale": "Containment default for this category. External credential source with no public reputation.",
+      "evidence_ids": [
+        "EV-1FAEE4F0"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.231",
+      "rationale": "Destination of the 111 KB outbound transfer on port 8080. Block until the destination is confirmed.",
+      "evidence_ids": [
+        "EV-B4FD5A9A"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "s.iyer",
+      "rationale": "The account received 37 failed logons from an external source. Reset the password and check for successful sessions.",
+      "evidence_ids": [
+        "EV-1FAEE4F0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1FAEE4F05A67",
+      "rationale": "Hand over to Tier 2 for the outbound transfer from app-prod-01 and the beaconing check.",
+      "evidence_ids": [
+        "EV-1FAEE4F0",
+        "EV-B4FD5A9A",
+        "EV-A6AC6AC4"
+      ]
+    }
+  ]
+}

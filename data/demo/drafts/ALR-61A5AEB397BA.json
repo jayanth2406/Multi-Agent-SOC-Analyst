@@ -1,0 +1,15 @@
+{"executive_summary": "Rapid-fire ssh logins from external 198.51.100.45 hit web-prod-02 with 83 packets, and triage marked it FP at 1.0. The same source sent an injection-style request to port 3306 on app-prod-01, and web-prod-02 shows a large periodic outbound flow to 203.0.113.20 and further possible password guessing from the same history. The injection attempt and the ssh volume go beyond the FP label, so Tier-2 should block 198.51.100.45 and review web-prod-02 and app-prod-01.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the source also made an injection-style request against app-prod-01 in the same history.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Rapid-fire ssh logins from external 198.51.100.45 against web-prod-02: 83 packets so far (trigger alert).", "evidence_ids": ["EV-61A5AEB3"]},
+{"text": "Request from 198.51.100.45 to port 3306 on app-prod-01 looked like an injection or overflow attempt.", "evidence_ids": ["EV-F51FAF63"]},
+{"text": "Large or periodic outbound flow from web-prod-02 to external 203.0.113.20, 6 packets.", "evidence_ids": ["EV-A03FA426"]},
+{"text": "Further possible password guessing against web-prod-02 is recorded in the same history.", "evidence_ids": ["EV-D7A37A56"]}
+],
+"affected_assets": ["web-prod-02", "app-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.45", "rationale": "External source of the ssh volume and the injection-style request; block at the perimeter.", "evidence_ids": ["EV-F51FAF63"]},
+{"action": "escalate_tier2", "target": "ALR-61A5AEB397BA", "rationale": "Tier-2 to check web-prod-02 ssh logs for a success and to review the outbound flow to 203.0.113.20.", "evidence_ids": ["EV-61A5AEB3"]}
+]}

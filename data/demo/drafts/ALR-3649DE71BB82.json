@@ -1,0 +1,35 @@
+{
+  "executive_summary": "Two authentication failures on dc-01 (10.10.5.31) involving account r.das, flagged as user error and dismissed as benign at 0.8 confidence. dc-01 is a Critical asset and the alert fired on asset tier and repeat source. The related history has 40 auth and network events, including a credential-guessing pattern from 10.10.5.31 to web-prod-02 and an external flood against dc-01. Close the alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage dismissed it as BTP with only two failures in the alert itself.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Two failed logins on dc-01 from 10.10.5.31, with account r.das among them.",
+      "evidence_ids": [
+        "EV-3649DE71"
+      ]
+    },
+    {
+      "text": "A credential-guessing pattern on ssh ran from 10.10.5.31 to web-prod-02 on 2026-11-12.",
+      "evidence_ids": [
+        "EV-1EBCA707"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "10.10.5.31",
+    "web-prod-02"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-3649DE71BB82",
+      "rationale": "Triage dismissed this as BTP; no corroborating malicious evidence was found for this alert.",
+      "evidence_ids": [
+        "EV-3649DE71"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "executive_summary": "ws-eng-201 opened a one-second session to 203.0.113.77 with no bytes uploaded, which the triage rated a High-severity TP. The host also shows inbound backdoor-like traffic from 198.51.100.107, rapid authentication traffic from 203.0.113.118, an 8.9 KB upload to 198.51.100.121, and repeated systemd-udevd activity running as svc_deploy. Isolate ws-eng-201, block 203.0.113.77, and escalate so Tier-2 can check the svc_deploy activity and the systemd-udevd binary.",
+  "severity": "High",
+  "severity_justification": "Triage rated High and disposition TP. Outbound contact combined with backdoor-like inbound traffic and unexplained process activity under a service account.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "ws-eng-201 talked to external 203.0.113.77 for 1.014 seconds with 0 bytes uploaded, which is the trigger.",
+      "evidence_ids": [
+        "EV-97000F9E"
+      ]
+    },
+    {
+      "text": "ws-eng-201 uploaded 8,928 bytes to 198.51.100.121 in a 0.15 second session, and exchanged packets mostly outbound with 198.51.100.192 on tcp/8080.",
+      "evidence_ids": [
+        "EV-7F58F5AA",
+        "EV-3225B003"
+      ]
+    },
+    {
+      "text": "Backdoor-like traffic toward ws-eng-201 from 198.51.100.107 and rapid authentication traffic from 203.0.113.118 were seen earlier the same day.",
+      "evidence_ids": [
+        "EV-B99992AE",
+        "EV-B9E990C6"
+      ]
+    },
+    {
+      "text": "systemd-udevd ran on ws-eng-201 as svc_deploy with close and fstat events, flagged by the endpoint agent.",
+      "evidence_ids": [
+        "EV-1B284EAF",
+        "EV-B647101F",
+        "EV-0064B83B",
+        "EV-73186CDB"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "svc_deploy",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-201",
+      "rationale": "Containment default for this category; the host has outbound contact and backdoor-like inbound traffic.",
+      "evidence_ids": [
+        "EV-97000F9E"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.77",
+      "rationale": "Containment default for this category; block the external destination of the outbound session.",
+      "evidence_ids": [
+        "EV-97000F9E"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-97000F9E492A",
+      "rationale": "Hand over to a Tier-2 analyst to review svc_deploy use and the systemd-udevd process.",
+      "evidence_ids": [
+        "EV-97000F9E",
+        "EV-B647101F"
+      ]
+    }
+  ]
+}

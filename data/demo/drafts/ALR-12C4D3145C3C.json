@@ -1,0 +1,39 @@
+{
+  "executive_summary": "Sustained TCP traffic from 10.10.9.11 toward web-prod-01 on 2026-11-12 triggered an availability-risk alert, with several other sources sending floods and attack-signature traffic to the same host. Triage classed it as authorised activity (BTP) at 0.95 confidence, and the dossier shows load, not an outage or compromise. Close as benign, but keep web-prod-01 under watch for the external sources that also hit it that day.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational; the traffic volumes are noisy but no outage or host compromise is recorded.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "10.10.9.11 drove sustained TCP traffic at 0.2 packets per second toward web-prod-01, which is the trigger.",
+      "evidence_ids": [
+        "EV-12C4D314",
+        "EV-80BC4880"
+      ]
+    },
+    {
+      "text": "Several other sources sent floods and attack-signature payloads to web-prod-01 the same day, including 203.0.113.202 at 184 packets per second.",
+      "evidence_ids": [
+        "EV-D61A3D29",
+        "EV-DE63B835",
+        "EV-7DD6B149"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "web-prod-02",
+    "10.10.9.11",
+    "10.10.2.10"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-12C4D3145C3C",
+      "rationale": "Triage dismissed this as BTP; the traffic loads did not cause an outage or compromise.",
+      "evidence_ids": [
+        "EV-12C4D314"
+      ]
+    }
+  ]
+}

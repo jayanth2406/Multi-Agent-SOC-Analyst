@@ -1,0 +1,65 @@
+{
+  "executive_summary": "j.thomas ran sh on test-vm-01 through an openat call that the EDR flagged, and the same host then shows outbound sessions to external addresses, including about 100 KB sent to 203.0.113.21. Inbound exploit-style requests reached the host as well. Together these suggest malicious execution with follow-on outbound transfer from a test VM. Isolate test-vm-01 now to stop possible exfiltration and escalate to Tier-2 to confirm the process and account activity.",
+  "severity": "High",
+  "severity_justification": "Triage rated High. Corroborating outbound transfer supports keeping High, and the asset tier is Standard so no change is needed.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "EDR alert: j.thomas ran sh (openat) on test-vm-01, after an earlier openat triggered through systemd on ws-eng-201.",
+      "evidence_ids": [
+        "EV-83772FDB",
+        "EV-49A35B98"
+      ]
+    },
+    {
+      "text": "Outbound session from 10.10.9.20 (test-vm-01) to 203.0.113.21, about 100 KB sent and 422 bytes received.",
+      "evidence_ids": [
+        "EV-37202758"
+      ]
+    },
+    {
+      "text": "test-vm-01 sent 210 bytes to external 203.0.113.237 over tcp port 8080.",
+      "evidence_ids": [
+        "EV-6B1E9D4C"
+      ]
+    },
+    {
+      "text": "Inbound request from 203.0.113.5 to port 14213 on test-vm-01 looked like an injection or overflow attempt.",
+      "evidence_ids": [
+        "EV-5B24CFA8"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "ws-eng-201",
+    "10.10.9.20"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "test-vm-01",
+      "rationale": "Containment for the malicious execution and outbound transfer on this host.",
+      "evidence_ids": [
+        "EV-83772FDB",
+        "EV-37202758"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.21",
+      "rationale": "Block the destination of the roughly 100 KB outbound session pending investigation.",
+      "evidence_ids": [
+        "EV-37202758"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-83772FDBF358",
+      "rationale": "Hand over to Tier-2 to confirm the process and account activity.",
+      "evidence_ids": [
+        "EV-83772FDB"
+      ]
+    }
+  ]
+}

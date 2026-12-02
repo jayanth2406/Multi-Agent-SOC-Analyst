@@ -1,0 +1,63 @@
+{
+  "executive_summary": "app-prod-01 took 23 bad-password attempts in 19 minutes from external address 198.51.100.201 against seven accounts, and the same source sent an exploit-like payload to web-prod-01. Kerberos lockouts on r.das and n.khan from internal addresses fall in the same window, and n.khan then reached three hosts including ws-eng-202 over ssh. Confidence that this is a real credential attack is high, and the internal account activity needs a separate look. Block 198.51.100.201 and escalate to Tier 2 with the lockout history.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Low. Medium because the same source also sent an exploit-like payload to a second production host, and two accounts were locked out in the same campaign.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: 23 bad-password events for app-prod-01 from 198.51.100.201 within 19 minutes (triage category C2, TP).",
+      "evidence_ids": [
+        "EV-2482B574"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 198.51.100.201 to web-prod-01 (10.10.2.10) on port 1094, 868 bytes sent.",
+      "evidence_ids": [
+        "EV-4DD268C7"
+      ]
+    },
+    {
+      "text": "r.das was locked out after 30 Kerberos failures from 10.10.3.102, and 10.10.5.31 produced 2 rejected Kerberos logons at dc-01.",
+      "evidence_ids": [
+        "EV-6FB770C8",
+        "EV-D26A149D"
+      ]
+    },
+    {
+      "text": "n.khan hit the lockout threshold via Kerberos from 198.51.100.14, then reached 3 hosts including ws-eng-202 over ssh within 10 minutes.",
+      "evidence_ids": [
+        "EV-7560D2B4",
+        "EV-CA40DDF1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "web-prod-01",
+    "dc-01",
+    "ws-eng-202",
+    "r.das",
+    "n.khan",
+    "198.51.100.201"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.201",
+      "rationale": "Source of the 23 bad-password events and of the exploit-like payload. External address.",
+      "evidence_ids": [
+        "EV-2482B574",
+        "EV-4DD268C7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2482B574FEA2",
+      "rationale": "Lockouts on r.das and n.khan and the ssh spread to ws-eng-202 need Tier 2 review.",
+      "evidence_ids": [
+        "EV-7560D2B4",
+        "EV-CA40DDF1"
+      ]
+    }
+  ]
+}

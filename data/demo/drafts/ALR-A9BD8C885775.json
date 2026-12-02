@@ -1,0 +1,53 @@
+{
+ "executive_summary": "An HTTP load alert on web-prod-02 from 10.10.9.11 was triaged as an authorised benign true positive. The host also received IDS exploit signatures from internal hosts 10.10.3.101 and 10.10.5.31, plus credential guessing on ssh and ftp. Triage's benign verdict does not account for these. Escalate to Tier 2 at Low severity before closing.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational and BTP with confidence 0.95. Raised one level to Low because of the IDS exploit hits and credential guessing on the same host.",
+ "confidence": 0.6,
+ "key_findings": [
+  {
+   "text": "web-prod-02 had an IDS signature hit with 111 packets from internal 10.10.3.101 (EV-0D55EF3C) and an exploit signature on ssl from internal 10.10.5.31 (EV-50292FCC).",
+   "evidence_ids": [
+    "EV-0D55EF3C",
+    "EV-50292FCC"
+   ]
+  },
+  {
+   "text": "A malware signature from 203.0.113.99 targeted web-prod-02 (EV-1E34F4AA).",
+   "evidence_ids": [
+    "EV-1E34F4AA"
+   ]
+  },
+  {
+   "text": "Credential guessing hit web-prod-02 from 203.0.113.2 on ftp (EV-B7ACE797). Credential guessing on ssh also hit dev-lab-02 from 10.10.9.20 (EV-C8283481).",
+   "evidence_ids": [
+    "EV-B7ACE797",
+    "EV-C8283481"
+   ]
+  },
+  {
+   "text": "Flood activity hit dev-lab-02 at 410 pps from 198.51.100.100 (EV-9AD194D7) and from internal 10.10.3.104 (EV-78280109).",
+   "evidence_ids": [
+    "EV-9AD194D7",
+    "EV-78280109"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02",
+  "dev-lab-02",
+  "10.10.2.11",
+  "10.10.9.11"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-A9BD8C885775",
+   "rationale": "Benign verdict is not safe to accept while internal hosts are sending IDS exploit signatures to web-prod-02.",
+   "evidence_ids": [
+    "EV-A9BD8C88",
+    "EV-0D55EF3C",
+    "EV-50292FCC"
+   ]
+  }
+ ]
+}

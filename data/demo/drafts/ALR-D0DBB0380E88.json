@@ -1,0 +1,51 @@
+{
+  "executive_summary": "Triage marked the exploit-signature match on web-prod-01 from external 198.51.100.77 as authorised activity at confidence 0.95. The dossier still shows 26 related network events from that source across web-prod-01, web-prod-02 and app-prod-01, including attack signatures on several services. Because that pattern conflicts with the dismissal, raise the alert to Low and hand it to Tier 2 to confirm whether it is authorised testing before anything is closed.",
+  "severity": "Low",
+  "severity_justification": "Raised one level above triage Informational because one external source produced attack signatures against three hosts; the authorised-activity dismissal needs Tier-2 confirmation.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Triage classed the alert as B1 authorised activity at confidence 0.95, with asset_tier as the only safeguard.",
+      "evidence_ids": [
+        "EV-D0DBB038"
+      ]
+    },
+    {
+      "text": "198.51.100.77 sent attack-signature traffic to web-prod-01, app-prod-01 and web-prod-02 over http, ftp, smtp and port 179.",
+      "evidence_ids": [
+        "EV-4C3B9985",
+        "EV-15098A43",
+        "EV-DBC7908E",
+        "EV-BFF21506"
+      ]
+    },
+    {
+      "text": "An abnormal volume spike of 666666.7 packets/s on http hit web-prod-01 from a separate top talker in the same window.",
+      "evidence_ids": [
+        "EV-22E82556"
+      ]
+    },
+    {
+      "text": "Threat intel returned no reputation for 198.51.100.77 (no public reputation available).",
+      "evidence_ids": [
+        "EV-D0DBB038"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "web-prod-02",
+    "app-prod-01",
+    "198.51.100.77"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D0DBB0380E88",
+      "rationale": "Hand over to a Tier-2 analyst to confirm the authorised-activity verdict.",
+      "evidence_ids": [
+        "EV-D0DBB038"
+      ]
+    }
+  ]
+}

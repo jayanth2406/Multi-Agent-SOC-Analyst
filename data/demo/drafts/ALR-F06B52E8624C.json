@@ -1,0 +1,57 @@
+{
+  "executive_summary": "dev-lab-02 (10.10.9.11) had a 99-second HTTP load event from external IP 203.0.113.182, which triage rated a Low denial-of-service true positive at 1.0 confidence. The history also shows a brute-force signature on ftp from 198.51.100.169 against dev-lab-02, and internal 10.10.1.50 running repeated service-discovery probes against 10.10.9.11. Severity is raised to Medium for the brute-force and the recon. Block the trigger IP and escalate to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low because the asset tier is Low. Brute-force and internal recon against the same host lift the case one level to Medium.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Trigger: 13 packets over 99.3 s from 203.0.113.182 under http heavy load on dev-lab-02, classified C7 with TP at 1.0 confidence.",
+      "evidence_ids": [
+        "EV-F06B52E8"
+      ]
+    },
+    {
+      "text": "A brute-force signature on tcp/ftp came from 198.51.100.169 to dev-lab-02 (10.10.9.11).",
+      "evidence_ids": [
+        "EV-7D47F9A8"
+      ]
+    },
+    {
+      "text": "Internal 10.10.1.50 ran repeated service-discovery probes against 10.10.9.11 on tcp ports 4224, 1287 and 7800.",
+      "evidence_ids": [
+        "EV-645787CF",
+        "EV-84CF4B3E",
+        "EV-2E9F853E"
+      ]
+    },
+    {
+      "text": "203.0.113.140 made credential-guessing ssh sessions against dev-lab-02.",
+      "evidence_ids": [
+        "EV-60C4BD6D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02 (10.10.9.11)",
+    "app-prod-01 (10.10.2.20)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.182",
+      "rationale": "Block the trigger source.",
+      "evidence_ids": [
+        "EV-F06B52E8"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-F06B52E8624C",
+      "rationale": "Tier 2 should review the brute-force source 198.51.100.169 and the internal scanning from 10.10.1.50.",
+      "evidence_ids": [
+        "EV-F06B52E8",
+        "EV-7D47F9A8"
+      ]
+    }
+  ]
+}

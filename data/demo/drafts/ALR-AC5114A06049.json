@@ -1,0 +1,68 @@
+{
+  "executive_summary": "ws-fin-102 (10.10.3.102, user s.iyer) sent 6 bytes to external 203.0.113.246 at 12:19 UTC on 2026-11-14, one of 16 related events in the same history. The wider history shows port probes and scanning from the host, a DoS-like burst at web-prod-02, and 12.6 KB sent to 198.51.100.111 over ssh. Triage rates this a true positive at full confidence, so isolate the host and hand the case to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Matches triage High: true positive at confidence 1.0 with repeated outbound contact and internal probing from the host.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Triage classed this as C6 command and control or exfiltration, true positive at confidence 1.0.",
+      "evidence_ids": [
+        "EV-AC5114A0"
+      ]
+    },
+    {
+      "text": "ws-fin-102 sent 12648 bytes to 198.51.100.111 over ssh and 207 bytes to 203.0.113.250 on tcp/8080.",
+      "evidence_ids": [
+        "EV-22E0BA77",
+        "EV-55ECCF03"
+      ]
+    },
+    {
+      "text": "The same source 10.10.3.102 probed and scanned other internal hosts, including web-prod-02 and 10.10.3.104.",
+      "evidence_ids": [
+        "EV-A199A70A",
+        "EV-A102C98E",
+        "EV-830A4F0F"
+      ]
+    },
+    {
+      "text": "Threat intel has no public reputation for 203.0.113.246, so the destination could not be confirmed as malicious.",
+      "evidence_ids": [
+        "EV-AC5114A0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "s.iyer",
+    "203.0.113.246"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Contain the host with outbound contact and internal probing.",
+      "evidence_ids": [
+        "EV-AC5114A0",
+        "EV-22E0BA77"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.246",
+      "rationale": "Block the external destination of the flagged outbound contact.",
+      "evidence_ids": [
+        "EV-AC5114A0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-AC5114A06049",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-AC5114A0"
+      ]
+    }
+  ]
+}

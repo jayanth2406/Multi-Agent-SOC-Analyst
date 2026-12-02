@@ -1,0 +1,61 @@
+{
+ "executive_summary": "dc-01, a Critical-tier domain controller, was hit by a service-level denial-of-service alert from 203.0.113.225. The wider history is worse: internal host 10.10.3.104 sent about 666,666 pps to dc-01, and 10.10.9.20 sent about 6,273 pps. Triage rated it a true positive at High. Block 203.0.113.225 and escalate, and treat the internal flood sources as a priority.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High and TP with confidence 1.0. The target is a Critical-tier domain controller and internal hosts are sending floods at it.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "Service http on dc-01 came under heavy load from external 203.0.113.225 (EV-AAFFEF7D), and triage marked it a true positive.",
+   "evidence_ids": [
+    "EV-AAFFEF7D"
+   ]
+  },
+  {
+   "text": "Internal 10.10.3.104 sent a possible DoS to dc-01 at about 666,666 pps (EV-5DB83183).",
+   "evidence_ids": [
+    "EV-5DB83183"
+   ]
+  },
+  {
+   "text": "Internal 10.10.9.20 drove a load spike of about 6,274 pps at dc-01 (EV-80D581B5), and 10.10.9.10 flooded dc-01 with 46 packets (EV-0F4BDB08).",
+   "evidence_ids": [
+    "EV-80D581B5",
+    "EV-0F4BDB08"
+   ]
+  },
+  {
+   "text": "Other sources also hit dc-01: 203.0.113.95 with a heavy ssh exchange (EV-259076F8), and 203.0.113.111 at 15 pps (EV-E29659B6).",
+   "evidence_ids": [
+    "EV-259076F8",
+    "EV-E29659B6"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "10.10.1.10",
+  "10.10.3.104",
+  "10.10.9.20",
+  "10.10.9.10"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "203.0.113.225",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-AAFFEF7D"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AAFFEF7D61C8",
+   "rationale": "Hand over to a Tier-2 analyst with this report. The internal flood sources need investigation.",
+   "evidence_ids": [
+    "EV-AAFFEF7D",
+    "EV-5DB83183",
+    "EV-80D581B5"
+   ]
+  }
+ ]
+}

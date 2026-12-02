@@ -1,0 +1,53 @@
+{
+  "executive_summary": "Three bad-password events hit dc-01 for user s.iyer from 10.10.3.102, and triage marked it user error. The domain controller history shows lockouts for r.das, a.mehta and n.khan from internal sources and 37 authentication errors from 198.51.100.239 including adm.priya. This is a credential pattern against the domain controller, so escalate to Tier-2 at Low rather than closing.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because the lockouts and error bursts on dc-01 are not explained by one user mistake.",
+  "confidence": 0.55,
+  "key_findings": [
+    {
+      "text": "The trigger is 3 bad-password events on dc-01 from 10.10.3.102 within one minute, for user s.iyer (triage BTP, confidence 0.8).",
+      "evidence_ids": [
+        "EV-0BE762D8"
+      ]
+    },
+    {
+      "text": "37 authentication errors came from 198.51.100.239 on dc-01, with adm.priya among the accounts.",
+      "evidence_ids": [
+        "EV-B6680BB1"
+      ]
+    },
+    {
+      "text": "Account r.das was locked out after 6 kerberos failures from 10.10.5.31.",
+      "evidence_ids": [
+        "EV-8AC61507"
+      ]
+    },
+    {
+      "text": "A lockout of a.mehta on dc-01 came from source 10.10.3.101.",
+      "evidence_ids": [
+        "EV-93315B0C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "s.iyer",
+    "r.das",
+    "a.mehta",
+    "n.khan",
+    "adm.priya"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0BE762D863D5",
+      "rationale": "Several accounts on dc-01 were locked from different sources; a credential review is needed before closure.",
+      "evidence_ids": [
+        "EV-0BE762D8",
+        "EV-B6680BB1",
+        "EV-8AC61507",
+        "EV-93315B0C"
+      ]
+    }
+  ]
+}

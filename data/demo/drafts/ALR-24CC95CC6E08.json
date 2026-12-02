@@ -1,0 +1,62 @@
+{
+  "executive_summary": "An attack from 203.0.113.120 on service port 179 was flagged against app-prod-01 (10.10.2.20), with 610 bytes in and 268 bytes back. On the same host, an sh process was started by svc_deploy with dup2 calls, and several exploit-like payloads came from internal addresses 10.10.3.101, 10.10.3.102 and 10.10.5.31. The exploit attempts are plausible but whether they reached the host is not confirmed, so the TP call holds. Block 203.0.113.120 and escalate to Tier 2 to check the svc_deploy shell.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Low. Medium because a shell started by a service account on the same production host follows several exploit-like payloads.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Attack traffic from 203.0.113.120 toward app-prod-01 on port 179: 610 bytes in, 268 bytes back (triage category C4, TP).",
+      "evidence_ids": [
+        "EV-24CC95CC"
+      ]
+    },
+    {
+      "text": "A shell (sh) was started by svc_deploy on app-prod-01 with dup2 calls, which fits post-exploitation activity.",
+      "evidence_ids": [
+        "EV-2A252B2A"
+      ]
+    },
+    {
+      "text": "Exploit-like payloads reached app-prod-01 from internal hosts 10.10.3.102, 10.10.3.101 and 10.10.5.31 over http and ssl.",
+      "evidence_ids": [
+        "EV-A71D2C20",
+        "EV-79BC920E",
+        "EV-5CD61CF8"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent 6 bytes to external 198.51.100.234 on tcp/2935, and an unexpected fstat by bc ran under the lab.tester account.",
+      "evidence_ids": [
+        "EV-C66B8DC5",
+        "EV-AEDBF944"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "svc_deploy",
+    "lab.tester",
+    "203.0.113.120",
+    "198.51.100.234"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.120",
+      "rationale": "Source of the attack traffic on port 179. External address.",
+      "evidence_ids": [
+        "EV-24CC95CC"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-24CC95CC6E08",
+      "rationale": "Tier 2 to check the svc_deploy shell and the internal sources of the exploit-like payloads.",
+      "evidence_ids": [
+        "EV-2A252B2A",
+        "EV-24CC95CC"
+      ]
+    }
+  ]
+}

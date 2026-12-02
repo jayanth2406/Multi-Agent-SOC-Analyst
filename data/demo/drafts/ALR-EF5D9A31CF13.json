@@ -1,0 +1,55 @@
+{
+  "executive_summary": "adm.priya logged on to web-prod-01 over RDP from 10.10.4.201, which triage marked as authorised remote administration (BTP) at 0.95 confidence. On 2026-11-14 between 22:02Z and 22:55Z, the privileged accounts adm.priya and adm.rahul also reached web-prod-02, app-prod-01, dc-01 and mail-01 from 10.10.4.201 and 10.10.4.202. RDP logins to web-prod-01 also failed 22 times from external IP 203.0.113.73. Tier 2 should confirm the spread across privileged accounts with the admins before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. Privileged-account remote logons across several Critical-tier hosts justify Low and escalation rather than closure.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: RDP session from 10.10.4.201 to web-prod-01 by adm.priya, rated BTP at 0.95 with asset tier Critical.",
+      "evidence_ids": [
+        "EV-EF5D9A31"
+      ]
+    },
+    {
+      "text": "adm.priya and adm.rahul reached multiple hosts between 22:02Z and 22:55Z on 2026-11-14, including a sign-in to dc-01 from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-5908E09A",
+        "EV-C2CEBEF7",
+        "EV-5AB8994F",
+        "EV-F3F48024"
+      ]
+    },
+    {
+      "text": "RDP logins to web-prod-01 failed 22 times over 9 minutes from external IP 203.0.113.73.",
+      "evidence_ids": [
+        "EV-9BF46B1D"
+      ]
+    },
+    {
+      "text": "adm.priya logged on to web-prod-01 from 10.10.4.202 after one failed attempt.",
+      "evidence_ids": [
+        "EV-41AFF9F3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)",
+    "web-prod-02 (10.10.2.11)",
+    "app-prod-01 (10.10.2.20)",
+    "dc-01 (10.10.1.10)",
+    "mail-01 (10.10.2.30)",
+    "adm.priya",
+    "adm.rahul"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EF5D9A31CF13",
+      "rationale": "Tier 2 should confirm with the admins that these sessions are expected, and check the 203.0.113.73 failures.",
+      "evidence_ids": [
+        "EV-EF5D9A31",
+        "EV-5908E09A"
+      ]
+    }
+  ]
+}

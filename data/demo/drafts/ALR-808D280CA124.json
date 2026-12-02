@@ -1,0 +1,55 @@
+{
+  "executive_summary": "ws-fin-102 exchanged 26 HTTP packets with external address 203.0.113.170 and received 1,552 bytes, matching a malware traffic pattern. Triage marked it as a true positive but with only 0.69 confidence, so the link to malware is not yet proven. The host also shows an s.iyer sshd session and an outbound session to a second external address, so it should be isolated while it is checked.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High. Confidence is low, but the host shows several suspicious sessions with s.iyer, so High is kept until the host is checked.",
+  "confidence": 0.65,
+  "key_findings": [
+    {
+      "text": "26 HTTP packets were exchanged with 203.0.113.170, with 1,552 bytes returned to ws-fin-102.",
+      "evidence_ids": [
+        "EV-808D280C"
+      ]
+    },
+    {
+      "text": "An sshd connect under s.iyer ran on ws-fin-102.",
+      "evidence_ids": [
+        "EV-A25894B0"
+      ]
+    },
+    {
+      "text": "ws-fin-102 exchanged 94 mostly outbound packets with 203.0.113.162 over SMTP.",
+      "evidence_ids": [
+        "EV-F5DF6E32"
+      ]
+    },
+    {
+      "text": "A behaviour rule hit by s.iyer on ws-fin-102 was flagged as a process exit.",
+      "evidence_ids": [
+        "EV-F390D1CC"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Isolate the host while the HTTP session with 203.0.113.170 and the s.iyer sshd activity are checked.",
+      "evidence_ids": [
+        "EV-808D280C",
+        "EV-A25894B0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ws-fin-102",
+      "rationale": "Confirm the malware match, since triage confidence is low, and review the SMTP and shell activity.",
+      "evidence_ids": [
+        "EV-F5DF6E32",
+        "EV-A4C1497F"
+      ]
+    }
+  ]
+}

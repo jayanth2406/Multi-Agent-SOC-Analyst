@@ -1,0 +1,16 @@
+{"executive_summary": "An external host at 198.51.100.36 sent 758 bytes of HTTP attack traffic to web-prod-01 (10.10.2.10) and received 268 bytes back, a sign of a probe that may have reached the application. Several internal hosts (10.10.3.101, 10.10.3.102, 10.10.3.104, 10.10.5.31) also sent exploit-like payloads to the same server during the same window, so the exposure is wider than one source. Confidence is moderate because the reply size is small and no reputation was returned for the external address. Block the external source and hand the web server history to Tier 2 to confirm whether any request succeeded.",
+"severity": "Medium",
+"severity_justification": "Raised one level from Low because web-prod-01 is a High-tier asset and multiple exploit or overflow attempts from both external and internal sources hit it within a few hours.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Attack traffic from 198.51.100.36 reached web-prod-01 (10.10.2.10) over http with 758 bytes in and 268 bytes back.", "evidence_ids": ["EV-98E32B3E"]},
+{"text": "Exploit signature matched on tcp/ssl between 10.10.5.31 and web-prod-01 for about 64 seconds on 2026-11-11 at 11:30 UTC.", "evidence_ids": ["EV-C62CDC52"]},
+{"text": "An exploit-like payload was sent from internal host 10.10.3.104 to web-prod-01 on http, 1115 bytes sent and 1684 returned.", "evidence_ids": ["EV-863AE6EB"]},
+{"text": "A login service at 10.10.2.10 received 53 packets of rapid authentication traffic from external address 203.0.113.45.", "evidence_ids": ["EV-EAF6A3C1"]},
+{"text": "Reputation for 198.51.100.36 is unknown because the threat feeds returned no public reputation for it.", "evidence_ids": ["EV-98E32B3E"]}
+],
+"affected_assets": ["web-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.36", "rationale": "External source of the http attack on web-prod-01 with no public reputation; blocking it stops further probes from this address while Tier 2 reviews.", "evidence_ids": ["EV-98E32B3E"]},
+{"action": "escalate_tier2", "target": "ALR-98E32B3EEB47", "rationale": "Tier 2 should check web-prod-01 request logs for successful exploitation and review the internal sources that sent payloads to the same server.", "evidence_ids": ["EV-98E32B3E", "EV-863AE6EB"]}
+]}

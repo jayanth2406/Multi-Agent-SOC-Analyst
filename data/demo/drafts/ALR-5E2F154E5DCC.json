@@ -1,0 +1,15 @@
+{"executive_summary": "An exploit signature matched on tcp/http from 10.10.3.104 toward dev-lab-01 for 0.096 seconds, and triage marked it FP with confidence 0.634 under the low_confidence safeguard. The same window shows ws-hr-104 with a suspected malicious session from 198.51.100.38 and two unusual outbound flows to 203.0.113.78 on port 8080, and dev-lab-01 talking to the same external address. Triage confidence is too low to close this on the trigger alone, so Tier-2 should review ws-hr-104 and block 203.0.113.78.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the triage confidence is 0.634 and the linked host shows repeated outbound flows to the same external address.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Exploit signature on tcp/http from 10.10.3.104 talking to dev-lab-01 for 0.096 seconds (trigger alert).", "evidence_ids": ["EV-5E2F154E"]},
+{"text": "dev-lab-01 talked to external 203.0.113.78 for 1.025 seconds, 0 bytes uploaded.", "evidence_ids": ["EV-203AC4A5"]},
+{"text": "Unusual outbound traffic from ws-hr-104 to 203.0.113.78 on port 8080.", "evidence_ids": ["EV-37BB0E9D"]},
+{"text": "Suspected malicious session to ws-hr-104: 198.51.100.38 sent 1684 bytes over tcp/http.", "evidence_ids": ["EV-82BD19A9"]}
+],
+"affected_assets": ["dev-lab-01", "ws-hr-104"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.78", "rationale": "External address contacted from dev-lab-01 and ws-hr-104 on port 8080; block pending review.", "evidence_ids": ["EV-203AC4A5"]},
+{"action": "escalate_tier2", "target": "ALR-5E2F154E5DCC", "rationale": "Triage confidence is 0.634, so Tier-2 to review ws-hr-104 outbound flows before the FP label is accepted.", "evidence_ids": ["EV-5E2F154E"]}
+]}

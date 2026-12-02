@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Port scan detected alert ALR-55D07658A666 concerns mail-01: Possible service discovery against mail-01: 198.51.100.31 -> 10.10.2.30, tcp/port 1095, 2 pkts. Triage rated it Low severity with disposition TP (C1 Reconnaissance), and 13 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: block ip 198.51.100.31.",
+  "severity": "Low",
+  "severity_justification": "Triage severity Low with disposition TP; asset tier High; safeguards ['asset_tier']. Set to Low because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Port scan detected trigger: Possible service discovery against mail-01: 198.51.100.31 -> 10.10.2.30, tcp/port 1095, 2 pkts. Triage category C1 (Reconnaissance) with disposition TP.",
+      "evidence_ids": [
+        "EV-55D07658"
+      ]
+    },
+    {
+      "text": "13 related events were found in the same entities' history (network). Closest matches: EV-77444BCD Suspicious request pattern against http on 10.10.2.30 from 203.0.113.15; EV-C3769A04 High packet rate toward mail-01 (10.10.2.30) from 198.51.100.182: 0.2 packets/s on http.",
+      "evidence_ids": [
+        "EV-77444BCD",
+        "EV-C3769A04"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts mail-01; internal IPs 10.10.2.30; external IPs 198.51.100.31.",
+      "evidence_ids": [
+        "EV-55D07658"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1046 Network Service Discovery by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-55D07658"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.31",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-55D07658"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-55D07658A666",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-55D07658"
+      ]
+    }
+  ]
+}

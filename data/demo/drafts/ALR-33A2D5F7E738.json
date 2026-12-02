@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Triage marked three bad-password events against vpn-01 from 198.51.100.168 as benign. The same window, though, shows internal host 10.10.1.50 running repeated port scans and probes against vpn-01 and 10.10.2.50, plus a bad-password burst against mail-01 from 203.0.113.103. That is more than a benign login error, so the alert goes to Tier-2 at low severity instead of being closed. Tier-2 should check 10.10.1.50 and the vpn-01 logs.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and BTP; kept at Low because internal host 10.10.1.50 has repeated probing of vpn-01 that user error does not explain.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "Three bad-password events hit vpn-01 from 198.51.100.168 within two minutes.",
+      "evidence_ids": [
+        "EV-33A2D5F7"
+      ]
+    },
+    {
+      "text": "Internal host 10.10.1.50 probed vpn-01 and 10.10.2.50 repeatedly, with port scans and short connection bursts on several ports.",
+      "evidence_ids": [
+        "EV-785A2A36",
+        "EV-756B0D03",
+        "EV-B2ED1043",
+        "EV-A54364AB",
+        "EV-A8424D9B",
+        "EV-DA8ECA0F",
+        "EV-3CE7F60A"
+      ]
+    },
+    {
+      "text": "203.0.113.103 caused 29 failed logins against mail-01.",
+      "evidence_ids": [
+        "EV-61D37A48"
+      ]
+    },
+    {
+      "text": "203.0.113.200 produced 17 rejected imap logons against app-prod-01 in 5 minutes.",
+      "evidence_ids": [
+        "EV-91365383"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "mail-01",
+    "app-prod-01",
+    "10.10.1.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-33A2D5F7E738",
+      "rationale": "Benign triage is not enough: internal host 10.10.1.50 is probing vpn-01. Tier-2 to review before closing.",
+      "evidence_ids": [
+        "EV-33A2D5F7",
+        "EV-785A2A36"
+      ]
+    }
+  ]
+}

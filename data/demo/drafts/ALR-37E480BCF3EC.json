@@ -1,0 +1,34 @@
+{
+  "executive_summary": "An exploit signature on udp/8667 from 198.51.100.92 to db-prod-01 (10.10.1.20) lasted 0.002 seconds, classed as exploitation and marked a false positive at full confidence. db-prod-01 is a Critical asset and the alert fired on asset tier alone. The related history shows several other external sources hitting this host, which are separate alerts. Close this one as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage marked it FP at full confidence, and the match lasted 0.002 seconds.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "A 0.002 s exploit signature match from 198.51.100.92 to db-prod-01 on udp/8667, marked FP at full confidence.",
+      "evidence_ids": [
+        "EV-37E480BC"
+      ]
+    },
+    {
+      "text": "Credential guessing on ftp hit db-prod-01 from 198.51.100.206 on 2026-11-06, a separate alert.",
+      "evidence_ids": [
+        "EV-6255BC5F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01 (10.10.1.20)",
+    "198.51.100.92"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-37E480BCF3EC",
+      "rationale": "Triage marked this FP at full confidence; the match lasted 0.002 s.",
+      "evidence_ids": [
+        "EV-37E480BC"
+      ]
+    }
+  ]
+}

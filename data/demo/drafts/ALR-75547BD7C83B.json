@@ -1,0 +1,15 @@
+{"executive_summary": "An exploit signature matched on udp/dns from external address 203.0.113.34 toward mail-01 (10.10.2.30) for 0.0 seconds. Mail-01 was also hit by a 134-packet flood from 203.0.113.148 within 0.033 seconds and by credential guessing on ftp from 203.0.113.180, so this is one of several external attacks on the same host. Block the source of the exploit signature and have Tier 2 review mail-01 for any response to the dns attempt.",
+"severity": "Medium",
+"severity_justification": "Moved up one level from triage Low because mail-01 is a High-tier asset and was targeted by several external sources within the same day.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Exploit signature matched on udp/dns with 203.0.113.34 talking to mail-01 for 0.0 seconds.", "evidence_ids": ["EV-75547BD7"]},
+{"text": "A flood-like burst of 134 packets from 203.0.113.148 hit 10.10.2.30 within 0.033 seconds.", "evidence_ids": ["EV-1123FC31"]},
+{"text": "Credential-guessing traffic on ftp from 203.0.113.180 opened session after session to mail-01.", "evidence_ids": ["EV-1201ABA3"]},
+{"text": "A web or service attack indicator on mail-01 came from 198.51.100.242 on service port 15127.", "evidence_ids": ["EV-42DA7FFE"]}
+],
+"affected_assets": ["mail-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.34", "rationale": "Source of the exploit signature against mail-01; blocking it stops further dns exploit attempts from this address.", "evidence_ids": ["EV-75547BD7"]},
+{"action": "escalate_tier2", "target": "ALR-75547BD7C83B", "rationale": "Tier 2 should check mail-01 dns and ftp logs for any reply to the exploit attempt and whether the ftp guessing succeeded.", "evidence_ids": ["EV-75547BD7", "EV-1201ABA3"]}
+]}

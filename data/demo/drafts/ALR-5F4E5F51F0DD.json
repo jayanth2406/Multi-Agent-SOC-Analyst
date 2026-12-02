@@ -1,0 +1,15 @@
+{"executive_summary": "dc-01 logged two bad-password events for j.thomas from 10.10.4.201, and triage rated it BTP at 0.8 as user error. The surrounding history is busier: j.thomas was locked out after five failures from the same source, a credential-guessing session on ftp was opened against ws-eng-201 from external 203.0.113.134, and dc-01 saw a 666666 packet-per-second flow from 198.51.100.36. Those events go beyond a user error, so Tier-2 should review dc-01 and block 203.0.113.134.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the account was locked out and an external credential-guessing session targeted a workstation in the same window.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Two bad-password events for j.thomas on dc-01 from 10.10.4.201 within one minute (trigger alert).", "evidence_ids": ["EV-5F4E5F51"]},
+{"text": "j.thomas was locked out on dc-01 after 5 failures from 10.10.4.201.", "evidence_ids": ["EV-3EDC0CBA"]},
+{"text": "Credential-guessing pattern on ftp from external 203.0.113.134 against ws-eng-201.", "evidence_ids": ["EV-EB21577A"]},
+{"text": "dc-01 received a traffic anomaly of 666666.7 packets per second from external 198.51.100.36 on tcp/http.", "evidence_ids": ["EV-6B7E31EC"]}
+],
+"affected_assets": ["dc-01", "ws-eng-201", "j.thomas"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.134", "rationale": "External credential-guessing source against ws-eng-201; block pending review.", "evidence_ids": ["EV-EB21577A"]},
+{"action": "escalate_tier2", "target": "ALR-5F4E5F51F0DD", "rationale": "Tier-2 to review the j.thomas lockout and the 666666 pps flow to dc-01 before the BTP label is accepted.", "evidence_ids": ["EV-5F4E5F51"]}
+]}

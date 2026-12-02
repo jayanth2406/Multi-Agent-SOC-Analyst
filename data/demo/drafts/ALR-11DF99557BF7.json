@@ -1,0 +1,40 @@
+{
+  "executive_summary": "An exploit-signature match on tcp/445 shows 198.51.100.77 talking to web-prod-01 for about 44 seconds on 2026-11-09. The same external source hit web-prod-01, web-prod-02 and app-prod-01 with attack-signature payloads over the following hour. Triage classed it as authorised activity (BTP) and the dossier shows no successful exploitation or follow-on activity. Close as benign, but keep the web tier under watch for this source.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational as authorised; the attack signatures are noisy but no compromise is recorded.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "198.51.100.77 sent attack-signature traffic to web-prod-01, web-prod-02 and app-prod-01 across several services between 10:00 and 11:28 UTC.",
+      "evidence_ids": [
+        "EV-4C3B9985",
+        "EV-15098A43",
+        "EV-DBC7908E",
+        "EV-A87C8DAC",
+        "EV-BFF21506"
+      ]
+    },
+    {
+      "text": "The trigger itself is a single 44-second exploit-signature session on web-prod-01; no host-side activity follows it in the dossier.",
+      "evidence_ids": [
+        "EV-11DF9955"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "web-prod-02",
+    "app-prod-01",
+    "198.51.100.77"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-11DF99557BF7",
+      "rationale": "Triage dismissed this as BTP; the signature hits did not produce host compromise evidence.",
+      "evidence_ids": [
+        "EV-11DF9955"
+      ]
+    }
+  ]
+}

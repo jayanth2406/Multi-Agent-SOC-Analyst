@@ -1,0 +1,75 @@
+{
+  "executive_summary": "web-prod-01 (10.10.2.10) received an exploit signature match over tcp/http from 203.0.113.42, and triage rated it a true positive at 0.999 with Low severity. Other external sources hit the same host in the same day: 198.51.100.109 sent 83 packets to ssh, 198.51.100.9 triggered an IDS exploitation signature over dns, and 198.51.100.4 flooded the host for 100 seconds. Severity is raised to Medium for the combined exploit and flood activity; block the three exploit and ssh sources and escalate.",
+  "severity": "Medium",
+  "severity_justification": "Raised from Low to Medium because several external sources are exploiting or hammering the same web host.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on tcp/http from 203.0.113.42 to web-prod-01 (0.9 s).",
+      "evidence_ids": [
+        "EV-10FF31FF"
+      ]
+    },
+    {
+      "text": "IDS signature: possible exploitation of web-prod-01 over dns by 198.51.100.9 (2 packets).",
+      "evidence_ids": [
+        "EV-45039731"
+      ]
+    },
+    {
+      "text": "198.51.100.109 hammered ssh on 10.10.2.10 with 83 packets, 2728 bytes sent.",
+      "evidence_ids": [
+        "EV-D156549A"
+      ]
+    },
+    {
+      "text": "198.51.100.4 flooded 10.10.2.10 with 19 packets over 100 seconds.",
+      "evidence_ids": [
+        "EV-7C46E39D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "203.0.113.42",
+    "198.51.100.9",
+    "198.51.100.109",
+    "198.51.100.4"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.42",
+      "rationale": "External source of the exploit signature on web-prod-01.",
+      "evidence_ids": [
+        "EV-10FF31FF"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.9",
+      "rationale": "External source of the IDS exploitation signature over dns.",
+      "evidence_ids": [
+        "EV-45039731"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.109",
+      "rationale": "External source of the ssh flood against web-prod-01.",
+      "evidence_ids": [
+        "EV-D156549A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-10FF31FF671F",
+      "rationale": "Tier 2 should check web-prod-01 for exploit success and review the 100-second flood from 198.51.100.4.",
+      "evidence_ids": [
+        "EV-10FF31FF",
+        "EV-7C46E39D"
+      ]
+    }
+  ]
+}

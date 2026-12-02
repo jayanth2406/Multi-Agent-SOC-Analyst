@@ -1,0 +1,16 @@
+{"executive_summary": "web-prod-02 (10.10.2.11) came under heavy load on its http service from 198.51.100.62, two packets over 0.0 seconds, on 2026-11-10. The same host received a 37 KB payload from 198.51.100.154 that matched an attack signature, plus exploit signatures from 10.10.3.102 and 10.10.3.101. Confidence is moderate because the flood itself is small and reputation for 198.51.100.62 is unknown, but the number of exploit signatures on a High tier server justifies blocking the external sources and escalating.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium, matching triage, because the flood in the trigger is small, although the asset tier is High and the exploit signatures on the host are frequent.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Service http on web-prod-02 was under heavy load from 198.51.100.62, 2 packets over 0.0 seconds, at 18:22 UTC on 2026-11-10.", "evidence_ids": ["EV-28F09639"]},
+{"text": "198.51.100.154 sent 37252 bytes to web-prod-02 over tcp/25 matching an attack signature.", "evidence_ids": ["EV-73AC375A"]},
+{"text": "Exploit signature matched on tcp/http from 10.10.3.102 toward web-prod-02 for 2.844 seconds.", "evidence_ids": ["EV-B6F54801"]},
+{"text": "Exploit signature matched on tcp/ssl from 10.10.3.101 toward web-prod-02 for 116.345 seconds.", "evidence_ids": ["EV-01A97A18"]}
+],
+"affected_assets": ["web-prod-02"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.62", "rationale": "External source of the flood toward web-prod-02.", "evidence_ids": ["EV-28F09639"]},
+{"action": "block_ip", "target": "198.51.100.154", "rationale": "External source of the 37 KB attack-signature payload to port 25 on web-prod-02.", "evidence_ids": ["EV-73AC375A"]},
+{"action": "escalate_tier2", "target": "ALR-28F09639BB68", "rationale": "Exploit signatures from two internal addresses on the same server need Tier 2 to check whether those hosts are the source or are being used.", "evidence_ids": ["EV-B6F54801", "EV-01A97A18"]}
+]}

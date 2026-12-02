@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-BFF7E0ED140E reports that exploit signature matched on udp/dns. 10.10.3.102 talking to web-prod-01 for 0.0 seconds against web-prod-01, timed 2026-11-07 03:29:49 UTC. Triage rated it Low on a High asset with disposition TP at confidence 1.00, and 20 related events in the same entity history were correlated. Recommended response: keep the host under watch while Tier 2 confirms scope; hand off to Tier 2 with this report.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 20 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-07 03:29:49 UTC: Exploit signature matched on udp/dns. 10.10.3.102 talking to web-prod-01 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-BFF7E0ED"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-06 23:40:11 UTC: Rate threshold exceeded on http at web-prod-01: 198.51.100.176, 10 packets, 390 bytes.",
+   "evidence_ids": [
+    "EV-99C44191"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-07 00:10:44 UTC: Possible DoS: target 10.10.2.10 (web-prod-01), source 203.0.113.147, rate 8071.6 packets per second.",
+   "evidence_ids": [
+    "EV-32F67488"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-07 00:35:24 UTC: Availability risk for 10.10.2.11: sustained tcp traffic from 10.10.3.102 at 0.5 pkt/s.",
+   "evidence_ids": [
+    "EV-3B615CC4"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 20 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BFF7E0ED"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BFF7E0ED140E",
+   "rationale": "Escalate so a Tier 2 analyst can confirm the affected hosts and accounts.",
+   "evidence_ids": [
+    "EV-BFF7E0ED"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "executive_summary": "dc-01 locked out lab.tester after 15 bad passwords from external 198.51.100.122, and later sign-in was disabled after 39 wrong passwords. The same history shows a remote ssh session as lab.tester on web-prod-02 from 10.10.3.101 after three failed tries. Triage rated it a true positive on a Critical domain controller at Medium severity. The successful session after failures raises it to High, so block 198.51.100.122, reset lab.tester's credentials, and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Raised one level from Medium. The target is a Critical domain controller, and the history shows a remote session that succeeded after repeated failures.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "The directory locked lab.tester after 15 bad passwords within four minutes from 198.51.100.122.",
+      "evidence_ids": [
+        "EV-91783795"
+      ]
+    },
+    {
+      "text": "dc-01 disabled sign-in for lab.tester after 39 wrong passwords over 11 minutes.",
+      "evidence_ids": [
+        "EV-55C10B39"
+      ]
+    },
+    {
+      "text": "A new remote ssh session as lab.tester on web-prod-02 came from 10.10.3.101 after three failed tries.",
+      "evidence_ids": [
+        "EV-8C8123CB"
+      ]
+    },
+    {
+      "text": "Scanning from 198.51.100.210 toward dc-01 and ssh-style login attempts from 198.51.100.66 were logged in the same history.",
+      "evidence_ids": [
+        "EV-3C3B7CCC",
+        "EV-5CFE888B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "web-prod-02",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.122",
+      "rationale": "Source of the lockout on the domain controller.",
+      "evidence_ids": [
+        "EV-91783795"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "lab.tester",
+      "rationale": "Account locked out, then a remote session succeeded after failures.",
+      "evidence_ids": [
+        "EV-8C8123CB"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-91783795079B",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-91783795"
+      ]
+    }
+  ]
+}

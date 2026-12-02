@@ -1,0 +1,45 @@
+{
+  "executive_summary": "On 2026-11-12 10.10.3.101 made a 1.8-second attempt on port 465 against web-prod-01, which looked like enumeration. Triage classed it as a false positive at 0.985 confidence, but the same workstation ws-fin-101 is linked to a malware-style session, a malicious-software indicator with 203.0.113.243 and an outbound flow to 198.51.100.93 the same day. Escalate to Tier-2 with Low severity to check ws-fin-101 before closing the alert.",
+  "severity": "Low",
+  "severity_justification": "Triage rated it Informational as a false positive, but the malware-style indicators on the same workstation justify one level up to Low for review.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "10.10.3.101 probed port 465 on web-prod-01 for about 1.8 seconds, which is the trigger and matches triage's FP reading.",
+      "evidence_ids": [
+        "EV-1CA9A4FF"
+      ]
+    },
+    {
+      "text": "A malware traffic pattern from 198.51.100.95 to 10.10.3.101 and a malicious-software indicator with 203.0.113.243 both involve ws-fin-101's address.",
+      "evidence_ids": [
+        "EV-65B28F85",
+        "EV-6A912327"
+      ]
+    },
+    {
+      "text": "ws-fin-101 sent 207 bytes to 203.0.113.254 and made a large periodic flow to 198.51.100.93 the same day.",
+      "evidence_ids": [
+        "EV-E6853127",
+        "EV-2D19CCB0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "ws-fin-101",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1CA9A4FF7A43",
+      "rationale": "The FP reading is weakened by malware-style indicators on the same workstation; a Tier-2 check is needed before closing.",
+      "evidence_ids": [
+        "EV-1CA9A4FF",
+        "EV-6A912327",
+        "EV-65B28F85"
+      ]
+    }
+  ]
+}

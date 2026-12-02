@@ -1,0 +1,34 @@
+{
+  "executive_summary": "An exploit signature matched tcp/http from 198.51.100.77 to web-prod-02 (10.10.2.11) and lasted 0.264 seconds, classed as authorised activity and dismissed as benign at 0.95 confidence. The related history has 29 endpoint and network events, including IDS hits on web-prod-02 from other external sources. Close the alert as benign, since triage found no corroborating malicious evidence for this match.",
+  "severity": "Informational",
+  "severity_justification": "Triage dismissed it as BTP at 0.95, and the single match was short.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "A 0.264 s exploit signature match from 198.51.100.77 to web-prod-02 on tcp/http, triaged as authorised activity.",
+      "evidence_ids": [
+        "EV-37036B67"
+      ]
+    },
+    {
+      "text": "An IDS signature hit on web-prod-02 from 198.51.100.123 reached 18 packets on 2026-11-02.",
+      "evidence_ids": [
+        "EV-18B0C680"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "198.51.100.77"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-37036B67468F",
+      "rationale": "Triage dismissed this as BTP at 0.95; the single match was short and no corroborating malicious evidence was found.",
+      "evidence_ids": [
+        "EV-37036B67"
+      ]
+    }
+  ]
+}

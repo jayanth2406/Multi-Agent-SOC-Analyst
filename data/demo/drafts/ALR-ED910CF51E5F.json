@@ -1,0 +1,58 @@
+{
+  "executive_summary": "siem-01 (10.10.1.30) was probed by 198.51.100.107 on tcp/6002, and the same host was scanned from several other sources over about 10 hours. Triage rated this a reconnaissance true positive at 0.998 confidence on a Critical-tier asset. The evidence shows probing rather than confirmed access, so block the scanner and have Tier 2 confirm siem-01 was not reached. Also check ws-eng-202, which exchanged traffic with the same scanner.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium. The SIEM host is Critical tier, but the dossier shows only short probes and no recorded successful access.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Trigger: 198.51.100.107 sent 2 packets to siem-01 on tcp/6002, classified C1 reconnaissance at 0.998 confidence.",
+      "evidence_ids": [
+        "EV-ED910CF5"
+      ]
+    },
+    {
+      "text": "Other probes hit siem-01 from 198.51.100.146 (port 3659), 198.51.100.218 (port 26) and 203.0.113.226 (port 50000) in the same window.",
+      "evidence_ids": [
+        "EV-199D8201",
+        "EV-3DF96AD9",
+        "EV-20D41479"
+      ]
+    },
+    {
+      "text": "ws-eng-202 exchanged 7 packets with 198.51.100.107 on tcp/8080, mostly outbound.",
+      "evidence_ids": [
+        "EV-4602D69A"
+      ]
+    },
+    {
+      "text": "Internal 10.10.4.201 scanned siem-01 on port 5087, and 10.10.4.202 ran recon against it earlier.",
+      "evidence_ids": [
+        "EV-E32D82A7",
+        "EV-2CA31464"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "siem-01 (10.10.1.30)",
+    "ws-eng-202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.107",
+      "rationale": "Block the scanner that triggered the alert.",
+      "evidence_ids": [
+        "EV-ED910CF5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-ED910CF51E5F",
+      "rationale": "Tier 2 should check ws-eng-202's outbound traffic to the scanner and confirm siem-01 was not accessed.",
+      "evidence_ids": [
+        "EV-ED910CF5",
+        "EV-4602D69A"
+      ]
+    }
+  ]
+}

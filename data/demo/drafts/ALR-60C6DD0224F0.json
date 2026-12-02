@@ -1,0 +1,15 @@
+{"executive_summary": "mail-01 logged 22 bad-password events from internal host 10.10.3.104 across n.khan, j.thomas and a.mehta within 21 minutes, and triage rated it a true positive at Low. The wider history includes 46 rdp failures in 8 minutes from external 203.0.113.229 against app-prod-01, n.khan disabled on dc-01 after six wrong passwords, and an exploit-like payload from 10.10.3.104 toward web-prod-01. Tier-2 should block 203.0.113.229, confirm whether n.khan was reached, and review 10.10.3.104.",
+"severity": "Low",
+"severity_justification": "Kept at Low as triage set; the attack is a password-guessing pattern with no confirmed successful logon in the dossier.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "22 bad-password events for mail-01 from 10.10.3.104 within 21 minutes, across n.khan, j.thomas and a.mehta (trigger alert).", "evidence_ids": ["EV-60C6DD02"]},
+{"text": "46 rdp authentication failures in 8 minutes from external 203.0.113.229 against app-prod-01.", "evidence_ids": ["EV-B7EEFB81"]},
+{"text": "dc-01 disabled sign-in for n.khan after 6 wrong passwords within 3 minutes.", "evidence_ids": ["EV-294FAF72"]},
+{"text": "Exploit-like payload from 10.10.3.104 to web-prod-01 over ssl, 12 bytes sent and 6 returned.", "evidence_ids": ["EV-53BC4BD6"]}
+],
+"affected_assets": ["mail-01", "app-prod-01", "dc-01", "n.khan", "j.thomas", "a.mehta"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.229", "rationale": "External rdp password-guessing source against app-prod-01; block at the perimeter.", "evidence_ids": ["EV-B7EEFB81"]},
+{"action": "escalate_tier2", "target": "ALR-60C6DD0224F0", "rationale": "Tier-2 to confirm that n.khan, j.thomas and a.mehta did not sign in from 10.10.3.104 and to review that host.", "evidence_ids": ["EV-60C6DD02"]}
+]}

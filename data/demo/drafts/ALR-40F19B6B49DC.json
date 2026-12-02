@@ -1,0 +1,43 @@
+{
+  "executive_summary": "A systemd openat behaviour alert on dev-lab-01 under j.thomas was judged a false positive at full confidence. The same host made outbound connections to external addresses 203.0.113.143, 203.0.113.122 and 198.51.100.94 the same day, and received probes and an injection-style request, so the host traffic is not yet explained. The alert itself is probably benign. Tier 2 should confirm whether dev-lab-01 traffic is expected before closing.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because of unexplained outbound and inbound traffic on the host, even though the trigger is a false positive.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The triggering event is a systemd openat by j.thomas on dev-lab-01, a behaviour rule that triage judged a false positive.",
+      "evidence_ids": [
+        "EV-40F19B6B"
+      ]
+    },
+    {
+      "text": "dev-lab-01 talked to external 203.0.113.143 (6 bytes uploaded) and sent 5,554 bytes to external 203.0.113.122 over tcp/ssl.",
+      "evidence_ids": [
+        "EV-C9E94A43",
+        "EV-B35DA45B"
+      ]
+    },
+    {
+      "text": "Payload inspection flagged 37,228 bytes of traffic to dev-lab-01 from 198.51.100.94, and an injection or overflow attempt came from 203.0.113.141.",
+      "evidence_ids": [
+        "EV-AF753EA0",
+        "EV-65741C5F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01 (10.10.9.10)",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-40F19B6B49DC",
+      "rationale": "False positive trigger, but outbound and payload-inspection hits on the host need an owner's confirmation.",
+      "evidence_ids": [
+        "EV-40F19B6B",
+        "EV-B35DA45B"
+      ]
+    }
+  ]
+}

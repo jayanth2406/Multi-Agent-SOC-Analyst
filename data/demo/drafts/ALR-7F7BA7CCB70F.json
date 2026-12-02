@@ -1,0 +1,64 @@
+{
+  "executive_summary": "An RDP session from it.support to ws-hr-104 at 10.10.4.201 was flagged as a logon anomaly. Triage dismissed it as authorised activity, but the same account was locked out after 25 bad passwords from the same origin and later signed in from an external address. The account needs a check before the alert is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational with a BTP disposition, but the lockout and the external successful sign-in raise the risk above a benign close.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "it.support was locked out after 25 bad passwords from 10.10.4.201 within 2 minutes.",
+      "evidence_ids": [
+        "EV-07639971"
+      ]
+    },
+    {
+      "text": "Kerberos failures against dc-01 came from 10.10.4.201, with j.thomas among the accounts hit.",
+      "evidence_ids": [
+        "EV-FC97711D",
+        "EV-710C51AB"
+      ]
+    },
+    {
+      "text": "it.support signed in successfully at web-prod-01 from external address 198.51.100.76 after 4 earlier failures.",
+      "evidence_ids": [
+        "EV-F4B03EE9"
+      ]
+    },
+    {
+      "text": "The RDP session to ws-hr-104 from 10.10.4.201 is the trigger, and it.support later opened sessions on ws-mkt-301, ws-eng-202 and ws-fin-102.",
+      "evidence_ids": [
+        "EV-7F7BA7CC",
+        "EV-7A45BCF0",
+        "EV-74A96B0A",
+        "EV-A095785E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "dc-01",
+    "web-prod-01",
+    "ws-mkt-301",
+    "ws-eng-202",
+    "ws-fin-102"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "it.support",
+      "rationale": "Confirm whether the lockout and the external sign-in were the same person and an approved activity before closing.",
+      "evidence_ids": [
+        "EV-07639971",
+        "EV-F4B03EE9"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "10.10.4.201",
+      "rationale": "The source host reached several systems with a failure pattern. Check it before closing the alert.",
+      "evidence_ids": [
+        "EV-710C51AB",
+        "EV-7F7BA7CC"
+      ]
+    }
+  ]
+}

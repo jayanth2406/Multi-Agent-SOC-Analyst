@@ -1,0 +1,63 @@
+{
+  "executive_summary": "Suspicious outbound communication alert ALR-56CB4F12D163 concerns ws-mkt-301: External communication flagged: ws-mkt-301 talked to 198.51.100.169 for 0.068s, 207 bytes uploaded. Triage rated it High severity with disposition TP (C6 Command and control, exfiltration), and 6 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: isolate host ws-mkt-301; block ip 198.51.100.169.",
+  "severity": "High",
+  "severity_justification": "Triage severity High with disposition TP; asset tier Standard; safeguards []. Set to High because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Suspicious outbound communication trigger: External communication flagged: ws-mkt-301 talked to 198.51.100.169 for 0.068s, 207 bytes uploaded. Triage category C6 (Command and control, exfiltration) with disposition TP.",
+      "evidence_ids": [
+        "EV-56CB4F12"
+      ]
+    },
+    {
+      "text": "6 related events were found in the same entities' history (network). Closest matches: EV-2DD746A8 web-prod-02 is receiving abnormal volume (5809.7 pkt/s) on port 5190; top talker 10.10.5.31; EV-53A76213 Host 10.10.9.10 probed ws-mkt-301 (10.10.5.31) on port 111: 8 packets in 0.004s.",
+      "evidence_ids": [
+        "EV-2DD746A8",
+        "EV-53A76213"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts ws-mkt-301; internal IPs 10.10.5.31; external IPs 198.51.100.169.",
+      "evidence_ids": [
+        "EV-56CB4F12"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1071 Application Layer Protocol by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-56CB4F12"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-56CB4F12"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.169",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-56CB4F12"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-56CB4F12D163",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-56CB4F12"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+ "executive_summary": "A systemd close event by svc_deploy on test-vm-01 was triaged as a false positive. The same host has a run of reconnaissance from 10.10.1.50 and one outbound flow to 203.0.113.157 over tcp/8080. The trigger alone is benign, but the probing against test-vm-01 is not explained. Escalate to Tier 2 to confirm the probing before closing.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational and FP with confidence 1.0. Raised to Low because of the unexplained reconnaissance against the same host.",
+ "confidence": 0.7,
+ "key_findings": [
+  {
+   "text": "svc_deploy ran a systemd close event with an fd argument on test-vm-01. Triage marked this as a false positive.",
+   "evidence_ids": [
+    "EV-A99CA9B4"
+   ]
+  },
+  {
+   "text": "10.10.1.50 probed test-vm-01 (10.10.9.20) several times within about 40 minutes on ports 59xx, 1600, 1805 and 1036, and the network IDS logged a recon pattern.",
+   "evidence_ids": [
+    "EV-1467D89E",
+    "EV-23F08777",
+    "EV-82D7E595",
+    "EV-0A2D6704",
+    "EV-C0E6E89C"
+   ]
+  },
+  {
+   "text": "test-vm-01 sent 207 bytes to external 203.0.113.157 over tcp/8080.",
+   "evidence_ids": [
+    "EV-B2A3D638"
+   ]
+  },
+  {
+   "text": "svc_deploy also started sh on web-prod-02 (EV-E798730C), so the account is active on more than one host.",
+   "evidence_ids": [
+    "EV-E798730C"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "test-vm-01",
+  "10.10.9.20",
+  "10.10.1.50",
+  "svc_deploy"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-A99CA9B45422",
+   "rationale": "Hand over to Tier 2 to explain the 10.10.1.50 probing and the outbound flow before the benign verdict is accepted.",
+   "evidence_ids": [
+    "EV-A99CA9B4",
+    "EV-1467D89E",
+    "EV-B2A3D638"
+   ]
+  }
+ ]
+}

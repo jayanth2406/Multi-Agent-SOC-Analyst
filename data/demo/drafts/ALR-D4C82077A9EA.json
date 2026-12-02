@@ -1,0 +1,91 @@
+{
+  "executive_summary": "ws-fin-101 (10.10.3.101) made an external connection to 203.0.113.41 for 0.085 seconds and uploaded 206 bytes. Triage rated it a true positive at full confidence for command and control or exfiltration. The same host shows possible beaconing to several external addresses, malware-like traffic with 10.10.9.20, and suspicious process activity under a.mehta. Isolate the host, block the external destinations, reset a.mehta's credentials and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Triage rated High. Repeated beaconing and process activity under a user account on the same host indicate a likely compromise.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "External session from ws-fin-101 to 203.0.113.41 lasting 0.085 seconds, with 206 bytes uploaded.",
+      "evidence_ids": [
+        "EV-D4C82077"
+      ]
+    },
+    {
+      "text": "Possible beaconing from 10.10.3.101 to 203.0.113.68 (7 packets) and to 198.51.100.155.",
+      "evidence_ids": [
+        "EV-F391BF3A",
+        "EV-F41A26EE"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 10.10.9.20 and ws-fin-101 on http, 18 packets.",
+      "evidence_ids": [
+        "EV-57F36A88"
+      ]
+    },
+    {
+      "text": "Suspicious execution on ws-fin-101 (getsockname by systemd) under a.mehta, and a.mehta openat activity through landscape-sysin.",
+      "evidence_ids": [
+        "EV-C717B4FC",
+        "EV-93E10F13"
+      ]
+    },
+    {
+      "text": "Exploit signature matched on tcp/http from 10.10.3.101 to web-prod-01 for 6.45 seconds.",
+      "evidence_ids": [
+        "EV-D3006DBE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Beaconing and an external upload from this host. Isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-D4C82077",
+        "EV-F391BF3A"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.41",
+      "rationale": "Blocks the external destination of the flagged upload, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D4C82077"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.68",
+      "rationale": "Blocks the external destination of the possible beaconing flow.",
+      "evidence_ids": [
+        "EV-F391BF3A"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "a.mehta",
+      "rationale": "Account is tied to suspicious process activity on the host. Reset after the host review.",
+      "evidence_ids": [
+        "EV-C717B4FC",
+        "EV-93E10F13"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D4C82077A9EA",
+      "rationale": "Tier-2 to confirm the beaconing pattern and the exploit attempt against web-prod-01.",
+      "evidence_ids": [
+        "EV-D4C82077",
+        "EV-D3006DBE",
+        "EV-57F36A88"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-ACF142690B70 reports that possible service discovery against ws-eng-202: 10.10.9.10 -> 10.10.4.202, tcp/port 1533, 2 pkts against ws-eng-202, timed 2026-11-06 13:32:49 UTC. Triage rated it Low on a Standard asset with disposition TP at confidence 1.00, and 22 related events in the same entity history were correlated. Recommended response: keep the host under watch while Tier 2 confirms scope; hand off to Tier 2 with this report.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 22 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-06 13:32:49 UTC: Possible service discovery against ws-eng-202: 10.10.9.10 -> 10.10.4.202, tcp/port 1533, 2 pkts.",
+   "evidence_ids": [
+    "EV-ACF14269"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-06 07:41:06 UTC: Check ws-eng-202: it exchanged 9 packets with 203.0.113.9 (tcp/port 8080), mostly outbound.",
+   "evidence_ids": [
+    "EV-AAC5AAAE"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-06 07:49:45 UTC: dev-lab-01 (10.10.9.10) sent 6 bytes to external 198.51.100.220 over tcp/port 3650.",
+   "evidence_ids": [
+    "EV-10EB3332"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-06 09:33:27 UTC: Unusual outbound traffic from ws-eng-202 to 198.51.100.246 on port 8080.",
+   "evidence_ids": [
+    "EV-0A6EBA05"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 22 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-ACF14269"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-eng-202"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-ACF142690B70",
+   "rationale": "Escalate so a Tier 2 analyst can confirm the affected hosts and accounts.",
+   "evidence_ids": [
+    "EV-ACF14269"
+   ]
+  }
+ ]
+}

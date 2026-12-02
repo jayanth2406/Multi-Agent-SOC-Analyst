@@ -1,0 +1,58 @@
+{
+  "executive_summary": "A port 5810 knock from 198.51.100.136 reached web-prod-01 (10.10.2.10), which triage rated as reconnaissance and a true positive at Low. The history shows an exploit signature from 198.51.100.125, a 4,708 packets-per-second load spike from 198.51.100.63, and scanning from 198.51.100.27 against the same host. Block 198.51.100.136 and escalate to Tier-2 at Medium.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low; raised one level because several external sources hit web-prod-01 with exploit and flood patterns in the same window.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is a port scan from external 198.51.100.136 on port 5810 at web-prod-01 (10.10.2.10), classed as reconnaissance (triage TP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0BBAE0BD"
+      ]
+    },
+    {
+      "text": "An exploit signature matched on udp/dns with 198.51.100.125 talking to web-prod-01.",
+      "evidence_ids": [
+        "EV-8F439118"
+      ]
+    },
+    {
+      "text": "A load spike on web-prod-01 port 65413 was driven by 198.51.100.63 at 4,708.7 packets per second.",
+      "evidence_ids": [
+        "EV-1EF60D3A"
+      ]
+    },
+    {
+      "text": "Scanning behaviour from 198.51.100.27 toward 10.10.2.10 covered 8 packets on port 50446.",
+      "evidence_ids": [
+        "EV-A06C3D9E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "198.51.100.136"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.136",
+      "rationale": "Containment default for reconnaissance; the source is external.",
+      "evidence_ids": [
+        "EV-0BBAE0BD"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0BBAE0BD49FD",
+      "rationale": "Hand over to a Tier-2 analyst with this report; the other external sources need review.",
+      "evidence_ids": [
+        "EV-0BBAE0BD",
+        "EV-8F439118",
+        "EV-1EF60D3A",
+        "EV-A06C3D9E"
+      ]
+    }
+  ]
+}

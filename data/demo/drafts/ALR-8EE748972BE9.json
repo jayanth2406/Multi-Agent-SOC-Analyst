@@ -1,0 +1,36 @@
+{
+  "executive_summary": "vpn-01 recorded four bad-password events for r.das from external 203.0.113.196 within one minute. The same account shows failed kerberos logons to dc-01 in the history. r.das is also the subject of a separate Critical alert, ALR-84FF916F877A, so the account history should be read together. Triage marked this benign, but the link to r.das makes a Tier-2 review necessary before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP. Severity is one level up because the account is linked to a Critical alert.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: four bad-password events for r.das on vpn-01 from 203.0.113.196 within one minute.",
+      "evidence_ids": [
+        "EV-8EE74897"
+      ]
+    },
+    {
+      "text": "r.das could no longer log in to dc-01 after failed kerberos attempts in the same history.",
+      "evidence_ids": [
+        "EV-C7AC67A9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "dc-01",
+    "r.das"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8EE748972BE9",
+      "rationale": "Read with ALR-84FF916F877A and confirm before closing.",
+      "evidence_ids": [
+        "EV-8EE74897",
+        "EV-C7AC67A9"
+      ]
+    }
+  ]
+}

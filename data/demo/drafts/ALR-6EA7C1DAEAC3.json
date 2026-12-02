@@ -1,0 +1,58 @@
+{
+  "executive_summary": "Mail-01 shows 33 failed logins from external 203.0.113.128, with the svc_backup service account among the targets, and triage confirms a true positive. The same server also shows a 24-failure rdp burst from 203.0.113.123 across four accounts, 16 failed attempts from internal 10.10.4.202 across three accounts, and a port sweep from 10.10.1.50. Block 203.0.113.128, reset the affected service-account credentials, and escalate to Tier 2 for the other sources.",
+  "severity": "Medium",
+  "severity_justification": "Triage gave a Low severity, but the credential attacks reach several accounts, including a service account, on a High tier mail server. Raising to Medium is within one level and reflects that spread.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "33 authentication errors on mail-01 came from 203.0.113.128, with svc_backup among the targets.",
+      "evidence_ids": [
+        "EV-6EA7C1DA"
+      ]
+    },
+    {
+      "text": "A login failure burst on mail-01 came from 203.0.113.123 over rdp, with 24 failures across 4 accounts in 25 minutes.",
+      "evidence_ids": [
+        "EV-CDF3828D"
+      ]
+    },
+    {
+      "text": "Failed sign-ins from 10.10.4.202 reached mail-01 with 16 attempts across 3 accounts.",
+      "evidence_ids": [
+        "EV-4446E97C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "svc_backup",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.128",
+      "rationale": "Containment default for this category. The source is an external address that is the origin of the failed logins.",
+      "evidence_ids": [
+        "EV-6EA7C1DA"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "svc_backup",
+      "rationale": "The service account is among the accounts targeted by failed logins, so its credentials should be reset as a precaution.",
+      "evidence_ids": [
+        "EV-6EA7C1DA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6EA7C1DAEAC3",
+      "rationale": "Hand over to a Tier 2 analyst with this report, since several other sources are targeting the same accounts.",
+      "evidence_ids": [
+        "EV-6EA7C1DA",
+        "EV-CDF3828D"
+      ]
+    }
+  ]
+}

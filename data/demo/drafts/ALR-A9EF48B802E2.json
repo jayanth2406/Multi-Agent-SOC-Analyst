@@ -1,0 +1,55 @@
+{
+ "executive_summary": "dc-01 took repeated bad-password and rejected-Kerberos attempts from internal hosts 10.10.3.104, 10.10.3.101 and 10.10.4.202. Several accounts were locked out, including k.rao, s.iyer, n.khan and a.mehta. Triage rated it benign, but a domain controller with several lockouts is not a safe close. Escalate to Tier 2 at Low severity to check the sources.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational and BTP with confidence 0.8. Raised one level to Low because a Critical-tier domain controller had multiple account lockouts.",
+ "confidence": 0.6,
+ "key_findings": [
+  {
+   "text": "3 bad-password events for dc-01 from 10.10.3.104 within 3 minutes triggered the alert (EV-A9EF48B8).",
+   "evidence_ids": [
+    "EV-A9EF48B8"
+   ]
+  },
+  {
+   "text": "Several accounts were locked out on dc-01: n.khan after 5 failures in 4 minutes (EV-D46AD850), s.iyer after 6 failures in 8 minutes (EV-2498C408), and a.mehta (EV-87B8D31E).",
+   "evidence_ids": [
+    "EV-D46AD850",
+    "EV-2498C408",
+    "EV-87B8D31E"
+   ]
+  },
+  {
+   "text": "10.10.4.202 produced 3 rejected Kerberos logons at dc-01 in 2 minutes (EV-7E6A2973), and 10.10.3.101 made 4 failed sign-ins (EV-98A000CE).",
+   "evidence_ids": [
+    "EV-7E6A2973",
+    "EV-98A000CE"
+   ]
+  },
+  {
+   "text": "j.thomas was among 4 authentication errors from 10.10.4.201 (EV-FC97711D).",
+   "evidence_ids": [
+    "EV-FC97711D"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "k.rao",
+  "s.iyer",
+  "n.khan",
+  "a.mehta",
+  "j.thomas"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-A9EF48B802E2",
+   "rationale": "Multiple lockouts on a Critical-tier domain controller need Tier-2 review of the internal sources.",
+   "evidence_ids": [
+    "EV-A9EF48B8",
+    "EV-D46AD850",
+    "EV-2498C408"
+   ]
+  }
+ ]
+}

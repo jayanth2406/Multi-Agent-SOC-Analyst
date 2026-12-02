@@ -1,0 +1,19 @@
+{"executive_summary": "Workstation ws-eng-202 (10.10.4.202) exchanged 6 packets with external address 203.0.113.219 on tcp/8080, mostly outbound. The host also sent 11607 bytes to 203.0.113.32, has malware-like traffic with 203.0.113.236, and shows endpoint events under user n.khan including a crontab change and a systemd process. This looks like an active compromise with persistence, so isolate ws-eng-202, block both outbound destinations, reset the password for n.khan, and escalate to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at triage High because the workstation has outbound data transfer and a persistence-style crontab event under one user account.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "ws-eng-202 exchanged 6 packets with 203.0.113.219 on tcp/8080, mostly outbound.", "evidence_ids": ["EV-79D841FC"]},
+{"text": "Outbound session from 10.10.4.202 to 203.0.113.32 sent 11607 bytes and received 26 bytes.", "evidence_ids": ["EV-B0300048"]},
+{"text": "Malware-like traffic was seen between 203.0.113.236 and ws-eng-202.", "evidence_ids": ["EV-96C8AA3E"]},
+{"text": "A crontab security_file_open event on ws-eng-202 looked out of place for n.khan.", "evidence_ids": ["EV-18CB73A6"]},
+{"text": "Suspicious execution on ws-eng-202: a close call by systemd under user n.khan.", "evidence_ids": ["EV-25D29E24"]}
+],
+"affected_assets": ["ws-eng-202", "n.khan"],
+"actions": [
+{"action": "isolate_host", "target": "ws-eng-202", "rationale": "The host is sending data to two external destinations and has a crontab change for n.khan, which points to persistence; isolation stops the transfer while it is imaged.", "evidence_ids": ["EV-79D841FC", "EV-B0300048", "EV-18CB73A6"]},
+{"action": "block_ip", "target": "203.0.113.219", "rationale": "External peer of the tcp/8080 exchange; blocking it cuts the observed channel.", "evidence_ids": ["EV-79D841FC"]},
+{"action": "block_ip", "target": "203.0.113.32", "rationale": "Destination of the 11607-byte outbound transfer; blocking it stops further data leaving the host.", "evidence_ids": ["EV-B0300048"]},
+{"action": "reset_credentials", "target": "n.khan", "rationale": "Endpoint activity and the crontab change ran under this account, so its credential should be rotated.", "evidence_ids": ["EV-18CB73A6", "EV-EF803E79"]},
+{"action": "escalate_tier2", "target": "ALR-79D841FCF3AD", "rationale": "Tier 2 should review the crontab entry and the systemd activity for n.khan, and check siem-01 for the 78-packet probe from ws-eng-202.", "evidence_ids": ["EV-18CB73A6", "EV-9F7F9B89"]}
+]}

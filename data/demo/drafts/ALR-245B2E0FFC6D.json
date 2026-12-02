@@ -1,0 +1,48 @@
+{
+  "executive_summary": "A burst of http load on web-prod-02 from 10.10.9.11 lasted about 100 seconds, which triage marked as authorised activity. The same host saw IDS exploit-pattern hits from internal 10.10.5.31 and 10.10.3.101 (111 packets from the latter) and a malware signature from 203.0.113.99 in the same morning. Authorised activity does not explain these hits, so escalate at low severity instead of closing the alert as benign.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational with a BTP disposition, but several IDS exploit hits and a malware signature on the same host justify a Low severity and a Tier 2 check.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "An http service on web-prod-02 was under heavy load from 10.10.9.11 for 99.7 seconds; this is the trigger.",
+      "evidence_ids": [
+        "EV-245B2E0F"
+      ]
+    },
+    {
+      "text": "The IDS flagged possible exploitation of web-prod-02 by 10.10.3.101 across 111 packets, and by 10.10.5.31 across 21 packets.",
+      "evidence_ids": [
+        "EV-0D55EF3C",
+        "EV-50292FCC"
+      ]
+    },
+    {
+      "text": "A malware signature from 203.0.113.99 hit web-prod-02 over http.",
+      "evidence_ids": [
+        "EV-1E34F4AA"
+      ]
+    },
+    {
+      "text": "A flood of five packets from 198.51.100.10 hit 10.10.9.11 within 0.013 seconds.",
+      "evidence_ids": [
+        "EV-87A52C4D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "dev-lab-02"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-245B2E0FFC6D",
+      "rationale": "Confirm the load on web-prod-02 is authorised and review the IDS hits from 10.10.3.101 and 10.10.5.31.",
+      "evidence_ids": [
+        "EV-245B2E0F",
+        "EV-0D55EF3C"
+      ]
+    }
+  ]
+}

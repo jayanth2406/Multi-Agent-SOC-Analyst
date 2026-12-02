@@ -1,0 +1,76 @@
+{
+  "executive_summary": "A remote rdp session for lab.tester on ws-hr-104 followed four failed tries from 10.10.3.101, and triage rated it a true positive at Critical. The history shows lab.tester rdp logons to app-prod-01 from 198.51.100.244 and a successful sign-in to ws-hr-104 from 203.0.113.32 after six failures. Disable lab.tester, reset its credentials, isolate ws-hr-104 and escalate to Tier-2 now.",
+  "severity": "Critical",
+  "severity_justification": "Kept at triage severity of Critical; the remote logon followed repeated failures and the same account shows logons from several external and internal sources.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "The trigger is a new rdp session for lab.tester on ws-hr-104 from 10.10.3.101, after four failed tries (triage TP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0D3A7DEF"
+      ]
+    },
+    {
+      "text": "A successful sign-in as lab.tester on ws-hr-104 came from 203.0.113.32, after six earlier failures.",
+      "evidence_ids": [
+        "EV-18958750"
+      ]
+    },
+    {
+      "text": "lab.tester made an rdp remote access to app-prod-01 from 198.51.100.244.",
+      "evidence_ids": [
+        "EV-4443B700"
+      ]
+    },
+    {
+      "text": "A successful remote sign-in as a.mehta on ws-hr-104 came from 10.10.4.201, after nine failures.",
+      "evidence_ids": [
+        "EV-4809D731"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "app-prod-01",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "disable_user",
+      "target": "lab.tester",
+      "rationale": "Containment default for account compromise and lateral movement.",
+      "evidence_ids": [
+        "EV-0D3A7DEF"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "lab.tester",
+      "rationale": "Containment default; the account has logons from multiple sources.",
+      "evidence_ids": [
+        "EV-0D3A7DEF",
+        "EV-4443B700"
+      ]
+    },
+    {
+      "action": "isolate_host",
+      "target": "ws-hr-104",
+      "rationale": "The remote logon landed on this host after repeated failures; isolate while Tier-2 reviews.",
+      "evidence_ids": [
+        "EV-0D3A7DEF",
+        "EV-18958750"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0D3A7DEF4B28",
+      "rationale": "Hand over to a Tier-2 analyst with this report for account and host forensics.",
+      "evidence_ids": [
+        "EV-0D3A7DEF",
+        "EV-18958750",
+        "EV-4443B700",
+        "EV-4809D731"
+      ]
+    }
+  ]
+}

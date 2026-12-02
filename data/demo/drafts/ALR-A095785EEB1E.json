@@ -1,0 +1,19 @@
+{"executive_summary": "The it.support account was locked out on 2026-11-11 after 25 bad passwords from 10.10.4.201, and then it signed in successfully to web-prod-01 from external address 198.51.100.76 after four earlier failures. Its rdp sessions reached ws-fin-102, ws-mkt-301 and ws-eng-202 from 10.10.4.201, while external sources ran kerberos and rdp failures against dc-01, mail-01 and app-prod-01. Triage classed this as authorised activity, but a successful external sign-in on a support account after a lockout is more than an authorised session. Confidence is high that the account needs to be reset and disabled until Tier 2 confirms the owner. Reset and disable it.support, block the two external sources and escalate.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because of the external successful sign-in on a support account after a lockout and the external failures against three servers.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Directory locked it.support after 25 bad passwords within two minutes from origin 10.10.4.201 on 2026-11-11 at 09:42 UTC.", "evidence_ids": ["EV-07639971"]},
+{"text": "A successful remote sign-in as it.support at web-prod-01 came from external address 198.51.100.76 after four earlier failures.", "evidence_ids": ["EV-F4B03EE9"]},
+{"text": "Kerberos logins to dc-01 failed 54 times over 18 minutes from external address 203.0.113.70.", "evidence_ids": ["EV-E18265CD"]},
+{"text": "An rdp session to ws-mkt-301 for it.support came from 10.10.4.201.", "evidence_ids": ["EV-7A45BCF0"]},
+{"text": "Thirty failed sign-ins from 203.0.113.215 hit dc-01 across three accounts.", "evidence_ids": ["EV-D1C3FFEB"]}
+],
+"affected_assets": ["ws-fin-102", "ws-mkt-301", "web-prod-01", "dc-01", "it.support"],
+"actions": [
+{"action": "reset_credentials", "target": "it.support", "rationale": "The support account was locked out and then signed in from an external address, so its credentials are reset.", "evidence_ids": ["EV-F4B03EE9", "EV-07639971"]},
+{"action": "disable_user", "target": "it.support", "rationale": "Until Tier 2 confirms that the successful external sign-in was the account owner, the account stays disabled.", "evidence_ids": ["EV-F4B03EE9"]},
+{"action": "block_ip", "target": "198.51.100.76", "rationale": "External source of the successful it.support sign-in on web-prod-01.", "evidence_ids": ["EV-F4B03EE9"]},
+{"action": "block_ip", "target": "203.0.113.70", "rationale": "External source of 54 kerberos failures against dc-01.", "evidence_ids": ["EV-E18265CD"]},
+{"action": "escalate_tier2", "target": "ALR-A095785EEB1E", "rationale": "Tier 2 should confirm with the support owner whether the external sign-in was theirs and review dc-01 for successful logons from 203.0.113.70.", "evidence_ids": ["EV-A095785E", "EV-F4B03EE9"]}
+]}

@@ -1,0 +1,77 @@
+{
+  "executive_summary": "198.51.100.150 caused a lockout of n.khan on mail-01 after 18 tries. The same external address then has an outbound SSL session from ws-hr-104, and n.khan later logged on over RDP from 10.10.3.102 to ws-eng-202 after prior failures. Triage rated it a true positive at Low severity, and the dossier also shows broad credential attacks against other accounts on mail-01. Block the source and hand it to Tier 2, with a password reset for n.khan.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. Raised one level because n.khan's account shows both a lockout and a later successful remote logon, and the same external IP has contact with an internal host.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "198.51.100.150 caused the n.khan lockout on mail-01 after 18 attempts, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-1E37B73F"
+      ]
+    },
+    {
+      "text": "The n.khan lockout on mail-01 came from internal address 10.10.4.202 over Kerberos, and n.khan later had a remote logon from 10.10.3.102 to ws-eng-202 over RDP after 2 prior failures.",
+      "evidence_ids": [
+        "EV-9EA6A6A2",
+        "EV-6C819150"
+      ]
+    },
+    {
+      "text": "ws-hr-104 made outbound SSL contact with 198.51.100.150, so the same external IP reached an internal endpoint.",
+      "evidence_ids": [
+        "EV-70499800"
+      ]
+    },
+    {
+      "text": "Other accounts on mail-01 were also locked or failed in the same window (adm.priya, k.rao, svc_sql, svc_backup), which points to a wider credential attack.",
+      "evidence_ids": [
+        "EV-232C8CBE",
+        "EV-37927AB7",
+        "EV-81FB18D0",
+        "EV-6EA7C1DA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "ws-hr-104",
+    "ws-eng-202",
+    "10.10.3.102",
+    "10.10.4.202",
+    "n.khan",
+    "adm.priya",
+    "k.rao",
+    "svc_sql",
+    "svc_backup"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.150",
+      "rationale": "Containment default for this category. External source with no public reputation, and it has contact with ws-hr-104.",
+      "evidence_ids": [
+        "EV-1E37B73F",
+        "EV-70499800"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "n.khan",
+      "rationale": "The account was locked out and then used for a remote logon after failures. Reset the password and review its recent sessions.",
+      "evidence_ids": [
+        "EV-9EA6A6A2",
+        "EV-6C819150"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1E37B73F4FE1",
+      "rationale": "Hand over to Tier 2 with the wider credential-attack pattern on mail-01 and the ws-hr-104 contact.",
+      "evidence_ids": [
+        "EV-1E37B73F",
+        "EV-232C8CBE"
+      ]
+    }
+  ]
+}

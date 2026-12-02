@@ -1,0 +1,51 @@
+{
+  "executive_summary": "A find command run by j.thomas on ws-eng-201 matched a behaviour rule on 2026-11-07, and the same host had a security-file-open rm by the same user, an unusual sshd fstat and several external sessions from addresses that fit worm or brute-force profiles. Triage marked the alert as a false positive at 0.63 confidence, but the surrounding host activity is not clean. Escalate to Tier-2 to confirm whether j.thomas ran these commands and whether ws-eng-201 was compromised.",
+  "severity": "Low",
+  "severity_justification": "Triage rated it Informational at low confidence; the rm event and worm-profile session on the same host justify raising it one level to Low for review.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The find command by j.thomas on ws-eng-201 is the trigger, and triage's confidence in the FP call was only 0.63.",
+      "evidence_ids": [
+        "EV-11E213BC"
+      ]
+    },
+    {
+      "text": "j.thomas also ran rm with a security-file-open event on ws-eng-201 about 90 minutes earlier.",
+      "evidence_ids": [
+        "EV-414E6BF9"
+      ]
+    },
+    {
+      "text": "A session to ws-eng-201 from 198.51.100.174 transferred 1684 bytes and fits a worm or backdoor profile.",
+      "evidence_ids": [
+        "EV-543CFCC1"
+      ]
+    },
+    {
+      "text": "Several brute-force and reconnaissance signatures targeted ws-eng-201 from external addresses over the same two days.",
+      "evidence_ids": [
+        "EV-7E559816",
+        "EV-B921023A",
+        "EV-AD1E3FCB"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "j.thomas",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-11E213BC8F72",
+      "rationale": "Host shows a worm-profile session and a file-removal event beside the FP trigger; a Tier-2 analyst should confirm.",
+      "evidence_ids": [
+        "EV-11E213BC",
+        "EV-414E6BF9",
+        "EV-543CFCC1"
+      ]
+    }
+  ]
+}

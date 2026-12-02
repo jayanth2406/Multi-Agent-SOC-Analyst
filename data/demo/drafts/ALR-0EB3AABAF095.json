@@ -1,0 +1,77 @@
+{
+  "executive_summary": "Triage marked this as a benign true positive at 0.95, because svc_deploy normally runs system tools. The dossier shows the same svc_deploy account running systemd-udevd, ps and related tools across six hosts, including app-prod-01 and web-prod-02. External credential guessing also targets ws-eng-201 from 203.0.113.230 and 203.0.113.27. Severity is raised to Low, the two guessers are blocked, and Tier 2 should confirm that the account use across these hosts is expected.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because one service account is active on six hosts and the target host has external credential guessing.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "svc_deploy ran systemd-udevd and ps on app-prod-01, web-prod-02, dev-lab-01, ws-eng-202, test-vm-01 and ws-eng-201 in the same period.",
+      "evidence_ids": [
+        "EV-3F7D9C2C",
+        "EV-C06467FD",
+        "EV-DD37ACF0",
+        "EV-7613059F",
+        "EV-FB3B1118",
+        "EV-F41F00B2"
+      ]
+    },
+    {
+      "text": "Credential guessing on ftp against ws-eng-201 from 203.0.113.230, and password guessing against ws-eng-201 ftp from 203.0.113.27.",
+      "evidence_ids": [
+        "EV-9B3DC157",
+        "EV-B6D615F3"
+      ]
+    },
+    {
+      "text": "Login flood of 85 packets toward ws-eng-201 over ssh from internal 10.10.9.11 (1.27 s).",
+      "evidence_ids": [
+        "EV-A8D22CB9"
+      ]
+    },
+    {
+      "text": "svc_deploy activity on dev-lab-01 flagged as systemd-journal cap_capable use.",
+      "evidence_ids": [
+        "EV-DD37ACF0",
+        "EV-BA8B909B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "svc_deploy",
+    "app-prod-01",
+    "web-prod-02",
+    "dev-lab-01",
+    "ws-eng-202",
+    "test-vm-01",
+    "203.0.113.230",
+    "203.0.113.27"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.230",
+      "rationale": "External source of ftp credential guessing against ws-eng-201.",
+      "evidence_ids": [
+        "EV-9B3DC157"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.27",
+      "rationale": "External source of password guessing against ws-eng-201.",
+      "evidence_ids": [
+        "EV-B6D615F3"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0EB3AABAF095",
+      "rationale": "Tier 2 should confirm that svc_deploy activity across these six hosts is expected.",
+      "evidence_ids": [
+        "EV-0EB3AABA",
+        "EV-FB3B1118"
+      ]
+    }
+  ]
+}

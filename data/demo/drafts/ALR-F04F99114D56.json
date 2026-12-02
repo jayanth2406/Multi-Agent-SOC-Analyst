@@ -1,0 +1,56 @@
+{
+  "executive_summary": "dc-01 (10.10.1.10) had an HTTP heavy-load event from external IP 198.51.100.181, rated a High denial-of-service true positive at 1.0 confidence on a Critical-tier domain controller. The same host also took login-service floods and password guessing from several external IPs. Internal 10.10.4.201 is the top talker in an abnormal volume event. Block the trigger IP and escalate to Tier 2 to confirm domain controller availability and review the internal source.",
+  "severity": "High",
+  "severity_justification": "Triage rated High at 1.0 confidence. The host is a Critical-tier domain controller, and several floods and login attacks target it, but the dossier records no outage.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Trigger: 8 packets from 198.51.100.181 to dc-01 under http heavy load in 0.7 s, classified C7 with TP at 1.0 confidence.",
+      "evidence_ids": [
+        "EV-F04F9911"
+      ]
+    },
+    {
+      "text": "The login service on dc-01 saw 83 packets of rapid authentication traffic from 198.51.100.248 and 54 packets from 198.51.100.129.",
+      "evidence_ids": [
+        "EV-2C85D5E2",
+        "EV-548CE6BB"
+      ]
+    },
+    {
+      "text": "Possible password guessing against dc-01 on ftp from 198.51.100.29.",
+      "evidence_ids": [
+        "EV-9419A22D"
+      ]
+    },
+    {
+      "text": "dc-01 received abnormal http volume of 2000000 packets/s, with 10.10.4.201 as the top talker.",
+      "evidence_ids": [
+        "EV-0E2419F9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.181",
+      "rationale": "Block the trigger source.",
+      "evidence_ids": [
+        "EV-F04F9911"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-F04F99114D56",
+      "rationale": "Tier 2 should confirm dc-01 availability and review 10.10.4.201, which is internal and so is not blocked at the perimeter.",
+      "evidence_ids": [
+        "EV-F04F9911",
+        "EV-0E2419F9"
+      ]
+    }
+  ]
+}

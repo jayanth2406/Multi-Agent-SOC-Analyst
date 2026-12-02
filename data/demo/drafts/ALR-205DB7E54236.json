@@ -1,0 +1,83 @@
+{
+  "executive_summary": "web-prod-01 took repeated authentication failures from 203.0.113.17 (43 failures), and the dossier shows more external sources doing the same against other accounts on web-prod-01 (203.0.113.18 with 32 Kerberos rejections, 203.0.113.127 with 55 SSH rejections). The host also got high packet rates from 10.10.9.11 and an attack-signature request from 10.10.4.202. Triage rated it a true positive at Medium severity on a critical asset. Block the three external sources and escalate.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium. Raised one level because web-prod-01 is a critical asset and the dossier shows three external sources and several internal sources all targeting it.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "203.0.113.17 produced 43 failed logins on web-prod-01, with svc_backup among the targeted accounts, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-205DB7E5"
+      ]
+    },
+    {
+      "text": "203.0.113.18 produced 32 rejected Kerberos logons on web-prod-01 in 21 minutes, and 203.0.113.127 produced 55 rejected SSH logons in 23 minutes.",
+      "evidence_ids": [
+        "EV-09541C3E",
+        "EV-E52F4949"
+      ]
+    },
+    {
+      "text": "198.51.100.88 made 28 failed SSH logins against web-prod-01 in 11 minutes.",
+      "evidence_ids": [
+        "EV-9663E2A9"
+      ]
+    },
+    {
+      "text": "High packet rates reached web-prod-01 from 10.10.9.11 and an attack-signature request came from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-3717FFD1",
+        "EV-DD7B3F41"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "ws-fin-102",
+    "svc_backup",
+    "adm.priya",
+    "lab.tester",
+    "j.thomas",
+    "k.rao",
+    "203.0.113.17",
+    "203.0.113.18",
+    "203.0.113.127",
+    "10.10.9.11",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.17",
+      "rationale": "Containment default for this category. Source of the 43 failed logins on web-prod-01.",
+      "evidence_ids": [
+        "EV-205DB7E5"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.18",
+      "rationale": "External source with 32 rejected Kerberos logons against web-prod-01.",
+      "evidence_ids": [
+        "EV-09541C3E"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.127",
+      "rationale": "External source with 55 rejected SSH logons against web-prod-01.",
+      "evidence_ids": [
+        "EV-E52F4949"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-205DB7E54236",
+      "rationale": "Hand over to Tier 2 for the credential campaign against web-prod-01 and the svc_backup account, plus the internal source activity.",
+      "evidence_ids": [
+        "EV-205DB7E5",
+        "EV-9663E2A9"
+      ]
+    }
+  ]
+}

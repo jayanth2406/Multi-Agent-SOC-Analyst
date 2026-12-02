@@ -1,0 +1,54 @@
+{
+  "executive_summary": "Alert ALR-A83145DEE066 is a true positive: app-prod-01 showed heavy HTTP load from internal host 10.10.9.11 (dev-lab-02) over about 100 seconds. The same lab host sent flood traffic toward web-prod-02, and external sources hit app-prod-01 with a backdoor-like flow and repeated FTP attempts. Escalate to Tier-2 to contain the lab-side source and review the external traffic.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Medium on a High-tier asset. The internal lab source and the external backdoor-like flow are concerning, but the dossier shows availability impact only.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "HTTP service on app-prod-01 under heavy load from 10.10.9.11 over about 100 seconds, the alert trigger.",
+      "evidence_ids": [
+        "EV-A83145DE"
+      ]
+    },
+    {
+      "text": "10.10.9.11 also drove a 116-packet heavy session on port 20695 against web-prod-02.",
+      "evidence_ids": [
+        "EV-1D1AD005"
+      ]
+    },
+    {
+      "text": "Traffic resembling a backdoor or worm toward app-prod-01 from 198.51.100.68.",
+      "evidence_ids": [
+        "EV-7D290155"
+      ]
+    },
+    {
+      "text": "Repeated FTP connection attempts to app-prod-01 from 203.0.113.226, 24 packets.",
+      "evidence_ids": [
+        "EV-35D70B6F"
+      ]
+    },
+    {
+      "text": "Flood-like traffic: 12 packets from 10.10.9.10 hit 10.10.9.11 within about 86 seconds.",
+      "evidence_ids": [
+        "EV-66FAA6D8"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)",
+    "web-prod-02 (10.10.2.11)",
+    "dev-lab-02 (10.10.9.11)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A83145DEE066",
+      "rationale": "Hand over to a Tier-2 analyst to contain the lab-side source 10.10.9.11 and review the external flows.",
+      "evidence_ids": [
+        "EV-A83145DE",
+        "EV-1D1AD005"
+      ]
+    }
+  ]
+}

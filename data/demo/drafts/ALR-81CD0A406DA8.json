@@ -1,0 +1,64 @@
+{
+  "executive_summary": "ws-fin-101 at 10.10.3.101 uploaded 207 bytes to external address 203.0.113.177 in a brief session, flagged as command-and-control. The host also shows a remote-access malware session with 203.0.113.176 and an 11.6 KB upload to 203.0.113.122. Triage confirmed a true positive at full confidence and High severity, so the host is isolated and the external source is blocked.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High, and the host has a remote-access malware session plus repeated outbound uploads to external addresses.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "ws-fin-101 talked to 203.0.113.177 for 0.07 seconds, uploading 207 bytes, with no reputation data available.",
+      "evidence_ids": [
+        "EV-81CD0A40"
+      ]
+    },
+    {
+      "text": "ws-fin-101 was involved in a session that looks like remote-access malware with peer 203.0.113.176.",
+      "evidence_ids": [
+        "EV-ADD7A114"
+      ]
+    },
+    {
+      "text": "ws-fin-101 uploaded 11,607 bytes to 203.0.113.122 in a separate session.",
+      "evidence_ids": [
+        "EV-E8DD6CF6"
+      ]
+    },
+    {
+      "text": "The endpoint agent flagged systemd on ws-fin-101 under user a.mehta.",
+      "evidence_ids": [
+        "EV-5B2EA278"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Isolate the host because of the remote-access malware session and the repeated external uploads.",
+      "evidence_ids": [
+        "EV-ADD7A114",
+        "EV-E8DD6CF6",
+        "EV-81CD0A40"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.177",
+      "rationale": "Block the external address that the trigger session contacted.",
+      "evidence_ids": [
+        "EV-81CD0A40"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ws-fin-101",
+      "rationale": "Escalate for host forensics on the systemd activity under a.mehta and the remote-access session.",
+      "evidence_ids": [
+        "EV-5B2EA278",
+        "EV-ADD7A114"
+      ]
+    }
+  ]
+}

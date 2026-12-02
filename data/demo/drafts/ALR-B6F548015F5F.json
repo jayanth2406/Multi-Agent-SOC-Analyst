@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-B6F548015F5F reports that exploit signature matched on tcp/http. 10.10.3.102 talking to web-prod-02 for 2.844 seconds against web-prod-02, timed 2026-11-10 15:52:31 UTC. Triage rated it Informational on a High asset with disposition BTP at confidence 1.00, and 26 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-10 15:52:31 UTC: Exploit signature matched on tcp/http. 10.10.3.102 talking to web-prod-02 for 2.844 seconds.",
+   "evidence_ids": [
+    "EV-B6F54801"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-10 09:53:24 UTC: Network IDS saw a reconnaissance pattern: source 10.10.3.102, target 10.10.3.101 (ws-fin-101), smtp,",
+   "evidence_ids": [
+    "EV-5CAE03CA"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-10 10:03:49 UTC: Exploit-like payload from 10.10.3.102 to app-prod-01 (10.10.2.20) on http: 1296 bytes sent, 5310 ret",
+   "evidence_ids": [
+    "EV-A71D2C20"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-10 10:40:13 UTC: Payload inspection flagged traffic to 10.10.2.10: 10.10.3.102, tcp, 711 bytes in 1.552s.",
+   "evidence_ids": [
+    "EV-8FA9F7A8"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 1.00; 26 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B6F54801"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B6F548015F5F",
+   "rationale": "Close per the BTP triage verdict on web-prod-02; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B6F54801"
+   ]
+  }
+ ]
+}

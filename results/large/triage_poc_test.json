@@ -1,0 +1,207 @@
+{
+  "split": "test",
+  "n_train": 3925,
+  "n_eval": 1308,
+  "alert_set_fixture": false,
+  "generator_version": "0.2.0",
+  "approaches": {
+    "rules": {
+      "confidence_threshold": 0.5,
+      "routing_target_met_on_val": true,
+      "metrics": {
+        "threat_recall": 0.9919786096256684,
+        "threat_precision": 0.7196896217264791,
+        "disposition_macro_f1": 0.5857511422435537,
+        "category_accuracy": 0.9655963302752294,
+        "severity_exact": 0.7691131498470948,
+        "severity_under": 0.009938837920489297,
+        "under_investigated": 0.010893246187363835,
+        "share_routed_full": 0.8371559633027523
+      },
+      "ci95": {
+        "threat_recall": [
+          0.9845016960401151,
+          0.9973579920739762
+        ],
+        "threat_precision": [
+          0.6895805079007437,
+          0.7473491269376836
+        ],
+        "disposition_macro_f1": [
+          0.5745370010833558,
+          0.597029880866259
+        ],
+        "category_accuracy": [
+          0.9556574923547401,
+          0.9755351681957186
+        ]
+      },
+      "per_disposition": {
+        "TP": {
+          "n": 748,
+          "recall": 0.9919786096256684,
+          "precision": 0.7196896217264791
+        },
+        "BTP": {
+          "n": 308,
+          "recall": 0.8766233766233766,
+          "precision": 0.9747292418772563
+        },
+        "FP": {
+          "n": 252,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      }
+    },
+    "structured": {
+      "confidence_threshold": 0.7,
+      "routing_target_met_on_val": true,
+      "metrics": {
+        "threat_recall": 0.9745989304812834,
+        "threat_precision": 0.9904891304347826,
+        "disposition_macro_f1": 0.9761439514525359,
+        "category_accuracy": 0.9992354740061162,
+        "severity_exact": 0.9724770642201835,
+        "severity_under": 0.02217125382262997,
+        "under_investigated": 0.013071895424836602,
+        "share_routed_full": 0.786697247706422
+      },
+      "ci95": {
+        "threat_recall": [
+          0.9632076795819984,
+          0.9852595677830263
+        ],
+        "threat_precision": [
+          0.983116672218521,
+          0.9960371188171612
+        ],
+        "disposition_macro_f1": [
+          0.9672942143104721,
+          0.9843162512903756
+        ],
+        "category_accuracy": [
+          0.9977064220183486,
+          1.0
+        ]
+      },
+      "per_disposition": {
+        "TP": {
+          "n": 748,
+          "recall": 0.9745989304812834,
+          "precision": 0.9904891304347826
+        },
+        "BTP": {
+          "n": 308,
+          "recall": 1.0,
+          "precision": 0.9967637540453075
+        },
+        "FP": {
+          "n": 252,
+          "recall": 0.9682539682539683,
+          "precision": 0.9277566539923955
+        }
+      }
+    },
+    "tfidf": {
+      "confidence_threshold": 0.9,
+      "routing_target_met_on_val": true,
+      "metrics": {
+        "threat_recall": 0.6938502673796791,
+        "threat_precision": 0.8370967741935483,
+        "disposition_macro_f1": 0.7246631126365112,
+        "category_accuracy": 0.7691131498470948,
+        "severity_exact": 0.713302752293578,
+        "severity_under": 0.2217125382262997,
+        "under_investigated": 0.008714596949891068,
+        "share_routed_full": 0.9571865443425076
+      },
+      "ci95": {
+        "threat_recall": [
+          0.6589642009968772,
+          0.7258364816214053
+        ],
+        "threat_precision": [
+          0.8064516129032258,
+          0.865814696485623
+        ],
+        "disposition_macro_f1": [
+          0.700125889130439,
+          0.7495440405334581
+        ],
+        "category_accuracy": [
+          0.7477064220183486,
+          0.7920489296636085
+        ]
+      },
+      "per_disposition": {
+        "TP": {
+          "n": 748,
+          "recall": 0.6938502673796791,
+          "precision": 0.8370967741935483
+        },
+        "BTP": {
+          "n": 308,
+          "recall": 0.922077922077922,
+          "precision": 0.8279883381924198
+        },
+        "FP": {
+          "n": 252,
+          "recall": 0.6428571428571429,
+          "precision": 0.46956521739130436
+        }
+      }
+    },
+    "hybrid": {
+      "confidence_threshold": 0.8,
+      "routing_target_met_on_val": true,
+      "metrics": {
+        "threat_recall": 0.9665775401069518,
+        "threat_precision": 0.9904109589041096,
+        "disposition_macro_f1": 0.9703512998137661,
+        "category_accuracy": 0.9938837920489296,
+        "severity_exact": 0.9701834862385321,
+        "severity_under": 0.024464831804281346,
+        "under_investigated": 0.023965141612200435,
+        "share_routed_full": 0.7836391437308868
+      },
+      "ci95": {
+        "threat_recall": [
+          0.9541882170728611,
+          0.9789214302321719
+        ],
+        "threat_precision": [
+          0.9829017264276227,
+          0.9960160683525844
+        ],
+        "disposition_macro_f1": [
+          0.9607692108404974,
+          0.9796514674291018
+        ],
+        "category_accuracy": [
+          0.9892966360856269,
+          0.9977064220183486
+        ]
+      },
+      "per_disposition": {
+        "TP": {
+          "n": 748,
+          "recall": 0.9665775401069518,
+          "precision": 0.9904109589041096
+        },
+        "BTP": {
+          "n": 308,
+          "recall": 1.0,
+          "precision": 0.9746835443037974
+        },
+        "FP": {
+          "n": 252,
+          "recall": 0.9642857142857143,
+          "precision": 0.9274809160305344
+        }
+      },
+      "dismiss_cutoff": 0.5,
+      "dismiss_cutoff_met_on_val": true
+    }
+  }
+}

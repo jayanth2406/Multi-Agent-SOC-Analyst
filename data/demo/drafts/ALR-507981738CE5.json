@@ -1,0 +1,60 @@
+{
+  "executive_summary": "web-prod-01 (10.10.2.10) saw sustained TCP at 0.1 packets per second from external 198.51.100.14, triaged as a true positive denial-of-service risk at full confidence. The host had 15 related network events that day, including floods from internal 10.10.9.11 and external 203.0.113.47 (11 packets over 98 s), an 18 KB exploit-like payload from 198.51.100.221, and an IDS SSL exploit hit from internal 10.10.3.101. Block 198.51.100.14 and escalate, since several sources are active.",
+  "severity": "Medium",
+  "severity_justification": "Kept at Medium as triage set: a high-tier web server with several concurrent sources.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Sustained TCP from 198.51.100.14 at 0.1 packets per second toward web-prod-01, classed as C7 denial of service.",
+      "evidence_ids": [
+        "EV-50798173"
+      ]
+    },
+    {
+      "text": "Repeated possible-DoS and flood events against 10.10.2.10 from internal 10.10.9.11, and 8 packets in under 1 s from that source.",
+      "evidence_ids": [
+        "EV-C2705A42",
+        "EV-80BC4880"
+      ]
+    },
+    {
+      "text": "An exploit-like payload of 18,194 bytes from 198.51.100.221 to web-prod-01 on SMTP, and an IDS SSL exploit hit from internal 10.10.3.101.",
+      "evidence_ids": [
+        "EV-DE63B835",
+        "EV-D3EB9C26"
+      ]
+    },
+    {
+      "text": "Internal 10.10.4.201 sent 1,848 bytes to web-prod-01 over HTTP matching an attack signature.",
+      "evidence_ids": [
+        "EV-7DD6B149"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)",
+    "198.51.100.14 (external)",
+    "198.51.100.221 (external)",
+    "10.10.9.11",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.14",
+      "rationale": "External source of the sustained TCP load on web-prod-01.",
+      "evidence_ids": [
+        "EV-50798173"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-507981738CE5",
+      "rationale": "Several concurrent sources against a high-tier web server; Tier 2 to review.",
+      "evidence_ids": [
+        "EV-50798173",
+        "EV-DE63B835"
+      ]
+    }
+  ]
+}

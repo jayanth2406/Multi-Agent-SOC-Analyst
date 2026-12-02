@@ -1,0 +1,65 @@
+{
+  "executive_summary": "Triage classed a brute-force watch on mail-01 (10.10.2.30) from 198.51.100.171 as a false positive at 0.87 confidence. The wider history contradicts that. mail-01 logged 25 failed RDP logons from 198.51.100.211 across five accounts, 43 failed ssh logons from 10.10.9.10 across seven accounts, and a lockout of a.mehta from 203.0.113.40 after 22 tries. Do not close this alert. Escalate at low severity, block 198.51.100.211 and review the authentication failures on mail-01.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. The volume of authentication failures is more than a false positive would produce, so one level higher is justified.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Rapid-fire ftp logins from 198.51.100.171 against mail-01, 2 packets so far.",
+      "evidence_ids": [
+        "EV-D79DFB14"
+      ]
+    },
+    {
+      "text": "25 failed logons to mail-01 over rdp from 198.51.100.211 across five accounts.",
+      "evidence_ids": [
+        "EV-DB03B2E5"
+      ]
+    },
+    {
+      "text": "43 failed logons to mail-01 over ssh from 10.10.9.10 across seven accounts.",
+      "evidence_ids": [
+        "EV-0312042A"
+      ]
+    },
+    {
+      "text": "203.0.113.40 caused a lockout of a.mehta on mail-01 after 22 tries.",
+      "evidence_ids": [
+        "EV-8FC0630F"
+      ]
+    },
+    {
+      "text": "Remote access to mail-01 by svc_backup over ssh from 10.10.5.31, after 3 prior failures.",
+      "evidence_ids": [
+        "EV-5C682D12"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "a.mehta",
+    "svc_backup"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.211",
+      "rationale": "External source of the RDP failures across five accounts.",
+      "evidence_ids": [
+        "EV-DB03B2E5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D79DFB14577F",
+      "rationale": "Tier-2 to review the authentication failures and the svc_backup access before any closure.",
+      "evidence_ids": [
+        "EV-D79DFB14",
+        "EV-0312042A",
+        "EV-8FC0630F",
+        "EV-5C682D12"
+      ]
+    }
+  ]
+}

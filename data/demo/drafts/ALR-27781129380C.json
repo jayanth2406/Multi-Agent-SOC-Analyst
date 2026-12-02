@@ -1,0 +1,36 @@
+{
+  "executive_summary": "An ssl attack pattern from 10.10.4.202 to app-prod-01 (10.10.2.20) was flagged with 12 bytes in and none back. Triage classified it as a benign true positive, and the alert was investigated because of the asset-tier and repeat-source safeguards. The same window has ws-eng-202 activity, including a brute-force signature from 203.0.113.153 over ssh, that is not linked to this flow. Close this alert as benign and open the ws-eng-202 events as separate cases.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational and the disposition is benign true positive. The related ws-eng-202 events are separate alerts and do not change this one.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "ssl flow from 10.10.4.202 to app-prod-01, 12 bytes in and 0 back. Triage marked it BTP.",
+      "evidence_ids": [
+        "EV-27781129"
+      ]
+    },
+    {
+      "text": "A brute-force signature on tcp/ssh from 203.0.113.153 against ws-eng-202 is a separate event and is not linked to this flow.",
+      "evidence_ids": [
+        "EV-4F61F788"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "ws-eng-202",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-27781129380C",
+      "rationale": "Triage dismissed this alert as BTP. The ws-eng-202 activity is handled in its own case.",
+      "evidence_ids": [
+        "EV-27781129"
+      ]
+    }
+  ]
+}

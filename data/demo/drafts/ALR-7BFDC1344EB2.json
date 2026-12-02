@@ -1,0 +1,80 @@
+{
+  "executive_summary": "Account k.rao logged on to ws-hr-104 over Kerberos from 10.10.4.202 after five failed tries, and the same source produced 32 failed sign-ins against dc-01. Related lockouts of n.khan and a remote session by it.support to the same workstation point to account compromise and lateral movement. Confidence is high that this is a real threat. Reset k.rao's credentials, disable the account, and hand the case to Tier 2 for review of ws-hr-104 and 10.10.4.202.",
+  "severity": "Critical",
+  "severity_justification": "Triage severity is Critical and the pattern covers repeated credential failures, account lockouts across users and a remote session on a workstation, which matches the Critical rating.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Trigger: new Kerberos remote session for k.rao on ws-hr-104 from 10.10.4.202 after five failed tries.",
+      "evidence_ids": [
+        "EV-7BFDC134"
+      ]
+    },
+    {
+      "text": "Source 10.10.4.202 made 32 failed sign-ins against dc-01 across five accounts on 2026-11-09.",
+      "evidence_ids": [
+        "EV-AC390EBA"
+      ]
+    },
+    {
+      "text": "it.support reached ws-hr-104 over RDP within 16 minutes of the Kerberos failures.",
+      "evidence_ids": [
+        "EV-D6AEE73C"
+      ]
+    },
+    {
+      "text": "n.khan was locked out after 6 failures from 10.10.4.202, and k.rao was locked out from 10.10.3.104.",
+      "evidence_ids": [
+        "EV-B13AF13E",
+        "EV-867E6BA9"
+      ]
+    },
+    {
+      "text": "k.rao also opened an SMB session on dc-01 from 10.10.5.31.",
+      "evidence_ids": [
+        "EV-7233FF6D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "dc-01",
+    "k.rao",
+    "n.khan",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "k.rao",
+      "rationale": "Account shows repeated failures and lockouts across several sources; reset before any further logon.",
+      "evidence_ids": [
+        "EV-7BFDC134"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "k.rao",
+      "rationale": "Containment default for this category; disable until Tier 2 confirms the account is safe.",
+      "evidence_ids": [
+        "EV-7BFDC134"
+      ]
+    },
+    {
+      "action": "isolate_host",
+      "target": "ws-hr-104",
+      "rationale": "Remote session to this workstation came from a source with many failed logons.",
+      "evidence_ids": [
+        "EV-D6AEE73C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7BFDC1344EB2",
+      "rationale": "Hand over to Tier 2 to check 10.10.4.202 and the other lockout sources.",
+      "evidence_ids": [
+        "EV-7BFDC134"
+      ]
+    }
+  ]
+}

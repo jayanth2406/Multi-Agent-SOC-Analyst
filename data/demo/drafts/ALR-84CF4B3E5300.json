@@ -1,0 +1,54 @@
+{
+  "executive_summary": "Host 10.10.1.50 sent 2-packet port probes to db-prod-01, web-prod-01, web-prod-02, backup-01, vpn-01, mail-01, test-vm-01 and dev-lab-02 between about 01:00 and 02:30Z on 2026-11-10. The trigger is one more probe, of dev-lab-02 on tcp port 1287. Triage marked this as authorised, but the spread across more than eight hosts matches the related alert on 10.10.1.50, so an owner check is needed before closing. The dossier shows no payloads or data movement.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP. Severity is one level up because the probing spans many hosts and needs owner confirmation.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: 2-packet probe from 10.10.1.50 to dev-lab-02 (10.10.9.11) on tcp port 1287.",
+      "evidence_ids": [
+        "EV-84CF4B3E"
+      ]
+    },
+    {
+      "text": "10.10.1.50 probed db-prod-01, web-prod-01, web-prod-02, backup-01, vpn-01, mail-01 and test-vm-01 with 2-packet probes.",
+      "evidence_ids": [
+        "EV-0AE110AA",
+        "EV-52D0CC18",
+        "EV-8652B296",
+        "EV-D77F10AB",
+        "EV-61F5099F",
+        "EV-6115C723",
+        "EV-9E4B4B19"
+      ]
+    },
+    {
+      "text": "The related events are 2-packet probes only, with no payload or data transfer.",
+      "evidence_ids": [
+        "EV-FF3A0980"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "db-prod-01",
+    "web-prod-01",
+    "web-prod-02",
+    "backup-01",
+    "vpn-01",
+    "mail-01",
+    "test-vm-01",
+    "10.10.1.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-84CF4B3E5300",
+      "rationale": "Confirm whether 10.10.1.50 is an approved scanner before closing.",
+      "evidence_ids": [
+        "EV-84CF4B3E",
+        "EV-52D0CC18"
+      ]
+    }
+  ]
+}

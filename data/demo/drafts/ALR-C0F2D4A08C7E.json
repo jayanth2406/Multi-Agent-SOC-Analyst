@@ -1,0 +1,67 @@
+{
+ "executive_summary": "Alert ALR-C0F2D4A08C7E reports that suspected malicious session to ws-fin-101: 198.51.100.49 sent 228 bytes over udp/port 47262 against ws-fin-101 from external address 198.51.100.49, timed 2026-11-12 10:56:04 UTC. Triage rated it High on a Standard asset with disposition TP at confidence 0.99, and 6 related events in the same entity history were correlated. Recommended response: block 198.51.100.49 at the perimeter, isolate ws-fin-101; hand off to Tier 2 with this report. External reputation for 198.51.100.49 is unknown because the threat feeds returned no verdict.",
+ "severity": "High",
+ "severity_justification": "Kept at triage severity High: a TP verdict with 6 correlated events supports that rating.",
+ "confidence": 0.99,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-12 10:56:04 UTC: Suspected malicious session to ws-fin-101: 198.51.100.49 sent 228 bytes over udp/port 47262.",
+   "evidence_ids": [
+    "EV-C0F2D4A0"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 11:14:40 UTC: High packet rate toward web-prod-02 (10.10.2.11) from 10.10.3.101: 0.1 packets/s on http.",
+   "evidence_ids": [
+    "EV-3F5A4D61"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 11:58:32 UTC: IDS signature hit: possible exploitation of web-prod-01 (10.10.2.10) ssl by 10.10.3.101; 4 packets.",
+   "evidence_ids": [
+    "EV-D3EB9C26"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 11:58:35 UTC: Too many authentication exchanges: 10.10.3.101 to web-prod-01 over ssh, 2710 bytes out.",
+   "evidence_ids": [
+    "EV-36387E85"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 0.99; 6 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C0F2D4A0"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-fin-101"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-C0F2D4A08C7E",
+   "rationale": "Escalate so a Tier 2 analyst can confirm the affected hosts and accounts.",
+   "evidence_ids": [
+    "EV-C0F2D4A0"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.49",
+   "rationale": "External source 198.51.100.49 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-C0F2D4A0"
+   ]
+  },
+  {
+   "action": "isolate_host",
+   "target": "ws-fin-101",
+   "rationale": "Isolate ws-fin-101 from the network; the trigger and correlated events show malware-like or command-and-control traffic from this workstation.",
+   "evidence_ids": [
+    "EV-C0F2D4A0"
+   ]
+  }
+ ]
+}

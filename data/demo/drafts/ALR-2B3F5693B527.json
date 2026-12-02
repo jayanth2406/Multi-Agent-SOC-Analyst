@@ -1,0 +1,13 @@
+{"executive_summary": "Three failed logons for account r.das reached dc-01 from internal host 10.10.5.31 at 09:31 UTC on 2026-11-10. Triage rated the alert as a user error with confidence 0.8 and kept it because dc-01 is a Critical asset and the source repeats. The trigger contains no external address, and the surrounding history is ordinary kerberos failures and an svc_sql logon from internal hosts. The alert is closed as benign, and the wider failure volume on dc-01 stays with routine monitoring.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because the trigger is a three-attempt internal failure with no external source.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Authentication errors on dc-01: 3 failures from 10.10.5.31, with account r.das among them, at 09:31 UTC on 2026-11-10.", "evidence_ids": ["EV-2B3F5693"]},
+{"text": "An smb logon for svc_sql on mail-01 came from 10.10.5.31 at 06:10 UTC the same day.", "evidence_ids": ["EV-43CD5952"]},
+{"text": "Repeated authentication failures from internal host 10.10.4.201 against dc-01 over kerberos, 2 in 3 minutes.", "evidence_ids": ["EV-E099ED61"]}
+],
+"affected_assets": ["dc-01", "r.das"],
+"actions": [
+{"action": "close_benign", "target": "ALR-2B3F5693B527", "rationale": "Triage dismissed the alert as BTP. The trigger is a small internal failure burst with no external source, and the related events are routine internal authentication traffic.", "evidence_ids": ["EV-2B3F5693"]}
+]}

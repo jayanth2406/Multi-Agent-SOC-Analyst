@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Brute force against a network service on ws-eng-201 from external address 203.0.113.193 was recorded at 2026-11-02 13:21:06 UTC: Watch 203.0.113.193: rapid-fire ftp logins against ws-eng-201, 3 packets so far. Triage rated it Low on a Standard asset with disposition TP at confidence 1.00, and 46 related events in the same entity history were correlated. Recommended response: block 203.0.113.193 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.193 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 46 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-02 13:21:06 UTC: Watch 203.0.113.193: rapid-fire ftp logins against ws-eng-201, 3 packets so far.",
+   "evidence_ids": [
+    "EV-AF6EE3DE"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 00:15:10 UTC: Payload inspection flagged traffic to 10.10.2.11: 10.10.4.201, udp, 264 bytes in 0.0s.",
+   "evidence_ids": [
+    "EV-D7F7E8BA"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 00:36:45 UTC: Credential-guessing pattern on ftp: 10.10.3.104 opened session after session to ws-eng-201.",
+   "evidence_ids": [
+    "EV-7B0D5D3B"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 00:42:31 UTC: Outbound session from 10.10.4.201 to 203.0.113.99: 207 bytes out, 134 bytes in, 0.059s.",
+   "evidence_ids": [
+    "EV-BE2AACF4"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 46 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-AF6EE3DE"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-eng-201"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AF6EE3DE61B9",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-AF6EE3DE"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.193",
+   "rationale": "External source 203.0.113.193 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-AF6EE3DE"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{"executive_summary": "An exploit signature matched on udp/port 111 between external address 203.0.113.2 and web-prod-02 (10.10.2.11) for 0.005 seconds. Triage dismissed the alert as a false positive, but the same source is also logged in a possible denial-of-service against web-prod-02 at about 3167 packets per second, which is more than a single noisy signature. Escalate to Tier 2 to review the rate event and decide on blocking 203.0.113.2 before closing.",
+"severity": "Low",
+"severity_justification": "Moved up one level from triage Informational because the alert source also produced a high-rate denial-of-service event against a High-tier web server.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Exploit signature matched on udp/port 111 with 203.0.113.2 talking to web-prod-02 for 0.005 seconds.", "evidence_ids": ["EV-78BCC8A8"]},
+{"text": "Possible DoS against 10.10.2.11 (web-prod-02) came from source 203.0.113.2 at a rate of 3167.1 packets per second.", "evidence_ids": ["EV-B21D895A"]},
+{"text": "Brute-force signature on tcp/ssh from source 203.0.113.207 was logged against web-prod-02.", "evidence_ids": ["EV-635D6865"]},
+{"text": "Possible DoS against web-prod-02 also came from 198.51.100.56 at a high packet rate.", "evidence_ids": ["EV-B47E4C3C"]}
+],
+"affected_assets": ["web-prod-02"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-78BCC8A8DAC7", "rationale": "Triage marked the trigger FP, but the same source produced a 3167 packet-per-second DoS against web-prod-02, so Tier 2 should confirm the rate event and decide on blocking 203.0.113.2 before the alert is closed.", "evidence_ids": ["EV-B21D895A", "EV-78BCC8A8"]}
+]}

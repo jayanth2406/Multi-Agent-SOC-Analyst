@@ -1,0 +1,70 @@
+{
+  "executive_summary": "Triage marked this as a benign true positive at 0.8 for j.thomas: three failed logons on dc-01 from 10.10.4.201, against a Critical asset. The dossier also shows 10.10.4.201 doing password guessing against app-prod-01 over ssh, external credential guessing on ws-eng-201 from 203.0.113.183, and repeated vpn failures from 203.0.113.253. Severity is raised to Low and the two external guessers are blocked, and Tier 2 should check whether 10.10.4.201 is a legitimate source before closing.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because the source host also guessed passwords against another server.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "j.thomas: 3 failed sign-ins on dc-01 from 10.10.4.201; the account was later locked out after 5 failures in 3 minutes.",
+      "evidence_ids": [
+        "EV-10F4B3FA",
+        "EV-FC75A851"
+      ]
+    },
+    {
+      "text": "Possible password guessing against app-prod-01 over ssh from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-C3BD5C82"
+      ]
+    },
+    {
+      "text": "Credential guessing on ftp against ws-eng-201 from 203.0.113.183.",
+      "evidence_ids": [
+        "EV-0205EC9A"
+      ]
+    },
+    {
+      "text": "Repeated vpn authentication failures from 203.0.113.253 (2 in 1 minute).",
+      "evidence_ids": [
+        "EV-35144569"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "j.thomas",
+    "10.10.4.201",
+    "app-prod-01",
+    "ws-eng-201",
+    "vpn-01",
+    "203.0.113.253",
+    "203.0.113.183"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.253",
+      "rationale": "External source of repeated vpn authentication failures.",
+      "evidence_ids": [
+        "EV-35144569"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.183",
+      "rationale": "External source of credential guessing against ws-eng-201.",
+      "evidence_ids": [
+        "EV-0205EC9A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-10F4B3FA878F",
+      "rationale": "Tier 2 should confirm whether 10.10.4.201 is a legitimate source before closing.",
+      "evidence_ids": [
+        "EV-10F4B3FA",
+        "EV-C3BD5C82"
+      ]
+    }
+  ]
+}

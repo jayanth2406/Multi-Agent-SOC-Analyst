@@ -1,0 +1,13 @@
+{"executive_summary": "adm.rahul opened an RDP session on app-prod-01 from internal host 10.10.4.201 at 22:47 UTC on 2026-11-14, with no failed tries. The surrounding history is a run of internal RDP and SMB logons by adm.rahul and adm.priya across several servers that evening, with no external address and no malware signal. Triage rated the alert as authorised activity with confidence 0.95 and reviewed it only because of the Critical asset tier. The alert is closed as benign.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because the related events are all internal authentications.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "RDP session for adm.rahul on app-prod-01 from 10.10.4.201 at 22:47 UTC on 2026-11-14, with no failed tries.", "evidence_ids": ["EV-2AEC9A3F"]},
+{"text": "adm.rahul logged on to app-prod-01 over RDP from internal host 10.10.4.202 with no failed attempts.", "evidence_ids": ["EV-C973D2BA"]},
+{"text": "A successful remote sign-in for adm.priya at app-prod-01 came from 10.10.4.201 at 22:30 UTC.", "evidence_ids": ["EV-CE0F605A"]}
+],
+"affected_assets": ["app-prod-01", "adm.rahul"],
+"actions": [
+{"action": "close_benign", "target": "ALR-2AEC9A3F68AF", "rationale": "Triage dismissed the alert as BTP at confidence 0.95. Every related logon comes from an internal address to an internal server, with no external or malware evidence in the history.", "evidence_ids": ["EV-2AEC9A3F"]}
+]}

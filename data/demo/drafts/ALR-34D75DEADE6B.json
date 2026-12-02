@@ -1,0 +1,41 @@
+{
+  "executive_summary": "A single 0.0 second probe from ws-eng-202 (10.10.4.202) hit port 9290 on mail-01 (10.10.2.30), classed as reconnaissance and a true positive at 0.98 triage confidence. The alert fired on a High-tier asset with a repeat source. The wider history for these hosts holds 22 related network events, including a suspected malicious session from ws-eng-202 to 203.0.113.237. Escalate to Tier 2 to decide whether ws-eng-202 needs containment.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Low, but ws-eng-202 also has a suspected malicious session and repeat probing, so one level up.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Single 0.0 s probe of port 9290 from ws-eng-202 (10.10.4.202) to mail-01 (10.10.2.30), classed as reconnaissance (T1046).",
+      "evidence_ids": [
+        "EV-34D75DEA"
+      ]
+    },
+    {
+      "text": "ws-eng-202 had a suspected malicious session to 203.0.113.237 (3214 bytes over tcp/http) on 2026-11-08.",
+      "evidence_ids": [
+        "EV-0BF6DFEC"
+      ]
+    },
+    {
+      "text": "ws-eng-202 also sent 2 probe packets to app-prod-01 on service port 2393 on 2026-11-08.",
+      "evidence_ids": [
+        "EV-6CBE4926"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01 (10.10.2.30)",
+    "ws-eng-202 (10.10.4.202)",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-34D75DEADE6B",
+      "rationale": "Tier 2 should review the ws-eng-202 malicious session before any containment.",
+      "evidence_ids": [
+        "EV-34D75DEA"
+      ]
+    }
+  ]
+}

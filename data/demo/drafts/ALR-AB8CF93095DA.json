@@ -1,0 +1,52 @@
+{
+ "executive_summary": "A low-volume denial-of-service pattern hit dev-lab-02 from external 203.0.113.168 with 2 packets over about 37 seconds. Triage rated it a true positive at Low severity on a Low-tier asset. The wider history of dev-lab-02 includes a 19,047 pps flood from internal 10.10.9.10 and password guessing on ftp from 10.10.3.101. Block the external source and escalate to Tier 2.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Low and TP with confidence 1.0. The asset tier is Low and the external trigger is small, so Low holds.",
+ "confidence": 0.7,
+ "key_findings": [
+  {
+   "text": "Service http on dev-lab-02 came under heavy load from external 203.0.113.168, 2 packets over about 37 seconds (EV-AB8CF930).",
+   "evidence_ids": [
+    "EV-AB8CF930"
+   ]
+  },
+  {
+   "text": "Internal 10.10.9.10 sent about 19,047 pps of http traffic at dev-lab-02 (EV-24FD1ED8).",
+   "evidence_ids": [
+    "EV-24FD1ED8"
+   ]
+  },
+  {
+   "text": "Possible password guessing on ftp against dev-lab-02 came from internal 10.10.3.101 (EV-D1C09C2E).",
+   "evidence_ids": [
+    "EV-D1C09C2E"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dev-lab-02",
+  "10.10.9.11",
+  "203.0.113.168",
+  "10.10.9.10"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "203.0.113.168",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-AB8CF930"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AB8CF93095DA",
+   "rationale": "Hand over to a Tier-2 analyst with this report. The internal flood and password guessing need review.",
+   "evidence_ids": [
+    "EV-AB8CF930",
+    "EV-24FD1ED8",
+    "EV-D1C09C2E"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "executive_summary": "On 2026-11-06 dc-01 logged three authentication errors from 10.10.4.202 including n.khan, which sat inside a wider wave of lockouts across several accounts. The surrounding activity is noisy, with lockouts of j.thomas, s.iyer and r.das from several internal sources and failed sign-ins from external addresses. Triage classed the alert as authorised activity (BTP) at 0.8 confidence and the dossier shows no successful logon from these sources. Close as benign, but review the wider lockout wave on dc-01 for a password-spray pattern.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational; the individual failures are low volume and no successful compromise is recorded.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Three authentication errors on dc-01 from 10.10.4.202 included n.khan, and the account was locked on the same day.",
+      "evidence_ids": [
+        "EV-122852D7",
+        "EV-24706788"
+      ]
+    },
+    {
+      "text": "Other accounts were locked out on dc-01 within the same afternoon, including j.thomas, s.iyer and r.das, from 10.10.4.201, 10.10.3.102 and 10.10.3.104.",
+      "evidence_ids": [
+        "EV-9A28AC97",
+        "EV-6A3AE3C1",
+        "EV-99085A12"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.4.202",
+    "n.khan",
+    "j.thomas",
+    "s.iyer",
+    "r.das"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-122852D74AF7",
+      "rationale": "Triage dismissed this as BTP; no successful logon or malicious evidence follows the failures.",
+      "evidence_ids": [
+        "EV-122852D7"
+      ]
+    }
+  ]
+}

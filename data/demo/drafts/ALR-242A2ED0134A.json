@@ -1,0 +1,60 @@
+{
+  "executive_summary": "A port scan from external 198.51.100.143 reached db-prod-01 on tcp port 7920 with two packets, which triage counted as reconnaissance. Other sources in the same window also hit db-prod-01: an enumeration attempt from 203.0.113.1, ftp password guessing from internal 10.10.3.102, and an IDS-flagged exploitation attempt from internal 10.10.9.20. Block 198.51.100.143 and escalate, because a Critical database with several probing sources, some internal, needs Tier 2 review.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium with a TP disposition. The database is Critical and several sources, including an internal host, touched it, so the severity goes one level up to High.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "A port scan from 198.51.100.143 toward db-prod-01 on tcp port 7920 with two packets; this is the trigger.",
+      "evidence_ids": [
+        "EV-242A2ED0"
+      ]
+    },
+    {
+      "text": "An enumeration attempt from 203.0.113.1 kept knocking on port 36894 at 10.10.1.20 for 5.8 seconds.",
+      "evidence_ids": [
+        "EV-C16E2F13"
+      ]
+    },
+    {
+      "text": "The IDS flagged possible exploitation of db-prod-01 on port 5190 by internal 10.10.9.20, across 74 packets.",
+      "evidence_ids": [
+        "EV-CAD1087C"
+      ]
+    },
+    {
+      "text": "Possible ftp password guessing against db-prod-01 came from internal 10.10.3.102.",
+      "evidence_ids": [
+        "EV-7C0DE7AB"
+      ]
+    },
+    {
+      "text": "A credential-guessing pattern on ftp against db-prod-01 came from 203.0.113.206.",
+      "evidence_ids": [
+        "EV-748EC587"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.143",
+      "rationale": "The scan source is external; block it as the containment default for this category.",
+      "evidence_ids": [
+        "EV-242A2ED0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-242A2ED0134A",
+      "rationale": "Review db-prod-01 for the internal 10.10.9.20 exploit hit and the ftp guessing from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-242A2ED0",
+        "EV-CAD1087C"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{"executive_summary": "web-prod-01 logged a short http attack-traffic record from 198.51.100.137 with 6 bytes in and 6 bytes back, and triage marked it FP at confidence 1.0. Nearby events against web-prod-01 are scans and short signature matches from other addresses, and none in the dossier shows a successful response. Closing as benign; no reputation was returned for 198.51.100.137.",
+"severity": "Informational",
+"severity_justification": "Triage set Informational and the response was 6 bytes, so nothing in the dossier raises it.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Attack traffic toward 10.10.2.10 from 198.51.100.137 over http, 6 bytes in and 6 bytes back (trigger alert).", "evidence_ids": ["EV-5CA862A0"]},
+{"text": "Scanning from 198.51.100.27 toward 10.10.2.10, 8 packets on port 50446.", "evidence_ids": ["EV-A06C3D9E"]},
+{"text": "Exploit signature on udp/dns from 198.51.100.125 to web-prod-01, lasting 0.0 seconds.", "evidence_ids": ["EV-8F439118"]},
+{"text": "Load spike on web-prod-01 port 65413 from 198.51.100.63 at about 4709 packets per second.", "evidence_ids": ["EV-1EF60D3A"]}
+],
+"affected_assets": ["web-prod-01"],
+"actions": [
+{"action": "close_benign", "target": "ALR-5CA862A03849", "rationale": "Triage marked this FP. The response is 6 bytes, no successful response appears in the dossier, and the nearby events are scans.", "evidence_ids": ["EV-5CA862A0"]}
+]}

@@ -1,0 +1,49 @@
+{
+  "executive_summary": "A cap_capable behaviour rule fired on sshd for user a.mehta on ws-fin-101, and triage marked it a false positive with high confidence. The same workstation also shows several beaconing or long-lived outbound sessions to 198.51.100.218, 198.51.100.234, 198.51.100.34 and 203.0.113.81, plus malware-like traffic with 203.0.113.40. Escalate to Tier 2 to check the endpoint and those outbound sessions before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage's false positive call is strong on the endpoint rule alone, but the network history from the same host is corroborating. The case is not a clear close, and Low keeps the severity within one level of Informational.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "sshd on ws-fin-101 triggered a cap_capable behaviour rule for user a.mehta, using CAP_SETGID.",
+      "evidence_ids": [
+        "EV-6B6F1C5C"
+      ]
+    },
+    {
+      "text": "Possible beaconing or data transfer from 10.10.3.101 to 198.51.100.218 and to 198.51.100.234.",
+      "evidence_ids": [
+        "EV-7FB03B7D",
+        "EV-7072AE7D"
+      ]
+    },
+    {
+      "text": "An egress session from 10.10.3.101 to 198.51.100.34 stayed open for about 100 seconds.",
+      "evidence_ids": [
+        "EV-0EB17857"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 203.0.113.40 and ws-fin-101 on an unknown service.",
+      "evidence_ids": [
+        "EV-709F484B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6B6F1C5CE1E4",
+      "rationale": "Triage marked this a false positive, but the host shows repeated outbound beaconing and malware-like traffic. Tier 2 should check the endpoint before closing.",
+      "evidence_ids": [
+        "EV-6B6F1C5C",
+        "EV-7FB03B7D"
+      ]
+    }
+  ]
+}

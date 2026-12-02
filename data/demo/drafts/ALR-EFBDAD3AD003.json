@@ -1,0 +1,55 @@
+{
+  "executive_summary": "web-prod-02 (10.10.2.11) had sustained TCP traffic from internal host 10.10.4.201 at 0.2 packets/s, which triage rated a true-positive DoS risk at 1.0 confidence. The host also received backdoor-like traffic of about 13 KB from 203.0.113.56, a 36-packet burst from 198.51.100.202, and 54 ssh packets from 10.10.4.201 in a short burst. Block the backdoor-like external source and have Tier 2 review the internal host that is driving the traffic. No outage is recorded in the dossier.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium with TP at 1.0 confidence on a High-tier asset. The backdoor-like traffic is a stronger signal than the trigger alone.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: sustained TCP from internal 10.10.4.201 to web-prod-02 (10.10.2.11) at 0.2 packets/s, with repeat_source.",
+      "evidence_ids": [
+        "EV-EFBDAD3A"
+      ]
+    },
+    {
+      "text": "Traffic resembling a backdoor or worm reached web-prod-02 from 203.0.113.56 (13142 bytes).",
+      "evidence_ids": [
+        "EV-31FB6D3F"
+      ]
+    },
+    {
+      "text": "10.10.4.201 sent 54 packets to ssh on web-prod-02 in a short burst.",
+      "evidence_ids": [
+        "EV-E61D3814"
+      ]
+    },
+    {
+      "text": "A 36-packet burst on port 32311 came from 198.51.100.202 to web-prod-02.",
+      "evidence_ids": [
+        "EV-50FE8EAD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.56",
+      "rationale": "Block the backdoor-like external source.",
+      "evidence_ids": [
+        "EV-31FB6D3F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EFBDAD3AD003",
+      "rationale": "Tier 2 should review 10.10.4.201 and its ssh attempts on web-prod-02. It is internal, so it is not blocked at the perimeter.",
+      "evidence_ids": [
+        "EV-EFBDAD3A",
+        "EV-E61D3814"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{"executive_summary": "A port scan from external 203.0.113.126 hit ws-eng-202 on tcp/1122, and triage rated it a true positive at Low. The same host has ssh hammering from 10.10.4.201 with 54 packets, an exploit signature from 10.10.4.202 toward app-prod-01 lasting 2.9 seconds, and too many ftp authentication exchanges from external 198.51.100.227. Tier-2 should block 203.0.113.126 and review ws-eng-202 for the internal ssh and exploit activity.",
+"severity": "Low",
+"severity_justification": "Kept at Low as triage set; the scan is short and the dossier shows no confirmed compromise.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Possible service discovery against ws-eng-202 from external 203.0.113.126 on tcp/1122, 2 packets (trigger alert).", "evidence_ids": ["EV-6307E809"]},
+{"text": "10.10.4.201 hammered ssh on 10.10.4.202 (ws-eng-202) with 54 packets and 2008 bytes sent.", "evidence_ids": ["EV-71EAEDE0"]},
+{"text": "Exploit signature on tcp/http from 10.10.4.202 talking to app-prod-01 for 2.9 seconds.", "evidence_ids": ["EV-E7D87329"]},
+{"text": "Too many authentication exchanges from external 198.51.100.227 to ws-eng-202 over ftp, 14 bytes out.", "evidence_ids": ["EV-15F7AE4A"]}
+],
+"affected_assets": ["ws-eng-202", "app-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.126", "rationale": "External scanner of ws-eng-202; block at the perimeter.", "evidence_ids": ["EV-6307E809"]},
+{"action": "escalate_tier2", "target": "ALR-6307E8092961", "rationale": "Tier-2 to review ws-eng-202 for the internal ssh burst and the exploit signature toward app-prod-01.", "evidence_ids": ["EV-6307E809"]}
+]}

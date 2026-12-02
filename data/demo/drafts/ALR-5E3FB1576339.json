@@ -1,0 +1,15 @@
+{"executive_summary": "mail-01 received an exploit-signature match on udp/dns from external 198.51.100.43 that lasted 0.0 seconds, and triage rated it a true positive at Low. The same host has IDS exploitation hits from 203.0.113.202 and an attack-signature match from internal 10.10.9.10 over http, plus a 368-byte payload from 203.0.113.211 that ran for about 115 seconds. Tier-2 should block 198.51.100.43 and check mail-01 for any exploit that returned data.",
+"severity": "Low",
+"severity_justification": "Kept at Low as triage set; the trigger match is a zero-second event and the dossier shows no confirmed compromise.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Exploit signature matched on udp/dns from external 198.51.100.43 to mail-01 (trigger alert).", "evidence_ids": ["EV-5E3FB157"]},
+{"text": "IDS signature hit: possible exploitation of mail-01 over dns by 203.0.113.202, 2 packets.", "evidence_ids": ["EV-A920AC11"]},
+{"text": "10.10.9.10 sent 965 bytes to mail-01 over tcp/http matching an attack signature.", "evidence_ids": ["EV-6E939D81"]},
+{"text": "Payload inspection flagged traffic from 203.0.113.211 to 10.10.2.30 (mail-01): 368 bytes in over about 115 seconds.", "evidence_ids": ["EV-DD9E77C8"]}
+],
+"affected_assets": ["mail-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.43", "rationale": "Source of the trigger exploit match against mail-01; block at the perimeter.", "evidence_ids": ["EV-5E3FB157"]},
+{"action": "escalate_tier2", "target": "ALR-5E3FB1576339", "rationale": "Tier-2 to check mail-01 logs for any exploit that returned a shell or data after these matches.", "evidence_ids": ["EV-5E3FB157"]}
+]}

@@ -1,0 +1,83 @@
+{
+  "executive_summary": "A login flood from external IP 198.51.100.96 hit ws-eng-201 (10.10.4.201) on ftp on 2026-11-13. Triage rated it a low-severity true positive brute-force event. The same internal host then sent attack traffic to web-prod-01 and used RDP to reach ws-fin-101, ws-hr-104 and ws-eng-202 under it.support and svc_sql, which points to lateral movement. Confidence is moderate-to-high that the internal host is compromised. Block 198.51.100.96, isolate ws-eng-201, reset svc_sql, and escalate to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "The external login flood is Low, but the internal host shows RDP lateral movement under two accounts and attack traffic to web-prod-01. That is one level above Low.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "198.51.100.96 sent a login flood to ws-eng-201 (10.10.4.201) on ftp: 3 packets over 0.0 seconds. Triage classed this as C2 credential attack, true positive.",
+      "evidence_ids": [
+        "EV-E7AB14C6"
+      ]
+    },
+    {
+      "text": "10.10.4.201 made RDP logons under it.support to ws-fin-101 and ws-eng-202, and svc_sql reached 5 hosts including ws-hr-104 over RDP in 33 minutes.",
+      "evidence_ids": [
+        "EV-26BA8452",
+        "EV-7D7B82EA",
+        "EV-05DFB0FA"
+      ]
+    },
+    {
+      "text": "10.10.4.201 sent 1848 bytes to web-prod-01 over http matching an attack signature, and a web attack indicator on web-prod-01 showed a 10168-byte response.",
+      "evidence_ids": [
+        "EV-7DD6B149",
+        "EV-8D6900D5"
+      ]
+    },
+    {
+      "text": "10.10.4.201 failed kerberos logons against dc-01 (3 failures in 2 minutes).",
+      "evidence_ids": [
+        "EV-98CC8034"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "198.51.100.96",
+    "ws-fin-101",
+    "ws-eng-202",
+    "ws-hr-104",
+    "web-prod-01",
+    "svc_sql",
+    "it.support"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.96",
+      "rationale": "Block the external source of the login flood.",
+      "evidence_ids": [
+        "EV-E7AB14C6"
+      ]
+    },
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-201",
+      "rationale": "Contain the internal host performing RDP lateral movement and attack traffic.",
+      "evidence_ids": [
+        "EV-05DFB0FA",
+        "EV-7DD6B149"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "svc_sql",
+      "rationale": "The service account was used for interactive RDP logons across several hosts; reset its credentials.",
+      "evidence_ids": [
+        "EV-05DFB0FA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E7AB14C69607",
+      "rationale": "Hand over to Tier 2 to check the RDP lateral movement under it.support and svc_sql.",
+      "evidence_ids": [
+        "EV-E7AB14C6",
+        "EV-26BA8452",
+        "EV-05DFB0FA"
+      ]
+    }
+  ]
+}

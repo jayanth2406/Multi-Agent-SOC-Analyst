@@ -1,0 +1,14 @@
+{"executive_summary": "External address 203.0.113.146 made an enumeration attempt on port 12345 at 10.10.2.50 (vpn-01) for 0.0 seconds. The VPN host has an earlier enumeration attempt from 203.0.113.212 on port 545, and 10.10.5.31 scanned it on port 2009 two packets at a time, so the address is part of a wider reconnaissance on this host. Block the scanning source and escalate to Tier 2 to review vpn-01 for any response.",
+"severity": "Low",
+"severity_justification": "Kept at triage Low because the enumeration lasted 0.0 seconds and there is no successful session in the dossier.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Enumeration attempt from 203.0.113.146 on port 12345 at 10.10.2.50 lasted 0.0 seconds.", "evidence_ids": ["EV-79F91EC7"]},
+{"text": "An enumeration attempt from 203.0.113.212 on port 545 came before this trigger.", "evidence_ids": ["EV-A9C77ED4"]},
+{"text": "Scanning behaviour from 10.10.5.31 toward 10.10.2.50 was logged, with 2 packets on port 2009.", "evidence_ids": ["EV-9FB4B752"]}
+],
+"affected_assets": ["vpn-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.146", "rationale": "External source of the enumeration against vpn-01; blocking it stops further probes from this address.", "evidence_ids": ["EV-79F91EC7"]},
+{"action": "escalate_tier2", "target": "ALR-79F91EC715C2", "rationale": "Tier 2 should check vpn-01 for any response to the enumeration and review the scan from 10.10.5.31 against the same host.", "evidence_ids": ["EV-79F91EC7", "EV-9FB4B752"]}
+]}

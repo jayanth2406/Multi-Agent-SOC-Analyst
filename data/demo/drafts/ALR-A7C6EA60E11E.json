@@ -1,0 +1,50 @@
+{
+  "executive_summary": "Alert ALR-A7C6EA60E11E is a true positive: 203.0.113.163 ran a TCP/111 service-discovery scan against db-prod-01 with 18 packets. The same host also saw password guessing over SSH from the internal address 10.10.3.102 and attack-signature traffic from 198.51.100.233. Block the scanning source and send the case to Tier-2 to check the internal SSH guessing.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Medium on a Critical-tier asset. The internal SSH guessing against db-prod-01 is significant, but the dossier shows no successful access, so Medium holds.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Service-discovery scan from 203.0.113.163 against db-prod-01 on tcp/111 with 18 packets, the alert trigger.",
+      "evidence_ids": [
+        "EV-A7C6EA60"
+      ]
+    },
+    {
+      "text": "Password guessing against db-prod-01 SSH from the internal address 10.10.3.102.",
+      "evidence_ids": [
+        "EV-506A9207"
+      ]
+    },
+    {
+      "text": "Attack-signature traffic from 198.51.100.233 over udp/dns, and a suspicious request on port 5190 from 198.51.100.28.",
+      "evidence_ids": [
+        "EV-79E2C638",
+        "EV-9A43FF53"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01 (10.10.1.20)",
+    "10.10.3.102"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.163",
+      "rationale": "Block the scanning source from the alert trigger.",
+      "evidence_ids": [
+        "EV-A7C6EA60"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A7C6EA60E11E",
+      "rationale": "Hand over to a Tier-2 analyst to check the internal SSH guessing from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-A7C6EA60",
+        "EV-506A9207"
+      ]
+    }
+  ]
+}

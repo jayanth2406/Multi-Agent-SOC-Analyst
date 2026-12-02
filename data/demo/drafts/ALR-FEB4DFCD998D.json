@@ -1,0 +1,34 @@
+{
+  "executive_summary": "app-prod-01 talked to external 203.0.113.117 for 1.4 seconds and uploaded 7,824 bytes, which triage classified as a false positive at full confidence. The trigger is a single short exchange with that address. Other external attack-signature and login-flood events on app-prod-01 come from different sources and are not connected to this trigger. Close this alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with FP confidence 1.0. Asset tier is High, and the trigger itself is a short exchange.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "1.4-second exchange with 203.0.113.117 with 7,824 bytes uploaded from app-prod-01, the trigger flow.",
+      "evidence_ids": [
+        "EV-FEB4DFCD"
+      ]
+    },
+    {
+      "text": "A backdoor-like flow toward app-prod-01 from 203.0.113.164 is a separate event in the same history.",
+      "evidence_ids": [
+        "EV-8CD66235"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "203.0.113.117"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-FEB4DFCD998D",
+      "rationale": "Triage FP at confidence 1.0; the trigger exchange is not linked to a compromise in the dossier.",
+      "evidence_ids": [
+        "EV-FEB4DFCD"
+      ]
+    }
+  ]
+}

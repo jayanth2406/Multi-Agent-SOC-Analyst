@@ -1,0 +1,47 @@
+{
+  "executive_summary": "A login-service flood from external address 198.51.100.183 reached app-prod-01 on ssh, which triage dismissed as a false positive. The wider history for app-prod-01 is less quiet: a Kerberos burst from 203.0.113.194 failed 22 times across eight accounts, 170 packets of malformed input came from 203.0.113.17, and a port sweep from 198.51.100.46 and ftp guessing from 198.51.100.14 were also seen. Escalate at low severity so Tier 2 can confirm none of these reached a successful logon.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational with an FP disposition, but the Kerberos burst across eight accounts and the malformed input on a High-tier asset justify a Low severity and a human check.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "A login-service flood on ssh from 198.51.100.183 toward app-prod-01; this is the trigger.",
+      "evidence_ids": [
+        "EV-23BFB8DD"
+      ]
+    },
+    {
+      "text": "A Kerberos login-failure burst on app-prod-01 came from 203.0.113.194: 22 failures across eight accounts.",
+      "evidence_ids": [
+        "EV-5DCF7011"
+      ]
+    },
+    {
+      "text": "Malformed input of 170 packets reached app-prod-01 from 203.0.113.17.",
+      "evidence_ids": [
+        "EV-4902AF5E"
+      ]
+    },
+    {
+      "text": "A port sweep from 198.51.100.46 touched app-prod-01 with 14 packets, and ftp password guessing came from 198.51.100.14.",
+      "evidence_ids": [
+        "EV-90FF1F1A",
+        "EV-60233367"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-23BFB8DDCF7E",
+      "rationale": "Confirm the Kerberos failures on app-prod-01 did not produce a successful logon.",
+      "evidence_ids": [
+        "EV-23BFB8DD",
+        "EV-5DCF7011"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "executive_summary": "An RDP session for the it.support account opened on ws-fin-102 from 10.10.4.201 after one failed try, and triage dismissed it as authorised activity. The same source also made failed domain logons against dc-01 and RDP sessions to other workstations on the same day, so the pattern is wider than one support session. Confidence is moderate; escalate to Tier 2 to confirm the it.support activity was expected before the alert is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational with a BTP disposition, but source 10.10.4.201 touched several hosts and generated failed logons against dc-01, so a low severity keeps it visible without over-escalating.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "RDP session for it.support opened on ws-fin-102 from 10.10.4.201 after one failed try; this is the trigger.",
+      "evidence_ids": [
+        "EV-21F44231",
+        "EV-E0A001F5"
+      ]
+    },
+    {
+      "text": "The same source logged four bad-password events against dc-01, and a separate account failed four times against dc-01.",
+      "evidence_ids": [
+        "EV-4E1EBE04",
+        "EV-5F7032AF"
+      ]
+    },
+    {
+      "text": "j.thomas could no longer log in to dc-01 after five failed Kerberos attempts from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-F5A0AF5C"
+      ]
+    },
+    {
+      "text": "it.support also made unusual RDP logons to ws-eng-202 and logged on to ws-hr-104 and ws-mkt-301 from the same address.",
+      "evidence_ids": [
+        "EV-42B7A883",
+        "EV-7301AC23",
+        "EV-C3063369",
+        "EV-9A1BAD54"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "ws-eng-202",
+    "ws-hr-104",
+    "ws-mkt-301",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-21F44231EBDB",
+      "rationale": "Confirm with IT whether it.support was expected to use RDP across these hosts, and explain the failed domain logons from 10.10.4.201, before closing.",
+      "evidence_ids": [
+        "EV-21F44231",
+        "EV-F5A0AF5C"
+      ]
+    }
+  ]
+}

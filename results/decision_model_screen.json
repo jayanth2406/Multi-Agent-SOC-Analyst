@@ -1,0 +1,14 @@
+{
+  "what": "Screening of open-weight System-1 decision models (GGUF, llama.cpp b12774, /v1/systemone) on the project's validation alerts. Threat question only (noul). AUC 0.5 = chance. Small samples: the standard error of an AUC on n=40 is about 0.09, so this detects gross separation only.",
+  "run_on": "Instabox sandbox, 4 vCPU, 8 GiB, CPU only",
+  "models": [
+    {"model": "LiquidAI d1-2B (Q8_0)", "n": 202, "auc_val": 0.504, "auc_test": 0.412, "latency_s_per_request": "~1.3", "note": "full validation + test; see decision_value_d1-2B.json"},
+    {"model": "LiquidAI d1-3B (Q4_K_M)", "n": 202, "auc_val": 0.517, "auc_test": 0.408, "latency_s_per_request": 1.43, "note": "full validation + test; see decision_value_d1-3B.json"},
+    {"model": "Kev-4B (ggml-org Q4_K_M)", "n": 40, "auc_val": 0.518, "latency_s_per_request": 17.75},
+    {"model": "StandardOne-8B (Q4_K_M)", "n": 40, "auc_val": 0.482, "latency_s_per_request": 20.19},
+    {"model": "Tev1-4B-experimental (Q4_K_M)", "result": "not supported by llama.cpp /v1/systemone in this build"},
+    {"model": "pplx-decider-flash v1.2 (q8_0)", "result": "endpoint check failed in this build (not investigated further)"},
+    {"model": "Clef-Flash 9B (ggml-org Q4_K_M)", "n": 24, "auc_val": 0.508, "latency_s_per_request": 37.9, "note": "n=24 only (16 threats / 8 other): AUC standard error about 0.12"}
+  ],
+  "conclusion": "No model tested separates real threats from benign / false-positive alerts better than chance on this alert set, at 1.9B, 3B, 4B or 8B parameters. Larger models (4B to 9B) were 14-30x slower on CPU with no gain. The limit is the alert data (benign and false-positive alerts were built to look like attacks at the text level), not model size."
+}

@@ -1,0 +1,14 @@
+{"executive_summary": "External address 198.51.100.77 produced repeated exploit signatures against app-prod-01 (10.10.2.20) and web-prod-02 (10.10.2.11) over about four hours, including a 2570-byte exploit-like payload. Triage classed the trigger as authorised activity at 0.95 confidence, but the volume and the spread across two servers do not clearly fit a single approved test. Escalate to Tier 2 to confirm with the owners whether this is an authorised scan before any block is applied.",
+"severity": "Low",
+"severity_justification": "Moved up one level from triage Informational because the same external source produced several exploit signatures across two High-tier servers.",
+"confidence": 0.55,
+"key_findings": [
+{"text": "Exploit signature matched on tcp/http with 198.51.100.77 talking to app-prod-01 for 0.522 seconds.", "evidence_ids": ["EV-7576B16C"]},
+{"text": "Exploit signature matched on tcp/http from 198.51.100.77 to web-prod-02 for 5.946 seconds.", "evidence_ids": ["EV-43D5D977"]},
+{"text": "IDS signature hit on web-prod-02 by 198.51.100.77 (radius, 2 packets).", "evidence_ids": ["EV-6DD93907"]},
+{"text": "Exploit-like payload from 198.51.100.77 to web-prod-02 on http carried 2570 bytes sent.", "evidence_ids": ["EV-95E3DABC"]}
+],
+"affected_assets": ["app-prod-01", "web-prod-02"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-7576B16C8FAB", "rationale": "Tier 2 should confirm with the asset owners whether 198.51.100.77 is an approved tester; the source is not blocked until that is known because the traffic may be sanctioned.", "evidence_ids": ["EV-7576B16C", "EV-43D5D977", "EV-95E3DABC"]}
+]}

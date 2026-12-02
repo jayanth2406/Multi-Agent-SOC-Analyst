@@ -1,0 +1,17 @@
+{"executive_summary": "Workstation ws-eng-201 (10.10.4.201) talked to external address 198.51.100.62 for 0.067 seconds and uploaded 207 bytes, which matches the command-and-control or exfiltration pattern triage flagged. The same workstation has an unusual smtp flow to 198.51.100.123, a suspected malicious session to ws-hr-104 with 1292 bytes, and an endpoint event tied to user j.thomas, so this looks like an active compromise. Isolate ws-eng-201, block the external destination, and escalate to Tier 2 for a full endpoint review.",
+"severity": "High",
+"severity_justification": "Kept at triage High because the workstation shows external upload, outbound smtp and lateral session traffic toward another internal host.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "ws-eng-201 talked to 198.51.100.62 for 0.067 seconds and uploaded 207 bytes.", "evidence_ids": ["EV-7432156F"]},
+{"text": "Unusual outbound traffic from ws-eng-201 to 198.51.100.123 on smtp.", "evidence_ids": ["EV-D41C88D3"]},
+{"text": "A suspected malicious session from 10.10.4.201 sent 1292 bytes to ws-hr-104 over tcp/http.", "evidence_ids": ["EV-7048EF84"]},
+{"text": "An endpoint event on ws-eng-201 for j.thomas looked out of place: a close-type mkdir.", "evidence_ids": ["EV-56D12523"]},
+{"text": "Credential-guessing traffic on ssh from 203.0.113.81 opened session after session to ws-eng-201.", "evidence_ids": ["EV-00B4F80C"]}
+],
+"affected_assets": ["ws-eng-201", "ws-hr-104", "j.thomas"],
+"actions": [
+{"action": "isolate_host", "target": "ws-eng-201", "rationale": "The host made an external upload and outbound smtp flow and is the source of a session to another workstation; isolation stops further transfer while Tier 2 images it.", "evidence_ids": ["EV-7432156F", "EV-D41C88D3"]},
+{"action": "block_ip", "target": "198.51.100.62", "rationale": "Destination of the 207-byte upload; blocking it cuts the command-and-control path from the isolated workstation.", "evidence_ids": ["EV-7432156F"]},
+{"action": "escalate_tier2", "target": "ALR-7432156F80A2", "rationale": "Tier 2 should check ws-hr-104 for the session from ws-eng-201 and review the j.thomas endpoint activity.", "evidence_ids": ["EV-7048EF84", "EV-56D12523"]}
+]}

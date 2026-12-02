@@ -1,0 +1,41 @@
+{
+  "executive_summary": "An EDR alert on ws-eng-201 flagged j.thomas running sshd (close) with a file descriptor, and triage dismissed it as a false positive at full confidence. The alert was investigated only because the repeat_source safeguard fired on this entity. The 10 related endpoint and network events for ws-eng-201 contain no corroborating malicious evidence, and the threat intel lookups returned errors. Close as benign and keep the related outbound flows on routine watch.",
+  "severity": "Informational",
+  "severity_justification": "Matches triage: false positive at confidence 1.0 with no corroborating malicious evidence in the dossier.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Triage classed the sshd close event on ws-eng-201 as a false positive (C5, confidence 1.0).",
+      "evidence_ids": [
+        "EV-AC325CD2"
+      ]
+    },
+    {
+      "text": "Threat intel lookups for j.thomas returned errors, so there is no reputation evidence for a malicious verdict.",
+      "evidence_ids": [
+        "EV-AC325CD2"
+      ]
+    },
+    {
+      "text": "Nearby outbound flows from ws-eng-201 were reviewed, and none was tied to malware in the dossier.",
+      "evidence_ids": [
+        "EV-2D2E4D09",
+        "EV-C00FFC05"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-AC325CD2E167",
+      "rationale": "Triage false positive with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-AC325CD2"
+      ]
+    }
+  ]
+}

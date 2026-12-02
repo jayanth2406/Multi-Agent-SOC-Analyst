@@ -1,0 +1,51 @@
+{
+  "executive_summary": "svc_deploy ran systemd-udevd on ws-eng-201, and triage rated it a benign true positive at 0.95 confidence as an authorised deployment account. The svc_deploy history is broad: it ran ps and systemd-udevd across ws-eng-202, app-prod-01, web-prod-02 and dev-lab-01, and an unexpected close by ps on web-prod-02 was logged. A service account touching several production hosts in the same window is not explained in the dossier, so the alert is escalated at Low for Tier-2 review against the deployment change record.",
+  "severity": "Low",
+  "severity_justification": "Triage is Informational with BTP at confidence 0.95. Raised one step to Low because a service account ran process activity on several hosts including production systems.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "svc_deploy ran systemd-udevd close on ws-eng-201, the trigger event.",
+      "evidence_ids": [
+        "EV-FF68D737"
+      ]
+    },
+    {
+      "text": "systemd-udevd started by svc_deploy on app-prod-01.",
+      "evidence_ids": [
+        "EV-147E2A1B"
+      ]
+    },
+    {
+      "text": "ps run by svc_deploy on ws-eng-202 with a security_file_open event.",
+      "evidence_ids": [
+        "EV-88C71E44"
+      ]
+    },
+    {
+      "text": "Unexpected close by ps on web-prod-02 under account svc_deploy.",
+      "evidence_ids": [
+        "EV-29EA9CAF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "ws-eng-202",
+    "app-prod-01",
+    "web-prod-02",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FF68D737B6BA",
+      "rationale": "Check the svc_deploy activity on production hosts against the deployment change record.",
+      "evidence_ids": [
+        "EV-FF68D737",
+        "EV-147E2A1B",
+        "EV-29EA9CAF"
+      ]
+    }
+  ]
+}

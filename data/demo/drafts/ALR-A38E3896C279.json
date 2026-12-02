@@ -1,0 +1,40 @@
+{
+  "executive_summary": "An EDR alert flagged lab.tester running sshd with an openat against /proc on web-prod-02, which triage classed as a false positive at 0.998 confidence. The correlated history contains network noise from external addresses, but nothing tied to this endpoint action. Close it as benign and keep the host under normal monitoring.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with an FP disposition, and the endpoint action matches a lab test account rather than a malware pattern.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "lab.tester ran sshd with an openat on /proc on web-prod-02, which triggered the C5 endpoint rule.",
+      "evidence_ids": [
+        "EV-A38E3896"
+      ]
+    },
+    {
+      "text": "Triage rated this as a false positive at 0.998 confidence and applied the asset_tier safeguard with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-251241B2"
+      ]
+    },
+    {
+      "text": "Network events on web-prod-02 in the same window come from external addresses and internal host 10.10.5.31, but none links to this endpoint action.",
+      "evidence_ids": [
+        "EV-4615510E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A38E3896C279",
+      "rationale": "Triage dismissed this as a false positive with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A38E3896"
+      ]
+    }
+  ]
+}

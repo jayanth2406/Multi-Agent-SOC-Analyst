@@ -1,0 +1,50 @@
+{
+  "executive_summary": "External host 203.0.113.18 probed an unknown service on 10.10.5.31 (ws-mkt-301) for 0.0 seconds, a reconnaissance pattern that triage rates as a true positive at full confidence with Low severity. The probe is brief and no follow-on attack event is tied to this address in the alert. Block 203.0.113.18 at the edge and escalate to Tier 2 for review.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low with a TP disposition, and the probe is brief with no follow-on attack event in the alert, so the rating stays at Low.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "203.0.113.18 probed an unknown service on 10.10.5.31 for 0.0 seconds, the trigger for the C1 reconnaissance alert.",
+      "evidence_ids": [
+        "EV-A543BA68"
+      ]
+    },
+    {
+      "text": "Related events include the same external address and internal hosts 10.10.1.10, web-prod-02 and 10.10.3.102 within the same window.",
+      "evidence_ids": [
+        "EV-3FD33391",
+        "EV-66998B7F"
+      ]
+    },
+    {
+      "text": "Triage rated the alert as a true positive at full confidence, with no safeguard fired.",
+      "evidence_ids": [
+        "EV-A543BA68"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.5.31",
+    "203.0.113.18"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.18",
+      "rationale": "External reconnaissance source; block at the edge.",
+      "evidence_ids": [
+        "EV-A543BA68"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A543BA68CF34",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A543BA68"
+      ]
+    }
+  ]
+}

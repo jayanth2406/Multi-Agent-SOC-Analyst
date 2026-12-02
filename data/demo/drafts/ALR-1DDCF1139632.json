@@ -1,0 +1,64 @@
+{
+  "executive_summary": "dev-lab-02 is receiving heavy traffic from several external sources, including a 203.0.113.214 HTTP load event of 8 packets over 1.36 seconds. The same host also shows brute-force and credential-guessing signatures on ftp and ssh, a backdoor-like session to ws-fin-102, and an exploit-like payload toward web-prod-02. Triage rated it a true positive at Low severity, but the breadth of hostile traffic makes it more than a single probe. Block the source IP and hand it to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low with a true positive. Raised one level because the dossier shows many external sources, brute-force and backdoor-like sessions, and lateral traffic from dev-lab-02 to other internal hosts.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "203.0.113.214 drove an HTTP service load event on dev-lab-02 (8 packets, 1.359s), the trigger for this alert.",
+      "evidence_ids": [
+        "EV-1DDCF113"
+      ]
+    },
+    {
+      "text": "dev-lab-02 has a brute-force signature on ftp from 203.0.113.176 and credential-guessing against dev-lab-01 over ssh from 10.10.9.11.",
+      "evidence_ids": [
+        "EV-CA08F3E9",
+        "EV-CEB1069D"
+      ]
+    },
+    {
+      "text": "A worm or backdoor-like session from 10.10.9.11 to ws-fin-102 and an exploit-like payload from 10.10.9.11 to web-prod-02 are in the same window.",
+      "evidence_ids": [
+        "EV-8774FF9C",
+        "EV-F0581751"
+      ]
+    },
+    {
+      "text": "Many external sources hit dev-lab-02 at very high packet rates, so the source list is wide, not limited to 203.0.113.214.",
+      "evidence_ids": [
+        "EV-AAA4D6C7",
+        "EV-7F4D1813",
+        "EV-78B367AD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "dev-lab-01",
+    "ws-fin-102",
+    "web-prod-02",
+    "ws-eng-201",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.214",
+      "rationale": "Triage containment default for this category. The source is external and has no public reputation, so blocking it at the edge is low risk.",
+      "evidence_ids": [
+        "EV-1DDCF113"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1DDCF1139632",
+      "rationale": "Hand over to Tier 2. The internal source 10.10.9.11 is talking to several hosts and needs investigation, and the other external sources need review.",
+      "evidence_ids": [
+        "EV-1DDCF113",
+        "EV-8774FF9C",
+        "EV-CEB1069D"
+      ]
+    }
+  ]
+}

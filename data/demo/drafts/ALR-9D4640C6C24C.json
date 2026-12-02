@@ -1,0 +1,16 @@
+{"executive_summary": "Authentication failures against vpn-01 came from several external addresses, including 198.51.100.17, which tried the lab.tester account three times. The same external sources also made failed sign-ins against mail-01, web-prod-01 and vpn-01 for other accounts, and lab.tester then reached ws-fin-102 over rdp within eight minutes of the failures. Triage classed this as a benign user error, but the pattern across several services and sources looks like password spraying rather than a single mistyped password. Confidence is moderate because no single failure count is high. Block 198.51.100.17 and escalate so Tier 2 can check whether lab.tester was successfully used.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the failures span several external sources and services and one of them was followed by a successful rdp logon.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Three authentication errors on vpn-01 came from external address 198.51.100.17 and included the lab.tester account on 2026-11-05 at 13:48 UTC.", "evidence_ids": ["EV-9D4640C6"]},
+{"text": "lab.tester reached ws-fin-102 over rdp within eight minutes of the failures.", "evidence_ids": ["EV-1E8D73CE"]},
+{"text": "Failed sign-ins from 198.51.100.238 hit mail-01 with 30 attempts across three accounts.", "evidence_ids": ["EV-DE4EC7F1"]},
+{"text": "Failed sign-ins from 203.0.113.225 hit web-prod-01 with 38 attempts across five accounts.", "evidence_ids": ["EV-AA7CC6F8"]},
+{"text": "Reputation for 198.51.100.17 is unknown; the lab.tester domain lookup was rate limited.", "evidence_ids": ["EV-9D4640C6"]}
+],
+"affected_assets": ["vpn-01", "mail-01", "web-prod-01", "ws-fin-102", "lab.tester"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.17", "rationale": "External source of the lab.tester failures on vpn-01; blocking it stops the spray from this address while the account is checked.", "evidence_ids": ["EV-9D4640C6"]},
+{"action": "escalate_tier2", "target": "ALR-9D4640C6C24C", "rationale": "Tier 2 should confirm whether the lab.tester rdp logon to ws-fin-102 was the account owner and review the other external sources against the same services.", "evidence_ids": ["EV-9D4640C6", "EV-1E8D73CE"]}
+]}

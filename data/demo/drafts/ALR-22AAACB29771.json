@@ -1,0 +1,48 @@
+{
+  "executive_summary": "A behaviour rule fired on ws-mkt-301 for an openat call by systemd under r.das, which triage marked as a false positive. Nearby network events from the same host include outbound flows to several external addresses, a malware signature hit from 10.10.3.101 on port 6667, and a later systemd openat under r.das. These do not prove compromise, but they are not clearly benign either, so a Tier 2 look is recommended rather than an automatic close.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational with an FP disposition. The surrounding outbound flows and the malware-signature event justify one level up to Low and a human review instead of an automatic close.",
+  "confidence": 0.65,
+  "key_findings": [
+    {
+      "text": "The trigger is a systemd openat under r.das on ws-mkt-301 that triage read as a false positive.",
+      "evidence_ids": [
+        "EV-22AAACB2"
+      ]
+    },
+    {
+      "text": "ws-mkt-301 sent traffic to external addresses on port 8080, on port 6881 (25,368 bytes leaving the network), and to an smtp endpoint.",
+      "evidence_ids": [
+        "EV-1911191A",
+        "EV-26C481EA",
+        "EV-5442617F"
+      ]
+    },
+    {
+      "text": "A malware signature hit on ws-mkt-301 from 10.10.3.101 on port 6667.",
+      "evidence_ids": [
+        "EV-EBB375E0"
+      ]
+    },
+    {
+      "text": "A later systemd openat under r.das ran on the same host.",
+      "evidence_ids": [
+        "EV-2F189C4D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-22AAACB29771",
+      "rationale": "Check the malware-signature hit and the outbound flows on ws-mkt-301 before deciding whether the systemd activity is benign.",
+      "evidence_ids": [
+        "EV-22AAACB2",
+        "EV-EBB375E0"
+      ]
+    }
+  ]
+}

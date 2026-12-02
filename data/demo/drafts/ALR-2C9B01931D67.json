@@ -1,0 +1,17 @@
+{"executive_summary": "The account k.rao was locked out on dc-01 at 23:35 UTC on 2026-11-04 after 34 tries from internal host 10.10.3.104. The domain controller history that day includes a malicious-software indicator on 10.10.3.104 with 198.51.100.199, a remote logon by svc_sql from 198.51.100.55 over kerberos, and 31 failed rdp logons from 203.0.113.225 across six accounts. Confidence is moderate to high that this is a credential attack that involves the internal host. Reset k.rao's credentials, block the external sources, and have Tier 2 review 10.10.3.104.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium, matching triage, because the lockout comes from one internal source, though the domain controller and the related traffic are notable.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Account lockout of k.rao on dc-01 caused by 10.10.3.104 after 34 tries, at 23:35 UTC on 2026-11-04.", "evidence_ids": ["EV-2C9B0193"]},
+{"text": "A malicious-software indicator was seen on the wire between 198.51.100.199 and 10.10.3.104, 30 packets over tcp.", "evidence_ids": ["EV-911AC286"]},
+{"text": "A remote logon by svc_sql to dc-01 came from 198.51.100.55 over kerberos, with one host reached in 32 minutes.", "evidence_ids": ["EV-ED419B58"]},
+{"text": "31 failed rdp logons to dc-01 came from 203.0.113.225 across six accounts.", "evidence_ids": ["EV-1B65870D"]}
+],
+"affected_assets": ["dc-01", "k.rao", "svc_sql"],
+"actions": [
+{"action": "reset_credentials", "target": "k.rao", "rationale": "The account was locked out after 34 tries from an internal host. Reset the password before the account is unlocked.", "evidence_ids": ["EV-2C9B0193"]},
+{"action": "block_ip", "target": "203.0.113.225", "rationale": "Source of 31 failed rdp logons across six accounts on dc-01.", "evidence_ids": ["EV-1B65870D"]},
+{"action": "block_ip", "target": "198.51.100.199", "rationale": "Peer of the malicious-software indicator with the internal host 10.10.3.104.", "evidence_ids": ["EV-911AC286"]},
+{"action": "escalate_tier2", "target": "ALR-2C9B01931D67", "rationale": "Tier 2 should review 10.10.3.104 for the malicious-software indicator and check the svc_sql logon from 198.51.100.55.", "evidence_ids": ["EV-911AC286", "EV-ED419B58"]}
+]}

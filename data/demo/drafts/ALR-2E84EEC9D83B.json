@@ -1,0 +1,18 @@
+{"executive_summary": "test-vm-01 (10.10.9.20) received attack traffic over dns from external address 203.0.113.237 at 20:42 UTC on 2026-11-13, with 114 bytes in and none back. The VM's wider history is more concerning: possible beaconing to 203.0.113.131, a 14560-byte outbound ssl session to 203.0.113.119, malware-like traffic with app-prod-01 on http, and file and sshd activity under the lab.tester account. Confidence is moderate to high that the VM is compromised, although no reputation data was returned for the external addresses. Isolate test-vm-01, block the external destinations, and escalate.",
+"severity": "Medium",
+"severity_justification": "Raised one level from Low because the VM shows beaconing and a 14.5 KB outbound session, which the Low triage rating on the dns trigger does not weigh.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Attack traffic suspected toward 10.10.9.20 from 203.0.113.237 over dns, 114 bytes in and 0 bytes back, at 20:42 UTC on 2026-11-13.", "evidence_ids": ["EV-2E84EEC9"]},
+{"text": "Possible beaconing or data transfer from internal 10.10.9.20 (test-vm-01) to external 203.0.113.131.", "evidence_ids": ["EV-F478A0BA"]},
+{"text": "Outbound ssl from test-vm-01 to 203.0.113.119 carried 14560 bytes out of the network.", "evidence_ids": ["EV-12DA766D"]},
+{"text": "Malware-like traffic between 10.10.9.20 and app-prod-01 (10.10.2.20) on http, 16 packets.", "evidence_ids": ["EV-9C261AEB"]},
+{"text": "lab.tester on test-vm-01 triggered security_file_open through nohup.", "evidence_ids": ["EV-581F2A52"]}
+],
+"affected_assets": ["test-vm-01", "app-prod-01", "lab.tester"],
+"actions": [
+{"action": "isolate_host", "target": "test-vm-01", "rationale": "The VM shows beaconing, a large outbound session and malware-like traffic with a production server. Isolate it until the lab.tester activity is reviewed.", "evidence_ids": ["EV-F478A0BA", "EV-12DA766D", "EV-9C261AEB"]},
+{"action": "block_ip", "target": "203.0.113.119", "rationale": "Destination of the 14560-byte outbound ssl session from test-vm-01.", "evidence_ids": ["EV-12DA766D"]},
+{"action": "block_ip", "target": "203.0.113.237", "rationale": "External source of the flagged dns attack traffic toward test-vm-01.", "evidence_ids": ["EV-2E84EEC9"]},
+{"action": "escalate_tier2", "target": "ALR-2E84EEC9D83B", "rationale": "The beaconing and the lab.tester file activity need a Tier 2 review of the VM and of the traffic with app-prod-01 before the lab is reopened.", "evidence_ids": ["EV-581F2A52", "EV-9C261AEB"]}
+]}

@@ -1,0 +1,15 @@
+{"executive_summary": "A port scan from ws-eng-201 (10.10.4.201) hit backup-01 (10.10.2.40) on tcp port 32773. The more important finding is that backup-01 then exchanged 26 outbound packets with external address 203.0.113.50 over ftp-data, which fits a possible data movement from the backup host. Confidence is moderate because the flow is periodic and not yet tied to a known process or job. Block 203.0.113.50 and have Tier 2 confirm whether backup-01 has a scheduled job that explains the transfer.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because an outbound periodic flow from a backup server to an external host is more serious than a scan alone.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "ws-eng-201 (10.10.4.201) scanned backup-01 (10.10.2.40) on tcp port 32773 with 2 packets on 2026-11-05 at 00:05 UTC.", "evidence_ids": ["EV-99953F18"]},
+{"text": "backup-01 sent a large or periodic outbound flow of 26 packets to external host 203.0.113.50.", "evidence_ids": ["EV-9669E9DE"]},
+{"text": "backup-01 exchanged 20 packets with 203.0.113.50 over tcp/ftp-data, mostly outbound.", "evidence_ids": ["EV-DF1E0D4B"]},
+{"text": "10.10.4.201 sent 1236 bytes to db-prod-01 over tcp/port 445 that matched an attack signature.", "evidence_ids": ["EV-53EDACCB"]}
+],
+"affected_assets": ["backup-01", "db-prod-01", "ws-eng-201"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.50", "rationale": "External destination of the periodic outbound flow from backup-01; blocking it stops any further transfer while the job owner is checked. Reputation is unknown.", "evidence_ids": ["EV-9669E9DE", "EV-DF1E0D4B"]},
+{"action": "escalate_tier2", "target": "ALR-99953F184DF8", "rationale": "Tier 2 should confirm whether backup-01 has a documented job to 203.0.113.50 and review the 445 attack-signature traffic from ws-eng-201 to db-prod-01.", "evidence_ids": ["EV-99953F18", "EV-53EDACCB"]}
+]}

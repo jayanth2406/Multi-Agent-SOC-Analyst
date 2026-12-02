@@ -1,0 +1,17 @@
+{"executive_summary": "app-prod-01 (10.10.2.20, High asset tier) received sustained tcp traffic from 198.51.100.123 at 0.2 packets per second on 2026-11-08, flagged as a denial-of-service risk. The same server earlier held a 78-second session to 203.0.113.196 that uploaded 11607 bytes, showed possible beaconing toward 198.51.100.98, and had a malicious-software indicator on the wire with 198.51.100.205 carrying 670 packets. Confidence is moderate to high that the server is compromised, not merely flooded. Block the external endpoints and escalate to Tier 2 for an immediate review of the upload.",
+"severity": "High",
+"severity_justification": "Raised one level from Medium because the server shows a long outbound upload and beaconing, which the availability trigger alone does not capture.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Sustained tcp traffic from 198.51.100.123 toward 10.10.2.20 at 0.2 packets per second at 09:23 UTC on 2026-11-08.", "evidence_ids": ["EV-2A3C1C42"]},
+{"text": "app-prod-01 talked to 203.0.113.196 for 78.356 seconds and uploaded 11607 bytes.", "evidence_ids": ["EV-8B56C857"]},
+{"text": "Possible beaconing or data transfer from 10.10.2.20 to external 198.51.100.98.", "evidence_ids": ["EV-BB7E98B2"]},
+{"text": "A malicious-software indicator was seen on the wire between 198.51.100.205 and 10.10.2.20, 670 packets over tcp.", "evidence_ids": ["EV-96861DC2"]}
+],
+"affected_assets": ["app-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.196", "rationale": "Destination of the 11607-byte upload from app-prod-01. Block it first, since it is the most likely exfiltration path.", "evidence_ids": ["EV-8B56C857"]},
+{"action": "block_ip", "target": "198.51.100.205", "rationale": "Peer of the malicious-software indicator on app-prod-01.", "evidence_ids": ["EV-96861DC2"]},
+{"action": "block_ip", "target": "198.51.100.123", "rationale": "Source of the sustained flood toward app-prod-01.", "evidence_ids": ["EV-2A3C1C42"]},
+{"action": "escalate_tier2", "target": "ALR-2A3C1C429A75", "rationale": "The upload and beaconing from a production server need a Tier 2 decision on isolation and on what was sent to 203.0.113.196.", "evidence_ids": ["EV-8B56C857", "EV-BB7E98B2"]}
+]}

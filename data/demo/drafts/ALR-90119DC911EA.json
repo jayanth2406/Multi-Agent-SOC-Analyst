@@ -1,0 +1,48 @@
+{
+  "executive_summary": "A 248-packet, mostly outbound tcp/143 exchange between ws-eng-202 (10.10.4.202) and 203.0.113.33 triggered the alert, and triage marked it a false positive. The same host has several malware-pattern events in the dossier, including traffic toward 10.10.3.104 and a 16-packet session with 203.0.113.168. Tier-2 should check the host before closing, and severity stays low unless that review finds a clear cause.",
+  "severity": "Low",
+  "severity_justification": "Triage rates it a false positive with confidence 1.0, but the same host has several malware-pattern events. Low keeps it out of the urgent queue while Tier-2 confirms.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger: 248 packets with 203.0.113.33 on tcp/143, mostly outbound.",
+      "evidence_ids": [
+        "EV-90119DC9"
+      ]
+    },
+    {
+      "text": "Malware-pattern traffic from 10.10.4.202 to 10.10.3.104 over tcp.",
+      "evidence_ids": [
+        "EV-CDC306D0"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator on the wire between 203.0.113.168 and 10.10.4.202, 16 packets over tcp.",
+      "evidence_ids": [
+        "EV-BF625139"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 10.10.4.202 and ws-eng-201 (10.10.4.201) on port 9005, 16 packets.",
+      "evidence_ids": [
+        "EV-9FDE3D9B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202 (10.10.4.202)",
+    "ws-eng-201 (10.10.4.201)",
+    "10.10.3.104"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-90119DC911EA",
+      "rationale": "Triage says false positive, but the host has several malware-pattern events. Tier-2 should confirm before closing.",
+      "evidence_ids": [
+        "EV-90119DC9",
+        "EV-CDC306D0"
+      ]
+    }
+  ]
+}

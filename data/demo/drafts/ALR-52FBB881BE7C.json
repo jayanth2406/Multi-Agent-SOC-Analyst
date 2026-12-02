@@ -1,0 +1,54 @@
+{
+  "executive_summary": "Triage marked the app-prod-01 attack traffic from 203.0.113.207 as FP. The same host shows svc_deploy process anomalies (systemd-udevd close, security_file_open by systemd, an EDR flag on ps) and an 11607-byte outbound flow to 198.51.100.141 in the same evening. Escalate to Tier 2 to check the svc_deploy activity before the FP is accepted.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and marked it FP, but svc_deploy process anomalies and an outbound transfer on app-prod-01 justify Low.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "Attack traffic toward 10.10.2.20 (dns, 146 bytes in, 178 bytes back) from 203.0.113.207; this is the trigger.",
+      "evidence_ids": [
+        "EV-52FBB881"
+      ]
+    },
+    {
+      "text": "Behaviour rule hit: systemd-udevd by svc_deploy on app-prod-01, close.",
+      "evidence_ids": [
+        "EV-113422D8"
+      ]
+    },
+    {
+      "text": "Unexpected security_file_open by systemd on app-prod-01 under svc_deploy.",
+      "evidence_ids": [
+        "EV-6E2FF072"
+      ]
+    },
+    {
+      "text": "The endpoint agent flagged ps on app-prod-01 under svc_deploy.",
+      "evidence_ids": [
+        "EV-DD55EA1D"
+      ]
+    },
+    {
+      "text": "Outbound flow from app-prod-01 to 198.51.100.141, 11607 bytes, at 20:49 UTC.",
+      "evidence_ids": [
+        "EV-253B3326"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)",
+    "svc_deploy (service account)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-52FBB881BE7C",
+      "rationale": "Review the svc_deploy process activity and the outbound transfer on app-prod-01 before accepting the FP.",
+      "evidence_ids": [
+        "EV-52FBB881",
+        "EV-6E2FF072",
+        "EV-253B3326"
+      ]
+    }
+  ]
+}

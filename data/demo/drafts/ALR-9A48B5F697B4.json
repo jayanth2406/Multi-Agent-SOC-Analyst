@@ -1,0 +1,16 @@
+{"executive_summary": "web-prod-01 (10.10.2.10) was under a short burst of load from 10.10.9.11 on http, and the same server received DoS-style traffic from external address 203.0.113.202 at about 184 packets per second. Other exploit-like payloads from 198.51.100.221 and an internal IDS hit from 10.10.3.101 were recorded in the same window. Confidence is moderate because the triage classed the alert as authorised activity, but the external rate and payload sizes do not match that. Block 203.0.113.202 and have Tier 2 confirm the load is not a test before closing.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the external flood and payloads go beyond the authorised-activity baseline that triage assumed.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Service http on web-prod-01 was under heavy load from 10.10.9.11, 14 packets over 11.7 seconds, on 2026-11-12 at 15:38 UTC.", "evidence_ids": ["EV-9A48B5F6"]},
+{"text": "A possible DoS against 10.10.2.10 came from external address 203.0.113.202 at about 184 packets per second.", "evidence_ids": ["EV-D61A3D29"]},
+{"text": "An exploit-like payload of about 18 KB came from 198.51.100.221 to web-prod-01 on smtp.", "evidence_ids": ["EV-DE63B835"]},
+{"text": "An IDS signature hit flagged possible exploitation of web-prod-01 over ssl from 10.10.3.101.", "evidence_ids": ["EV-D3EB9C26"]},
+{"text": "A traffic-volume event showed 10.10.4.201 sending 1848 bytes to web-prod-01 over http that matched an attack signature.", "evidence_ids": ["EV-7DD6B149"]}
+],
+"affected_assets": ["web-prod-01", "web-prod-02", "dev-lab-02"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.202", "rationale": "External source of the high-rate flood at web-prod-01; blocking it at the edge stops the flood without taking the server offline.", "evidence_ids": ["EV-D61A3D29"]},
+{"action": "escalate_tier2", "target": "ALR-9A48B5F697B4", "rationale": "Tier 2 should confirm with the owner whether the load test was planned and review the exploit-like payload from 198.51.100.221 before closing.", "evidence_ids": ["EV-9A48B5F6", "EV-DE63B835"]}
+]}

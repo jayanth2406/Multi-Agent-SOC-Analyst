@@ -1,0 +1,17 @@
+{"executive_summary": "An rdp session for account s.iyer opened on ws-fin-102 from external 198.51.100.96, after one failed try, and triage rated it a true positive at High. The same account shows sshd and systemd activity on ws-fin-102, a lockout after five failures from 10.10.3.102, and a sign-in reach across five hosts including db-prod-01 within 14 minutes. Tier-2 should disable s.iyer, reset its credentials, and block 198.51.100.96 while the session is traced.",
+"severity": "High",
+"severity_justification": "Kept at High as triage set: an external rdp session into a finance workstation followed by multi-host reach on the same account.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "New remote session for s.iyer on ws-fin-102 via rdp from external 198.51.100.96, after one failed try (trigger alert).", "evidence_ids": ["EV-5F0FE909"]},
+{"text": "sshd ran as s.iyer on ws-fin-102 with openat activity.", "evidence_ids": ["EV-C4978849"]},
+{"text": "s.iyer was locked out after 5 failed kerberos attempts from 10.10.3.102.", "evidence_ids": ["EV-C5C96383"]},
+{"text": "s.iyer reached 5 hosts including db-prod-01 within 14 minutes over ssh.", "evidence_ids": ["EV-DB40545C"]}
+],
+"affected_assets": ["ws-fin-102", "db-prod-01", "s.iyer"],
+"actions": [
+{"action": "disable_user", "target": "s.iyer", "rationale": "Account reached five hosts after an external rdp session; disable until the owner confirms the activity.", "evidence_ids": ["EV-5F0FE909"]},
+{"action": "reset_credentials", "target": "s.iyer", "rationale": "Credentials may be known to the external source; reset before re-enabling.", "evidence_ids": ["EV-5F0FE909"]},
+{"action": "block_ip", "target": "198.51.100.96", "rationale": "External source of the rdp session into ws-fin-102; block pending review.", "evidence_ids": ["EV-5F0FE909"]},
+{"action": "escalate_tier2", "target": "ALR-5F0FE909387A", "rationale": "Tier-2 to trace the s.iyer sessions across the five hosts and confirm with the account owner.", "evidence_ids": ["EV-5F0FE909"]}
+]}

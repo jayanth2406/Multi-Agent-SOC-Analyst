@@ -1,0 +1,16 @@
+{"executive_summary": "External address 198.51.100.69 began rapid-fire ftp logins against app-prod-01 (10.10.2.20), with 2 packets seen so far. The same server has a password-guessing attempt from 198.51.100.31 and a remote-access event for account lab.tester from 198.51.100.244, so this is part of a wider attack on app-prod-01. Reputation for 198.51.100.69 is unknown because no feed returned a result. Block the source, reset the lab.tester password, and escalate to Tier 2 to check whether any guessed account logged in.",
+"severity": "Medium",
+"severity_justification": "Moved up one level from triage Low because app-prod-01 is a High-tier asset with a remote-access event for a named account from another external source.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Rapid-fire ftp logins came from 198.51.100.69 against app-prod-01, with 2 packets so far.", "evidence_ids": ["EV-7830A295"]},
+{"text": "Possible password guessing against app-prod-01 over ftp came from 198.51.100.31.", "evidence_ids": ["EV-E92134FA"]},
+{"text": "Remote access by account lab.tester targeted app-prod-01 from source 198.51.100.244.", "evidence_ids": ["EV-4443B700"]},
+{"text": "Enumeration attempt from 203.0.113.116 on port 80 at 10.10.2.20 was logged.", "evidence_ids": ["EV-155AECAF"]}
+],
+"affected_assets": ["app-prod-01", "lab.tester"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.69", "rationale": "External source of the ftp login attempts against app-prod-01; blocking it stops the guessing from this address.", "evidence_ids": ["EV-7830A295"]},
+{"action": "reset_credentials", "target": "lab.tester", "rationale": "The account has a remote-access event against app-prod-01 from an external source, so its password should be rotated until Tier 2 confirms the session was legitimate.", "evidence_ids": ["EV-4443B700"]},
+{"action": "escalate_tier2", "target": "ALR-7830A2958FF9", "rationale": "Tier 2 should check app-prod-01 authentication logs for successful logins from the guessing sources and review the lab.tester session.", "evidence_ids": ["EV-E92134FA", "EV-4443B700"]}
+]}

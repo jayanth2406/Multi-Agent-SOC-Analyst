@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Alert ALR-A8ACCC7984F4 is a true positive: 203.0.113.62 probed dev-lab-01 (10.10.9.10) on port 5952. The same lab host shows a malicious-software indicator, possible beaconing to 198.51.100.138, and an injection-style request from 198.51.100.69. Block the probing source and escalate, because the internal host's beaconing is more serious than the trigger.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Low. Raised one level to Medium because the lab host shows a malware indicator and possible beaconing to an external address.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Enumeration probe from 203.0.113.62 against 10.10.9.10 on port 5952, the alert trigger.",
+      "evidence_ids": [
+        "EV-A8ACCC79"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator on the wire involving 10.10.4.201 and 10.10.9.10, 16 packets over tcp.",
+      "evidence_ids": [
+        "EV-4F646496"
+      ]
+    },
+    {
+      "text": "Possible beaconing or data transfer from internal 10.10.9.10 to external 198.51.100.138.",
+      "evidence_ids": [
+        "EV-F18E8ED7"
+      ]
+    },
+    {
+      "text": "Injection-style request from 198.51.100.69 to dev-lab-01 over http.",
+      "evidence_ids": [
+        "EV-A7DC8270"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01 (10.10.9.10)",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.62",
+      "rationale": "Block the probing source from the alert trigger.",
+      "evidence_ids": [
+        "EV-A8ACCC79"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A8ACCC7984F4",
+      "rationale": "Hand over to a Tier-2 analyst to check the beaconing and the malware indicator on dev-lab-01.",
+      "evidence_ids": [
+        "EV-A8ACCC79",
+        "EV-F18E8ED7"
+      ]
+    }
+  ]
+}

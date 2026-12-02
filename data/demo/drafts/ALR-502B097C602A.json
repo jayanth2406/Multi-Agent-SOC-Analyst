@@ -1,0 +1,75 @@
+{
+  "executive_summary": "ws-mkt-301 (10.10.5.31) exchanged packets with external 203.0.113.67 on port 51584, mostly outbound, and was triaged as command and control or exfiltration at full confidence. The same host sent 1,080 packets to test-vm-01 with about 1 MB returned, sent 208 bytes to external 198.51.100.176 on port 8080, and ran a uname out of place for r.das. Isolate ws-mkt-301, block 203.0.113.67, reset r.das, and escalate.",
+  "severity": "High",
+  "severity_justification": "Matches triage High: suspected C2 with a large data return and an unusual command under a user account.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "ws-mkt-301 exchanged 2 packets with 203.0.113.67 on TCP 51584, mostly outbound, classed as C6 (T1071).",
+      "evidence_ids": [
+        "EV-502B097C"
+      ]
+    },
+    {
+      "text": "A large session between 10.10.5.31 and test-vm-01 (1,080 packets, about 1,069,052 bytes returned).",
+      "evidence_ids": [
+        "EV-21141DE1"
+      ]
+    },
+    {
+      "text": "ws-mkt-301 sent 208 bytes to external 198.51.100.176 on port 8080.",
+      "evidence_ids": [
+        "EV-C28F00EF"
+      ]
+    },
+    {
+      "text": "uname (fstat) on ws-mkt-301 looked out of place for r.das, and the host made many short connections to mail-01 (158 packets).",
+      "evidence_ids": [
+        "EV-ED929D23",
+        "EV-63190F78"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301 (10.10.5.31)",
+    "203.0.113.67 (external)",
+    "198.51.100.176 (external)",
+    "test-vm-01",
+    "r.das"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Suspected C2 with a large data return from a standard-tier workstation.",
+      "evidence_ids": [
+        "EV-502B097C",
+        "EV-21141DE1"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.67",
+      "rationale": "External peer of the suspected C2 session.",
+      "evidence_ids": [
+        "EV-502B097C"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "r.das",
+      "rationale": "Account under which an unusual command ran on the host.",
+      "evidence_ids": [
+        "EV-ED929D23"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-502B097C602A",
+      "rationale": "Hand over the C2 timeline and data-return session to Tier 2.",
+      "evidence_ids": [
+        "EV-502B097C"
+      ]
+    }
+  ]
+}

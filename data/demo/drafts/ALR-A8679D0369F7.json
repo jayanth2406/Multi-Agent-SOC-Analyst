@@ -1,0 +1,72 @@
+{
+  "executive_summary": "Alert ALR-A8679D0369F7 is a true positive and Critical: a new RDP session for the service account svc_sql on dc-01 came from 10.10.4.201 after three failed tries. The same window shows failed logons across several accounts from 10.10.4.201 and a kerberos logon for svc_sql from an external address. Disable and reset svc_sql, and escalate to Tier-2 immediately, since a domain controller is involved.",
+  "severity": "Critical",
+  "severity_justification": "Triage rates it Critical on a Critical-tier domain controller with a service account and lateral-movement pattern. Multiple accounts failing and succeeding from the same source supports Critical.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "New remote session for svc_sql on dc-01 via RDP from 10.10.4.201 after three failed tries, the alert trigger.",
+      "evidence_ids": [
+        "EV-A8679D03"
+      ]
+    },
+    {
+      "text": "10.10.4.201 produced 32 failed logons against app-prod-01 across four accounts.",
+      "evidence_ids": [
+        "EV-A4DEDA32"
+      ]
+    },
+    {
+      "text": "svc_sql logged on to dc-01 over kerberos from external address 198.51.100.55.",
+      "evidence_ids": [
+        "EV-ED419B58"
+      ]
+    },
+    {
+      "text": "Unusual kerberos logon for svc_sql on dc-01 from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-EFA74BE8"
+      ]
+    },
+    {
+      "text": "svc_backup was locked out after 33 failures from 10.10.4.201, and a.mehta had a successful remote sign-in at ws-hr-104 from 10.10.4.201 after nine failures.",
+      "evidence_ids": [
+        "EV-3A5B4201",
+        "EV-4809D731"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "app-prod-01 (10.10.2.20)",
+    "ws-hr-104 (10.10.3.104)",
+    "ws-fin-101"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "svc_sql",
+      "rationale": "Reset the svc_sql password; the account shows an RDP session and a kerberos logon from an external address.",
+      "evidence_ids": [
+        "EV-A8679D03",
+        "EV-ED419B58"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "svc_sql",
+      "rationale": "Disable svc_sql until the compromise is ruled out.",
+      "evidence_ids": [
+        "EV-A8679D03"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A8679D0369F7",
+      "rationale": "Hand over to a Tier-2 analyst immediately; this is a Critical domain-controller account compromise.",
+      "evidence_ids": [
+        "EV-A8679D03"
+      ]
+    }
+  ]
+}

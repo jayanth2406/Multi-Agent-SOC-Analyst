@@ -1,0 +1,55 @@
+{
+  "executive_summary": "10.10.3.102 (ws-fin-102) probed port 32778 on siem-01 (10.10.1.30), and triage confirmed a true positive at Medium severity. The same host ran an IDS-flagged exploitation of web-prod-02 with 51 packets, ssh hammering of 10.10.2.20 with 97 packets, and a series of attack signatures against web-prod-01 and app-prod-01. This pattern is an active attacker from an internal host. Raise severity to High, isolate ws-fin-102, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is Medium, but the same source shows repeated exploitation, brute-force ssh and injection attempts against several servers, and the siem-01 target is Critical tier. One level up is justified.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "10.10.3.102 probed port 32778 on siem-01 (10.10.1.30), which matches the C1 reconnaissance category.",
+      "evidence_ids": [
+        "EV-72715B9C"
+      ]
+    },
+    {
+      "text": "An IDS signature hit shows possible exploitation of web-prod-02 by 10.10.3.102 over ssl, with 51 packets.",
+      "evidence_ids": [
+        "EV-068AD037"
+      ]
+    },
+    {
+      "text": "10.10.3.102 is hammering ssh on 10.10.2.20 with 97 packets and sent 872 bytes to app-prod-01 over ssl that matched an attack signature.",
+      "evidence_ids": [
+        "EV-9FF8ECDD",
+        "EV-6C2F7439"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "siem-01",
+    "web-prod-02",
+    "app-prod-01",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Repeated exploitation and brute-force traffic from this internal host against several servers.",
+      "evidence_ids": [
+        "EV-068AD037",
+        "EV-9FF8ECDD"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-72715B9C9E91",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-72715B9C",
+        "EV-068AD037"
+      ]
+    }
+  ]
+}

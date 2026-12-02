@@ -1,0 +1,45 @@
+{
+  "executive_summary": "A short 5-packet HTTP load event hit web-prod-02 from internal host 10.10.9.11, and triage classed it as authorised activity. The surrounding network history for the same assets includes IDS exploitation signatures against web-prod-02 from internal sources 10.10.5.31 and 10.10.3.101 and a flood toward 10.10.9.11 from 198.51.100.10. Confidence is moderate that this is benign, so escalate to Tier-2 for a check of those signatures before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because the same asset shows exploitation-class signatures in the correlated history.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The trigger is a 5-packet, 4.037s load event on the http service of web-prod-02, which triage marked as authorised activity (BTP, confidence 0.95).",
+      "evidence_ids": [
+        "EV-09CCF79A"
+      ]
+    },
+    {
+      "text": "Correlated IDS hits show possible exploitation of web-prod-02 (10.10.2.11) over ssl, once from 10.10.5.31 and once from 10.10.3.101 (111 packets).",
+      "evidence_ids": [
+        "EV-50292FCC",
+        "EV-0D55EF3C"
+      ]
+    },
+    {
+      "text": "198.51.100.10 sent 5 packets to 10.10.9.11 over 0.013s, which matches a flood pattern in the same history.",
+      "evidence_ids": [
+        "EV-87A52C4D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-09CCF79A3815",
+      "rationale": "Triage closed the trigger as authorised, but the correlated IDS hits against the same host need an analyst check before closure.",
+      "evidence_ids": [
+        "EV-09CCF79A",
+        "EV-50292FCC",
+        "EV-0D55EF3C",
+        "EV-87A52C4D"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "generator_version": "0.2.0",
+  "seed": 2026,
+  "fixture": false,
+  "fixture_note": null,
+  "inputs": [
+    {
+      "dataset": "UNSW-NB15",
+      "file": "unsw_nb15_train.csv",
+      "sha256": "0daf7ba42151c8e5689a740590b5b22c1ca4690b35e0e7823f30f310aa47988e",
+      "rows": 2280090
+    },
+    {
+      "dataset": "CICIDS2017",
+      "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "sha256": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+      "rows": 225745
+    },
+    {
+      "dataset": "CICIDS2017",
+      "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "sha256": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+      "rows": 286467
+    },
+    {
+      "dataset": "CICIDS2017",
+      "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "sha256": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000",
+      "rows": 191033
+    },
+    {
+      "dataset": "CICIDS2017",
+      "file": "Monday-WorkingHours.pcap_ISCX.csv",
+      "sha256": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34",
+      "rows": 529918
+    },
+    {
+      "dataset": "CICIDS2017",
+      "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "sha256": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+      "rows": 288602
+    },
+    {
+      "dataset": "CICIDS2017",
+      "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "sha256": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d",
+      "rows": 170366
+    },
+    {
+      "dataset": "CICIDS2017",
+      "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "sha256": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851",
+      "rows": 445909
+    },
+    {
+      "dataset": "CICIDS2017",
+      "file": "Wednesday-workingHours.pcap_ISCX.csv",
+      "sha256": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a",
+      "rows": 692703
+    },
+    {
+      "dataset": "BETH",
+      "file": "beth_test.csv",
+      "sha256": "e56aad64df13b9dde7be2d333f1f6b7da7f41596cb9b4105deb0fd051900706b",
+      "rows": 188967
+    },
+    {
+      "dataset": "BETH",
+      "file": "beth_train.csv",
+      "sha256": "18ceb80a7eb4b71296df13e3967e074a81ed5b80c2212b044c061ac81a1797e2",
+      "rows": 763144
+    },
+    {
+      "dataset": "BETH",
+      "file": "beth_validation.csv",
+      "sha256": "5a08ec47060af1cb8bb24ba632b5db0c2b1ac783aedc72693247b87c1170192e",
+      "rows": 188967
+    },
+    {
+      "dataset": "LANL",
+      "file": "redteam.txt.gz",
+      "sha256": "606635837c684ad11e464075ecf97bc5df325ff7d7f64614d2d8c8af18051669",
+      "rows": 749
+    }
+  ],
+  "warnings": [
+    "tp_edr: wanted 385, only 238 source rows available",
+    "tp_remote: wanted 385, only 104 source rows available"
+  ],
+  "total_alerts": 6537,
+  "counts": [
+    {
+      "split": "test",
+      "category": "B1",
+      "disposition": "BTP",
+      "n": 154
+    },
+    {
+      "split": "test",
+      "category": "B2",
+      "disposition": "BTP",
+      "n": 154
+    },
+    {
+      "split": "test",
+      "category": "C1",
+      "disposition": "FP",
+      "n": 42
+    },
+    {
+      "split": "test",
+      "category": "C1",
+      "disposition": "TP",
+      "n": 119
+    },
+    {
+      "split": "test",
+      "category": "C2",
+      "disposition": "FP",
+      "n": 35
+    },
+    {
+      "split": "test",
+      "category": "C2",
+      "disposition": "TP",
+      "n": 119
+    },
+    {
+      "split": "test",
+      "category": "C3",
+      "disposition": "TP",
+      "n": 63
+    },
+    {
+      "split": "test",
+      "category": "C4",
+      "disposition": "FP",
+      "n": 42
+    },
+    {
+      "split": "test",
+      "category": "C4",
+      "disposition": "TP",
+      "n": 119
+    },
+    {
+      "split": "test",
+      "category": "C5",
+      "disposition": "FP",
+      "n": 56
+    },
+    {
+      "split": "test",
+      "category": "C5",
+      "disposition": "TP",
+      "n": 90
+    },
+    {
+      "split": "test",
+      "category": "C6",
+      "disposition": "FP",
+      "n": 42
+    },
+    {
+      "split": "test",
+      "category": "C6",
+      "disposition": "TP",
+      "n": 119
+    },
+    {
+      "split": "test",
+      "category": "C7",
+      "disposition": "FP",
+      "n": 35
+    },
+    {
+      "split": "test",
+      "category": "C7",
+      "disposition": "TP",
+      "n": 119
+    },
+    {
+      "split": "train",
+      "category": "B1",
+      "disposition": "BTP",
+      "n": 462
+    },
+    {
+      "split": "train",
+      "category": "B2",
+      "disposition": "BTP",
+      "n": 462
+    },
+    {
+      "split": "train",
+      "category": "C1",
+      "disposition": "FP",
+      "n": 126
+    },
+    {
+      "split": "train",
+      "category": "C1",
+      "disposition": "TP",
+      "n": 357
+    },
+    {
+      "split": "train",
+      "category": "C2",
+      "disposition": "FP",
+      "n": 105
+    },
+    {
+      "split": "train",
+      "category": "C2",
+      "disposition": "TP",
+      "n": 357
+    },
+    {
+      "split": "train",
+      "category": "C3",
+      "disposition": "TP",
+      "n": 188
+    },
+    {
+      "split": "train",
+      "category": "C4",
+      "disposition": "FP",
+      "n": 126
+    },
+    {
+      "split": "train",
+      "category": "C4",
+      "disposition": "TP",
+      "n": 357
+    },
+    {
+      "split": "train",
+      "category": "C5",
+      "disposition": "FP",
+      "n": 170
+    },
+    {
+      "split": "train",
+      "category": "C5",
+      "disposition": "TP",
+      "n": 269
+    },
+    {
+      "split": "train",
+      "category": "C6",
+      "disposition": "FP",
+      "n": 126
+    },
+    {
+      "split": "train",
+      "category": "C6",
+      "disposition": "TP",
+      "n": 358
+    },
+    {
+      "split": "train",
+      "category": "C7",
+      "disposition": "FP",
+      "n": 105
+    },
+    {
+      "split": "train",
+      "category": "C7",
+      "disposition": "TP",
+      "n": 357
+    },
+    {
+      "split": "val",
+      "category": "B1",
+      "disposition": "BTP",
+      "n": 154
+    },
+    {
+      "split": "val",
+      "category": "B2",
+      "disposition": "BTP",
+      "n": 154
+    },
+    {
+      "split": "val",
+      "category": "C1",
+      "disposition": "FP",
+      "n": 42
+    },
+    {
+      "split": "val",
+      "category": "C1",
+      "disposition": "TP",
+      "n": 119
+    },
+    {
+      "split": "val",
+      "category": "C2",
+      "disposition": "FP",
+      "n": 35
+    },
+    {
+      "split": "val",
+      "category": "C2",
+      "disposition": "TP",
+      "n": 119
+    },
+    {
+      "split": "val",
+      "category": "C3",
+      "disposition": "TP",
+      "n": 63
+    },
+    {
+      "split": "val",
+      "category": "C4",
+      "disposition": "FP",
+      "n": 42
+    },
+    {
+      "split": "val",
+      "category": "C4",
+      "disposition": "TP",
+      "n": 119
+    },
+    {
+      "split": "val",
+      "category": "C5",
+      "disposition": "FP",
+      "n": 54
+    },
+    {
+      "split": "val",
+      "category": "C5",
+      "disposition": "TP",
+      "n": 89
+    },
+    {
+      "split": "val",
+      "category": "C6",
+      "disposition": "FP",
+      "n": 42
+    },
+    {
+      "split": "val",
+      "category": "C6",
+      "disposition": "TP",
+      "n": 118
+    },
+    {
+      "split": "val",
+      "category": "C7",
+      "disposition": "FP",
+      "n": 35
+    },
+    {
+      "split": "val",
+      "category": "C7",
+      "disposition": "TP",
+      "n": 119
+    }
+  ]
+}

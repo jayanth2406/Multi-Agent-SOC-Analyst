@@ -1,0 +1,63 @@
+{
+  "executive_summary": "Alert ALR-A75B678B0F36 is a true positive: a suspected malicious session from 10.10.3.101 to web-prod-02 over HTTP, with exploitation attempts against app-prod-01 from the same source. Web-prod-02 also shows a large inbound transfer of about 1 MB from 203.0.113.211 and an SVC-deploy process rule hit. Web-prod-02 should be isolated and reviewed by Tier-2.",
+  "severity": "High",
+  "severity_justification": "Triage rates it High on a High-tier asset. The exploitation attempts against app-prod-01 and the large inbound transfer on web-prod-02 support keeping it at High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Suspected malicious session from 10.10.3.101 to web-prod-02 over tcp/http, the alert trigger.",
+      "evidence_ids": [
+        "EV-A75B678B"
+      ]
+    },
+    {
+      "text": "Exploitation attempt by 10.10.3.101 against app-prod-01 (10.10.2.20).",
+      "evidence_ids": [
+        "EV-9002CC68"
+      ]
+    },
+    {
+      "text": "Web-prod-02 pulled about 1.09 MB inbound from 203.0.113.211 in a 14.5-second session.",
+      "evidence_ids": [
+        "EV-948224B7"
+      ]
+    },
+    {
+      "text": "svc_deploy ran fstat through cat on web-prod-02.",
+      "evidence_ids": [
+        "EV-29DCD61D"
+      ]
+    },
+    {
+      "text": "Known-bad traffic shape at web-prod-02 from 198.51.100.244, and an injection-style request on port 445 from 203.0.113.205.",
+      "evidence_ids": [
+        "EV-3545F6D5",
+        "EV-FE7BBB42"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "app-prod-01 (10.10.2.20)",
+    "ws-fin-101"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "web-prod-02",
+      "rationale": "Containment default for this category; the host shows a malicious session and a large inbound transfer.",
+      "evidence_ids": [
+        "EV-A75B678B",
+        "EV-948224B7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A75B678B0F36",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A75B678B"
+      ]
+    }
+  ]
+}

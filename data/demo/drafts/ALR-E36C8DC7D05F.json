@@ -1,0 +1,59 @@
+{
+  "executive_summary": "vpn-01 logged two bad-password events for account k.rao from external IP 203.0.113.53 within four minutes on 2026-11-10. Triage marked the alert as benign true positive (BTP) with 0.8 confidence and it was investigated only because of asset and repeat-source safeguards. Nothing in the dossier links 203.0.113.53 to a wider attack. Close this alert as benign, and open a separate review of the repeated internal lockouts of k.rao from 10.10.3.104.",
+  "severity": "Informational",
+  "severity_justification": "Two failed logins from one external IP that did not succeed, with no corroborating malicious activity for that IP, match Informational.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Two bad-password events for vpn-01 from 203.0.113.53 within four minutes, against account k.rao.",
+      "evidence_ids": [
+        "EV-E36C8DC7"
+      ]
+    },
+    {
+      "text": "Account k.rao was locked out on dc-01 after repeated failures from internal host 10.10.3.104 in the same period. This is a separate pattern from the VPN events.",
+      "evidence_ids": [
+        "EV-BCD6DED7",
+        "EV-9318AAFE"
+      ]
+    },
+    {
+      "text": "Broad external password activity against web-prod-01 from 198.51.100.237 (54 rejected ssh logons) is outside this IP's history and is not tied to 203.0.113.53.",
+      "evidence_ids": [
+        "EV-7438BFAC"
+      ]
+    },
+    {
+      "text": "No public reputation is available for 203.0.113.53 (privacy guard: no public reputation).",
+      "evidence_ids": [
+        "EV-E36C8DC7"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "k.rao",
+    "203.0.113.53",
+    "dc-01",
+    "10.10.3.104"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-E36C8DC7D05F",
+      "rationale": "Triage dismissed the alert as BTP. Two failed VPN logins from one external IP with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-E36C8DC7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "k.rao",
+      "rationale": "The repeated lockouts from internal 10.10.3.104 are outside this alert and need a separate check.",
+      "evidence_ids": [
+        "EV-BCD6DED7",
+        "EV-9318AAFE"
+      ]
+    }
+  ]
+}

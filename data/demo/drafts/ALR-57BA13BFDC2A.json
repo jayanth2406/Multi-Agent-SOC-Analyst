@@ -1,0 +1,42 @@
+{
+  "executive_summary": "Possible exploit or web attack alert ALR-57BA13BFDC2A concerns web-prod-02: Attack traffic suspected toward 10.10.2.11: source 10.10.3.104, service http, 0 bytes in, 0 bytes back. Triage rated it Informational severity with disposition BTP (B2 User error), and 24 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: close as benign after confirming the dossier shows no corroborating malicious evidence.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity Informational with disposition BTP; asset tier High; safeguards ['asset_tier']. Set to Informational because no corroborating malicious evidence was found, so severity is stepped down one level.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Possible exploit or web attack trigger: Attack traffic suspected toward 10.10.2.11: source 10.10.3.104, service http, 0 bytes in, 0 bytes back. Triage category B2 (User error) with disposition BTP.",
+      "evidence_ids": [
+        "EV-57BA13BF"
+      ]
+    },
+    {
+      "text": "24 related events were found in the same entities' history (network). Closest matches: EV-C2BC1131 Availability risk for 10.10.2.11: sustained tcp traffic from 203.0.113.128 at 28.8 pkt/s; EV-3DF72301 Web or service attack indicator on web-prod-02. Client 10.10.4.202, service dns, response 0 bytes.",
+      "evidence_ids": [
+        "EV-C2BC1131",
+        "EV-3DF72301"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts web-prod-02; internal IPs 10.10.3.104, 10.10.2.11.",
+      "evidence_ids": [
+        "EV-57BA13BF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.3.104",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-57BA13BFDC2A",
+      "rationale": "Triage marked this as BTP for B2 (User error); the dossier lists no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-57BA13BF"
+      ]
+    }
+  ]
+}

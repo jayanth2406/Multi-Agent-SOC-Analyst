@@ -1,0 +1,46 @@
+{
+  "executive_summary": "Triage marked a port scan from internal 10.10.1.50 against web-prod-02 (10.10.2.11) as authorised activity at confidence 0.95. The dossier lists 28 related network events, mostly probes from 10.10.1.50 across web-prod-01, db-prod-01, backup-01, vpn-01 and test-vm-01 in about 25 minutes on 2026-11-10. Sweeping that wide across the internal network is too large to close on the triage verdict, so raise it to Low and escalate.",
+  "severity": "Low",
+  "severity_justification": "Raised one level above triage Informational because the probes span six internal hosts in a short window.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Triage classed it as B1 authorised activity, BTP at confidence 0.95.",
+      "evidence_ids": [
+        "EV-D3CA0662"
+      ]
+    },
+    {
+      "text": "10.10.1.50 sent probes to web-prod-02, db-prod-01, backup-01, vpn-01, web-prod-01 and test-vm-01 between 01:00 and 01:25 UTC.",
+      "evidence_ids": [
+        "EV-8652B296",
+        "EV-0AE110AA",
+        "EV-D77F10AB",
+        "EV-61F5099F",
+        "EV-7DEE5E3D",
+        "EV-9E4B4B19"
+      ]
+    },
+    {
+      "text": "External 203.0.113.139 sent flood-like traffic to 10.10.2.11, 17 packets over 100.8 seconds.",
+      "evidence_ids": [
+        "EV-EFF38334"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.1.50",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D3CA06625C7B",
+      "rationale": "Hand over to a Tier-2 analyst to confirm the authorised-activity verdict.",
+      "evidence_ids": [
+        "EV-D3CA0662"
+      ]
+    }
+  ]
+}

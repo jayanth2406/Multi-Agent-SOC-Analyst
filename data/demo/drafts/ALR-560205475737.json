@@ -1,0 +1,41 @@
+{
+  "executive_summary": "Suspicious remote logon alert ALR-560205475737 concerns ws-mkt-301: New remote session: it.support on ws-mkt-301 via rdp (10.10.4.201), 0 failed tries first. Triage rated it Informational severity with disposition BTP (B1 Authorised activity), and 19 related events in the same entity history were reviewed. Confidence is high: triage reported 0.95 confidence, and no external reputation data was available to confirm the assessment. Recommended action: close as benign after confirming the dossier shows no corroborating malicious evidence.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity Informational with disposition BTP; asset tier High; safeguards ['asset_tier', 'repeat_source']. Set to Informational because no corroborating malicious evidence was found, so severity is stepped down one level.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Suspicious remote logon trigger: New remote session: it.support on ws-mkt-301 via rdp (10.10.4.201), 0 failed tries first. Triage category B1 (Authorised activity) with disposition BTP.",
+      "evidence_ids": [
+        "EV-56020547"
+      ]
+    },
+    {
+      "text": "19 related events were found in the same entities' history (auth, endpoint). Closest matches: EV-FAF954DD s.iyer logged on to ws-mkt-301 via smb from 10.10.3.102 after 0 failed attempt(s); EV-8E6350FF Directory locked adm.rahul after 18 bad passwords within 9 minutes; origin 10.10.4.201.",
+      "evidence_ids": [
+        "EV-FAF954DD",
+        "EV-8E6350FF"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts ws-mkt-301; internal IPs 10.10.4.201; users it.support.",
+      "evidence_ids": [
+        "EV-56020547"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-560205475737",
+      "rationale": "Triage marked this as BTP for B1 (Authorised activity); the dossier lists no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-56020547"
+      ]
+    }
+  ]
+}

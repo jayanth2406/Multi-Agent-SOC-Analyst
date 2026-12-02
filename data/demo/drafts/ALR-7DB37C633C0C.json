@@ -1,0 +1,34 @@
+{
+  "executive_summary": "Four bad-password events for vpn-01 from 203.0.113.237 within four minutes were classed by triage as a benign true positive. No external reputation or follow-on malicious activity from that source is in the dossier. The other failures in the history come from different sources and are not part of this alert. Confidence is moderate. Close this alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Four failed VPN logons from one external source with no success are informational, and triage rated it BTP.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Four bad-password events for vpn-01 from 203.0.113.237 within four minutes.",
+      "evidence_ids": [
+        "EV-7DB37C63"
+      ]
+    },
+    {
+      "text": "No successful logon for j.thomas from 203.0.113.237 is in the dossier; the only j.thomas logon is an RDP session to db-prod-01 from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-C71DA007"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-7DB37C633C0C",
+      "rationale": "Triage dismissed this as BTP; no corroborating malicious evidence was found for 203.0.113.237.",
+      "evidence_ids": [
+        "EV-7DB37C63"
+      ]
+    }
+  ]
+}

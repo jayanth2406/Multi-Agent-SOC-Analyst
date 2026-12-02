@@ -1,0 +1,74 @@
+{
+  "executive_summary": "db-prod-01 (10.10.1.20) took several attacks in one day: an HTTP attack from 198.51.100.229 that returned 17 KB, IDS exploitation attempts, ftp credential guessing from 203.0.113.206, and reconnaissance from 203.0.113.1. Triage rated it a true positive at 0.999 confidence with Medium severity. Because the asset is Critical and the attack types are varied, severity is raised to High. Block the two external sources and escalate so Tier 2 can check the database for data returned to the 198.51.100.229 session.",
+  "severity": "High",
+  "severity_justification": "Raised from Medium to High because the asset is Critical and several attack types hit the same database in one day.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "HTTP attack from 198.51.100.229: 372 bytes in and 17380 bytes returned by 10.10.1.20, so the attack may have returned data.",
+      "evidence_ids": [
+        "EV-0DC6F7D9"
+      ]
+    },
+    {
+      "text": "IDS flagged possible exploitation of db-prod-01 over dns by internal 10.10.3.101 (2 packets).",
+      "evidence_ids": [
+        "EV-C8ACEE70"
+      ]
+    },
+    {
+      "text": "Credential guessing on ftp against db-prod-01 from 203.0.113.206 after repeated sessions, and password guessing from 198.51.100.121.",
+      "evidence_ids": [
+        "EV-748EC587",
+        "EV-DAE2B39D"
+      ]
+    },
+    {
+      "text": "Suspicious http request pattern against 10.10.1.20 from 198.51.100.27, and reconnaissance on port 36894 from 203.0.113.1.",
+      "evidence_ids": [
+        "EV-7DA76BD7",
+        "EV-C16E2F13"
+      ]
+    },
+    {
+      "text": "Injection or overflow-style request to db-prod-01 over dns from 198.51.100.212.",
+      "evidence_ids": [
+        "EV-AC13CFB5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "10.10.1.20",
+    "198.51.100.229",
+    "203.0.113.206",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.229",
+      "rationale": "External source of the http attack that returned 17 KB.",
+      "evidence_ids": [
+        "EV-0DC6F7D9"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.206",
+      "rationale": "External source of the ftp credential guessing against db-prod-01.",
+      "evidence_ids": [
+        "EV-748EC587"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0DC6F7D9972E",
+      "rationale": "Tier 2 should check db-prod-01 for data returned in the 17 KB response and review the internal IDS hit from 10.10.3.101.",
+      "evidence_ids": [
+        "EV-0DC6F7D9",
+        "EV-C8ACEE70"
+      ]
+    }
+  ]
+}

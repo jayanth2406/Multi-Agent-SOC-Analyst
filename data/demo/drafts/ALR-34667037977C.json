@@ -1,0 +1,63 @@
+{
+  "executive_summary": "web-prod-01 (10.10.2.10) received an exploit signature on tcp/port 143 from 198.51.100.151, rated a Low true positive. Other external sources sent exploit or attack traffic to the same server, including 198.51.100.62 with an IDS match for pop3 exploitation over 184 packets, 203.0.113.235 on tcp/http, and 198.51.100.128 flooding the server. Several sources are working against web-prod-01 at once. Block the two main sources and escalate to Tier-2.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low on a High-tier asset; raised to Medium because several external sources hit web-prod-01 with exploit signatures in the same window.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "198.51.100.151 matched an exploit signature on tcp/port 143 against web-prod-01 for about 3.3 seconds.",
+      "evidence_ids": [
+        "EV-34667037"
+      ]
+    },
+    {
+      "text": "198.51.100.62 was linked to an IDS hit for possible exploitation of web-prod-01 over pop3, with 184 packets.",
+      "evidence_ids": [
+        "EV-70A54C05"
+      ]
+    },
+    {
+      "text": "203.0.113.235 matched an exploit signature on tcp/http against web-prod-01.",
+      "evidence_ids": [
+        "EV-5DFF2D78"
+      ]
+    },
+    {
+      "text": "198.51.100.128 flooded web-prod-01 with 15 packets over about 100 seconds.",
+      "evidence_ids": [
+        "EV-F8A0AD44"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.151",
+      "rationale": "Block the source of the matched exploit signature.",
+      "evidence_ids": [
+        "EV-34667037"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.62",
+      "rationale": "Block the source of the pop3 exploitation hit.",
+      "evidence_ids": [
+        "EV-70A54C05"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-34667037977C",
+      "rationale": "Hand over to Tier-2 to review the multi-source pattern against web-prod-01.",
+      "evidence_ids": [
+        "EV-34667037",
+        "EV-5DFF2D78"
+      ]
+    }
+  ]
+}

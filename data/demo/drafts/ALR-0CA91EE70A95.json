@@ -1,0 +1,58 @@
+{
+  "executive_summary": "A 54-packet ssh login flood from external address 203.0.113.16 hit app-prod-01 (10.10.2.20), and triage rated it a true positive at Low. The history shows 40 failed ssh logins from 198.51.100.224 over 17 minutes and an exploit signature from internal host 10.10.5.31. Block 203.0.113.16 and escalate to Tier-2 at Medium.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low; raised one level because the ssh failures and exploit signature on app-prod-01 add to the login flood.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is a 54-packet ssh login flood from 203.0.113.16 to app-prod-01 (10.10.2.20) over 13 seconds (triage TP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0CA91EE7"
+      ]
+    },
+    {
+      "text": "ssh logins to app-prod-01 kept failing 40 times over 17 minutes from 198.51.100.224.",
+      "evidence_ids": [
+        "EV-DB67F45D"
+      ]
+    },
+    {
+      "text": "An exploit signature matched on tcp/http with 10.10.5.31 talking to app-prod-01 for 116.8 seconds.",
+      "evidence_ids": [
+        "EV-8E539467"
+      ]
+    },
+    {
+      "text": "A high packet rate of 1,763 packets per second on port 111 came from 203.0.113.185.",
+      "evidence_ids": [
+        "EV-5BC01A53"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "203.0.113.16",
+    "198.51.100.224"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.16",
+      "rationale": "Containment default for credential attacks; the source is external.",
+      "evidence_ids": [
+        "EV-0CA91EE7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0CA91EE70A95",
+      "rationale": "Hand over to a Tier-2 analyst with this report for the ssh failures and exploit signature.",
+      "evidence_ids": [
+        "EV-0CA91EE7",
+        "EV-DB67F45D",
+        "EV-8E539467"
+      ]
+    }
+  ]
+}

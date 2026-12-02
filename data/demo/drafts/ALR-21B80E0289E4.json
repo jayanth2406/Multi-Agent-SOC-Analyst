@@ -1,0 +1,81 @@
+{
+  "executive_summary": "adm.priya opened an RDP session to ws-eng-201 from internal address 10.10.3.101 after one failed try. The same admin account then logged on over RDP and SMB to web-prod-01, web-prod-02, dc-01 and ws-fin-102 from 10.10.4.201 and 10.10.4.202 within about 40 minutes, after failed attempts. This looks like account compromise and lateral movement using a privileged account, so it is a true positive at Critical severity. Reset the credentials, disable the account and escalate.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated Critical, true positive, on a critical-tier asset. A privileged admin account is logged on to several servers and domain controllers in a short window, so Critical holds.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "adm.priya opened an RDP session to ws-eng-201 from 10.10.3.101 after one failed try, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-21B80E02"
+      ]
+    },
+    {
+      "text": "adm.priya logged on over RDP to web-prod-01, web-prod-02 and dc-01 from 10.10.4.201 and 10.10.4.202 within about 30 minutes.",
+      "evidence_ids": [
+        "EV-2786DCA3",
+        "EV-82153867",
+        "EV-9B5822BB",
+        "EV-EA7159BB"
+      ]
+    },
+    {
+      "text": "An SMB logon for adm.priya on ws-fin-102 and a Kerberos session on ws-fin-102 from 10.10.5.31 are in the same window.",
+      "evidence_ids": [
+        "EV-DE7C38D8",
+        "EV-6FDFA598"
+      ]
+    },
+    {
+      "text": "svc_deploy and lab.tester also made remote logons from 10.10.3.101 to ws-eng-201, ws-fin-102 and ws-eng-202, which points to shared-credential or lateral movement.",
+      "evidence_ids": [
+        "EV-A57BCE17",
+        "EV-F60D2CCD",
+        "EV-1E75524F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "ws-fin-102",
+    "web-prod-01",
+    "web-prod-02",
+    "dc-01",
+    "10.10.3.101",
+    "10.10.4.201",
+    "10.10.4.202",
+    "adm.priya",
+    "svc_deploy",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "adm.priya",
+      "rationale": "Privileged account used for logons to a domain controller and several servers from several sources. Reset the password immediately.",
+      "evidence_ids": [
+        "EV-21B80E02",
+        "EV-9B5822BB"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "adm.priya",
+      "rationale": "Disable the privileged account while the lateral movement is scoped. Re-enable after review.",
+      "evidence_ids": [
+        "EV-21B80E02",
+        "EV-82153867"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-21B80E0289E4",
+      "rationale": "Hand over to Tier 2 immediately for scope of the admin account across dc-01, web-prod-01, web-prod-02 and ws-fin-102.",
+      "evidence_ids": [
+        "EV-21B80E02",
+        "EV-9B5822BB",
+        "EV-2786DCA3"
+      ]
+    }
+  ]
+}

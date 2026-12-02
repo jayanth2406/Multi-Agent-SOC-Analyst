@@ -1,0 +1,48 @@
+{
+  "executive_summary": "A high-rate flood from external 198.51.100.193, at about 8,300 packets per second, reached web-prod-02, and triage dismissed it as a false positive at 0.90 confidence. The same source was also the top talker on web-prod-01 at about 3,600 packets per second. web-prod-02 also saw a separate spike of about 5,800 packets per second from 10.10.5.31 and IDS exploit hits from internal 10.10.4.201 and 10.10.3.101. Because one source hits two web servers and the volume is high, escalate at low severity rather than closing it.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as FP at 0.896 confidence, but the flood also hit web-prod-01 and several internal sources hit web-prod-02, so a Low severity keeps it open for review.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Availability risk on 10.10.2.11 from 198.51.100.193 at 8,333 packets per second; this is the trigger.",
+      "evidence_ids": [
+        "EV-242EACA3"
+      ]
+    },
+    {
+      "text": "The same external source was the top talker on web-prod-01 at 3,587 packets per second.",
+      "evidence_ids": [
+        "EV-86C2A620"
+      ]
+    },
+    {
+      "text": "web-prod-02 saw an abnormal 5,810 packets per second on port 5190, with top talker 10.10.5.31.",
+      "evidence_ids": [
+        "EV-2DD746A8"
+      ]
+    },
+    {
+      "text": "The IDS flagged exploit traffic against web-prod-02 from 10.10.4.201 and from 10.10.3.101.",
+      "evidence_ids": [
+        "EV-B3CA99FD",
+        "EV-C053E499"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-242EACA3A063",
+      "rationale": "Confirm the 198.51.100.193 flood on web-prod-01 and web-prod-02 is volumetric noise and not an attack that degraded service.",
+      "evidence_ids": [
+        "EV-242EACA3",
+        "EV-86C2A620"
+      ]
+    }
+  ]
+}

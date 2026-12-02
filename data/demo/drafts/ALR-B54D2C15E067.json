@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Possible exploit or web attack on web-prod-02 from external address 198.51.100.77 was recorded at 2026-11-02 12:25:13 UTC: Exploit signature matched on tcp/smtp. 198.51.100.77 talking to web-prod-02 for 2.589 seconds. Triage rated it Informational on a High asset with disposition BTP at confidence 0.95, and 29 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.95,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-02 12:25:13 UTC: Exploit signature matched on tcp/smtp. 198.51.100.77 talking to web-prod-02 for 2.589 seconds.",
+   "evidence_ids": [
+    "EV-B54D2C15"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 07:30:39 UTC: Recon activity logged for 10.10.2.11. Origin 10.10.9.10, protocol tcp, 0.172s of probing.",
+   "evidence_ids": [
+    "EV-F0BCDE55"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 08:18:40 UTC: Payload inspection flagged traffic to 10.10.2.11: 203.0.113.96, udp, 114 bytes in 0.0s.",
+   "evidence_ids": [
+    "EV-7DB59DED"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 08:22:50 UTC: Load spike on web-prod-02 http: 10.10.3.104 drove 10471.2 packets per second.",
+   "evidence_ids": [
+    "EV-E860BF27"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.95; 29 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B54D2C15"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B54D2C15E067",
+   "rationale": "Close per the BTP triage verdict on web-prod-02; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B54D2C15"
+   ]
+  }
+ ]
+}

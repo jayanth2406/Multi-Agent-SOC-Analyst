@@ -1,0 +1,41 @@
+{
+  "executive_summary": "A port-scan alert on mail-01 (10.10.2.30) from external 198.51.100.30 was marked a false positive by triage, but mail-01 shows many other external probes in the same period, including ftp authentication floods from 198.51.100.70 and 203.0.113.214, a load spike from 203.0.113.229, and a 2495 packet-per-second traffic anomaly from 198.51.100.253. Escalate to Tier 2 to review the mail server exposure before closing the scan.",
+  "severity": "Low",
+  "severity_justification": "Triage's false positive call holds for the scan itself, but the probe volume against a High tier mail server warrants a human check. Low keeps the severity within one level of Informational.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Possible service discovery against mail-01 from 198.51.100.30 with 34 packets on tcp/6881.",
+      "evidence_ids": [
+        "EV-6CC5DE41"
+      ]
+    },
+    {
+      "text": "Too many ftp authentication exchanges reached mail-01 from 198.51.100.70, with 108 bytes out.",
+      "evidence_ids": [
+        "EV-83658A51"
+      ]
+    },
+    {
+      "text": "Traffic volume anomaly against mail-01 at 2495.7 packets per second from 198.51.100.253.",
+      "evidence_ids": [
+        "EV-BAC5E833"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6CC5DE412774",
+      "rationale": "Triage marked the scan a false positive, but mail-01 is receiving many other external probes and authentication attempts. Tier 2 should review the exposure before closing.",
+      "evidence_ids": [
+        "EV-6CC5DE41",
+        "EV-83658A51"
+      ]
+    }
+  ]
+}

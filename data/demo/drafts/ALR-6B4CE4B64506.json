@@ -1,0 +1,49 @@
+{
+  "executive_summary": "Triage labelled an HTTP request from internal host ws-eng-202 (10.10.4.202) to app-prod-01 (10.10.2.20) as benign, but the wider history shows a lot of hostile activity against app-prod-01 from external 198.51.100.77, including injection attempts, malformed pop3 input, and an IDS exploit hit on port 179. A login flood toward ws-eng-202 from 198.51.100.188 also appears in the same period. Escalate to Tier 2 to check whether the internal request is linked to the external activity.",
+  "severity": "Low",
+  "severity_justification": "The trigger is benign by triage and the internal source is a workstation, but the attacker traffic against the same server is corroborating, so the case needs a human check rather than an automatic close. Low fits the benign disposition.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Internal host ws-eng-202 sent 1693 bytes of HTTP to app-prod-01 with no reply, which triage counts as benign.",
+      "evidence_ids": [
+        "EV-6B4CE4B6"
+      ]
+    },
+    {
+      "text": "Malformed or hostile input reached app-prod-01 over pop3 from 198.51.100.77, with 40 packets.",
+      "evidence_ids": [
+        "EV-B5BA6174"
+      ]
+    },
+    {
+      "text": "An IDS exploit signature hit app-prod-01 on port 179 from 198.51.100.77 with 26 packets.",
+      "evidence_ids": [
+        "EV-94A6FE41"
+      ]
+    },
+    {
+      "text": "A login flood of 43 packets toward ws-eng-202 came from 198.51.100.188.",
+      "evidence_ids": [
+        "EV-999FF31C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "ws-eng-202",
+    "10.10.2.20",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6B4CE4B64506",
+      "rationale": "Triage marked this benign, but external 198.51.100.77 is attacking app-prod-01 in the same window. Tier 2 should check the internal request before closing.",
+      "evidence_ids": [
+        "EV-6B4CE4B6",
+        "EV-94A6FE41"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "executive_summary": "Internal host 10.10.5.31 sent about 3 KB of HTTP traffic to web-prod-01 (10.10.2.10) and received about 11 KB back, which triggered an attack-traffic alert. Triage classed this as authorised activity (BTP, confidence 1.0), with the asset_tier and repeat_source safeguards applied and no external address involved. Close it as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with a BTP disposition at full confidence, and both endpoints are internal.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "10.10.5.31 sent 2,996 bytes to web-prod-01 over http and received 11,165 bytes back, the trigger for the B2 alert.",
+      "evidence_ids": [
+        "EV-A5D09C66"
+      ]
+    },
+    {
+      "text": "Triage dismissed the alert as authorised activity at full confidence and applied the asset_tier and repeat_source safeguards.",
+      "evidence_ids": [
+        "EV-081883A5"
+      ]
+    },
+    {
+      "text": "Both endpoints are internal and no external indicator or malicious reputation is present in the correlated history.",
+      "evidence_ids": [
+        "EV-0E8CAE49",
+        "EV-16DE5286"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A5D09C6603EE",
+      "rationale": "Triage dismissed this as authorised internal activity with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A5D09C66"
+      ]
+    }
+  ]
+}

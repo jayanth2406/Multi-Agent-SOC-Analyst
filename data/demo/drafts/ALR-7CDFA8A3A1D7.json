@@ -1,0 +1,34 @@
+{
+  "executive_summary": "An EDR alert on test-vm-01 shows svc_deploy closing a file descriptor through systemd, which is routine for a deployment account. The surrounding network activity is external probes and scans against the VM with no successful compromise. Triage marked this as a false positive with high confidence. Close it as benign.",
+  "severity": "Informational",
+  "severity_justification": "The EDR event is a routine close by a deployment account, and triage rated it FP with confidence 0.999.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "EDR alert for test-vm-01: svc_deploy ran systemd close with fd 21, a routine action for a deployment account.",
+      "evidence_ids": [
+        "EV-7CDFA8A3"
+      ]
+    },
+    {
+      "text": "External probes to test-vm-01 are scans with no follow-on access, for example 2 probe packets from 198.51.100.75.",
+      "evidence_ids": [
+        "EV-A56F118C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-7CDFA8A3A1D7",
+      "rationale": "Triage dismissed this as FP; the EDR event is routine and the network activity is scan noise without follow-on access.",
+      "evidence_ids": [
+        "EV-7CDFA8A3"
+      ]
+    }
+  ]
+}

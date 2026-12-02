@@ -1,0 +1,51 @@
+{
+  "executive_summary": "On 2026-11-14 the external address 203.0.113.62 sent 12 packets over 85 seconds to dc-01 in a heavy HTTP load pattern. The same domain controller was hit by flood-like traffic from 203.0.113.123 the day before and a 1,662 packet-per-second flow from 10.10.9.11 later, so the availability pressure is recurring. Triage classed it as a true positive at 1.0 confidence with High severity. Block 203.0.113.62 and escalate to Tier-2 to check dc-01 capacity and the internal source of the flood.",
+  "severity": "High",
+  "severity_justification": "Triage rated it High; the denial-of-service pattern against a Critical domain controller is recurring, so High stands.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "203.0.113.62 drove 12 HTTP packets over 85 seconds at dc-01, which is the trigger.",
+      "evidence_ids": [
+        "EV-1CC31D7E"
+      ]
+    },
+    {
+      "text": "Flood-like traffic from 203.0.113.123 hit dc-01 about 12 hours earlier, which shows the pressure is recurring.",
+      "evidence_ids": [
+        "EV-112CE393"
+      ]
+    },
+    {
+      "text": "A 1,662 packet-per-second flow from 10.10.9.11 to dc-01 on TCP 6881 is a separate internal source of load.",
+      "evidence_ids": [
+        "EV-717437D7"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.1.10",
+    "203.0.113.62",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.62",
+      "rationale": "Containment default for this category; it is the trigger source with no public reputation.",
+      "evidence_ids": [
+        "EV-1CC31D7E"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1CC31D7EB590",
+      "rationale": "The domain controller is under recurring load from external and internal sources and needs a Tier-2 review.",
+      "evidence_ids": [
+        "EV-1CC31D7E",
+        "EV-717437D7"
+      ]
+    }
+  ]
+}

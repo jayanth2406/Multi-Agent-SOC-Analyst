@@ -1,0 +1,57 @@
+{
+  "executive_summary": "External address 203.0.113.85 caused a lockout of s.iyer on mail-01 after 16 attempts, which triage confirmed as a true positive. The same day shows lockouts and failed sign-ins for other accounts from several external sources, including svc_sql and svc_backup. The source is blocked and the account activity is handed to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low, but the lockouts across several accounts and hosts raise the risk one level, which is within the allowed range.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "203.0.113.85 caused a lockout of s.iyer on mail-01 after 16 tries.",
+      "evidence_ids": [
+        "EV-8168076F"
+      ]
+    },
+    {
+      "text": "A lockout of it.support on mail-01 came from 198.51.100.228 the same day.",
+      "evidence_ids": [
+        "EV-4A27DD0B"
+      ]
+    },
+    {
+      "text": "svc_sql was locked out over Kerberos after 11 failed attempts from 203.0.113.66.",
+      "evidence_ids": [
+        "EV-321EFF90"
+      ]
+    },
+    {
+      "text": "21 bad password events for svc_backup and others hit dc-01 from 203.0.113.1, and 25 failed RDP logins reached mail-01 across 5 accounts.",
+      "evidence_ids": [
+        "EV-FF85C3F3",
+        "EV-DB03B2E5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.85",
+      "rationale": "Block the external source of the 16-attempt lockout.",
+      "evidence_ids": [
+        "EV-8168076F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "s.iyer",
+      "rationale": "Hand over to Tier 2 to check the s.iyer lockout alongside the other account lockouts across mail-01 and dc-01.",
+      "evidence_ids": [
+        "EV-8168076F",
+        "EV-3AAC6170",
+        "EV-FF85C3F3"
+      ]
+    }
+  ]
+}

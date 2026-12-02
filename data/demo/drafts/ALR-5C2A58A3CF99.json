@@ -1,0 +1,14 @@
+{"executive_summary": "siem-01 (10.10.1.30) was probed on port 49165 by external 203.0.113.210 at 16:44 on 13 November, and internal host 10.10.9.10 also knocked on port 2382 at the same host later that day. Triage rated the scan a true positive at Medium on a Critical-tier asset. No reputation was returned for 203.0.113.210, so Tier-2 should block that address and check siem-01 for further access attempts.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium as triage set, given the Critical asset tier and no evidence of a successful access.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Enumeration attempt from external 203.0.113.210 on 10.10.1.30 (siem-01), port 49165 (trigger alert).", "evidence_ids": ["EV-5C2A58A3"]},
+{"text": "10.10.9.10 knocked on port 2382 at 10.10.1.30 later the same day.", "evidence_ids": ["EV-5CB0CB11"]},
+{"text": "Reputation for 203.0.113.210 is unknown; no feed returned a result for this address.", "evidence_ids": ["EV-5C2A58A3"]}
+],
+"affected_assets": ["siem-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.210", "rationale": "External scanner of the SIEM host; block at the perimeter.", "evidence_ids": ["EV-5C2A58A3"]},
+{"action": "escalate_tier2", "target": "ALR-5C2A58A3CF99", "rationale": "Tier-2 to review siem-01 access logs for any success after the scan.", "evidence_ids": ["EV-5C2A58A3"]}
+]}

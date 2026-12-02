@@ -1,0 +1,74 @@
+{
+  "executive_summary": "A new remote session for it.support came in on app-prod-01 over smb from external 203.0.113.102 at 07:55 UTC on 2026-11-05, with no failed tries before it. The wider history shows 38 related auth and endpoint events, including bad-password bursts from external sources and the same account logging on to several internal hosts over rdp and smb. Triage rates it a true positive at full confidence, so reset and disable the account, block the source and escalate.",
+  "severity": "High",
+  "severity_justification": "Matches triage High: true positive at confidence 1.0 with account misuse and lateral logons across several hosts.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C3 account compromise and lateral movement, true positive at confidence 1.0.",
+      "evidence_ids": [
+        "EV-D27C0EED"
+      ]
+    },
+    {
+      "text": "The same account logged on to internal hosts over rdp and smb from 10.10.4.201 and 10.10.3.101 in the same period.",
+      "evidence_ids": [
+        "EV-C2A167ED",
+        "EV-39492155",
+        "EV-6F5095D4"
+      ]
+    },
+    {
+      "text": "Bad-password bursts against app-prod-01 and web-prod-01 from external sources appear in the same history.",
+      "evidence_ids": [
+        "EV-CEF163E0",
+        "EV-31E8D141"
+      ]
+    },
+    {
+      "text": "Threat intel could not confirm reputation for 203.0.113.102 (no public reputation available).",
+      "evidence_ids": [
+        "EV-D27C0EED"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "it.support",
+    "203.0.113.102"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "it.support",
+      "rationale": "Reset the account credentials after the suspicious remote session.",
+      "evidence_ids": [
+        "EV-D27C0EED"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "it.support",
+      "rationale": "Disable the account until the misuse is resolved.",
+      "evidence_ids": [
+        "EV-D27C0EED"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.102",
+      "rationale": "Block the external source of the remote session.",
+      "evidence_ids": [
+        "EV-D27C0EED"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D27C0EED892E",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D27C0EED"
+      ]
+    }
+  ]
+}

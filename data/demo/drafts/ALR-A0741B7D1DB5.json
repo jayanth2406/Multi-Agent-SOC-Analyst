@@ -1,0 +1,15 @@
+{"executive_summary": "A sustained flood of about 666,667 packets per second reached web-prod-01 (10.10.2.10) from dev-lab-02 (10.10.9.11) on 2026-11-12 at 15:55 UTC. The same server also took a possible DoS from external address 203.0.113.202 at about 184 packets per second, an 18 KB exploit-like payload from 198.51.100.221 on smtp, and an IDS hit from 10.10.3.101. Triage classed the flood as authorised activity, but that rate and the external DoS and payload are not explained by an authorised test in the dossier. Confidence is moderate. Block 203.0.113.202 and have Tier 2 confirm the load test with the owner before the alert is closed.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the internal flood and the external DoS and payload together go beyond the authorised-activity baseline.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Sustained tcp traffic from 10.10.9.11 reached web-prod-01 at about 666,667 packets per second on 2026-11-12 at 15:55 UTC.", "evidence_ids": ["EV-A0741B7D"]},
+{"text": "Possible DoS against web-prod-01 came from external address 203.0.113.202 at about 184 packets per second.", "evidence_ids": ["EV-D61A3D29"]},
+{"text": "An exploit-like payload of 18194 bytes came from 198.51.100.221 to web-prod-01 over smtp.", "evidence_ids": ["EV-DE63B835"]},
+{"text": "An IDS signature hit flagged possible exploitation of web-prod-01 over ssl from 10.10.3.101, four packets.", "evidence_ids": ["EV-D3EB9C26"]}
+],
+"affected_assets": ["web-prod-01", "dev-lab-02"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.202", "rationale": "External source of the high-rate DoS against web-prod-01; blocking it at the edge does not affect the internal load test.", "evidence_ids": ["EV-D61A3D29"]},
+{"action": "escalate_tier2", "target": "ALR-A0741B7D1DB5", "rationale": "Tier 2 should confirm with the dev-lab-02 owner whether the flood was a planned test and review the smtp payload from 198.51.100.221.", "evidence_ids": ["EV-A0741B7D", "EV-DE63B835"]}
+]}

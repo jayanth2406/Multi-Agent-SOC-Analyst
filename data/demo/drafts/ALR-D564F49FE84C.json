@@ -1,0 +1,51 @@
+{
+  "executive_summary": "Triage classed a 12-byte HTTP attack attempt from 198.51.100.40 against web-prod-01 (10.10.2.10) as a false positive at full confidence, with 0 bytes returned. The wider web-prod-01 history is not benign, though. It includes sustained traffic of about 2,466 packets per second from internal 10.10.4.201 and a flood-like flow from 10.10.9.20. Escalate at low severity so the web-prod-01 flood activity is reviewed before this alert is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. The alert is low impact on its own, but the same asset shows flood-level traffic from internal hosts, so one level higher is justified.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The alert is a 12-byte attack attempt from 198.51.100.40 to web-prod-01 with 0 bytes returned, consistent with a false positive.",
+      "evidence_ids": [
+        "EV-D564F49F"
+      ]
+    },
+    {
+      "text": "Sustained TCP traffic from internal 10.10.4.201 toward 10.10.2.10 at about 2,466 packets per second.",
+      "evidence_ids": [
+        "EV-DDD54836"
+      ]
+    },
+    {
+      "text": "Flood-like traffic: 18 packets from 10.10.9.20 hit 10.10.2.10 within about 104 seconds.",
+      "evidence_ids": [
+        "EV-FCA66393"
+      ]
+    },
+    {
+      "text": "Reconnaissance from 10.10.9.20 against 10.10.2.10 over tcp, with 0.76 seconds of probing.",
+      "evidence_ids": [
+        "EV-696919E3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "10.10.4.201",
+    "10.10.9.20",
+    "198.51.100.40"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D564F49FE84C",
+      "rationale": "Tier-2 to review the sustained traffic and flood events against web-prod-01 before closing the false positive.",
+      "evidence_ids": [
+        "EV-D564F49F",
+        "EV-DDD54836",
+        "EV-FCA66393"
+      ]
+    }
+  ]
+}

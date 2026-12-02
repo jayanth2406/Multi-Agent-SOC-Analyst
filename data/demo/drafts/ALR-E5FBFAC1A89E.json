@@ -1,0 +1,56 @@
+{
+  "executive_summary": "Internal host 10.10.5.31 sent sustained tcp traffic at 16.1 packets per second to dev-lab-02 (10.10.9.11) on 2026-11-06, and the same source appears in several IDS exploitation and high-rate alerts against web-prod-01, web-prod-02 and app-prod-01. Triage rated it a low-severity true positive denial-of-service risk. Because the source is internal and attacks multiple hosts, the activity should be treated as a possible insider or compromised host. Escalate to Tier 2 to identify 10.10.5.31 and check for compromise.",
+  "severity": "Medium",
+  "severity_justification": "The rate itself is low, but the internal source also has IDS exploitation hits and attack-signature traffic to several production hosts. That is one level above Low.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "10.10.5.31 sent sustained tcp traffic to dev-lab-02 (10.10.9.11) at 16.1 packets per second. Triage classed this as C7 denial of service, true positive.",
+      "evidence_ids": [
+        "EV-E5FBFAC1"
+      ]
+    },
+    {
+      "text": "IDS flagged possible exploitation of web-prod-01 by 10.10.5.31 (38 packets), and an injection-like request to web-prod-01 over ssl from the same source.",
+      "evidence_ids": [
+        "EV-DA36C47F",
+        "EV-3B8CB8E1"
+      ]
+    },
+    {
+      "text": "10.10.5.31 sent 1737 bytes to app-prod-01 over ssl matching an attack signature, and sent 2378.9 packets per second to web-prod-02 on port 44312.",
+      "evidence_ids": [
+        "EV-5D111E46",
+        "EV-085C5306"
+      ]
+    },
+    {
+      "text": "10.10.9.11 showed possible password guessing against db-prod-01 over ssh and a possible DoS of 4680.5 packets per second against web-prod-01.",
+      "evidence_ids": [
+        "EV-A3359B74",
+        "EV-3785935F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "10.10.5.31",
+    "dev-lab-02",
+    "10.10.9.11",
+    "web-prod-01",
+    "web-prod-02",
+    "app-prod-01",
+    "db-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E5FBFAC1A89E",
+      "rationale": "Hand over to Tier 2 to identify 10.10.5.31 and check it for compromise. The source is internal, so no IP block applies.",
+      "evidence_ids": [
+        "EV-E5FBFAC1",
+        "EV-DA36C47F",
+        "EV-5D111E46"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+ "executive_summary": "mail-01 (10.10.2.30) received sustained TCP traffic from 203.0.113.177 at 74.7 packets per second, and triage confirmed a denial-of-service attempt. A second external source, 203.0.113.42, sent 3690 packets per second over http, and an internal host 10.10.3.102 is recorded at 2,000,000 packets per second. Confidence in the DoS finding is high. Block the two external sources and escalate to Tier 2 to review the internal source.",
+ "severity": "Medium",
+ "severity_justification": "Triage rated it Medium; the sustained floods on a High-tier mail server support Medium.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "Trigger: sustained tcp traffic from 203.0.113.177 toward mail-01 at 74.7 pkt/s.",
+   "evidence_ids": [
+    "EV-963DC2A0"
+   ]
+  },
+  {
+   "text": "High packet rate toward mail-01 from 203.0.113.42, 3690 packets per second on http.",
+   "evidence_ids": [
+    "EV-70CD78C3"
+   ]
+  },
+  {
+   "text": "A possible DoS rate of 2000000 packets per second against mail-01 was attributed to internal source 10.10.3.102.",
+   "evidence_ids": [
+    "EV-961F4F66"
+   ]
+  },
+  {
+   "text": "Recon and port-sweep activity against mail-01 came from 203.0.113.70 and 203.0.113.183.",
+   "evidence_ids": [
+    "EV-069A5F43",
+    "EV-EC5C819A"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "mail-01"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "203.0.113.177",
+   "rationale": "Containment default for this category; the external source of the DoS trigger.",
+   "evidence_ids": [
+    "EV-963DC2A0"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.42",
+   "rationale": "External source of the 3690 pkt/s http flood against mail-01.",
+   "evidence_ids": [
+    "EV-70CD78C3"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-963DC2A06661",
+   "rationale": "Hand over to a Tier-2 analyst to review internal source 10.10.3.102.",
+   "evidence_ids": [
+    "EV-963DC2A0",
+    "EV-961F4F66"
+   ]
+  }
+ ]
+}

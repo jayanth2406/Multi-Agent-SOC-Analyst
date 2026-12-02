@@ -1,0 +1,60 @@
+{
+  "executive_summary": "10.10.5.31 sent 114 bytes of dns attack traffic to web-prod-02 (10.10.2.11) and received nothing back. web-prod-02 also shows other attack signatures from external and internal sources in the same window. It has a 7-packet outbound flow to 198.51.100.80 and a port 8080 session to 198.51.100.56, which is unusual for a web server. Tier-2 should review web-prod-02's outbound connections, and 198.51.100.80 should be blocked pending that review.",
+  "severity": "Medium",
+  "severity_justification": "Raised one level from Low. The asset is a High-tier web server, and it shows several attack signatures plus unusual outbound flows.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "10.10.5.31 sent 114 bytes of attack traffic over dns to web-prod-02 with no reply.",
+      "evidence_ids": [
+        "EV-91D62C45"
+      ]
+    },
+    {
+      "text": "An exploit-like payload from 198.51.100.116 reached web-prod-02 over dns, 114 bytes.",
+      "evidence_ids": [
+        "EV-825607F3"
+      ]
+    },
+    {
+      "text": "Large or periodic outbound flow from web-prod-02 to external 198.51.100.80, 7 packets.",
+      "evidence_ids": [
+        "EV-7B0BA286"
+      ]
+    },
+    {
+      "text": "Unusual outbound traffic from web-prod-02 to 198.51.100.56 on port 8080.",
+      "evidence_ids": [
+        "EV-999C991B"
+      ]
+    },
+    {
+      "text": "Payload inspection flagged 962 bytes from 10.10.4.201 to web-prod-02 over tcp.",
+      "evidence_ids": [
+        "EV-CD06B446"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.80",
+      "rationale": "Unexpected outbound flow from a web server to this external address.",
+      "evidence_ids": [
+        "EV-7B0BA286"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-91D62C4550A4",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Review web-prod-02's outbound connections.",
+      "evidence_ids": [
+        "EV-91D62C45",
+        "EV-999C991B"
+      ]
+    }
+  ]
+}

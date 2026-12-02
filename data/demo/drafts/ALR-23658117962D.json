@@ -1,0 +1,52 @@
+{
+  "executive_summary": "A login-service flood from external address 203.0.113.183 hit dc-01 on ssh, which triage dismissed as a false positive. The surrounding history shows heavier pressure on the domain controller: several other external sources made repeated ssh and kerberos attempts, one flood reached about 40,000 packets per second, and r.das and adm.rahul were locked out. dc-01 is a Critical asset, so escalate at low severity rather than closing it as benign.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational with an FP disposition, but the asset is Critical and the history includes account lockouts and flood traffic, so a human check is needed.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "A login-service flood of 77 packets from 203.0.113.183 toward dc-01 on ssh; this is the trigger.",
+      "evidence_ids": [
+        "EV-23658117"
+      ]
+    },
+    {
+      "text": "Repeated ssh authentication failures from 203.0.113.84 against dc-01: 57 in six minutes.",
+      "evidence_ids": [
+        "EV-10181598"
+      ]
+    },
+    {
+      "text": "Account r.das was locked out on dc-01 after 14 failures from 198.51.100.137.",
+      "evidence_ids": [
+        "EV-7A84050C"
+      ]
+    },
+    {
+      "text": "adm.rahul was locked out after 24 failed attempts from 203.0.113.121.",
+      "evidence_ids": [
+        "EV-E29CDFAA"
+      ]
+    },
+    {
+      "text": "A DoS-like flood of about 40,000 packets per second targeted dc-01 from 203.0.113.205.",
+      "evidence_ids": [
+        "EV-F2EBF1CC"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-23658117962D",
+      "rationale": "Confirm the lockouts of r.das and adm.rahul were not successful logons, and review the flood sources against dc-01.",
+      "evidence_ids": [
+        "EV-23658117",
+        "EV-7A84050C"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "executive_summary": "backup-01 (10.10.2.40) made several outbound sessions to external address 203.0.113.50 over a short window, uploading roughly 6 to 13 KB per session and sending a 37 KB SMTP-port transfer. Triage dispositioned it as authorised (BTP, confidence 0.95), which is plausible for a backup host. The repeated flows to one external address and an unusual outbound SMTP path are worth confirming, so escalate at Low severity rather than closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and benign. Kept at Low, not closed, because the flows go to one external address and include an unusual outbound SMTP transfer.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "backup-01 talked to 203.0.113.50 for 118 seconds and uploaded 9,867 bytes, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-2126DEF0"
+      ]
+    },
+    {
+      "text": "Several sessions to 203.0.113.50 within about an hour uploaded roughly 9 KB to 13 KB each, with possible beaconing flagged.",
+      "evidence_ids": [
+        "EV-8B3C3D25",
+        "EV-AD94D782",
+        "EV-38D18B98"
+      ]
+    },
+    {
+      "text": "An outbound SMTP-port transfer from backup-01 to 203.0.113.50 carried 37,892 bytes, which a backup job would not normally need.",
+      "evidence_ids": [
+        "EV-5586FC06"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.2.40",
+    "203.0.113.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2126DEF05519",
+      "rationale": "Triage said authorised backup, but the repeated flows and SMTP-port transfer to one external address need confirmation against the backup job schedule and destination before closing.",
+      "evidence_ids": [
+        "EV-2126DEF0",
+        "EV-5586FC06",
+        "EV-38D18B98"
+      ]
+    }
+  ]
+}

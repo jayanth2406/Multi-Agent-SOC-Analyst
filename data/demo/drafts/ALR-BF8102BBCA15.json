@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Alert ALR-BF8102BBCA15 reports that attack traffic suspected toward 10.10.2.30: source 203.0.113.244, service http, 850 bytes in, 354 bytes back against mail-01 from external address 203.0.113.244, timed 2026-11-15 08:59:30 UTC. Triage rated it Low on a High asset with disposition TP at confidence 1.00, and 9 related events in the same entity history were correlated. Recommended response: block 203.0.113.244 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.244 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 9 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-15 08:59:30 UTC: Attack traffic suspected toward 10.10.2.30: source 203.0.113.244, service http, 850 bytes in, 354 bytes back.",
+   "evidence_ids": [
+    "EV-BF8102BB"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-15 03:40:28 UTC: Load spike on mail-01 http: 203.0.113.229 drove 0.1 packets per second.",
+   "evidence_ids": [
+    "EV-A8F2F7F2"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-15 04:14:55 UTC: Exploit signature matched on udp/dns. 203.0.113.133 talking to mail-01 for 56.867 seconds.",
+   "evidence_ids": [
+    "EV-F9DDE040"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-15 05:47:43 UTC: Too many authentication exchanges: 198.51.100.70 to mail-01 over ftp, 108 bytes out.",
+   "evidence_ids": [
+    "EV-83658A51"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 9 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BF8102BB"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "mail-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BF8102BBCA15",
+   "rationale": "Escalate so a Tier 2 analyst can confirm the affected hosts and accounts.",
+   "evidence_ids": [
+    "EV-BF8102BB"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.244",
+   "rationale": "External source 203.0.113.244 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-BF8102BB"
+   ]
+  }
+ ]
+}

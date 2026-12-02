@@ -1,0 +1,45 @@
+{
+  "executive_summary": "A 138-packet burst at 0.05 s from 203.0.113.98 to web-prod-02 on port 31678 was judged a false positive at full confidence. The host had 14 related network events the same day from many sources, including about 4,686 packets per second from internal 10.10.3.102 and 5,858 packets per second from internal 10.10.9.10 on port 5190. The internal high-rate traffic toward a high-tier web server is not explained by the trigger. Tier 2 should confirm the load source before closing.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because of high-rate traffic from internal hosts toward a high-tier web server.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "A burst of 138 packets from 203.0.113.98 toward web-prod-02 on port 31678 in 0.05 s, the trigger.",
+      "evidence_ids": [
+        "EV-4EACEC97"
+      ]
+    },
+    {
+      "text": "High packet rates toward web-prod-02 from internal 10.10.3.102 (4,685.7 packets per second) and 10.10.9.10 (5,857.9 packets per second).",
+      "evidence_ids": [
+        "EV-E5393F2C",
+        "EV-96C18A6C"
+      ]
+    },
+    {
+      "text": "Scanning from 203.0.113.181 (78 packets) and abnormal HTTP volume from 198.51.100.41 toward web-prod-02.",
+      "evidence_ids": [
+        "EV-9F33747F",
+        "EV-AAAA4007"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "203.0.113.98 (external)",
+    "10.10.3.102",
+    "10.10.9.10"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-4EACEC9770C6",
+      "rationale": "Internal high-rate sources toward web-prod-02 are unexplained; Tier 2 to confirm before closing.",
+      "evidence_ids": [
+        "EV-4EACEC97",
+        "EV-96C18A6C"
+      ]
+    }
+  ]
+}

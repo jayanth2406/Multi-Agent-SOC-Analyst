@@ -1,0 +1,49 @@
+{
+  "executive_summary": "Rapid SSH logins from 203.0.113.159 against dc-01 were classed by triage as a false positive. The dc-01 history contains a lot of external noise, but also a successful remote sign-in for k.rao from 10.10.3.104 after ten failures, and 16 failed Kerberos attempts for adm.rahul from 10.10.3.102. Confidence in the false-positive call is moderate. Escalate to Tier 2 at low severity to check those internal sign-ins before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated this Informational and FP, but a successful sign-in after repeated failures against a Critical-tier domain controller raises it one level to Low.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Trigger: rapid-fire SSH logins from 203.0.113.159 against dc-01, two packets so far.",
+      "evidence_ids": [
+        "EV-7E33B9D7"
+      ]
+    },
+    {
+      "text": "k.rao had a successful remote sign-in to dc-01 from 10.10.3.104 after ten earlier failures.",
+      "evidence_ids": [
+        "EV-4C348035"
+      ]
+    },
+    {
+      "text": "adm.rahul could not log in to dc-01: 16 failed Kerberos attempts from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-F116C879"
+      ]
+    },
+    {
+      "text": "a.mehta was locked out after 27 failures from 10.10.5.31 on Kerberos.",
+      "evidence_ids": [
+        "EV-13C9BFD5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "k.rao",
+    "adm.rahul",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7E33B9D7A5E0",
+      "rationale": "Triage marked FP, but the successful sign-in for k.rao after ten failures needs review before closing.",
+      "evidence_ids": [
+        "EV-4C348035",
+        "EV-7E33B9D7"
+      ]
+    }
+  ]
+}

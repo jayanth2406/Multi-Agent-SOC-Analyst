@@ -1,0 +1,55 @@
+{
+  "executive_summary": "An EDR alert on ws-fin-101 shows a.mehta running sort with an fstat call, and earlier the same account triggered an unexpected uname, a cat through openat, and an sshd flag on the host. Network events from the same workstation include a six-packet outbound flow to 203.0.113.217 and a suspected malicious session with 203.0.113.237 on tcp/8080. The endpoint and network evidence together support the TP call at High. Isolate ws-fin-101 and escalate to Tier 2 to review a.mehta's activity and the outbound flows.",
+  "severity": "High",
+  "severity_justification": "Matches triage High. Unusual endpoint activity by one account combined with outbound flows from the same finance workstation.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "EDR alert: a.mehta ran sort with an fstat call on ws-fin-101 (triage category C5, TP).",
+      "evidence_ids": [
+        "EV-2667D15C"
+      ]
+    },
+    {
+      "text": "Earlier endpoint events by a.mehta: an unexpected uname on security_file_open, a cat through openat, and an sshd flag on the host.",
+      "evidence_ids": [
+        "EV-29955967",
+        "EV-87BB88A3",
+        "EV-A9A065F6"
+      ]
+    },
+    {
+      "text": "Outbound flows from ws-fin-101: six packets to 203.0.113.217, and a suspected malicious tcp/8080 session with 203.0.113.237.",
+      "evidence_ids": [
+        "EV-8AF4C6B9",
+        "EV-1E75736E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "a.mehta",
+    "203.0.113.217",
+    "203.0.113.237"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Contain the finance workstation while the endpoint and the outbound flows are examined.",
+      "evidence_ids": [
+        "EV-2667D15C",
+        "EV-8AF4C6B9"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2667D15C288A",
+      "rationale": "Tier 2 to review a.mehta's session activity and the two external destinations.",
+      "evidence_ids": [
+        "EV-2667D15C"
+      ]
+    }
+  ]
+}

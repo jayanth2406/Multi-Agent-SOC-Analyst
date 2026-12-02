@@ -1,0 +1,52 @@
+{
+  "executive_summary": "An SSL attack indicator from 10.10.4.201 toward web-prod-02 (10.10.2.11) was triaged as user error (BTP, 1.0 confidence). The source has 29 related events the same morning, including a whoami run by svc_deploy on web-prod-02, a session on ws-eng-201 that looks like remote-access malware from 198.51.100.191, and recon from 10.10.4.202 and 198.51.100.160. Those are not typical user error, so Tier 2 should review the source before closing.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because svc_deploy ran an unexpected command and the source shows remote-access malware indicators.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Attack traffic from 10.10.4.201 to web-prod-02 over SSL (611 bytes in, 155 bytes back), the trigger.",
+      "evidence_ids": [
+        "EV-4EAF5CFE"
+      ]
+    },
+    {
+      "text": "svc_deploy ran whoami on web-prod-02 (fstat), which is out of place for a deploy account.",
+      "evidence_ids": [
+        "EV-06AF44C3"
+      ]
+    },
+    {
+      "text": "ws-eng-201 was in a session that looks like remote-access malware with peer 198.51.100.191.",
+      "evidence_ids": [
+        "EV-FA41E8E1"
+      ]
+    },
+    {
+      "text": "10.10.4.201 was the target of recon from 198.51.100.160 and 10.10.4.202, and it scanned dev-lab-02.",
+      "evidence_ids": [
+        "EV-8EA5C1F5",
+        "EV-9814DCAF",
+        "EV-4DECF0BC"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "10.10.4.201 (ws-eng-201)",
+    "svc_deploy",
+    "dev-lab-02"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-4EAF5CFE2C96",
+      "rationale": "Unexpected svc_deploy command and remote-access malware indicator; Tier 2 to review before closing.",
+      "evidence_ids": [
+        "EV-4EAF5CFE",
+        "EV-06AF44C3",
+        "EV-FA41E8E1"
+      ]
+    }
+  ]
+}

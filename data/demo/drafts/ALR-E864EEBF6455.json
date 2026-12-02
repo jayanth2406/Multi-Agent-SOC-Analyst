@@ -1,0 +1,51 @@
+{
+  "executive_summary": "Triage marked this as benign because the bad-password events on dc-01 came from 10.10.4.201, but the dossier shows more than that. Seven accounts failed 25 times from that address, j.thomas was locked out, and it.support logged on over RDP to ws-fin-102 from the same source. That is enough to warrant a Tier 2 look at the source host and at the account activity on dc-01, even though no external malicious indicator was found. Escalate rather than close.",
+  "severity": "Low",
+  "severity_justification": "Triage rated the alert Informational as a benign true positive. Lockouts on a critical domain controller and a remote logon from the same source raise it one level to Low. No external malicious indicator was found, so it does not go higher.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Seven accounts failed to log in to dc-01 25 times from 10.10.4.201 in the dossier window.",
+      "evidence_ids": [
+        "EV-F8B02DDC"
+      ]
+    },
+    {
+      "text": "k.rao could no longer log in to dc-01 after six failed kerberos attempts from 10.10.3.104, which is another lockout on the same domain controller.",
+      "evidence_ids": [
+        "EV-28E5A4FD"
+      ]
+    },
+    {
+      "text": "An RDP logon from 10.10.4.201 for it.support was accepted on ws-fin-102, which is a remote logon from the same source as the failures.",
+      "evidence_ids": [
+        "EV-1FB80275"
+      ]
+    },
+    {
+      "text": "The trigger alert itself is two bad-password events for dc-01 within one minute, so the single alert is small. The correlated history is what raises concern.",
+      "evidence_ids": [
+        "EV-E864EEBF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.4.201",
+    "ws-fin-102",
+    "j.thomas account",
+    "it.support account"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E864EEBF6455",
+      "rationale": "Triage called this benign, but the lockouts on a critical domain controller and the remote logon from the same source need a Tier 2 check of the source host and the accounts.",
+      "evidence_ids": [
+        "EV-E864EEBF",
+        "EV-28E5A4FD",
+        "EV-1FB80275"
+      ]
+    }
+  ]
+}

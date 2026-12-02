@@ -1,0 +1,74 @@
+{
+ "executive_summary": "test-vm-01 sent an outbound flow to 198.51.100.154 and was flagged as a true positive for command-and-control or exfiltration. The host has earlier recon from 10.10.1.50, an outbound flow to 203.0.113.157 and an IDS exploit hit against app-prod-01 from 10.10.9.20. The host is an active threat. Isolate test-vm-01, block 198.51.100.154 and escalate to Tier 2.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High and TP with confidence 1.0. The host shows a multi-stage pattern (recon, outbound flows, exploit attempt on another host) even though its asset tier is Low.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "test-vm-01 talked to external 198.51.100.154 and uploaded 6 bytes, flagged as command and control or exfiltration with triage confidence 1.0.",
+   "evidence_ids": [
+    "EV-A9DA5D80"
+   ]
+  },
+  {
+   "text": "test-vm-01 sent 207 bytes to external 203.0.113.157 over tcp/8080 (EV-B2A3D638).",
+   "evidence_ids": [
+    "EV-B2A3D638"
+   ]
+  },
+  {
+   "text": "The IDS logged possible exploitation of app-prod-01 (10.10.2.20) over http, originating from test-vm-01 (10.10.9.20) (EV-1591B9C4).",
+   "evidence_ids": [
+    "EV-1591B9C4"
+   ]
+  },
+  {
+   "text": "10.10.1.50 ran a sustained recon sequence against test-vm-01 before this flow (EV-1467D89E, EV-C0E6E89C, EV-61C80B7E, EV-A1137D8A).",
+   "evidence_ids": [
+    "EV-1467D89E",
+    "EV-C0E6E89C",
+    "EV-61C80B7E",
+    "EV-A1137D8A"
+   ]
+  },
+  {
+   "text": "svc_deploy ran a systemd close event on test-vm-01 on 2026-11-09 (EV-A99CA9B4), the same account that appears in the wider case.",
+   "evidence_ids": [
+    "EV-A99CA9B4"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "test-vm-01",
+  "10.10.9.20",
+  "app-prod-01",
+  "svc_deploy"
+ ],
+ "actions": [
+  {
+   "action": "isolate_host",
+   "target": "test-vm-01",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-A9DA5D80",
+    "EV-1591B9C4"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.154",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-A9DA5D80"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-A9DA5D808AC8",
+   "rationale": "Hand over to a Tier-2 analyst with this report.",
+   "evidence_ids": [
+    "EV-A9DA5D80"
+   ]
+  }
+ ]
+}

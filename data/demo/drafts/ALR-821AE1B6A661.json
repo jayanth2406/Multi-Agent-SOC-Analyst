@@ -1,0 +1,43 @@
+{
+  "executive_summary": "A sustained TCP flood of about 15,460 packets per second from external address 203.0.113.233 toward dev-lab-02 was flagged as a denial-of-service risk. Triage marked it as a false positive, but with only 0.71 confidence and a low-confidence safeguard, so it is not closed yet. The lab host also shows SSH hammering from 10.10.9.11 toward 10.10.9.10, which should be checked.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational, but the low-confidence safeguard and the SSH activity from the same lab host justify Low and a Tier 2 look.",
+  "confidence": 0.55,
+  "key_findings": [
+    {
+      "text": "A sustained TCP flood of about 15,460 packets per second from 203.0.113.233 hit 10.10.9.11.",
+      "evidence_ids": [
+        "EV-821AE1B6"
+      ]
+    },
+    {
+      "text": "10.10.9.11 sent 50 SSH packets to 10.10.9.10 in one burst.",
+      "evidence_ids": [
+        "EV-187C4B50"
+      ]
+    },
+    {
+      "text": "10.10.9.11 also sent attack-like HTTP traffic to web-prod-01.",
+      "evidence_ids": [
+        "EV-31379BBF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "dev-lab-01",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "dev-lab-02",
+      "rationale": "Triage confidence is low and the lab host shows SSH and attack-like traffic. A Tier 2 analyst should confirm the event before closing.",
+      "evidence_ids": [
+        "EV-821AE1B6",
+        "EV-187C4B50",
+        "EV-31379BBF"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "executive_summary": "ws-mkt-301 exchanged traffic with external IP 203.0.113.221 on tcp/8080, and triage confirmed a true positive for command and control (C6, confidence 1.0). The host also had a malicious-software indicator with 198.51.100.204, an endpoint find command by r.das, and an exploit-like payload toward web-prod-02. It is probably compromised. Isolate ws-mkt-301, block 203.0.113.221, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with confirmed true-positive disposition. C2-style traffic plus a malicious-software indicator and an exploit attempt from the same host support High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-mkt-301 exchanged 2 packets with 203.0.113.221 on tcp/8080, mostly outbound, which matches the C6 command-and-control pattern.",
+      "evidence_ids": [
+        "EV-718AC847"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator linked 198.51.100.204 and 10.10.5.31 over tcp, with 16 packets, earlier on the same day.",
+      "evidence_ids": [
+        "EV-B812CC70"
+      ]
+    },
+    {
+      "text": "An endpoint behaviour rule fired for find run by r.das on ws-mkt-301, and 10.10.5.31 sent an exploit-like payload to web-prod-02 over http.",
+      "evidence_ids": [
+        "EV-F91B8297",
+        "EV-A11B1B54"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.5.31",
+    "web-prod-02",
+    "r.das"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Confirmed C2-style traffic plus a malicious-software indicator on the same host.",
+      "evidence_ids": [
+        "EV-718AC847",
+        "EV-B812CC70"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.221",
+      "rationale": "External IP at the centre of the C6 command-and-control pattern.",
+      "evidence_ids": [
+        "EV-718AC847"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-718AC8471B83",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-718AC847",
+        "EV-A11B1B54"
+      ]
+    }
+  ]
+}

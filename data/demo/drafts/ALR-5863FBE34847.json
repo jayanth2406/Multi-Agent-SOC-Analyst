@@ -1,0 +1,63 @@
+{
+  "executive_summary": "Suspicious outbound communication alert ALR-5863FBE34847 concerns app-prod-01: Check app-prod-01: it exchanged 2 packets with 203.0.113.16 (tcp/port 51599), mostly outbound. Triage rated it Critical severity with disposition TP (C6 Command and control, exfiltration), and 19 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: isolate host app-prod-01; block ip 203.0.113.16.",
+  "severity": "Critical",
+  "severity_justification": "Triage severity Critical with disposition TP; asset tier High; safeguards ['asset_tier']. Set to Critical because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Suspicious outbound communication trigger: Check app-prod-01: it exchanged 2 packets with 203.0.113.16 (tcp/port 51599), mostly outbound. Triage category C6 (Command and control, exfiltration) with disposition TP.",
+      "evidence_ids": [
+        "EV-5863FBE3"
+      ]
+    },
+    {
+      "text": "19 related events were found in the same entities' history (endpoint, network). Closest matches: EV-52FBB881 Attack traffic suspected toward 10.10.2.20: source 203.0.113.207, service dns, 146 bytes in, 178 byt; EV-147E2A1B Process systemd-udevd started by svc_deploy on app-prod-01; event close, arguments: [{'name': 'fd',.",
+      "evidence_ids": [
+        "EV-52FBB881",
+        "EV-147E2A1B"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts app-prod-01; internal IPs 10.10.2.20; external IPs 203.0.113.16.",
+      "evidence_ids": [
+        "EV-5863FBE3"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1071 Application Layer Protocol by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-5863FBE3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-5863FBE3"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.16",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-5863FBE3"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-5863FBE34847",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-5863FBE3"
+      ]
+    }
+  ]
+}

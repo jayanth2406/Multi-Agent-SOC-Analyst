@@ -1,0 +1,64 @@
+{
+  "executive_summary": "A port-42 probe from external 203.0.113.97 against dev-lab-02 (10.10.9.11) was rated a Low true positive. Other inbound events on the same host include DoS-like packet rates, an abnormal flood of about 30,769 packets per second from 198.51.100.246, and ssh credential guessing from internal host 10.10.9.10. The host is a target of sustained scanning and flooding. Block the external scanner and the flood source, and escalate to Tier-2.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low; raised to Medium because the host has several flood and credential-guessing events in the same window.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "203.0.113.97 probed port 42 on dev-lab-02 (10.10.9.11).",
+      "evidence_ids": [
+        "EV-3363BCDB"
+      ]
+    },
+    {
+      "text": "dev-lab-02 received abnormal volume of about 30,769 packets per second on http, with 198.51.100.246 as top talker.",
+      "evidence_ids": [
+        "EV-227904B1"
+      ]
+    },
+    {
+      "text": "203.0.113.39 and 203.0.113.86 sent DoS-like or high-rate traffic to dev-lab-02.",
+      "evidence_ids": [
+        "EV-CC13BEB0",
+        "EV-F9D8CF69"
+      ]
+    },
+    {
+      "text": "10.10.9.10 opened repeated ssh sessions to dev-lab-02, matching credential guessing.",
+      "evidence_ids": [
+        "EV-9BC97C78"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.97",
+      "rationale": "Block the external scanner probing the host.",
+      "evidence_ids": [
+        "EV-3363BCDB"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.246",
+      "rationale": "Block the top talker in the abnormal flood.",
+      "evidence_ids": [
+        "EV-227904B1"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-3363BCDB2FDB",
+      "rationale": "Hand over to Tier-2 to review the ssh guessing from 10.10.9.10.",
+      "evidence_ids": [
+        "EV-3363BCDB",
+        "EV-9BC97C78"
+      ]
+    }
+  ]
+}

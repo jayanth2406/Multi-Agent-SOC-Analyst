@@ -1,0 +1,60 @@
+{
+  "executive_summary": "On 2026-11-08 the external address 203.0.113.159 caused 18 failed attempts that locked s.iyer out of dc-01, a Critical asset. The same window shows brute-force and reconnaissance traffic against dc-01 from several external sources, a possible denial-of-service flood on dc-01, and password failures against mail-01. Triage classed it as a true positive at 1.0 confidence. Block 203.0.113.159, reset s.iyer's credentials, and escalate to Tier-2 because the attack targets the domain controller.",
+  "severity": "High",
+  "severity_justification": "Triage rated it Medium, but the credential attack is against a Critical domain controller with a parallel flood and brute-force pattern, so one level up to High is justified.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "203.0.113.159 caused the lockout of s.iyer on dc-01 after 18 tries, which is the trigger.",
+      "evidence_ids": [
+        "EV-135E52E5"
+      ]
+    },
+    {
+      "text": "Brute-force and reconnaissance signatures hit dc-01 from several external sources, including 198.51.100.240 and 198.51.100.238, over the same two days.",
+      "evidence_ids": [
+        "EV-6B7686B2",
+        "EV-77A7ED7C"
+      ]
+    },
+    {
+      "text": "A flood-like session on dc-01 from 203.0.113.227 reached 18,867 packets per second, which points to availability pressure on the same host.",
+      "evidence_ids": [
+        "EV-393F54E2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "mail-01",
+    "s.iyer",
+    "203.0.113.159"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.159",
+      "rationale": "Containment default for this category; the source is the one attacking the lockout.",
+      "evidence_ids": [
+        "EV-135E52E5"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "s.iyer",
+      "rationale": "The account was locked by repeated external attempts; reset to close the lockout path.",
+      "evidence_ids": [
+        "EV-135E52E5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-135E52E5B6AC",
+      "rationale": "Credential attacks and a flood on the domain controller need a Tier-2 investigation.",
+      "evidence_ids": [
+        "EV-135E52E5",
+        "EV-393F54E2"
+      ]
+    }
+  ]
+}

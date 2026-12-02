@@ -1,0 +1,17 @@
+{"executive_summary": "A kerberos logon anomaly shows account r.das reaching six hosts within 41 minutes, with the session to ws-eng-201 originating from 10.10.3.104. The same account has a new rdp session on web-prod-01 after five failed tries and a kerberos lockout after 27 attempts from 203.0.113.186, and ws-eng-201 has endpoint events under user j.thomas. This is a probable account compromise with lateral movement, so reset the r.das password, isolate ws-eng-201, and escalate to Tier 2 right away.",
+"severity": "Critical",
+"severity_justification": "Kept at triage Critical because a domain account reached six hosts in under an hour and an rdp session was opened after repeated failures.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "Logon anomaly for r.das: kerberos session to ws-eng-201 from 10.10.3.104, across 6 hosts within 41 minutes.", "evidence_ids": ["EV-798EB7E1"]},
+{"text": "New remote session for r.das on web-prod-01 via rdp from 10.10.4.202, after 5 failed tries.", "evidence_ids": ["EV-84FF916F"]},
+{"text": "r.das was locked out over kerberos after 27 failed attempts from 203.0.113.186.", "evidence_ids": ["EV-5CBE817C"]},
+{"text": "Process tar was started by j.thomas on ws-eng-201 with an openat call.", "evidence_ids": ["EV-0B8E8460"]},
+{"text": "Failed sign-ins from 10.10.4.202 reached 32 attempts against dc-01 across 5 accounts.", "evidence_ids": ["EV-AC390EBA"]}
+],
+"affected_assets": ["ws-eng-201", "web-prod-01", "dc-01", "r.das", "j.thomas"],
+"actions": [
+{"action": "reset_credentials", "target": "r.das", "rationale": "The account has lateral logons across six hosts and an rdp session after failed tries, so the credential should be rotated before any further use.", "evidence_ids": ["EV-798EB7E1", "EV-84FF916F"]},
+{"action": "isolate_host", "target": "ws-eng-201", "rationale": "The kerberos session from 10.10.3.104 landed on this host and it has unexplained process activity under j.thomas; isolation contains it while it is examined.", "evidence_ids": ["EV-798EB7E1", "EV-0B8E8460"]},
+{"action": "escalate_tier2", "target": "ALR-798EB7E1A47E", "rationale": "Tier 2 should trace the six-host logon chain from 10.10.3.104, confirm the web-prod-01 rdp session, and check dc-01 for further failures from 10.10.4.202.", "evidence_ids": ["EV-798EB7E1", "EV-AC390EBA", "EV-84FF916F"]}
+]}

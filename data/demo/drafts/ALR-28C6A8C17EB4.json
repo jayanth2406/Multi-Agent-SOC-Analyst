@@ -1,0 +1,16 @@
+{"executive_summary": "Workstation ws-eng-202 (10.10.4.202) opened an outbound session to 198.51.100.86 that uploaded 6 bytes and lasted 0.0 seconds. The same host was probed, scanned and contacted over tcp by several other sources earlier on 2026-11-15, and an endpoint behaviour rule fired for user n.khan. Confidence is high that this is command-and-control or staging traffic, although no reputation data was returned for 198.51.100.86. Block that destination and hand the host to Tier 2 to decide on isolation.",
+"severity": "High",
+"severity_justification": "Kept at High, the triage severity, because the triage verdict is a true positive with confidence 1.0 and the host has an endpoint rule hit alongside repeated inbound contact.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "ws-eng-202 talked to 198.51.100.86 for 0.0 seconds and uploaded 6 bytes, flagged as external communication.", "evidence_ids": ["EV-28C6A8C1"]},
+{"text": "An endpoint behaviour rule fired on ws-eng-202 for user n.khan (fstat on fd 3) at 09:33 UTC on 2026-11-15.", "evidence_ids": ["EV-1B312F60"]},
+{"text": "198.51.100.89 exchanged 7 packets with ws-eng-202 over tcp/8080, mostly outbound.", "evidence_ids": ["EV-249E7CFB"]},
+{"text": "203.0.113.36 kept a tcp session open with 10.10.4.202 for 78.365 seconds, and 203.0.113.23 sent 1580 bytes to the host on tcp/80.", "evidence_ids": ["EV-3B595D7F", "EV-3DC8BE1A"]},
+{"text": "Possible password guessing against the ssh service on ws-eng-202 came from 10.10.3.102.", "evidence_ids": ["EV-60377EB2"]}
+],
+"affected_assets": ["ws-eng-202"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.86", "rationale": "This is the destination of the flagged session. Block it at the perimeter; the block rests on the flow itself because no reputation was returned.", "evidence_ids": ["EV-28C6A8C1"]},
+{"action": "escalate_tier2", "target": "ALR-28C6A8C17EB4", "rationale": "The host has an endpoint rule hit and inbound probing from several sources. Tier 2 should review the endpoint for command-and-control artefacts before deciding on isolation.", "evidence_ids": ["EV-1B312F60", "EV-28C6A8C1"]}
+]}

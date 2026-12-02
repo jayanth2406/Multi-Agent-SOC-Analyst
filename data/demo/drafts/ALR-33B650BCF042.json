@@ -1,0 +1,63 @@
+{
+  "executive_summary": "web-prod-02 (10.10.2.11) is under sustained packet flooding from internal host 10.10.3.102 at about 17,391 packets per second, and triage rated it a Medium true positive. Other sources hit the same server at high rates too, including 198.51.100.56 at about 41,667 packets per second and 203.0.113.2 at about 3,167 packets per second. This is a denial-of-service campaign against a high-tier web server, with an ssh brute-force attempt in the same window. Block the external flood sources and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium on a High-tier asset; raised to High because several sources are flooding the server at once.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "10.10.3.102 sent sustained tcp traffic to web-prod-02 at about 17,391 packets per second.",
+      "evidence_ids": [
+        "EV-33B650BC"
+      ]
+    },
+    {
+      "text": "198.51.100.56 produced a possible DoS at about 41,667 packets per second against web-prod-02.",
+      "evidence_ids": [
+        "EV-B47E4C3C"
+      ]
+    },
+    {
+      "text": "203.0.113.2 sent about 3,167 packets per second at the server.",
+      "evidence_ids": [
+        "EV-B21D895A"
+      ]
+    },
+    {
+      "text": "203.0.113.207 ran a brute-force signature against web-prod-02 over tcp/ssh.",
+      "evidence_ids": [
+        "EV-635D6865"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "10.10.3.102"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.56",
+      "rationale": "Block the highest-rate external flood source.",
+      "evidence_ids": [
+        "EV-B47E4C3C"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.2",
+      "rationale": "Block the external flood source.",
+      "evidence_ids": [
+        "EV-B21D895A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-33B650BCF042",
+      "rationale": "Hand over to Tier-2 to check internal host 10.10.3.102 and service impact on web-prod-02.",
+      "evidence_ids": [
+        "EV-33B650BC"
+      ]
+    }
+  ]
+}

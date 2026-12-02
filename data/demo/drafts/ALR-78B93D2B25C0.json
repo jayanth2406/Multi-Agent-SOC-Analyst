@@ -1,0 +1,16 @@
+{"executive_summary": "External address 203.0.113.85 put the http service on app-prod-01 (10.10.2.20) under heavy load, with 5 packets over about 10 seconds. The same server was also flooded by 198.51.100.193 at 9 packets in 0.058 seconds and received a 1256-byte attack-signature payload from 198.51.100.77, so it is a repeated target. Block the two flood sources and escalate to Tier 2 to confirm app-prod-01 stayed available and to review the outbound flow from the server to 198.51.100.46.",
+"severity": "Medium",
+"severity_justification": "Kept at triage Medium because the denial-of-service traffic hit a High-tier application server that is also receiving other attack traffic.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Service http on app-prod-01 was under heavy load from 203.0.113.85, with 5 packets over 10.114 seconds.", "evidence_ids": ["EV-78B93D2B"]},
+{"text": "198.51.100.193 flooded 10.10.2.20 with 9 packets over 0.058 seconds.", "evidence_ids": ["EV-6246B9A9"]},
+{"text": "198.51.100.77 sent 1256 bytes to app-prod-01 over tcp/ftp, matching an attack signature.", "evidence_ids": ["EV-15098A43"]},
+{"text": "A malware traffic pattern matched traffic between 203.0.113.79 and 10.10.2.20 over tcp.", "evidence_ids": ["EV-1642A0E9"]}
+],
+"affected_assets": ["app-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.85", "rationale": "External source of the denial-of-service load on app-prod-01; blocking it removes that flood.", "evidence_ids": ["EV-78B93D2B"]},
+{"action": "block_ip", "target": "198.51.100.193", "rationale": "External source of the 9-packet flood against app-prod-01 in the same window.", "evidence_ids": ["EV-6246B9A9"]},
+{"action": "escalate_tier2", "target": "ALR-78B93D2B25C0", "rationale": "Tier 2 should confirm app-prod-01 service availability and review the periodic outbound flow from app-prod-01 to 198.51.100.46 and the malware-pattern traffic from 203.0.113.79.", "evidence_ids": ["EV-78B93D2B", "EV-1642A0E9", "EV-6246B9A9"]}
+]}

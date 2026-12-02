@@ -1,0 +1,52 @@
+{
+ "executive_summary": "On 2026-11-04 16:24:46 UTC, directory locked r.das after 5 bad passwords within 6 minutes; origin 10.10.5.31 on dc-01. Triage rated it Informational on a Critical asset with disposition BTP at confidence 0.80, and 38 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-04 16:24:46 UTC: Directory locked r.das after 5 bad passwords within 6 minutes; origin 10.10.5.31.",
+   "evidence_ids": [
+    "EV-B5F438B7"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-04 10:28:24 UTC: Lockout of a.mehta on dc-01; source 10.10.3.101.",
+   "evidence_ids": [
+    "EV-636C7F7F"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-04 10:41:44 UTC: 4 failed logins to dc-01 via kerberos from 10.10.3.101, across 1 account(s).",
+   "evidence_ids": [
+    "EV-934E3A26"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-04 11:02:11 UTC: 1 account(s) failed to log in to dc-01 4 times from 10.10.3.101.",
+   "evidence_ids": [
+    "EV-6EA58585"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.80; 38 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B5F438B7"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "r.das"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B5F438B70851",
+   "rationale": "Close per the BTP triage verdict on dc-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B5F438B7"
+   ]
+  }
+ ]
+}

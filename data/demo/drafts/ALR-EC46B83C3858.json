@@ -1,0 +1,58 @@
+{
+  "executive_summary": "web-prod-02 (10.10.2.11) is under a denial of service pattern, with a flood from internal address 10.10.9.11 that reached about 1,000,000 packets per second at its peak. The trigger source is 198.51.100.8 with an attack pattern on an unknown service. The internal source is the more serious concern, since it suggests a host inside the network is being used to flood production. We are moderately confident this is an attack. Block the external source and escalate to Tier 2 to identify and contain the internal flood source.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated this Low. A sustained flood from an internal address against a production web host raises it one level to Medium.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger was an attack pattern from 198.51.100.8 against 10.10.2.11 on an unknown service, with 200 bytes in and none back.",
+      "evidence_ids": [
+        "EV-EC46B83C"
+      ]
+    },
+    {
+      "text": "web-prod-02 received abnormal volume of 1,000,000 packets per second on http, with 10.10.9.11 as the top talker.",
+      "evidence_ids": [
+        "EV-1F54FD8E"
+      ]
+    },
+    {
+      "text": "A possible DoS from internal address 10.10.9.11 against 10.10.2.11 was recorded at 105 and 272 packets per second.",
+      "evidence_ids": [
+        "EV-33CAC4A2",
+        "EV-C3913EC5"
+      ]
+    },
+    {
+      "text": "An injection-like request from 10.10.3.102 to web-prod-02 on ssl was flagged.",
+      "evidence_ids": [
+        "EV-0C3A8D3A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "10.10.9.11",
+    "10.10.3.102"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.8",
+      "rationale": "Source of the trigger attack pattern on web-prod-02. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-EC46B83C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EC46B83C3858",
+      "rationale": "Tier 2 should identify the internal flood source at 10.10.9.11 and check web-prod-02 availability.",
+      "evidence_ids": [
+        "EV-1F54FD8E",
+        "EV-33CAC4A2"
+      ]
+    }
+  ]
+}

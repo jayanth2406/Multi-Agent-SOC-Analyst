@@ -1,0 +1,61 @@
+{
+  "executive_summary": "An exploit signature matched udp/dns traffic from external 203.0.113.165 to db-prod-01, a Critical-tier database server. The same host also saw an injection-style request from 10.10.4.202, a web attack indicator from 198.51.100.76, and password guessing on ftp from 198.51.100.121. Block 203.0.113.165 and escalate, because a database under repeated exploit attempts needs prompt Tier 2 review.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium with a TP disposition at confidence 1.0. The asset is Critical and several separate sources targeted it, so the severity goes one level up to High.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on udp/dns from 203.0.113.165 against db-prod-01; this is the trigger.",
+      "evidence_ids": [
+        "EV-23D05C42"
+      ]
+    },
+    {
+      "text": "A payload of 2,018 bytes from 203.0.113.242 reached 10.10.1.20 over tcp.",
+      "evidence_ids": [
+        "EV-5F0DB3A4"
+      ]
+    },
+    {
+      "text": "A web attack indicator on db-prod-01 came from 198.51.100.76, and attack traffic toward 10.10.1.20 came from 198.51.100.170 over dns.",
+      "evidence_ids": [
+        "EV-AF043894",
+        "EV-4808AA7F"
+      ]
+    },
+    {
+      "text": "Password guessing against db-prod-01 over ftp came from 198.51.100.121.",
+      "evidence_ids": [
+        "EV-DAE2B39D"
+      ]
+    },
+    {
+      "text": "The IDS flagged possible exploitation of db-prod-01 by 10.10.3.101 over dns.",
+      "evidence_ids": [
+        "EV-C8ACEE70"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.165",
+      "rationale": "The source is external and the exploit targets a database server; block it as the containment default.",
+      "evidence_ids": [
+        "EV-23D05C42"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-23D05C426EDE",
+      "rationale": "Check db-prod-01 for any successful exploit or unexpected session from the listed sources.",
+      "evidence_ids": [
+        "EV-23D05C42",
+        "EV-5F0DB3A4"
+      ]
+    }
+  ]
+}

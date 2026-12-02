@@ -1,0 +1,57 @@
+{
+  "executive_summary": "The trigger is a 0.37 second exploit-signature match on tcp/179 from 198.51.100.167 to web-prod-01, which triage rated Low TP. Earlier that day web-prod-01 saw a probe against port 25246 from 198.51.100.12, a probe from 203.0.113.244 against its HTTP service, and a 14-packet HTTP load spike from internal 10.10.3.104. Block 198.51.100.167 as the baseline containment and escalate so Tier-2 can check whether the earlier HTTP probes were exploitation attempts.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Low and disposition TP. Kept at Low since the trigger is a short signature match with no confirmed exploitation.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger is an exploit signature matched on tcp/179 from 198.51.100.167 to web-prod-01 for 0.37 seconds.",
+      "evidence_ids": [
+        "EV-97E30F25"
+      ]
+    },
+    {
+      "text": "A suspicious request pattern against http on 10.10.2.10 came from external 203.0.113.244 earlier the same day.",
+      "evidence_ids": [
+        "EV-FD944E46"
+      ]
+    },
+    {
+      "text": "A suspicious request pattern against port 25246 on 10.10.2.10 came from 198.51.100.12.",
+      "evidence_ids": [
+        "EV-D71FCEA7"
+      ]
+    },
+    {
+      "text": "An HTTP service load spike on web-prod-01 came from internal 10.10.3.104 (14 packets over 100 seconds), with an enumeration attempt from the same host.",
+      "evidence_ids": [
+        "EV-7416442D",
+        "EV-FC27EFE5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "198.51.100.167",
+    "10.10.3.104"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.167",
+      "rationale": "Containment default for this category; block the source of the exploit signature.",
+      "evidence_ids": [
+        "EV-97E30F25"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-97E30F251D30",
+      "rationale": "Hand over to a Tier-2 analyst to check the earlier HTTP probes against web-prod-01.",
+      "evidence_ids": [
+        "EV-97E30F25",
+        "EV-FD944E46"
+      ]
+    }
+  ]
+}

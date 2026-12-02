@@ -1,0 +1,52 @@
+{
+  "executive_summary": "On 2026-11-14 203.0.113.17 sent two TCP packets to vpn-01 on port 901 in a service-discovery pattern. The same external source reached dev-lab-01 over FTP with repeated logins, and vpn-01 was probed by several other sources across the prior week. Triage classed it as a true positive at 1.0 confidence with Low severity. Block 203.0.113.17 and escalate to Tier-2 to confirm the scan is limited to the perimeter.",
+  "severity": "Low",
+  "severity_justification": "Triage rated it Low; the scanning is broad but small per source, and no compromise is recorded, so Low stands.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "203.0.113.17 sent two packets to vpn-01 on TCP 901, which is the trigger.",
+      "evidence_ids": [
+        "EV-1C32D57B"
+      ]
+    },
+    {
+      "text": "The same source made repeated FTP login attempts against dev-lab-01, which is part of the same reconnaissance.",
+      "evidence_ids": [
+        "EV-FC8CDAC9"
+      ]
+    },
+    {
+      "text": "Several other external sources probed vpn-01 with short connections across the prior days.",
+      "evidence_ids": [
+        "EV-0A17F283",
+        "EV-3A35E208"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "dev-lab-01",
+    "10.10.2.50",
+    "203.0.113.17"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.17",
+      "rationale": "Containment default for this category; it is the trigger source with no public reputation.",
+      "evidence_ids": [
+        "EV-1C32D57B"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1C32D57BD089",
+      "rationale": "Repeated scans of the VPN and an FTP attempt on dev-lab-01 need a Tier-2 check.",
+      "evidence_ids": [
+        "EV-1C32D57B",
+        "EV-FC8CDAC9"
+      ]
+    }
+  ]
+}

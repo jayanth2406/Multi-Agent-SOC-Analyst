@@ -1,0 +1,52 @@
+{
+  "executive_summary": "Triage classed a port probe from 10.10.1.50 against 10.10.1.30 as a benign true positive at 0.95 confidence, under the authorised activity category. The history is broad, though. Between 01:00Z and 01:31Z on 10 November, before the alert fired at 03:52Z, 10.10.1.50 sent about 14 probes to seven internal hosts, including db-prod-01, mail-01, vpn-01 and web-prod-01. Escalate at low severity to confirm that 10.10.1.50 is a sanctioned scanner before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. Authorisation for the source is not shown in the dossier and the sweep covered many hosts, so one level higher is justified.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "10.10.1.50 probed 10.10.1.30 on port 1094 for 0.0 seconds at 03:52Z.",
+      "evidence_ids": [
+        "EV-D5848C45"
+      ]
+    },
+    {
+      "text": "About 14 probes from 10.10.1.50 between 01:00Z and 01:31Z hit seven internal hosts, including db-prod-01, mail-01, vpn-01 and web-prod-01.",
+      "evidence_ids": [
+        "EV-24479BB4",
+        "EV-0AE110AA",
+        "EV-FD65C596",
+        "EV-61F5099F",
+        "EV-7DEE5E3D",
+        "EV-6115C723"
+      ]
+    },
+    {
+      "text": "Triage marked the activity as authorised (category B1, 0.95 confidence). The dossier does not show the authorisation itself.",
+      "evidence_ids": [
+        "EV-D5848C45"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "siem-01",
+    "10.10.1.50",
+    "10.10.1.30",
+    "db-prod-01",
+    "mail-01",
+    "vpn-01",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D5848C45FB33",
+      "rationale": "Tier-2 to confirm 10.10.1.50 is an authorised scanner. Close as benign only if the sweep is sanctioned.",
+      "evidence_ids": [
+        "EV-D5848C45",
+        "EV-24479BB4",
+        "EV-0AE110AA"
+      ]
+    }
+  ]
+}

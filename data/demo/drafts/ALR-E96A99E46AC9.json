@@ -1,0 +1,35 @@
+{
+  "executive_summary": "app-prod-01 exchanged nine packets with 198.51.100.13 on tcp/63747. Triage marked this as a false positive, and the correlated events are scan-like, short, or single-packet traffic with no endpoint or account link. Several other sources also touched the host, but none is confirmed as malicious in the dossier. Close the alert as benign and keep the host in normal monitoring.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated this Informational as a false positive. The asset tier is High, but the correlated traffic has no confirmed malicious indicator.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "The trigger was nine packets between app-prod-01 and 198.51.100.13 on tcp/63747, mostly outbound.",
+      "evidence_ids": [
+        "EV-E96A99E4"
+      ]
+    },
+    {
+      "text": "Correlated events are short or single-packet sessions and load spikes that the dossier does not tie to a process or account.",
+      "evidence_ids": [
+        "EV-EA043BEA",
+        "EV-2148640B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-E96A99E46AC9",
+      "rationale": "Triage marked this a false positive. The trigger is low volume and no correlated event confirms malicious use.",
+      "evidence_ids": [
+        "EV-E96A99E4"
+      ]
+    }
+  ]
+}

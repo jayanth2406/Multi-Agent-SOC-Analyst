@@ -1,0 +1,60 @@
+{
+  "executive_summary": "10.10.5.31 probed port 1300 on ws-eng-202 (10.10.4.202), one of several probes and scans against that host on the same day. Other activity against ws-eng-202 includes a suspected malicious session on port 80 from 203.0.113.23, a port sweep from 203.0.113.84, and possible SSH password guessing from 10.10.3.102. The pattern looks like a real reconnaissance and attack phase, so escalate to Tier 2 for a host review.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low with a TP disposition. Several separate sources probed or attacked ws-eng-202, so the severity goes one level up to Medium.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "10.10.5.31 probed port 1300 on ws-eng-202; this is the trigger.",
+      "evidence_ids": [
+        "EV-22D28882"
+      ]
+    },
+    {
+      "text": "Possible SSH password guessing against ws-eng-202 came from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-60377EB2"
+      ]
+    },
+    {
+      "text": "A port sweep from 203.0.113.84 touched ws-eng-202 with seven packets.",
+      "evidence_ids": [
+        "EV-9109039E"
+      ]
+    },
+    {
+      "text": "A suspected malicious tcp session with 203.0.113.23 sent 1,580 bytes to ws-eng-202 on port 80.",
+      "evidence_ids": [
+        "EV-3DC8BE1A"
+      ]
+    },
+    {
+      "text": "Probes from 198.51.100.226 and 24 packets of rapid authentication traffic from 198.51.100.196 also hit ws-eng-202.",
+      "evidence_ids": [
+        "EV-546D82D9",
+        "EV-769700BF"
+      ]
+    },
+    {
+      "text": "10.10.5.31 (ws-mkt-301) also showed beaconing-like traffic to external 203.0.113.110.",
+      "evidence_ids": [
+        "EV-D3B9FB99"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "ws-mkt-301"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-22D2888274B4",
+      "rationale": "Review ws-eng-202 for the SSH guessing and the suspicious session on port 80 before closing.",
+      "evidence_ids": [
+        "EV-22D28882",
+        "EV-3DC8BE1A"
+      ]
+    }
+  ]
+}

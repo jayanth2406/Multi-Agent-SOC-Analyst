@@ -1,0 +1,60 @@
+{
+  "executive_summary": "mail-01 (10.10.2.30) was under heavy http load from 203.0.113.233, with 14 packets over 98.6 seconds. The same host saw a run of probing from other external addresses, including exploit-like payloads on dns and port 179, brute-force attempts on ftp, and a suspected password guess from 203.0.113.83 over ssh. The load is low volume, but the probing pattern supports the TP call at Medium. Block 203.0.113.233 and escalate to Tier 2 to check whether the probing sources are one campaign.",
+  "severity": "Medium",
+  "severity_justification": "Matches triage Medium. The DoS is low volume, but it sits inside a wider pattern of brute-force and exploit attempts against the same mail host.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Heavy http load from 203.0.113.233 on mail-01, 14 packets over 98.6s (triage category C7, TP).",
+      "evidence_ids": [
+        "EV-28874F43"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 203.0.113.95 to mail-01 on port 179, 534 bytes sent.",
+      "evidence_ids": [
+        "EV-D4F5DEEE"
+      ]
+    },
+    {
+      "text": "Brute-force signature on tcp/ftp from 198.51.100.175 against mail-01, and a possible password guess from 203.0.113.83 over ssh.",
+      "evidence_ids": [
+        "EV-E5235D61",
+        "EV-51712CF4"
+      ]
+    },
+    {
+      "text": "Repeated ftp connections from 198.51.100.65 to mail-01: 24 packets in 8.938s.",
+      "evidence_ids": [
+        "EV-A0837979"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "203.0.113.233",
+    "203.0.113.95",
+    "203.0.113.83",
+    "198.51.100.175"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.233",
+      "rationale": "Source of the heavy http load. External address with no public reputation available.",
+      "evidence_ids": [
+        "EV-28874F43"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-28874F43330B",
+      "rationale": "Tier 2 to check whether the brute-force and exploit sources are one campaign.",
+      "evidence_ids": [
+        "EV-28874F43",
+        "EV-E5235D61"
+      ]
+    }
+  ]
+}

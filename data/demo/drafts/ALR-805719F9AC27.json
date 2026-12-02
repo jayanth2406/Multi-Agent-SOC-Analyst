@@ -1,0 +1,63 @@
+{
+  "executive_summary": "The svc_deploy service account made a Kerberos session to ws-eng-201 from 10.10.9.20, and earlier activity includes a head process on test-vm-01 and remote logons to dc-01 and app-prod-01. Triage confirmed a true positive with a High severity. The account should be disabled and its credentials reset while the host is investigated.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High and the account has moved across several hosts, including the domain controller.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "svc_deploy reached ws-eng-201, dc-01 and other hosts in a short window, using kerberos, smb and ssh.",
+      "evidence_ids": [
+        "EV-805719F9",
+        "EV-73507C92",
+        "EV-5D3FCD1C"
+      ]
+    },
+    {
+      "text": "The endpoint agent flagged a head process on test-vm-01 under svc_deploy.",
+      "evidence_ids": [
+        "EV-378915E6"
+      ]
+    },
+    {
+      "text": "Authentication errors on app-prod-01 came from 10.10.9.20 with adm.rahul among the accounts.",
+      "evidence_ids": [
+        "EV-62601211"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "dc-01",
+    "test-vm-01",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "svc_deploy",
+      "rationale": "The service account reached several hosts including the domain controller. Reset its credentials.",
+      "evidence_ids": [
+        "EV-805719F9",
+        "EV-5D3FCD1C"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "svc_deploy",
+      "rationale": "Disable the account until the lateral movement is explained.",
+      "evidence_ids": [
+        "EV-73507C92",
+        "EV-5D3FCD1C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ws-eng-201",
+      "rationale": "Investigate the host, the test-vm-01 process and the auth errors on app-prod-01.",
+      "evidence_ids": [
+        "EV-378915E6",
+        "EV-62601211"
+      ]
+    }
+  ]
+}

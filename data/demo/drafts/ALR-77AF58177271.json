@@ -1,0 +1,15 @@
+{"executive_summary": "External address 203.0.113.205 knocked on port 5033 at 10.10.9.20 (test-vm-01) for 0.0 seconds, which looks like a port enumeration attempt. The test VM also has an exploit-like dns payload from 198.51.100.100, a suspicious request from 198.51.100.111, and a backdoor-like transfer from 10.10.4.202, so it is a common target for several sources. The asset tier is Low, so block the enumeration source and escalate to Tier 2 to review the other sources.",
+"severity": "Low",
+"severity_justification": "Kept at triage Low because the asset is a Low-tier test VM and the enumeration itself lasted 0.0 seconds.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Enumeration attempt from 203.0.113.205 on port 5033 at 10.10.9.20 lasted 0.0 seconds.", "evidence_ids": ["EV-77AF5817"]},
+{"text": "A suspicious request pattern against port 46258 on 10.10.9.20 came from 198.51.100.111.", "evidence_ids": ["EV-833D9DAE"]},
+{"text": "An exploit-like payload from 198.51.100.100 reached test-vm-01 on dns with 114 bytes sent.", "evidence_ids": ["EV-3D6EC9DC"]},
+{"text": "Network IDS saw a reconnaissance pattern from 10.10.9.20 toward db-prod-01 (10.10.1.20).", "evidence_ids": ["EV-3C3D4C78"]}
+],
+"affected_assets": ["test-vm-01", "db-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.205", "rationale": "External source of the enumeration on the test VM; blocking it stops further port probes from this address.", "evidence_ids": ["EV-77AF5817"]},
+{"action": "escalate_tier2", "target": "ALR-77AF58177271", "rationale": "Tier 2 should check test-vm-01 for the dns payload from 198.51.100.100 and confirm the reconnaissance from 10.10.9.20 toward db-prod-01.", "evidence_ids": ["EV-3D6EC9DC", "EV-3C3D4C78"]}
+]}

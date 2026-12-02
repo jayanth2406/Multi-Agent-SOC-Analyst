@@ -1,0 +1,65 @@
+{
+  "executive_summary": "dc-01, a critical domain controller, is under denial of service pressure. A flood from 198.51.100.220 hit http, and other sources including 198.51.100.113 and 203.0.113.107 sent abnormal volumes. There is also brute-force activity on ftp from 198.51.100.217. We are confident this is an attack, and the impact on a domain controller is high. Block the main sources now, and escalate to Tier 2 to check service availability and authentication.",
+  "severity": "High",
+  "severity_justification": "Triage rated this High with a true-positive disposition. The target is a critical domain controller and several sources are flooding it, so High is the right level.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Service http on dc-01 was under heavy load from 198.51.100.220 in the trigger window.",
+      "evidence_ids": [
+        "EV-E96758E3"
+      ]
+    },
+    {
+      "text": "dc-01 received abnormal volume of 20000 packets per second on http, with 198.51.100.113 as the top talker.",
+      "evidence_ids": [
+        "EV-FAEE7D24"
+      ]
+    },
+    {
+      "text": "Flood traffic from 203.0.113.75 and a 4185 packets-per-second volume from 203.0.113.107 also hit dc-01.",
+      "evidence_ids": [
+        "EV-44D9EC23",
+        "EV-8230985F"
+      ]
+    },
+    {
+      "text": "A brute-force signature on ftp from 198.51.100.217 targeted dc-01.",
+      "evidence_ids": [
+        "EV-55CA6BFF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.1.10"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.220",
+      "rationale": "Source of the trigger flood on dc-01. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-E96758E3"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.113",
+      "rationale": "Top talker in the 20000 packets-per-second flood on dc-01.",
+      "evidence_ids": [
+        "EV-FAEE7D24"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E96758E33D3C",
+      "rationale": "Tier 2 should check dc-01 availability and authentication health, and confirm the other sources before any further blocks.",
+      "evidence_ids": [
+        "EV-E96758E3",
+        "EV-8230985F",
+        "EV-55CA6BFF"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "executive_summary": "Triage called this an FP on db-prod-01, but the history shows repeated login attempts from several external sources, including password guessing from 198.51.100.177 and 75 rapid authentication packets from 198.51.100.88. Internal host 10.10.1.50 also probed db-prod-01 and other servers between 01:23 and 03:58 UTC on 2026-11-10. Escalate to Tier 2 to review the credential activity and confirm no login succeeded.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and marked it FP, but repeated credential attempts against a Critical-tier database justify Low.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "The trigger: 43 packets of rapid ftp logins from 198.51.100.193 against db-prod-01.",
+      "evidence_ids": [
+        "EV-51EA8645"
+      ]
+    },
+    {
+      "text": "Possible password guessing against db-prod-01 over ftp from 198.51.100.177.",
+      "evidence_ids": [
+        "EV-D38CE79C"
+      ]
+    },
+    {
+      "text": "The login service at 10.10.1.20 saw 75 packets of rapid authentication traffic from 198.51.100.88.",
+      "evidence_ids": [
+        "EV-E64ADEC2"
+      ]
+    },
+    {
+      "text": "Repeated ssh login traffic to db-prod-01 from 198.51.100.80.",
+      "evidence_ids": [
+        "EV-4EC8D789"
+      ]
+    },
+    {
+      "text": "Internal host 10.10.1.50 probed db-prod-01 on several ports (111, 7200, 23, 13783, 3005) during the same window.",
+      "evidence_ids": [
+        "EV-0AE110AA",
+        "EV-FD65C596",
+        "EV-92132E04",
+        "EV-96EA9954",
+        "EV-DF4E8C5C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01 (10.10.1.20)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-51EA86459EAB",
+      "rationale": "Review the password-guessing and probe activity against db-prod-01 and confirm no login succeeded.",
+      "evidence_ids": [
+        "EV-51EA8645",
+        "EV-D38CE79C",
+        "EV-E64ADEC2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+ "executive_summary": "On 2026-11-08 06:07:02 UTC, threat pattern match: 24 packets between 10.10.4.201 and ws-fin-101, irc, 826 bytes returned on ws-fin-101. Triage rated it High on a Standard asset with disposition TP at confidence 1.00, and 16 related events in the same entity history were correlated. Recommended response: isolate ws-fin-101; hand off to Tier 2 with this report.",
+ "severity": "High",
+ "severity_justification": "Kept at triage severity High: a TP verdict with 16 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-08 06:07:02 UTC: Threat pattern match: 24 packets between 10.10.4.201 and ws-fin-101, irc, 826 bytes returned.",
+   "evidence_ids": [
+    "EV-AF4DA21C"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 00:29:30 UTC: External communication flagged: ws-fin-101 talked to 203.0.113.115 for 0.08s, 208 bytes uploaded.",
+   "evidence_ids": [
+    "EV-1E88A73C"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 00:34:30 UTC: Brute-force signature on tcp/ftp: source 10.10.4.201, destination dev-lab-01 (10.10.9.10), duration",
+   "evidence_ids": [
+    "EV-F2F55980"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 01:02:56 UTC: Login-service flood toward 10.10.4.201 (ws-eng-201) from 203.0.113.79: 77 packets over 1.606s on ssh",
+   "evidence_ids": [
+    "EV-10482B7A"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 16 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-AF4DA21C"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-fin-101"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AF4DA21C0B58",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-AF4DA21C"
+   ]
+  },
+  {
+   "action": "isolate_host",
+   "target": "ws-fin-101",
+   "rationale": "Isolate ws-fin-101 from the network; the trigger and correlated events show malware-like or command-and-control traffic from this workstation.",
+   "evidence_ids": [
+    "EV-AF4DA21C"
+   ]
+  }
+ ]
+}

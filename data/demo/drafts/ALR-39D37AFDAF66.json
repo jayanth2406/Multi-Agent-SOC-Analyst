@@ -1,0 +1,44 @@
+{
+  "executive_summary": "A remote rdp sign-in by privileged account adm.priya to app-prod-01 from 10.10.4.201 after one failed try, flagged as authorised activity and dismissed as benign at 0.95 confidence. app-prod-01 is a Critical asset and the alert fired on asset tier alone. The related history shows 32 bad-password events against app-prod-01 from 203.0.113.106 shortly before, and several unusual logons by the same account. Escalate at low severity, because a privileged account is involved.",
+  "severity": "Low",
+  "severity_justification": "Triage says Informational, but a privileged account has several unusual logons across hosts, so one level up.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Remote rdp sign-in by adm.priya to app-prod-01 from 10.10.4.201 after one failed try (T1078).",
+      "evidence_ids": [
+        "EV-39D37AFD"
+      ]
+    },
+    {
+      "text": "Unusual smb logon for adm.priya on ws-fin-102 from 10.10.4.202 on 2026-11-07.",
+      "evidence_ids": [
+        "EV-DE7C38D8"
+      ]
+    },
+    {
+      "text": "Unusual rdp logon for the same account, shortly after 32 bad-password events from 203.0.113.106 on app-prod-01.",
+      "evidence_ids": [
+        "EV-F2AFCB91",
+        "EV-2E98A719"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.4.201",
+    "adm.priya",
+    "ws-fin-102",
+    "web-prod-02"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-39D37AFDAF66",
+      "rationale": "Tier 2 should confirm the adm.priya sessions are authorised, given the unusual logons on several hosts.",
+      "evidence_ids": [
+        "EV-39D37AFD"
+      ]
+    }
+  ]
+}

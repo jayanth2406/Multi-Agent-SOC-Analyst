@@ -1,0 +1,35 @@
+{
+  "executive_summary": "An http flow from internal host 10.10.4.201 to web-prod-01 (10.10.2.10) was flagged as an attack, with 437 bytes in and 2336 bytes back. Triage classified it as a benign true positive, and the alert was investigated only because of the asset-tier safeguard. No corroborating malicious evidence was found for this flow. Close as benign with no containment action.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational and the disposition is benign true positive. Nothing in the dossier links this flow to a malicious step.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "http flow from 10.10.4.201 to web-prod-01, 437 bytes in and 2336 back. Triage marked it BTP.",
+      "evidence_ids": [
+        "EV-272CBED1"
+      ]
+    },
+    {
+      "text": "A separate outbound session from 10.10.4.201 to 203.0.113.135 sent 11601 bytes. It is not linked to this alert and is worth a look in its own case.",
+      "evidence_ids": [
+        "EV-E3F52297"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-272CBED138F0",
+      "rationale": "Triage dismissed this alert as BTP and no malicious corroboration was found.",
+      "evidence_ids": [
+        "EV-272CBED1"
+      ]
+    }
+  ]
+}

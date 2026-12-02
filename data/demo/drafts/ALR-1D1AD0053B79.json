@@ -1,0 +1,45 @@
+{
+  "executive_summary": "On 2026-11-10 10.10.9.11 pushed 116 packets in 0.08 seconds at a service port on web-prod-02, which the triage marked as a false positive at 1.0 confidence. The same host also saw several exploit-signature matches from 10.10.3.101 and 10.10.3.102, a long payload-inspection flow, and an outbound flow to 203.0.113.51 the same day. Escalate to Tier-2 with Low severity to confirm the burst and the exploit hits on web-prod-02 before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated it Informational as a false positive, but the exploit-signature matches on the same host justify one level up to Low for review.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "10.10.9.11 sent 116 packets in 0.08 seconds to web-prod-02, which is the trigger and matches triage's FP reading.",
+      "evidence_ids": [
+        "EV-1D1AD005"
+      ]
+    },
+    {
+      "text": "Exploit-signature matches on web-prod-02 came from 10.10.3.102 and 10.10.3.101, including a 116-second session.",
+      "evidence_ids": [
+        "EV-B6F54801",
+        "EV-01A97A18"
+      ]
+    },
+    {
+      "text": "web-prod-02 sent an outbound flow to 203.0.113.51 on ftp-data the same day.",
+      "evidence_ids": [
+        "EV-A0FB96FB"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.9.11",
+    "10.10.3.101",
+    "10.10.3.102"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1D1AD0053B79",
+      "rationale": "The FP reading is weakened by exploit-signature matches on the same host; a Tier-2 check is needed.",
+      "evidence_ids": [
+        "EV-1D1AD005",
+        "EV-B6F54801",
+        "EV-01A97A18"
+      ]
+    }
+  ]
+}

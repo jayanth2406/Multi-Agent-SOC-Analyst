@@ -1,0 +1,14 @@
+{"executive_summary": "Internal host 10.10.5.31 put heavy load on the http service of web-prod-02 (10.10.2.11) with 13 packets over about one second. The same internal source also appears in several other events, including an IDS exploitation hit against web-prod-01 with 38 packets and a sustained 16.1 packets per second tcp flow toward 10.10.9.11. Because the source is internal, it cannot be blocked at the perimeter, so the case needs a Tier 2 analyst to identify the owning host and check whether it is a scanner, a misconfigured client or a compromised machine.",
+"severity": "Medium",
+"severity_justification": "Kept at the triage level Medium because the alert is a confirmed denial-of-service pattern on a High-tier asset with repeat-source safeguards already fired.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Service http on web-prod-02 was under heavy load from 10.10.5.31, with 13 packets over 1.023 seconds.", "evidence_ids": ["EV-73E115CF"]},
+{"text": "An IDS signature hit flagged possible exploitation of web-prod-01 (10.10.2.10) over http by 10.10.5.31, with 38 packets.", "evidence_ids": ["EV-DA36C47F"]},
+{"text": "10.10.5.31 sustained tcp traffic at 16.1 packets per second toward 10.10.9.11.", "evidence_ids": ["EV-E5FBFAC1"]},
+{"text": "A web or service attack indicator on web-prod-02 came from client 10.10.4.201 over http, with a 0-byte response.", "evidence_ids": ["EV-FA266891"]}
+],
+"affected_assets": ["web-prod-02", "web-prod-01"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-73E115CFFDA9", "rationale": "The source 10.10.5.31 is internal and no owning host name is in the dossier, so Tier 2 needs to identify the machine and decide on containment before any block is applied.", "evidence_ids": ["EV-73E115CF", "EV-DA36C47F"]}
+]}

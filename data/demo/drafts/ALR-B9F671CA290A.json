@@ -1,0 +1,59 @@
+{
+ "executive_summary": "On 2026-11-11 17:55:58 UTC, exploit signature matched on udp/dns. 203.0.113.133 talking to web-prod-01 for 0.0 seconds on web-prod-01 from external address 203.0.113.133. Triage rated it Low on a High asset with disposition TP at confidence 1.00, and 14 related events in the same entity history were correlated. Recommended response: block 203.0.113.133 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.133 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 14 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-11 17:55:58 UTC: Exploit signature matched on udp/dns. 203.0.113.133 talking to web-prod-01 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-B9F671CA"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 12:16:48 UTC: IDS signature hit: possible exploitation of web-prod-01 (10.10.2.10) ssl by 10.10.3.101; 29 packets.",
+   "evidence_ids": [
+    "EV-398399A5"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 12:38:29 UTC: Host 198.51.100.44 probed web-prod-01 (10.10.2.10) on port 20222: 2 packets in 0.0s.",
+   "evidence_ids": [
+    "EV-7D472F48"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 12:55:10 UTC: 10.10.3.102 sent 123 bytes to web-prod-01 over tcp/ssl matching an attack signature.",
+   "evidence_ids": [
+    "EV-20852E03"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 14 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B9F671CA"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B9F671CA290A",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-B9F671CA"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.133",
+   "rationale": "External source 203.0.113.133 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-B9F671CA"
+   ]
+  }
+ ]
+}

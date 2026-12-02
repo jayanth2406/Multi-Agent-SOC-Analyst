@@ -1,0 +1,60 @@
+{
+  "executive_summary": "ws-mkt-301 shows a malware traffic pattern on port 514 with external IP 203.0.113.27, and the triage is a true positive (C5, confidence 1.0). Several other events point the same way: a malware pattern from 198.51.100.61, scanning from 198.51.100.64, and an out-of-place openat by r.das. The host is likely compromised. Isolate ws-mkt-301, block 203.0.113.27, and hand the case to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High and the disposition is a confirmed true positive. Malware-pattern traffic plus an endpoint anomaly on the same workstation supports keeping it High.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "16 packets between 203.0.113.27 and ws-mkt-301 (10.10.5.31) on port 514, with 268 bytes returned, matched a malware traffic pattern.",
+      "evidence_ids": [
+        "EV-70CFCA65"
+      ]
+    },
+    {
+      "text": "A separate malware traffic pattern from 198.51.100.61 to 10.10.5.31 on tcp, and scanning from 198.51.100.64 toward 10.10.5.31, corroborate hostile external contact with this host.",
+      "evidence_ids": [
+        "EV-36CCA48A",
+        "EV-CE6B55C5"
+      ]
+    },
+    {
+      "text": "An endpoint event shows an openat on ws-mkt-301 that looked out of place for r.das, and the host also had unusual outbound traffic to 198.51.100.46 on port 52264.",
+      "evidence_ids": [
+        "EV-72C83640",
+        "EV-4A01CE1B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.5.31",
+    "r.das"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Confirmed malware-pattern C2-style traffic plus an endpoint anomaly for r.das on this host.",
+      "evidence_ids": [
+        "EV-70CFCA65",
+        "EV-72C83640"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.27",
+      "rationale": "External IP at the centre of the malware pattern match on port 514.",
+      "evidence_ids": [
+        "EV-70CFCA65"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-70CFCA654D33",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-70CFCA65"
+      ]
+    }
+  ]
+}

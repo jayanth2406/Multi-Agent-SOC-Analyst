@@ -1,0 +1,67 @@
+{
+  "executive_summary": "ws-mkt-301 has a six-packet, mostly outbound session to 198.51.100.65 on tcp/8080, which triage rated a High-severity command-and-control TP. The same host shows the pattern seen on ws-fin-101: malicious-software traffic shared with 10.10.3.101 over OSPF, IDS exploitation attempts against app-prod-01 and web-prod-02, and an unusual outbound session to 198.51.100.14 on port 63943. Isolate ws-mkt-301, block 198.51.100.65, and escalate to Tier-2 to check for spread to the app and web hosts.",
+  "severity": "High",
+  "severity_justification": "Triage rated High and disposition TP. Command-and-control indicators on a Standard-tier workstation with corroborating exploitation attempts.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-mkt-301 exchanged 6 packets with external 198.51.100.65 on tcp/8080, mostly outbound, which is the trigger.",
+      "evidence_ids": [
+        "EV-97B87C29"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator was seen between 10.10.5.31 and 10.10.3.101 over OSPF.",
+      "evidence_ids": [
+        "EV-504A50EC"
+      ]
+    },
+    {
+      "text": "IDS exploitation hits from 10.10.5.31 against app-prod-01 and attack traffic toward 10.10.2.11 were logged the same day.",
+      "evidence_ids": [
+        "EV-C34DD5B1",
+        "EV-FADB06A0"
+      ]
+    },
+    {
+      "text": "An unusual outbound session from ws-mkt-301 to 198.51.100.14 on port 63943 was logged after the trigger.",
+      "evidence_ids": [
+        "EV-30EE4623"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.5.31",
+    "10.10.3.101",
+    "app-prod-01",
+    "web-prod-02"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Containment default for this category; the host shows command-and-control indicators.",
+      "evidence_ids": [
+        "EV-97B87C29"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.65",
+      "rationale": "Containment default for this category; block the external destination of the session.",
+      "evidence_ids": [
+        "EV-97B87C29"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-97B87C29B260",
+      "rationale": "Hand over to a Tier-2 analyst to check spread to app and web hosts.",
+      "evidence_ids": [
+        "EV-97B87C29",
+        "EV-C34DD5B1"
+      ]
+    }
+  ]
+}

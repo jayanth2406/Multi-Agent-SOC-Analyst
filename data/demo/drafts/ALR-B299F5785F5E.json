@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Possible exploit or web attack on app-prod-01 was recorded at 2026-11-04 19:52:47 UTC: Attack traffic suspected toward 10.10.2.20: source 10.10.9.20, service dns, 114 bytes in, 0 bytes back. Triage rated it Low on a High asset with disposition TP at confidence 1.00, and 33 related events in the same entity history were correlated. Recommended response: keep the host under watch while Tier 2 confirms scope; hand off to Tier 2 with this report.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 33 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-04 19:52:47 UTC: Attack traffic suspected toward 10.10.2.20: source 10.10.9.20, service dns, 114 bytes in, 0 bytes back.",
+   "evidence_ids": [
+    "EV-B299F578"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-04 14:45:49 UTC: Exploit signature matched on tcp/ssl. 10.10.4.202 talking to app-prod-01 for 1.338 seconds.",
+   "evidence_ids": [
+    "EV-9F489AF8"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-04 15:32:53 UTC: Suspicious request pattern against http on 10.10.2.20 from 10.10.3.101.",
+   "evidence_ids": [
+    "EV-F255CDBC"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-04 16:27:21 UTC: 198.51.100.153 is hammering ssh on 10.10.2.20; 2 packets, 0 bytes sent.",
+   "evidence_ids": [
+    "EV-4124003F"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 33 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B299F578"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B299F5785F5E",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-B299F578"
+   ]
+  }
+ ]
+}

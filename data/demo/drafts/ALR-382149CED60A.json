@@ -1,0 +1,34 @@
+{
+  "executive_summary": "Attack traffic from internal host 10.10.5.31 to web-prod-01 (10.10.2.10) on dns, 114 bytes in and none back, classed as exploitation and a true positive at full confidence. web-prod-01 is a High-tier asset and the alert fired on asset tier and repeat source. The related history includes an egress session from 10.10.5.31 to an external address. Escalate to Tier 2 to review the internal source.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Low, but the source is also linked to an egress session, so one level up.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Attack traffic from internal 10.10.5.31 to web-prod-01 on dns, 114 bytes in and 0 back (T1190).",
+      "evidence_ids": [
+        "EV-382149CE"
+      ]
+    },
+    {
+      "text": "10.10.5.31 kept a tcp session open with external 203.0.113.82 for 1.0 s on 2026-11-13.",
+      "evidence_ids": [
+        "EV-16E62091"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-382149CED60A",
+      "rationale": "Tier 2 should review internal source 10.10.5.31 and its egress session.",
+      "evidence_ids": [
+        "EV-382149CE"
+      ]
+    }
+  ]
+}

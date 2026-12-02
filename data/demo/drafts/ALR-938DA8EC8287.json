@@ -1,0 +1,79 @@
+{
+ "executive_summary": "A new RDP session for lab.tester on ws-fin-101 came from 10.10.4.201 after two failed attempts. The same source then made remote sign-ins as it.support, Kerberos failures on dc-01, and a lockout of j.thomas, and activity on ws-fin-101 is tied to a.mehta. Confidence that a valid account is being misused is high. Reset and disable lab.tester, isolate ws-fin-101, and hand over to Tier 2.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High and the pattern shows several accounts and hosts touched from one internal source, so High is kept.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "New RDP session as lab.tester on ws-fin-101 from 10.10.4.201, after 2 failed tries.",
+   "evidence_ids": [
+    "EV-938DA8EC"
+   ]
+  },
+  {
+   "text": "The same source 10.10.4.201 signed in remotely as it.support on web-prod-01 after 2 failures, logged on to ws-hr-104 over RDP, and produced a Kerberos failure burst on dc-01.",
+   "evidence_ids": [
+    "EV-A0DCA605",
+    "EV-EC7AE187",
+    "EV-071D8127"
+   ]
+  },
+  {
+   "text": "j.thomas was locked out on dc-01 after 5 failures from 10.10.4.201.",
+   "evidence_ids": [
+    "EV-3EDC0CBA"
+   ]
+  },
+  {
+   "text": "ws-fin-101 shows suspicious execution and file activity under a.mehta, including openat by systemd and sshd behaviour-rule hits.",
+   "evidence_ids": [
+    "EV-F141DEDE",
+    "EV-374E4419",
+    "EV-E3A3CE31",
+    "EV-CD60E2D7"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-fin-101",
+  "dc-01",
+  "web-prod-01",
+  "ws-hr-104"
+ ],
+ "actions": [
+  {
+   "action": "reset_credentials",
+   "target": "lab.tester",
+   "rationale": "Containment default for this category: the account was used for the remote session.",
+   "evidence_ids": [
+    "EV-938DA8EC"
+   ]
+  },
+  {
+   "action": "disable_user",
+   "target": "lab.tester",
+   "rationale": "Containment default for this category until the account use is explained.",
+   "evidence_ids": [
+    "EV-938DA8EC"
+   ]
+  },
+  {
+   "action": "isolate_host",
+   "target": "ws-fin-101",
+   "rationale": "Host shows suspicious execution and file activity under another user; cut network access while Tier 2 reviews it.",
+   "evidence_ids": [
+    "EV-F141DEDE",
+    "EV-374E4419"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-938DA8EC8287",
+   "rationale": "Hand over to a Tier-2 analyst to trace the 10.10.4.201 activity across hosts and accounts.",
+   "evidence_ids": [
+    "EV-938DA8EC",
+    "EV-A0DCA605"
+   ]
+  }
+ ]
+}

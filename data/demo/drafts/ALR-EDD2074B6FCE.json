@@ -1,0 +1,56 @@
+{
+  "executive_summary": "dev-lab-02 saw sustained TCP traffic from external IP 198.51.100.175 at 55.7 packets/s, flagged as a denial-of-service risk to 10.10.9.11. The same host received HTTP floods from several external IPs, and 10.10.9.11 also matched a brute-force signature on ftp toward db-prod-01. Triage rated this Low, but the database brute-force raises the case to Medium. Block the trigger source and escalate to Tier 2 to check db-prod-01.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low because the asset tier is Low. A brute-force signature toward a database host and an attack signature on dev-lab-01 raise the risk above Low.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Trigger: sustained TCP traffic from 198.51.100.175 to 10.10.9.11 at 55.7 packets/s, classified C7 with TP at 1.0 confidence.",
+      "evidence_ids": [
+        "EV-EDD2074B"
+      ]
+    },
+    {
+      "text": "A brute-force signature on tcp/ftp had 10.10.9.11 as the source and db-prod-01 (10.10.1.20) as the destination.",
+      "evidence_ids": [
+        "EV-CF9B25D9"
+      ]
+    },
+    {
+      "text": "10.10.9.11 sent a signature-matching udp/dns packet to dev-lab-01.",
+      "evidence_ids": [
+        "EV-150C045F"
+      ]
+    },
+    {
+      "text": "HTTP floods hit dev-lab-02 from several external IPs, including 203.0.113.196 at 35714.3 packets/s.",
+      "evidence_ids": [
+        "EV-8D2F32D6"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02 (10.10.9.11)",
+    "db-prod-01 (10.10.1.20)",
+    "dev-lab-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.175",
+      "rationale": "Block the trigger source.",
+      "evidence_ids": [
+        "EV-EDD2074B"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EDD2074B6FCE",
+      "rationale": "Tier 2 should check whether db-prod-01 was accessed from 10.10.9.11 and review dev-lab-01.",
+      "evidence_ids": [
+        "EV-EDD2074B",
+        "EV-CF9B25D9"
+      ]
+    }
+  ]
+}

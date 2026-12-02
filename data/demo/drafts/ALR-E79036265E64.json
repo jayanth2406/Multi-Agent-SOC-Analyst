@@ -1,0 +1,61 @@
+{
+  "executive_summary": "web-prod-02 (10.10.2.11) showed sustained tcp traffic at 10 packets per second from internal address 10.10.3.102 on 2026-11-09. Triage rated it a Medium true positive denial-of-service risk on a high-tier asset. The same internal source sent attack traffic to web-prod-01 and app-prod-01, and a malicious-software indicator on the wire involved 10.10.3.102 and 10.10.4.202. Escalate to Tier 2 and isolate ws-fin-102 until the indicator is explained.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Medium. The rate is moderate, but the source is internal and a malicious-software indicator involves it. Medium is kept on a high-tier asset.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "web-prod-02 received sustained tcp traffic from 10.10.3.102 at 10.0 packets per second. Triage classed this as C7 denial of service, true positive.",
+      "evidence_ids": [
+        "EV-E7903626"
+      ]
+    },
+    {
+      "text": "10.10.3.102 sent 1338 bytes of attack traffic to web-prod-01 (10.10.2.10) over http and a suspicious request pattern against the same host.",
+      "evidence_ids": [
+        "EV-38D449C5",
+        "EV-D69FEAA2"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator on the wire involved 10.10.4.202 and 10.10.3.102 (8 packets).",
+      "evidence_ids": [
+        "EV-0EF9D97D"
+      ]
+    },
+    {
+      "text": "10.10.3.102 raised traffic to app-prod-01 to 14 packets per second over http.",
+      "evidence_ids": [
+        "EV-FF048154"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "ws-fin-102",
+    "10.10.3.102",
+    "web-prod-01",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Contain the internal source of the traffic and the malicious-software indicator until it is explained.",
+      "evidence_ids": [
+        "EV-0EF9D97D",
+        "EV-E7903626"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E79036265E64",
+      "rationale": "Hand over to Tier 2 to review 10.10.3.102 and the malicious-software indicator.",
+      "evidence_ids": [
+        "EV-E7903626",
+        "EV-0EF9D97D"
+      ]
+    }
+  ]
+}

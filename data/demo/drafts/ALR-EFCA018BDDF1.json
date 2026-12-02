@@ -1,0 +1,50 @@
+{
+  "executive_summary": "dc-01 locked out a.mehta after five tries from internal 10.10.3.101, which triage marked as user error (BTP) at 0.8 confidence. The wider history is a credential-attack pattern: a 40-failure kerberos burst from 203.0.113.37 across four accounts, a flood at 26666.7 packets/s against dc-01 from 203.0.113.182, and a new session by lab.tester after nine failed tries. Tier 2 should review the dc-01 pattern before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. The burst across four accounts and the flood on dc-01 are not explained by one user error, so Low with escalation is the safer choice.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: a.mehta locked out on dc-01 after 5 tries from 10.10.3.101, with asset tier Critical and repeat_source.",
+      "evidence_ids": [
+        "EV-EFCA018B"
+      ]
+    },
+    {
+      "text": "A kerberos login failure burst on dc-01 came from 203.0.113.37: 40 failures across 4 accounts.",
+      "evidence_ids": [
+        "EV-5C86515B"
+      ]
+    },
+    {
+      "text": "Possible DoS against dc-01 from 203.0.113.182 at 26666.7 packets per second.",
+      "evidence_ids": [
+        "EV-51720B54"
+      ]
+    },
+    {
+      "text": "lab.tester started a new session on app-prod-01 via kerberos from 10.10.3.101 after nine failed tries.",
+      "evidence_ids": [
+        "EV-279C0E72"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "app-prod-01 (10.10.2.20)",
+    "a.mehta",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EFCA018BDDF1",
+      "rationale": "Tier 2 should review the dc-01 failure burst, the DoS-level flood and the lab.tester session before closing.",
+      "evidence_ids": [
+        "EV-EFCA018B",
+        "EV-5C86515B",
+        "EV-279C0E72"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "executive_summary": "it.support logged on over rdp from 10.10.4.201 to ws-eng-202, ws-fin-101, ws-fin-102 and ws-hr-104, and over kerberos to mail-01, reaching five hosts in about four and a half hours. The same source appears in failed logins against dc-01 from seven accounts, and j.thomas hit a lockout from it. Triage marked it as authorised, which may be routine IT work, but the spread from one admin-style account makes an owner check worthwhile before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP. Severity is one level up because the same source also appears in failed logins on dc-01.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: it.support rdp logon to ws-hr-104 from 10.10.4.201, with no failed tries first.",
+      "evidence_ids": [
+        "EV-85279994"
+      ]
+    },
+    {
+      "text": "it.support logged on over rdp to ws-eng-202, ws-fin-101 and ws-fin-102, and over kerberos to mail-01, from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-AAE6FEFD",
+        "EV-35A6228E",
+        "EV-1FB80275",
+        "EV-B92C1BBB",
+        "EV-542EFCFD"
+      ]
+    },
+    {
+      "text": "Seven accounts failed to log in to dc-01 25 times from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-F8B02DDC"
+      ]
+    },
+    {
+      "text": "Account j.thomas hit the lockout threshold via kerberos from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-B36094E0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "ws-eng-202",
+    "ws-fin-101",
+    "ws-fin-102",
+    "mail-01",
+    "dc-01",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-852799947EF6",
+      "rationale": "Confirm the it.support activity and the dc-01 failures with the account owner.",
+      "evidence_ids": [
+        "EV-85279994",
+        "EV-F8B02DDC"
+      ]
+    }
+  ]
+}

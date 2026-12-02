@@ -1,0 +1,15 @@
+{"executive_summary": "A behaviour rule fired for a systemd openat by a.mehta on ws-fin-101, and triage marked it FP at 1.0 under the repeat_source safeguard. The same host sent 37232 bytes of smtp to external 198.51.100.73 and a 6-byte flow to 203.0.113.9, and a port sweep from 10.10.9.10 touched it. A 37 KB outbound smtp transfer from a finance workstation is more than the FP label covers, so Tier-2 should review ws-fin-101 and block 198.51.100.73.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because a large outbound smtp transfer from the workstation accompanies the flagged process activity.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Behaviour rule hit: systemd openat by a.mehta on ws-fin-101 (trigger alert).", "evidence_ids": ["EV-608C2C36"]},
+{"text": "Outbound smtp from ws-fin-101 to external 198.51.100.73, 37232 bytes leaving the network.", "evidence_ids": ["EV-88748737"]},
+{"text": "Outbound port 2629 from ws-fin-101 to external 203.0.113.9, 6 bytes leaving the network.", "evidence_ids": ["EV-11AE161B"]},
+{"text": "a.mehta triggered stat through sshd on ws-fin-101.", "evidence_ids": ["EV-0D93C810"]}
+],
+"affected_assets": ["ws-fin-101", "a.mehta"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.73", "rationale": "External smtp destination of the 37 KB outbound transfer from ws-fin-101; block pending review.", "evidence_ids": ["EV-88748737"]},
+{"action": "escalate_tier2", "target": "ALR-608C2C36ADC3", "rationale": "Tier-2 to confirm with a.mehta what the 37 KB smtp transfer carried and whether the systemd activity was expected.", "evidence_ids": ["EV-608C2C36"]}
+]}

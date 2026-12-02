@@ -1,0 +1,60 @@
+{
+  "executive_summary": "ws-fin-101 sent 213 bytes to external host 203.0.113.36 in under 0.2 seconds, and triage rates this as command-and-control or exfiltration at full confidence. The same workstation shows earlier beaconing to several external addresses, an SSH transfer of about 5.9 KB up to 198.51.100.200, and a prctl call by user a.mehta. Isolate ws-fin-101, block 203.0.113.36 and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with a TP disposition, and the correlated history shows repeated beacon-like outbound sessions from the same host.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-fin-101 talked to 203.0.113.36 for 0.199 seconds and uploaded 213 bytes, the trigger for the C6 alert.",
+      "evidence_ids": [
+        "EV-A277B14F"
+      ]
+    },
+    {
+      "text": "Earlier outbound sessions from 10.10.3.101 include possible beaconing to 203.0.113.68 and 198.51.100.155, and a larger SSH transfer to 198.51.100.200 with 5928 bytes up and 8010 bytes down.",
+      "evidence_ids": [
+        "EV-164E53A1",
+        "EV-34F85F0A",
+        "EV-3D23AAC2"
+      ]
+    },
+    {
+      "text": "A prctl call by user a.mehta on ws-fin-101 is logged in the endpoint history, adding host-level evidence to the network pattern.",
+      "evidence_ids": [
+        "EV-A277B14F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Containment default for C6 with a TP disposition; the host shows repeated outbound sessions.",
+      "evidence_ids": [
+        "EV-A277B14F",
+        "EV-34F85F0A"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.36",
+      "rationale": "External destination of the 213-byte upload; block at the edge.",
+      "evidence_ids": [
+        "EV-A277B14F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A277B14FC4A3",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A277B14F"
+      ]
+    }
+  ]
+}

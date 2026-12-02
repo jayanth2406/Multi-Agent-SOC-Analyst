@@ -1,0 +1,15 @@
+{"executive_summary": "External address 198.51.100.58 put the http service on mail-01 (10.10.2.30) under heavy load with 2 packets over 56 seconds. The same source also ran a login-service flood toward db-prod-01 (10.10.1.20) and a suspicious http request against 10.10.9.20, so it is probing several servers rather than one. Block the source address and hand the case to Tier 2 to check whether mail-01 and db-prod-01 stayed available.",
+"severity": "Medium",
+"severity_justification": "Kept at triage Medium because a denial-of-service pattern against a High-tier mail server is confirmed, with probing of a database host from the same source.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Service http on mail-01 was under heavy load from 198.51.100.58, with 2 packets over 56.18 seconds.", "evidence_ids": ["EV-74D5FEC9"]},
+{"text": "198.51.100.58 sent a login-service flood toward db-prod-01 (10.10.1.20) with 2 packets over 0.0 seconds on ssh.", "evidence_ids": ["EV-9075B11B"]},
+{"text": "Exploit signature matched on udp/dns with 203.0.113.133 talking to mail-01 for 56.867 seconds.", "evidence_ids": ["EV-F9DDE040"]},
+{"text": "A suspicious request pattern against http on 10.10.9.20 came from 198.51.100.58.", "evidence_ids": ["EV-0F7E7FD1"]}
+],
+"affected_assets": ["mail-01", "db-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.58", "rationale": "External source of the mail-01 denial-of-service and of the probes against db-prod-01 and 10.10.9.20; blocking stops all three from this address.", "evidence_ids": ["EV-74D5FEC9", "EV-9075B11B"]},
+{"action": "escalate_tier2", "target": "ALR-74D5FEC960E0", "rationale": "Tier 2 should confirm mail-01 service availability and review db-prod-01 ssh logs for the login-service flood from the same source.", "evidence_ids": ["EV-74D5FEC9", "EV-9075B11B"]}
+]}

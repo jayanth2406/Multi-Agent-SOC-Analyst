@@ -1,0 +1,63 @@
+{
+  "executive_summary": "The account k.rao opened a new smb session on dc-01 from internal 10.10.5.31 after a failed try, and triage confirmed a true positive at Critical severity. The same account was logged onto ws-fin-101 from 203.0.113.111 after 8 failed attempts and onto app-prod-01 from 10.10.3.102. Failed logons against dc-01 came from 203.0.113.84 and 198.51.100.137. Treat k.rao as a compromised credential on the domain controller. Reset and disable k.rao and escalate to Tier 2.",
+  "severity": "Critical",
+  "severity_justification": "Triage severity is Critical with confirmed true-positive disposition. A new remote session on a domain controller with a credential used from several sources supports Critical.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "k.rao opened a new smb session on dc-01 from 10.10.5.31 after 1 failed try.",
+      "evidence_ids": [
+        "EV-7233FF6D"
+      ]
+    },
+    {
+      "text": "k.rao logged onto ws-fin-101 via ssh from external 203.0.113.111 after 8 failed attempts, and onto app-prod-01 via smb from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-9ADE5BEE",
+        "EV-F55CAFA0"
+      ]
+    },
+    {
+      "text": "dc-01 had 57 repeated authentication failures from 203.0.113.84 over ssh in 6 minutes, and r.das was locked out from 198.51.100.137.",
+      "evidence_ids": [
+        "EV-10181598",
+        "EV-7A84050C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "k.rao",
+    "10.10.5.31",
+    "ws-fin-101",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "k.rao",
+      "rationale": "The credential was used for a remote domain controller session after failed attempts and from several sources.",
+      "evidence_ids": [
+        "EV-7233FF6D",
+        "EV-9ADE5BEE"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "k.rao",
+      "rationale": "Disable until the session on dc-01 is reviewed.",
+      "evidence_ids": [
+        "EV-7233FF6D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7233FF6D7345",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-7233FF6D",
+        "EV-F55CAFA0"
+      ]
+    }
+  ]
+}

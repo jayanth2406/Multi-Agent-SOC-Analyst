@@ -1,0 +1,35 @@
+{
+  "executive_summary": "Attack traffic from internal host 10.10.3.102 to mail-01 (10.10.2.30) on port 143, 624 bytes in and 452 back, classed as exploitation and a true positive at full confidence. mail-01 is a High-tier asset and the alert fired on asset tier and repeat source. The related history shows port sweeps from 10.10.3.102 against app-prod-01 smtp, so the internal source needs review. Escalate to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Low, but the internal source also swept app-prod-01, so one level up.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Attack traffic from internal 10.10.3.102 to mail-01 on port 143, 624 bytes in and 452 back (T1190).",
+      "evidence_ids": [
+        "EV-3806B661"
+      ]
+    },
+    {
+      "text": "10.10.3.102 touched app-prod-01 smtp with 96 packets (37860 bytes) on 2026-11-14.",
+      "evidence_ids": [
+        "EV-AF0C9C3F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01 (10.10.2.30)",
+    "10.10.3.102",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-3806B6616CD9",
+      "rationale": "Tier 2 should review the internal source 10.10.3.102 and its sweep of app-prod-01.",
+      "evidence_ids": [
+        "EV-3806B661"
+      ]
+    }
+  ]
+}

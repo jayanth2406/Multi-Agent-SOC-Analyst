@@ -1,0 +1,14 @@
+{"executive_summary": "External address 203.0.113.230 sent sustained tcp traffic at about 6615 packets per second toward dc-01 (10.10.1.10) on 2026-11-15 at 23:43 UTC. Triage marked this as a false positive, but a flood of that rate aimed at a domain controller is a denial-of-service pattern, and an internal host (10.10.3.104) also sent a login-service flood to the same server earlier. Confidence is moderate because the flood has no confirmed impact on authentication, and no reputation was returned for the source. Block 203.0.113.230 and have Tier 2 confirm dc-01 stayed available.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because a sustained flood at the domain controller is more serious than the false-positive label suggests, but there is no confirmed outage.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Availability risk for dc-01 (10.10.1.10) from external address 203.0.113.230 at about 6615 packets per second on tcp, on 2026-11-15 at 23:43 UTC.", "evidence_ids": ["EV-9DA66B00"]},
+{"text": "A login-service flood toward dc-01 came from 10.10.3.104, 24 packets over 9.9 seconds on ftp, about 75 minutes before the external flood.", "evidence_ids": ["EV-56492D35"]},
+{"text": "Reputation for 203.0.113.230 is unknown because no threat feed returned a result for it.", "evidence_ids": ["EV-9DA66B00"]}
+],
+"affected_assets": ["dc-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.230", "rationale": "External source of the sustained flood against the domain controller; blocking it at the edge protects authentication without affecting internal hosts.", "evidence_ids": ["EV-9DA66B00"]},
+{"action": "escalate_tier2", "target": "ALR-9DA66B00C79D", "rationale": "Tier 2 should confirm dc-01 authentication stayed available and review the ftp flood from 10.10.3.104 before closing the false-positive label.", "evidence_ids": ["EV-9DA66B00", "EV-56492D35"]}
+]}

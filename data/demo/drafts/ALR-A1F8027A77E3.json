@@ -1,0 +1,42 @@
+{
+  "executive_summary": "A denial-of-service style alert was raised against web-prod-02 (10.10.2.11) from internal host 10.10.9.11 at 0.4 packets per second. Triage classed it as authorised activity (BTP, confidence 0.95) and the other network events in the same history show no malicious reputation. Confidence that this is benign is moderate to high, so close it while keeping the High asset tier in mind.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with a BTP disposition, and the only corroborating signal is traffic volume that triage has already cleared as authorised.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is sustained TCP traffic from internal 10.10.9.11 toward web-prod-02 (10.10.2.11) at 0.4 packets per second, a low rate.",
+      "evidence_ids": [
+        "EV-A1F8027A"
+      ]
+    },
+    {
+      "text": "The correlated history has 25 related network events, including recon from 203.0.113.254 and an injection-style request from 10.10.3.102, but no event is tied to a confirmed malicious indicator.",
+      "evidence_ids": [
+        "EV-0D29E456",
+        "EV-3DF72301"
+      ]
+    },
+    {
+      "text": "Triage applied the asset_tier and repeat_source safeguards and dismissed the alert as authorised activity, with no corroborating malicious evidence found.",
+      "evidence_ids": [
+        "EV-A1F8027A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A1F8027A77E3",
+      "rationale": "Triage dismissed this as authorised activity; no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A1F8027A"
+      ]
+    }
+  ]
+}

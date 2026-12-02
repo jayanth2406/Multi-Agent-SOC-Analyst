@@ -1,0 +1,41 @@
+{
+  "executive_summary": "Triage marked a sustained TCP flood of about 1605 packets per second from 198.51.100.31 toward web-prod-01 (10.10.2.10) as a false positive, and it was only investigated because the asset tier is High. The same host also shows password guessing against ssh and ftp, and exploit-like traffic from other sources in the same window, so the flood sits inside a noisy period rather than standing alone. Escalate to Tier 2 to confirm whether the flood and the other probes share an operator before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage calls this a false positive with full confidence and the flood has no other events from its own source. Nearby attack-style events against the same host from other sources keep it from closing on the trigger alone, so severity stays at Low.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Sustained TCP traffic of 1605.2 packets per second from 198.51.100.31 hit web-prod-01 at 21:05Z on 2026-11-11.",
+      "evidence_ids": [
+        "EV-6B37E98A"
+      ]
+    },
+    {
+      "text": "Possible password guessing against web-prod-01 over ssh from 203.0.113.251 at 18:49Z.",
+      "evidence_ids": [
+        "EV-EA897A57"
+      ]
+    },
+    {
+      "text": "An IDS signature hit suggested exploitation of web-prod-01 over dns by 10.10.4.201 at 21:28Z.",
+      "evidence_ids": [
+        "EV-10E3A7BD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6B37E98ABB19",
+      "rationale": "Triage marked this a false positive, but the same host shows password guessing and exploit traffic in the same window. Tier 2 should confirm before closing.",
+      "evidence_ids": [
+        "EV-6B37E98A",
+        "EV-EA897A57"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "executive_summary": "ws-fin-101 (10.10.3.101) had an outbound session to 203.0.113.122 that uploaded about 11.6 KB in under a second. Triage marked it as a false positive, and the dossier does not connect the upload to a process or user on the host. Several other flagged events in the same window are scan-like or single-packet, with no corroborating malicious evidence. Close the alert as benign and keep the host on the watch list.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated this Informational as a false positive. The only signal beyond the trigger is a repeat-source safeguard. Nothing in the dossier confirms malicious use.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "The trigger session from ws-fin-101 to 203.0.113.122 lasted 0.248s and uploaded 11607 bytes.",
+      "evidence_ids": [
+        "EV-E8DD6CF6"
+      ]
+    },
+    {
+      "text": "The same host has several other external sessions in the window, all short and with small byte counts, and none is confirmed as malicious.",
+      "evidence_ids": [
+        "EV-81CD0A40",
+        "EV-9C66AA03"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-E8DD6CF60764",
+      "rationale": "Triage marked this a false positive. The upload has no confirmed malicious process or user behind it.",
+      "evidence_ids": [
+        "EV-E8DD6CF6"
+      ]
+    }
+  ]
+}

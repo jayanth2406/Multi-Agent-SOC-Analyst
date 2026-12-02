@@ -1,0 +1,67 @@
+{
+  "executive_summary": "External IP 198.51.100.200 probed port 3827 on 10.10.5.31 (ws-mkt-301), and the host has further suspicious traffic in the window, including a worm-or-backdoor-like session from 203.0.113.172 and unusual outbound traffic to 203.0.113.79. Triage rated it a true positive at Low. Block 198.51.100.200 and escalate to Tier 2 to review ws-mkt-301.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Low on a Standard-tier host; the further suspicious traffic on ws-mkt-301 does not justify a higher rating.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Port 3827 probe on 10.10.5.31 from 198.51.100.200; this is the trigger, a 0.0 second reconnaissance hit.",
+      "evidence_ids": [
+        "EV-5201FCEF"
+      ]
+    },
+    {
+      "text": "Session to ws-mkt-301 from 203.0.113.172 that fits a worm or backdoor profile, 1282 bytes transferred.",
+      "evidence_ids": [
+        "EV-16E55156"
+      ]
+    },
+    {
+      "text": "Unusual outbound traffic from ws-mkt-301 to 203.0.113.79 on port 61289.",
+      "evidence_ids": [
+        "EV-E3A614D9"
+      ]
+    },
+    {
+      "text": "10.10.5.31 is hammering ftp on 10.10.1.10 with 24 packets.",
+      "evidence_ids": [
+        "EV-872AF10C"
+      ]
+    },
+    {
+      "text": "10.10.4.201 to 10.10.5.31 matched a malware traffic pattern over tcp.",
+      "evidence_ids": [
+        "EV-464659C6"
+      ]
+    },
+    {
+      "text": "10.10.5.31 made too many ssh authentication exchanges to web-prod-01.",
+      "evidence_ids": [
+        "EV-C03CF94E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301 (10.10.5.31)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.200",
+      "rationale": "Contain the external reconnaissance source; external address.",
+      "evidence_ids": [
+        "EV-5201FCEF"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-5201FCEF5F27",
+      "rationale": "Review ws-mkt-301 for the outbound and worm-like traffic before closing.",
+      "evidence_ids": [
+        "EV-5201FCEF",
+        "EV-16E55156",
+        "EV-E3A614D9"
+      ]
+    }
+  ]
+}

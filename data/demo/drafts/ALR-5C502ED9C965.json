@@ -1,0 +1,15 @@
+{"executive_summary": "web-prod-02 received an exploit-signature match from 10.10.9.20 over udp/dns, and the same host sent 208 bytes out to external 203.0.113.157 on port 8080. A brute-force signature on ftp from 203.0.113.2 and an unexpected close by sh under svc_deploy appear in the same window. Triage rated this a true positive at Low, so Tier-2 should block 203.0.113.157 and check whether the svc_deploy shell activity was authorised.",
+"severity": "Low",
+"severity_justification": "Kept at Low as triage set; the exploit match lasted 0.0 seconds and the outbound flow is small.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Exploit signature matched on udp/dns from 10.10.9.20 to web-prod-02 (trigger alert).", "evidence_ids": ["EV-5C502ED9"]},
+{"text": "web-prod-02 sent 208 bytes to external 203.0.113.157 over tcp/8080.", "evidence_ids": ["EV-A44D9366"]},
+{"text": "Brute-force signature on tcp/ftp from 203.0.113.2 against web-prod-02.", "evidence_ids": ["EV-F6755592"]},
+{"text": "Unexpected close by sh on web-prod-02 under the svc_deploy account.", "evidence_ids": ["EV-D37682A6"]}
+],
+"affected_assets": ["web-prod-02", "svc_deploy"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.157", "rationale": "External destination of the outbound 8080 flow from web-prod-02; block pending review.", "evidence_ids": ["EV-A44D9366"]},
+{"action": "escalate_tier2", "target": "ALR-5C502ED9C965", "rationale": "Tier-2 to confirm whether the sh activity under svc_deploy on web-prod-02 was a scheduled task.", "evidence_ids": ["EV-5C502ED9"]}
+]}

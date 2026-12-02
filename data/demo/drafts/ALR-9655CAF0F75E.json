@@ -1,0 +1,65 @@
+{
+ "executive_summary": "A behaviour-rule hit shows lab.tester running fstat and sleep on web-prod-02 (10.10.2.11), and triage confirmed malicious execution. The same host shows svc_deploy running ps, j.thomas running tar, and exploit-signature traffic from several external sources. Confidence in malicious activity is high. Isolate web-prod-02, reset lab.tester, and hand over to Tier 2.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High; execution by an account with unusual activity on a High-tier web server, plus exploitation traffic, supports High.",
+ "confidence": 0.85,
+ "key_findings": [
+  {
+   "text": "Trigger: behaviour-rule hit for sleep by lab.tester on web-prod-02, with fstat on fd 3.",
+   "evidence_ids": [
+    "EV-9655CAF0"
+   ]
+  },
+  {
+   "text": "svc_deploy ran ps on web-prod-02, and j.thomas ran tar on the same host.",
+   "evidence_ids": [
+    "EV-89D9ED05",
+    "EV-A93E6476"
+   ]
+  },
+  {
+   "text": "Exploit-signature traffic to web-prod-02 over http came from 198.51.100.239, and an injection-style request from 198.51.100.148.",
+   "evidence_ids": [
+    "EV-3287C55F",
+    "EV-D62AA04F"
+   ]
+  },
+  {
+   "text": "Credential guessing on ssh against web-prod-02 came from internal 10.10.5.31.",
+   "evidence_ids": [
+    "EV-1EBCA707"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "isolate_host",
+   "target": "web-prod-02",
+   "rationale": "Containment default for this category; the host shows malicious execution and exploitation traffic.",
+   "evidence_ids": [
+    "EV-9655CAF0",
+    "EV-89D9ED05"
+   ]
+  },
+  {
+   "action": "reset_credentials",
+   "target": "lab.tester",
+   "rationale": "Account named in the malicious execution event on web-prod-02.",
+   "evidence_ids": [
+    "EV-9655CAF0"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-9655CAF0F75E",
+   "rationale": "Hand over to a Tier-2 analyst to identify the process and check svc_deploy and j.thomas activity.",
+   "evidence_ids": [
+    "EV-9655CAF0",
+    "EV-A93E6476"
+   ]
+  }
+ ]
+}

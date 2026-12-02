@@ -1,0 +1,58 @@
+{
+  "executive_summary": "An outbound session from test-vm-01 to external 198.51.100.132 is a confirmed command-and-control or exfiltration indicator, with 2 packets and a payload inspection hit from 198.51.100.42. The same host also shows an unusual rm open by lab.tester and a series of uploads to other external addresses. Isolate test-vm-01, block 198.51.100.132, and hand the case to Tier 2 for the rest of the exfiltration picture.",
+  "severity": "High",
+  "severity_justification": "Triage confirmed a true positive at full confidence with a High rating. The command-and-control pattern and the spread of external destinations justify High, although the asset tier is Low.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "test-vm-01 exchanged traffic with 198.51.100.132 on tcp/port 2902, mostly outbound.",
+      "evidence_ids": [
+        "EV-6FA61611"
+      ]
+    },
+    {
+      "text": "Payload inspection flagged 964 bytes inbound from 198.51.100.42 toward 10.10.9.20 over 2.5 seconds.",
+      "evidence_ids": [
+        "EV-7E02B983"
+      ]
+    },
+    {
+      "text": "An unusual rm (openat) on test-vm-01 was attributed to lab.tester.",
+      "evidence_ids": [
+        "EV-B4BC05C1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "10.10.9.20",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "test-vm-01",
+      "rationale": "Containment default for this category. The host shows command-and-control and exfiltration indicators.",
+      "evidence_ids": [
+        "EV-6FA61611"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.132",
+      "rationale": "Containment default for this category. The external address is the confirmed command-and-control destination.",
+      "evidence_ids": [
+        "EV-6FA61611"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6FA61611A540",
+      "rationale": "Hand over to a Tier 2 analyst with this report to trace the other external destinations.",
+      "evidence_ids": [
+        "EV-6FA61611",
+        "EV-E71A4A7E"
+      ]
+    }
+  ]
+}

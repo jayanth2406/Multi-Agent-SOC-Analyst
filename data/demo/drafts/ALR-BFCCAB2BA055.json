@@ -1,0 +1,51 @@
+{
+ "executive_summary": "On 2026-11-05 10:14:48 UTC, exploit signature matched on tcp/ssl. 10.10.4.201 talking to app-prod-01 for 0.752 seconds on app-prod-01. Triage rated it Informational on a High asset with disposition BTP at confidence 1.00, and 28 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-05 10:14:48 UTC: Exploit signature matched on tcp/ssl. 10.10.4.201 talking to app-prod-01 for 0.752 seconds.",
+   "evidence_ids": [
+    "EV-BFCCAB2B"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 04:32:36 UTC: High packet rate toward app-prod-01 (10.10.2.20) from 198.51.100.94: 0.2 packets/s on http.",
+   "evidence_ids": [
+    "EV-87C5D58F"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 04:44:02 UTC: Recon activity logged for 10.10.4.201. Origin 198.51.100.160, protocol tcp, 0.02s of probing.",
+   "evidence_ids": [
+    "EV-8EA5C1F5"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 04:55:08 UTC: Login service at 10.10.2.20 saw 50 packets of rapid authentication traffic from 10.10.9.10.",
+   "evidence_ids": [
+    "EV-7A887339"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 1.00; 28 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BFCCAB2B"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-BFCCAB2BA055",
+   "rationale": "Close per the BTP triage verdict on app-prod-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-BFCCAB2B"
+   ]
+  }
+ ]
+}

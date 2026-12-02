@@ -1,0 +1,60 @@
+{
+  "executive_summary": "Account s.iyer was locked out on dc-01 after five bad passwords from 10.10.3.102 within seven minutes. Triage classed it a benign true positive at 0.8 confidence. The same window, though, shows many bad-password and lockout events against dc-01 from several internal and external addresses, including 10.10.4.201 and 198.51.100.47. That looks more like password spraying than a single user error. Escalate at low severity and do not close it yet.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. The directory-wide failure pattern argues against closing, but the dossier does not show a successful logon, so only one level higher is justified.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "Account lockout of s.iyer on dc-01 over kerberos after 6 failures in 3 minutes from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-D4E14659",
+        "EV-26C432AE"
+      ]
+    },
+    {
+      "text": "16 failed logons from 198.51.100.47 across four accounts against dc-01.",
+      "evidence_ids": [
+        "EV-2D3380E0"
+      ]
+    },
+    {
+      "text": "Repeated kerberos authentication failures from 10.10.4.201 against dc-01: 4 in one minute.",
+      "evidence_ids": [
+        "EV-38692F80"
+      ]
+    },
+    {
+      "text": "dc-01 shows an abnormal traffic spike with 10.10.4.201 as the top talker.",
+      "evidence_ids": [
+        "EV-0E2419F9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "s.iyer",
+    "10.10.3.102",
+    "10.10.4.201",
+    "198.51.100.47"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.47",
+      "rationale": "External source of repeated failed logons against the domain controller.",
+      "evidence_ids": [
+        "EV-2D3380E0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D4E146599C34",
+      "rationale": "Tier-2 to decide whether this is a password spray and to confirm no account succeeded before closing.",
+      "evidence_ids": [
+        "EV-D4E14659",
+        "EV-38692F80",
+        "EV-0E2419F9"
+      ]
+    }
+  ]
+}

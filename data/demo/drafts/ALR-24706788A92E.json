@@ -1,0 +1,52 @@
+{
+  "executive_summary": "Two failed logons for n.khan against dc-01 from internal 10.10.4.202 grew into a lockout, and triage dismissed the alert as user error. The same domain controller saw Kerberos failures from 10.10.3.104, 10.10.4.201 and 10.10.4.202, and j.thomas was locked out from 10.10.4.201 in the same period. Several accounts are affected, so escalate at low severity to check the source hosts before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational with a BTP disposition, but the lockouts span several accounts on a Critical domain controller, so a Low severity and Tier 2 review are warranted.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Two failed logons on dc-01 from 10.10.4.202, with n.khan among the accounts; this is the trigger.",
+      "evidence_ids": [
+        "EV-24706788"
+      ]
+    },
+    {
+      "text": "n.khan hit the Kerberos lockout threshold with attempts from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-F10C24B1"
+      ]
+    },
+    {
+      "text": "j.thomas was locked out after six failed Kerberos attempts from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-76B4A730"
+      ]
+    },
+    {
+      "text": "27 failed rdp authentication attempts in 13 minutes came from 10.10.3.104 against dc-01.",
+      "evidence_ids": [
+        "EV-B28FC252"
+      ]
+    },
+    {
+      "text": "A flood of 98 packets from 203.0.113.233 hit 10.10.1.10 (dc-01) within 0.016 seconds.",
+      "evidence_ids": [
+        "EV-CC62C340"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-24706788A92E",
+      "rationale": "Check the source hosts 10.10.4.202, 10.10.4.201 and 10.10.3.104 and confirm the n.khan and j.thomas lockouts were not successful logons.",
+      "evidence_ids": [
+        "EV-24706788",
+        "EV-F10C24B1"
+      ]
+    }
+  ]
+}

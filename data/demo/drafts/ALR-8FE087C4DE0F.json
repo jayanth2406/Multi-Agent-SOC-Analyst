@@ -1,0 +1,79 @@
+{
+  "executive_summary": "test-vm-01 (10.10.9.20) sent 207 bytes to external 198.51.100.159 in under a tenth of a second. Its history also shows a malware indicator, an outbound session that returned 635,600 bytes to 198.51.100.112, and an IDS hit against db-prod-01. Triage rated it a true positive with full confidence, so treat the host as likely compromised even though it is a Low-tier lab asset. Isolate test-vm-01, block both external destinations, and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with confidence 1.0. Malware indicators, a large inbound session and an exploitation attempt on a production database from the same host outweigh the Low asset tier.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "A malware indicator on the wire between 10.10.3.104 and 10.10.9.20 (18 packets over tcp).",
+      "evidence_ids": [
+        "EV-A0CDF6EF"
+      ]
+    },
+    {
+      "text": "Outbound session from 10.10.9.20 to 198.51.100.112: 15,878 bytes out and 635,600 bytes in over 9.2 seconds.",
+      "evidence_ids": [
+        "EV-A26C6AF7"
+      ]
+    },
+    {
+      "text": "IDS signature hit for possible exploitation of db-prod-01 (10.10.1.20) on port 5190 by 10.10.9.20, 74 packets.",
+      "evidence_ids": [
+        "EV-CAD1087C"
+      ]
+    },
+    {
+      "text": "The trigger session to 198.51.100.159 lasted 0.076 seconds with 207 bytes uploaded. Test-vm-01 also sent 8080 traffic to 203.0.113.237.",
+      "evidence_ids": [
+        "EV-8FE087C4",
+        "EV-9FEB27EF"
+      ]
+    },
+    {
+      "text": "Too many authentication exchanges from 10.10.9.20 to dc-01 over ssh.",
+      "evidence_ids": [
+        "EV-9E282DC2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01 (10.10.9.20)",
+    "db-prod-01 (10.10.1.20)",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "test-vm-01",
+      "rationale": "Containment default; malware indicators and a large inbound transfer from this host.",
+      "evidence_ids": [
+        "EV-8FE087C4",
+        "EV-A0CDF6EF"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.159",
+      "rationale": "External destination of the triggering session.",
+      "evidence_ids": [
+        "EV-8FE087C4"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.112",
+      "rationale": "Destination of the 635,600-byte inbound session.",
+      "evidence_ids": [
+        "EV-A26C6AF7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8FE087C4DE0F",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-8FE087C4"
+      ]
+    }
+  ]
+}

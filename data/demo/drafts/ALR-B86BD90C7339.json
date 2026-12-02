@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-B86BD90C7339 reports that external communication flagged: web-prod-02 talked to 198.51.100.189 for 0.678s, 12472 bytes uploaded against web-prod-02 from external address 198.51.100.189, timed 2026-11-03 23:53:02 UTC. Triage rated it Informational on a High asset with disposition FP at confidence 1.00, and 15 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as FP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-03 23:53:02 UTC: External communication flagged: web-prod-02 talked to 198.51.100.189 for 0.678s, 12472 bytes uploaded.",
+   "evidence_ids": [
+    "EV-B86BD90C"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-03 18:42:03 UTC: Flood-like traffic: 9 packets from 10.10.4.201 hit 10.10.2.11 within 1.288 seconds.",
+   "evidence_ids": [
+    "EV-FD837037"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-03 18:51:54 UTC: web-prod-02 is receiving abnormal volume (0.1 pkt/s) on http; top talker 10.10.4.202.",
+   "evidence_ids": [
+    "EV-EE25C515"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-03 19:20:26 UTC: Host 198.51.100.239 probed web-prod-02 (10.10.2.11) on port 4002: 2 packets in 0.0s.",
+   "evidence_ids": [
+    "EV-D1B7B05A"
+   ]
+  },
+  {
+   "text": "Triage set disposition FP at confidence 1.00; 15 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B86BD90C"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B86BD90C7339",
+   "rationale": "Close per the FP triage verdict on web-prod-02; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B86BD90C"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "executive_summary": "A behaviour rule fired on sshd under svc_deploy on dev-lab-01, and triage marked it benign. The host shows a worm or backdoor-style session from 198.51.100.244 with 640 bytes transferred, a web attack indicator from 198.51.100.48 with a large response, and a probe from 198.51.100.195 with 138 packets. Escalate to Tier 2 to check the deploy account and the inbound sessions before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage calls this authorised activity at 0.95 confidence, but the worm-style session and web attack against the same dev host make a human check necessary. Low matches the benign label.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "sshd under svc_deploy on dev-lab-01 triggered a behaviour rule when opening the host key file.",
+      "evidence_ids": [
+        "EV-6F0C50E8"
+      ]
+    },
+    {
+      "text": "A session to dev-lab-01 from 198.51.100.244 fit a worm or backdoor profile, with 640 bytes transferred.",
+      "evidence_ids": [
+        "EV-36843D97"
+      ]
+    },
+    {
+      "text": "Host 198.51.100.195 probed dev-lab-01 with 138 packets in 0.114 seconds.",
+      "evidence_ids": [
+        "EV-7B9B80EF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "svc_deploy",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6F0C50E8E745",
+      "rationale": "Triage marked this benign, but a worm-style session and a probe reached the same dev host. Tier 2 should check the deploy account and inbound sessions.",
+      "evidence_ids": [
+        "EV-6F0C50E8",
+        "EV-36843D97"
+      ]
+    }
+  ]
+}

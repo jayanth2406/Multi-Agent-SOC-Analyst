@@ -1,0 +1,76 @@
+{
+  "executive_summary": "app-prod-01 (10.10.2.20) received a 114-byte dns probe from 198.51.100.145, which triage rated a Low-severity true positive. The same host has a malware signature from 203.0.113.147, a brute-force run on ftp from 203.0.113.205, a login-service flood from 198.51.100.178, and about 664 packets exchanged with 198.51.100.159 on port 6881. Block the external sources that repeat across those events, and escalate to Tier-2 at Medium severity.",
+  "severity": "Medium",
+  "severity_justification": "Raised one level from Low. A malware signature and a large port 6881 exchange on a High-tier production app server go beyond a single dns probe.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Attack traffic from 198.51.100.145 over dns, 114 bytes in and nothing returned.",
+      "evidence_ids": [
+        "EV-92175AEA"
+      ]
+    },
+    {
+      "text": "A malware signature with source 203.0.113.147 hit app-prod-01 over http.",
+      "evidence_ids": [
+        "EV-F881BAD7"
+      ]
+    },
+    {
+      "text": "A brute-force signature on ftp from 203.0.113.205, along with flood-like traffic from the same source.",
+      "evidence_ids": [
+        "EV-45AD4182",
+        "EV-91BBB10B"
+      ]
+    },
+    {
+      "text": "Check on app-prod-01: 664 packets with 198.51.100.159 on tcp/6881, mostly outbound.",
+      "evidence_ids": [
+        "EV-66643AAC"
+      ]
+    },
+    {
+      "text": "A login-service flood of 24 packets from 198.51.100.178 toward app-prod-01.",
+      "evidence_ids": [
+        "EV-34AAE1A1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.145",
+      "rationale": "Source of the triggering dns probe.",
+      "evidence_ids": [
+        "EV-92175AEA"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.205",
+      "rationale": "Brute-force and flood source against app-prod-01.",
+      "evidence_ids": [
+        "EV-45AD4182"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.159",
+      "rationale": "Mostly outbound 664-packet exchange on tcp/6881.",
+      "evidence_ids": [
+        "EV-66643AAC"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-92175AEAFA9E",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-92175AEA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "executive_summary": "A behaviour rule fired on dev-lab-01 for sshd running under svc_deploy, with a close on file descriptor 3. Triage classed this as a false positive, and nothing in the dossier ties the close to a process that did something harmful. The correlated network events on dev-lab-01 are noisy and have no endpoint link to this process. Close the alert as benign and keep the correlated network events in the lab review queue.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated the alert Informational as a false positive. The only endpoint event is a routine close by svc_deploy. The correlated network events are not linked to this process, so the level stays Informational.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is a routine file close by sshd under svc_deploy on dev-lab-01 and does not show code execution or a download.",
+      "evidence_ids": [
+        "EV-E8CA6A24"
+      ]
+    },
+    {
+      "text": "Correlated network events on dev-lab-01 are outbound sessions and scan-like traffic, but none is tied to the sshd process in the dossier.",
+      "evidence_ids": [
+        "EV-B404F5B3",
+        "EV-E5D37791"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "svc_deploy account"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-E8CA6A249994",
+      "rationale": "Triage marked this a false positive. The trigger is routine and no correlated event links it to a malicious process.",
+      "evidence_ids": [
+        "EV-E8CA6A24"
+      ]
+    }
+  ]
+}

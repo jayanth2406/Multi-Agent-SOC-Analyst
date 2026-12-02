@@ -1,0 +1,56 @@
+{
+  "executive_summary": "A behaviour rule flagged a close action by s.iyer on ws-fin-102 as malicious execution, with malware-like traffic to and from the host in the same window. Triage marked it as a true positive with 0.93 confidence and High severity. The host shows a malware signature match and an unexpected sshd close, so it should be isolated and the account reviewed.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High and the host has a malware signature match plus an unexpected sshd close, so High is kept.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "A behaviour rule hit: a close action by s.iyer on ws-fin-102 was flagged.",
+      "evidence_ids": [
+        "EV-80C6C0D5"
+      ]
+    },
+    {
+      "text": "Malware signature traffic from 203.0.113.18 reached ws-fin-102 on port 80.",
+      "evidence_ids": [
+        "EV-7133363D"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator on the wire between 198.51.100.5 and ws-fin-102, 16 packets over TCP.",
+      "evidence_ids": [
+        "EV-0945011D"
+      ]
+    },
+    {
+      "text": "sshd closed unexpectedly on ws-fin-102 for account s.iyer.",
+      "evidence_ids": [
+        "EV-A33570A0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Isolate the host because of the malware signature match and the unexpected sshd close.",
+      "evidence_ids": [
+        "EV-7133363D",
+        "EV-A33570A0",
+        "EV-80C6C0D5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ws-fin-102",
+      "rationale": "Escalate for host forensics on the s.iyer close activity and the external malware traffic.",
+      "evidence_ids": [
+        "EV-0945011D",
+        "EV-80C6C0D5"
+      ]
+    }
+  ]
+}

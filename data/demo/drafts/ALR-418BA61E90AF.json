@@ -1,0 +1,52 @@
+{
+  "executive_summary": "A port 179 knock from 10.10.4.202 to 10.10.2.11 (web-prod-02) was triaged as a true positive at 0.97 confidence. The same source is part of a wider pattern of internal scanning and login attempts that day: credential guessing over SSH to db-prod-01, exploit-like DNS payloads to app-prod-01, and an exploit hit on web-prod-01. These are reconnaissance-type events, and no compromise is confirmed. Tier 2 should review the source host and its recent sessions.",
+  "severity": "Low",
+  "severity_justification": "Kept at triage severity Low. The single scan is low impact and no compromise is confirmed, so it is not raised.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "10.10.4.202 knocked on port 179 at 10.10.2.11 for 1.45 seconds, a reconnaissance pattern (T1046).",
+      "evidence_ids": [
+        "EV-418BA61E"
+      ]
+    },
+    {
+      "text": "10.10.4.202 opened repeated SSH sessions to db-prod-01 in a credential-guessing pattern.",
+      "evidence_ids": [
+        "EV-68843D16"
+      ]
+    },
+    {
+      "text": "Exploit-like DNS payloads from 10.10.4.202 to app-prod-01 (114 bytes sent), and an IDS exploit hit on web-prod-01 from the same source.",
+      "evidence_ids": [
+        "EV-A9152605",
+        "EV-1BC1EE42"
+      ]
+    },
+    {
+      "text": "A web or service attack indicator on mail-01 also came from 10.10.4.202 (DNS, 0 bytes back).",
+      "evidence_ids": [
+        "EV-134E1DC8"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "10.10.4.202",
+    "10.10.2.11 (web-prod-02)",
+    "db-prod-01",
+    "app-prod-01",
+    "web-prod-01",
+    "mail-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-418BA61E90AF",
+      "rationale": "Internal source with several attack-type events; the source host needs review, not an automatic block.",
+      "evidence_ids": [
+        "EV-418BA61E",
+        "EV-68843D16"
+      ]
+    }
+  ]
+}

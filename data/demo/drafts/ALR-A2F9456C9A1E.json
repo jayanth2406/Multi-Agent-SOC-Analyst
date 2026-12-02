@@ -1,0 +1,43 @@
+{
+  "executive_summary": "Authentication errors on dc-01 include three failures from internal host 10.10.5.31 for account r.das, and the correlated history shows similar failures from other internal hosts. Triage classed this as user error (BTP, confidence 0.8), and the asset tier is Critical, but no event in the correlated history points to a malicious actor. Close it as benign and keep the failures on dc-01 under routine monitoring.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with a BTP disposition, and the failures match routine user error from internal addresses.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Three authentication failures for r.das came from internal host 10.10.5.31 against dc-01, matching the B2 user-error trigger.",
+      "evidence_ids": [
+        "EV-A2F9456C",
+        "EV-2B3F5693"
+      ]
+    },
+    {
+      "text": "Other failures on dc-01 come from internal hosts 10.10.3.104, 10.10.4.201 and 10.10.4.202, with no external source in this group.",
+      "evidence_ids": [
+        "EV-B151BB29",
+        "EV-E099ED61"
+      ]
+    },
+    {
+      "text": "Triage applied the asset_tier and repeat_source safeguards and dismissed the alert as benign, with no corroborating malicious evidence in the correlated history.",
+      "evidence_ids": [
+        "EV-01BBECC5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.5.31",
+    "r.das"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A2F9456C9A1E",
+      "rationale": "Triage dismissed this as user error with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A2F9456C"
+      ]
+    }
+  ]
+}

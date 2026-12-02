@@ -1,0 +1,48 @@
+{
+  "executive_summary": "Triage marked the http heavy-load event on web-prod-01 from internal 10.10.9.11 as authorised activity at confidence 0.95. The dossier lists 25 related network events against web-prod-01 and web-prod-02, including a possible DoS at 184 packets per second from external 203.0.113.202 and an exploit-like payload from external 198.51.100.221. Raise it to Low and escalate so Tier 2 can confirm whether the load was authorised testing.",
+  "severity": "Low",
+  "severity_justification": "Raised one level above triage Informational because the related DoS and exploit activity needs Tier-2 confirmation.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Triage classed it as B1 authorised activity, BTP at confidence 0.95, with asset_tier and repeat_source safeguards.",
+      "evidence_ids": [
+        "EV-D33E45F7"
+      ]
+    },
+    {
+      "text": "A possible DoS against web-prod-01 came from 203.0.113.202 at 184.1 packets per second.",
+      "evidence_ids": [
+        "EV-D61A3D29"
+      ]
+    },
+    {
+      "text": "An exploit-like payload from 198.51.100.221 hit web-prod-01 with 18194 bytes sent.",
+      "evidence_ids": [
+        "EV-DE63B835"
+      ]
+    },
+    {
+      "text": "Internal 10.10.3.101 sent a possible exploit and an ssh burst toward web-prod-01.",
+      "evidence_ids": [
+        "EV-D3EB9C26",
+        "EV-36387E85"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D33E45F712B8",
+      "rationale": "Hand over to a Tier-2 analyst to confirm the authorised-activity verdict.",
+      "evidence_ids": [
+        "EV-D33E45F7"
+      ]
+    }
+  ]
+}

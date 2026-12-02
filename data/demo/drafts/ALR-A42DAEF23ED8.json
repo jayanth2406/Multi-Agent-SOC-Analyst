@@ -1,0 +1,58 @@
+{
+  "executive_summary": "ws-fin-101 talked to external host 198.51.100.56 for 0.0 seconds and uploaded six bytes, a command-and-control pattern that triage rates as a true positive at full confidence. The byte count is very small, so the exfiltration signal is weak on its own, but the same workstation and user a.mehta appear in other suspicious events. Isolate ws-fin-101, block 198.51.100.56 and escalate to Tier 2 to decide whether a wider investigation is needed.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with a TP disposition, and the same host and user appear in other suspicious events; the very small upload keeps it from being rated Critical.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "ws-fin-101 contacted 198.51.100.56 and uploaded six bytes, the trigger for the C6 command-and-control alert.",
+      "evidence_ids": [
+        "EV-A42DAEF2"
+      ]
+    },
+    {
+      "text": "The same host and user a.mehta appear in related events, including a database-host connection in the same activity window.",
+      "evidence_ids": [
+        "EV-3892EC4F",
+        "EV-85DD007D"
+      ]
+    },
+    {
+      "text": "Triage rated the alert as a true positive at full confidence, so the disposition does not rest on the byte count alone.",
+      "evidence_ids": [
+        "EV-86578BDC"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Containment default for C6 with a TP disposition.",
+      "evidence_ids": [
+        "EV-A42DAEF2"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.56",
+      "rationale": "External destination of the outbound contact; block at the edge.",
+      "evidence_ids": [
+        "EV-A42DAEF2"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A42DAEF23ED8",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A42DAEF2"
+      ]
+    }
+  ]
+}

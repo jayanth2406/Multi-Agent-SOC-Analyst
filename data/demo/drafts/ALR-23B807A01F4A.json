@@ -1,0 +1,75 @@
+{
+  "executive_summary": "test-vm-01 shows strong command-and-control and exfiltration signs: large periodic outbound flows to several external hosts, a 49,951-byte transfer on a high port, and an 11.6 KB upload to 203.0.113.67. Triage rated this High with a TP disposition, and the history supports it. Isolate test-vm-01, block 198.51.100.172, and escalate to Tier 2 to scope what left the host.",
+  "severity": "High",
+  "severity_justification": "Triage rated High with a TP disposition, backed by repeated large outbound flows and a backdoor-like inbound session. The severity stays at High because the asset tier is Low.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "test-vm-01 exchanged traffic with 198.51.100.172 on tcp port 52858, mostly outbound; this is the trigger.",
+      "evidence_ids": [
+        "EV-23B807A0"
+      ]
+    },
+    {
+      "text": "test-vm-01 sent 49,951 bytes to external 198.51.100.43 over tcp port 54677.",
+      "evidence_ids": [
+        "EV-C32747C3"
+      ]
+    },
+    {
+      "text": "A large periodic outbound flow of 94 packets went from test-vm-01 to 198.51.100.23, and 11,607 bytes went to 203.0.113.67.",
+      "evidence_ids": [
+        "EV-3DCC8A69",
+        "EV-03AD1ACF"
+      ]
+    },
+    {
+      "text": "Traffic resembling a backdoor or worm reached test-vm-01 from 203.0.113.103.",
+      "evidence_ids": [
+        "EV-C87B0A58"
+      ]
+    },
+    {
+      "text": "An exploit-like payload from 198.51.100.241 sent 76,980 bytes to test-vm-01.",
+      "evidence_ids": [
+        "EV-4E97A552"
+      ]
+    },
+    {
+      "text": "lab.tester ran grep on test-vm-01 with file-access events around the same time.",
+      "evidence_ids": [
+        "EV-39F3DE98"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "test-vm-01",
+      "rationale": "Containment default for this category; the host shows repeated large outbound flows.",
+      "evidence_ids": [
+        "EV-23B807A0"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.172",
+      "rationale": "The trigger destination is external; block it as the containment default.",
+      "evidence_ids": [
+        "EV-23B807A0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-23B807A01F4A",
+      "rationale": "Scope the data that left test-vm-01 and check the lab.tester activity.",
+      "evidence_ids": [
+        "EV-23B807A0",
+        "EV-C32747C3"
+      ]
+    }
+  ]
+}

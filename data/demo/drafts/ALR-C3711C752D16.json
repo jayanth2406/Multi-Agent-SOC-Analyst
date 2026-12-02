@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Possible exploit or web attack on web-prod-01 was recorded at 2026-11-09 16:49:44 UTC: Exploit signature matched on tcp/ssl. 10.10.3.104 talking to web-prod-01 for 116.076 seconds. Triage rated it Informational on a High asset with disposition BTP at confidence 1.00, and 23 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-09 16:49:44 UTC: Exploit signature matched on tcp/ssl. 10.10.3.104 talking to web-prod-01 for 116.076 seconds.",
+   "evidence_ids": [
+    "EV-C3711C75"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-09 11:27:04 UTC: IDS signature hit: possible exploitation of web-prod-01 (10.10.2.10) port 179 by 198.51.100.77; 16 p",
+   "evidence_ids": [
+    "EV-6716C1D5"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-09 11:27:55 UTC: Malformed or hostile input reached web-prod-01 http; sender 198.51.100.77, 20 packets.",
+   "evidence_ids": [
+    "EV-8D1A1BC2"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-09 11:51:02 UTC: Suspicious request pattern against ssl on 10.10.2.10 from 10.10.3.102.",
+   "evidence_ids": [
+    "EV-AA92E367"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 1.00; 23 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C3711C75"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-C3711C752D16",
+   "rationale": "Close per the BTP triage verdict on web-prod-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-C3711C75"
+   ]
+  }
+ ]
+}

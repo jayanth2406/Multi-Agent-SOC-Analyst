@@ -1,0 +1,46 @@
+{
+  "executive_summary": "Four internal hosts (10.10.4.201, 10.10.4.202, 10.10.3.104 and 10.10.3.102) sent attack-signature or malformed traffic to web-prod-01 (10.10.2.10) in the same window. The trigger from 10.10.4.201 returned 7,588 bytes. Triage marked it benign true positive (BTP, confidence 1.0), which means authorised activity, but Tier-2 should confirm it was an approved test before closing. Keep severity low.",
+  "severity": "Low",
+  "severity_justification": "Triage marked it benign true positive with confidence 1.0. Low is kept, not Informational, because several internal hosts sent attack-pattern traffic to a High-tier web server.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger: 10.10.4.201 sent 1,680 bytes to web-prod-01 over ssl and received 7,588 bytes back.",
+      "evidence_ids": [
+        "EV-928CDDC4"
+      ]
+    },
+    {
+      "text": "10.10.4.202 sent an exploit-like payload to web-prod-01 over http, 393 bytes sent and 982 returned.",
+      "evidence_ids": [
+        "EV-1ABE66FF"
+      ]
+    },
+    {
+      "text": "Client 10.10.3.104 raised a web attack indicator against web-prod-01 over http, with a 5,322-byte response.",
+      "evidence_ids": [
+        "EV-D772D143"
+      ]
+    },
+    {
+      "text": "Malformed input from 10.10.3.102 reached web-prod-01 over ssl, 23 packets.",
+      "evidence_ids": [
+        "EV-CF142B1F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-928CDDC416E6",
+      "rationale": "Triage says benign, but several internal hosts sent attack-pattern traffic to web-prod-01. Tier-2 should confirm the activity was approved.",
+      "evidence_ids": [
+        "EV-928CDDC4",
+        "EV-1ABE66FF"
+      ]
+    }
+  ]
+}

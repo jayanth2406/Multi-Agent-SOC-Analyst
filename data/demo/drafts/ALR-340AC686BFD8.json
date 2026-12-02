@@ -1,0 +1,87 @@
+{
+  "executive_summary": "it.support logged on to web-prod-01 over ssh from internal host 10.10.3.102, and the same account has rdp sessions across several hosts from 10.10.4.201. On the same day, s.iyer and k.rao hit lockout thresholds from 10.10.3.102, and s.iyer logged on remotely to five hosts in 31 minutes. Together this looks like an account compromise with lateral movement, not routine administration. Reset and disable it.support, reset s.iyer's credentials, and escalate as a Critical incident.",
+  "severity": "Critical",
+  "severity_justification": "Matches triage Critical: one support account logged on across several hosts while other accounts were locked out from the same source.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "it.support logged on to web-prod-01 over ssh from 10.10.3.102, and earlier had rdp sessions on several hosts from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-340AC686",
+        "EV-E0A001F5",
+        "EV-7301AC23",
+        "EV-9A1BAD54",
+        "EV-21F44231",
+        "EV-C3063369"
+      ]
+    },
+    {
+      "text": "s.iyer was locked out on dc-01 after failures from 10.10.3.102, and then logged on remotely to five hosts in 31 minutes.",
+      "evidence_ids": [
+        "EV-7D8AB247",
+        "EV-AA7C5B38",
+        "EV-F508B609",
+        "EV-7504D947"
+      ]
+    },
+    {
+      "text": "k.rao hit the Kerberos lockout threshold, with attempts from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-2E80B98A"
+      ]
+    },
+    {
+      "text": "j.thomas opened an rdp session on db-prod-01 from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-C71DA007"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "db-prod-01",
+    "dc-01",
+    "ws-eng-202",
+    "ws-fin-102",
+    "ws-mkt-301",
+    "ws-hr-104",
+    "it.support",
+    "s.iyer",
+    "k.rao"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "it.support",
+      "rationale": "Support account used across several hosts from two internal sources; reset before any further use.",
+      "evidence_ids": [
+        "EV-340AC686"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "it.support",
+      "rationale": "Disable the account while lateral movement is investigated.",
+      "evidence_ids": [
+        "EV-340AC686",
+        "EV-E0A001F5"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "s.iyer",
+      "rationale": "Account hit lockout and then logged on to five hosts remotely.",
+      "evidence_ids": [
+        "EV-7504D947"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-340AC686BFD8",
+      "rationale": "Critical lateral-movement pattern: hand over to Tier-2 now.",
+      "evidence_ids": [
+        "EV-340AC686"
+      ]
+    }
+  ]
+}

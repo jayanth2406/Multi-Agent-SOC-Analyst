@@ -1,0 +1,47 @@
+{
+  "executive_summary": "An exploit signature on tcp/445 was matched between 10.10.3.101 and app-prod-01 (10.10.2.20), with the session lasting 1.141 seconds. The same window shows lab.tester activity on app-prod-01 and two smtp uploads from app-prod-01 of about 37 kB each to external hosts 198.51.100.208 and 198.51.100.99. The source is internal, so no block is proposed, and the upload volume is the reason for Medium over the triage Low. Escalate to Tier 2 to confirm whether the smtp uploads were expected.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Low. Medium because two similar-sized outbound smtp uploads from the same production host are a possible data-movement signal.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Exploit signature on tcp/445 from 10.10.3.101 to app-prod-01, 1.141 seconds (triage category C4, TP).",
+      "evidence_ids": [
+        "EV-282FB9AE"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent about 37.5 kB to 198.51.100.208 and about 37.2 kB to 198.51.100.99 over smtp.",
+      "evidence_ids": [
+        "EV-628AEC7B",
+        "EV-23A6002A"
+      ]
+    },
+    {
+      "text": "lab.tester ran an fstat through dirname on app-prod-01 earlier that day.",
+      "evidence_ids": [
+        "EV-1873618C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "10.10.3.101",
+    "lab.tester",
+    "198.51.100.208",
+    "198.51.100.99"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-282FB9AE1ABD",
+      "rationale": "Tier 2 to confirm whether the smtp uploads and the lab.tester activity were expected.",
+      "evidence_ids": [
+        "EV-282FB9AE",
+        "EV-628AEC7B",
+        "EV-23A6002A"
+      ]
+    }
+  ]
+}

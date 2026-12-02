@@ -1,0 +1,17 @@
+{"executive_summary": "The j.thomas account opened a kerberos session on ws-fin-101 from external address 198.51.100.242 on 2026-11-05, within a 43-minute window. Earlier the same account was locked out after 14 failures from 10.10.4.201, opened an ssh session on mail-01 after 11 failed tries, and ran a suspicious grep and a systemd behaviour rule on dev-lab-01. Confidence is high that the account is in the hands of someone else, although the feeds returned no reputation for 198.51.100.242. Reset the credentials, block the source, and hand the case to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at High, matching triage, because the account shows lockouts, remote sessions after failures and suspicious activity across several hosts.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Kerberos session to ws-fin-101 for j.thomas from 198.51.100.242 at 07:03 UTC on 2026-11-05.", "evidence_ids": ["EV-28E52A59"]},
+{"text": "j.thomas was locked out after 14 failures from 10.10.4.201 over kerberos.", "evidence_ids": ["EV-18C48408"]},
+{"text": "New ssh session for j.thomas on mail-01 from 10.10.4.201, after 11 failed tries.", "evidence_ids": ["EV-613253D5"]},
+{"text": "A suspicious grep run under j.thomas on dev-lab-01 opened a security file.", "evidence_ids": ["EV-8C39B737"]},
+{"text": "A behaviour rule fired for systemd under j.thomas on dev-lab-01.", "evidence_ids": ["EV-40F19B6B"]}
+],
+"affected_assets": ["ws-fin-101", "mail-01", "dev-lab-01", "j.thomas"],
+"actions": [
+{"action": "reset_credentials", "target": "j.thomas", "rationale": "The account has lockouts and remote sessions from internal and external sources, so its password must change before any other step.", "evidence_ids": ["EV-18C48408", "EV-613253D5"]},
+{"action": "block_ip", "target": "198.51.100.242", "rationale": "External origin of the kerberos session on ws-fin-101. No reputation was returned, so the block rests on the session itself.", "evidence_ids": ["EV-28E52A59"]},
+{"action": "escalate_tier2", "target": "ALR-28E52A5904E9", "rationale": "The suspicious activity on dev-lab-01 and the sessions on mail-01 need a Tier 2 review of what the account reached.", "evidence_ids": ["EV-8C39B737", "EV-40F19B6B"]}
+]}

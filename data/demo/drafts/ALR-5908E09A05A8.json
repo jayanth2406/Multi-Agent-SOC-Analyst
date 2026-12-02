@@ -1,0 +1,14 @@
+{"executive_summary": "adm.rahul opened an rdp session to web-prod-02 from 10.10.4.201, one of several admin remote sessions that evening, and triage rated it authorised activity at 0.95. The same account shows an smb logon to db-prod-01 after three failed attempts, so the admin session pattern is worth a note. No external address is involved and no malicious indicator is tied to these sessions, so this closes as benign with a suggestion that Tier-2 reviews admin logon habits.",
+"severity": "Informational",
+"severity_justification": "Triage set Informational and the dossier shows no malicious indicator that would raise it.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "rdp session for adm.rahul to web-prod-02 from 10.10.4.201 within 22 minutes, 1 host reached (trigger).", "evidence_ids": ["EV-5908E09A"]},
+{"text": "adm.rahul logged on to db-prod-01 via smb from 10.10.4.201 after 3 failed attempts.", "evidence_ids": ["EV-71BD4A19"]},
+{"text": "adm.rahul reached web-prod-02 within 11 minutes over rdp, and a second rdp session for the same account opened on web-prod-01.", "evidence_ids": ["EV-A0C062B6", "EV-ABBFBDC0"]},
+{"text": "adm.priya signed in remotely to app-prod-01 from 10.10.4.201 with 0 earlier failures.", "evidence_ids": ["EV-CE0F605A"]}
+],
+"affected_assets": ["web-prod-02", "db-prod-01", "web-prod-01", "adm.rahul", "adm.priya"],
+"actions": [
+{"action": "close_benign", "target": "ALR-5908E09A05A8", "rationale": "Triage marked this BTP at 0.95 with no external address and no corroborating malicious evidence. Admin session habits are noted for review rather than containment.", "evidence_ids": ["EV-5908E09A"]}
+]}

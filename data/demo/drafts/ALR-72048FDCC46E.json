@@ -1,0 +1,69 @@
+{
+  "executive_summary": "The service account svc_sql logged on over ssh to db-prod-01 from internal 10.10.5.31 across five hosts in 37 minutes, and triage confirmed a true positive at Critical severity. The account was locked after 28 bad passwords from 198.51.100.93, and 56 attempts came from 198.51.100.154 against app-prod-01. Treat this as active lateral movement with a compromised service credential. Reset and disable svc_sql, and escalate to Tier 2 immediately.",
+  "severity": "Critical",
+  "severity_justification": "Triage severity is Critical with confirmed true-positive disposition. Lateral movement across five hosts on Critical-tier database infrastructure, using a service account after heavy brute-force activity, supports Critical.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "svc_sql had an ssh logon anomaly to db-prod-01 from 10.10.5.31, reaching 5 hosts within 37 minutes.",
+      "evidence_ids": [
+        "EV-72048FDC"
+      ]
+    },
+    {
+      "text": "The directory locked svc_sql after 28 bad passwords within 5 minutes, from origin 198.51.100.93.",
+      "evidence_ids": [
+        "EV-44E2301B"
+      ]
+    },
+    {
+      "text": "svc_backup had a successful remote sign-in at ws-fin-102 from 10.10.5.31 after two earlier failures, and adm.priya had a kerberos session from the same source.",
+      "evidence_ids": [
+        "EV-531AB936",
+        "EV-6FDFA598"
+      ]
+    },
+    {
+      "text": "Failed sign-ins from 198.51.100.154 totalled 56 attempts against app-prod-01 across 3 accounts.",
+      "evidence_ids": [
+        "EV-F0FB8E36"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "10.10.5.31",
+    "svc_sql",
+    "svc_backup",
+    "ws-fin-102",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "svc_sql",
+      "rationale": "Service credential is in use from an internal source after brute-force lockout. Rotate it now.",
+      "evidence_ids": [
+        "EV-72048FDC",
+        "EV-44E2301B"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "svc_sql",
+      "rationale": "Disable until the lateral movement is contained and the credential is reset.",
+      "evidence_ids": [
+        "EV-72048FDC"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-72048FDCC46E",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-72048FDC",
+        "EV-531AB936"
+      ]
+    }
+  ]
+}

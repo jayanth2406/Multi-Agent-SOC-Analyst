@@ -1,0 +1,56 @@
+{
+  "executive_summary": "The j.thomas directory account was locked after 5 bad passwords within 7 minutes, with 10.10.4.201 as the origin. Triage dispositioned this as user error (BTP, confidence 0.8). The same internal source then sent 32 failed sign-ins against dc-01 from 10.10.4.202 across 5 accounts, and a Kerberos-failure burst on dc-01 from 10.10.4.201. That is more than user error, so escalate at Low severity rather than closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and benign. Kept at Low, not closed, because the internal sources show a multi-account password-guessing pattern against the domain controller.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "j.thomas was locked on dc-01 after 5 failed Kerberos attempts from 10.10.4.201, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-21B920B3",
+        "EV-5EB70122"
+      ]
+    },
+    {
+      "text": "10.10.4.202 made 32 failed sign-ins against dc-01 across 5 accounts, which is a password-guessing pattern rather than one user's mistake.",
+      "evidence_ids": [
+        "EV-AC390EBA"
+      ]
+    },
+    {
+      "text": "10.10.4.201 produced Kerberos failures on dc-01 and an unusual RDP logon for it.support on ws-eng-202.",
+      "evidence_ids": [
+        "EV-B255CD51",
+        "EV-5A6BFDF2"
+      ]
+    },
+    {
+      "text": "A possible DoS against dc-01 came from external 198.51.100.174 at about 1,282 packets per second in the same window.",
+      "evidence_ids": [
+        "EV-79F84552"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "web-prod-01",
+    "ws-eng-202",
+    "j.thomas",
+    "it.support",
+    "10.10.4.201",
+    "10.10.4.202",
+    "198.51.100.174"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-21B920B3A3F2",
+      "rationale": "Triage said user error, but the 32 failures from 10.10.4.202 across 5 accounts need a Tier 2 check of the source host and the account list.",
+      "evidence_ids": [
+        "EV-21B920B3",
+        "EV-AC390EBA",
+        "EV-B255CD51"
+      ]
+    }
+  ]
+}

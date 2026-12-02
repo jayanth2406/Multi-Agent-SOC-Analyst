@@ -1,0 +1,49 @@
+{
+  "executive_summary": "Two failed logons from 10.10.5.31 against dc-01 for account r.das were classed by triage as a benign true positive. The wider history shows several internal sources (10.10.5.31, 10.10.3.104, 10.10.4.201) with repeated failures and lockouts against dc-01 and a flood toward 10.10.1.10. That pattern goes beyond this alert, so Tier 2 should review it before closure. Confidence is moderate. Escalate at low severity.",
+  "severity": "Low",
+  "severity_justification": "Triage rated this Informational, but repeated lockouts from several internal sources against a Critical-tier domain controller raise it one level to Low.",
+  "confidence": 0.65,
+  "key_findings": [
+    {
+      "text": "Trigger: two failed logons for r.das against dc-01 from 10.10.5.31.",
+      "evidence_ids": [
+        "EV-7DF44CCA"
+      ]
+    },
+    {
+      "text": "svc_backup was locked out after 29 failed attempts from 198.51.100.22.",
+      "evidence_ids": [
+        "EV-B9449441"
+      ]
+    },
+    {
+      "text": "k.rao was locked out after six tries from 10.10.3.104.",
+      "evidence_ids": [
+        "EV-A7349421"
+      ]
+    },
+    {
+      "text": "Repeated failures against dc-01 from 10.10.4.201, four in three minutes.",
+      "evidence_ids": [
+        "EV-365B754B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "r.das",
+    "k.rao",
+    "svc_backup"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7DF44CCA2C95",
+      "rationale": "Triage marked BTP, but several internal sources show repeated failures and lockouts against dc-01; Tier 2 to review before closing.",
+      "evidence_ids": [
+        "EV-7DF44CCA",
+        "EV-A7349421"
+      ]
+    }
+  ]
+}

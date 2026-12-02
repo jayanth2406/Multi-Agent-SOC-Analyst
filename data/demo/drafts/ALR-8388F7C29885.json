@@ -1,0 +1,56 @@
+{
+  "executive_summary": "lab.tester ran grep through an EDR-flagged call on app-prod-01, and the host has a wider problem. svc_deploy started a shell on app-prod-01 through a dup2 call, and attack-signature traffic from 10.10.3.101 and 10.10.5.31 reached the host over http. An unexpected shell under a service account plus exploit-style inbound traffic suggests the host may be compromised or under active attack. Isolate app-prod-01 and escalate to Tier-2 to review the shell and account activity.",
+  "severity": "High",
+  "severity_justification": "Triage rated High. The unexpected shell under svc_deploy and the exploit traffic support keeping High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "EDR alert on app-prod-01 for lab.tester running grep (close) on file descriptor 3.",
+      "evidence_ids": [
+        "EV-8388F7C2"
+      ]
+    },
+    {
+      "text": "Process sh started by svc_deploy on app-prod-01 via dup2, an unexpected shell under a service account.",
+      "evidence_ids": [
+        "EV-2A252B2A"
+      ]
+    },
+    {
+      "text": "Attack-signature payload of 19,722 bytes from 10.10.3.101 to app-prod-01 over tcp port 80.",
+      "evidence_ids": [
+        "EV-87093B2F"
+      ]
+    },
+    {
+      "text": "Exploit signature matched on tcp/http from 10.10.5.31 to app-prod-01, held for about 117 seconds.",
+      "evidence_ids": [
+        "EV-8E539467"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "svc_deploy",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Containment for the unexpected shell and the inbound exploit traffic on this host.",
+      "evidence_ids": [
+        "EV-8388F7C2",
+        "EV-2A252B2A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8388F7C29885",
+      "rationale": "Hand over to Tier-2 to review the shell and account activity.",
+      "evidence_ids": [
+        "EV-8388F7C2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "executive_summary": "A short HTTP load event on web-prod-02 (10.10.2.11) from 10.10.4.202 (ws-eng-202), 4 packets, was marked a true positive at 0.94 confidence for denial of service. The host shows more serious events: an exploit signature from 10.10.3.102 lasting 2.8 seconds, a 37 KB attack-signature transfer from 198.51.100.154 to port 25, and a malware signature from 10.10.5.31. Escalate to Tier-2 and block 198.51.100.154. The trigger source is an internal host, so check ws-eng-202 separately.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium. Several attack-signature events on a high-tier web host support keeping Medium. The dossier shows no service loss.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Service http on web-prod-02 under load from 10.10.4.202: 4 packets in 0.001 seconds.",
+      "evidence_ids": [
+        "EV-D6CD557A"
+      ]
+    },
+    {
+      "text": "198.51.100.154 sent 37,252 bytes to web-prod-02 on tcp/25 matching an attack signature.",
+      "evidence_ids": [
+        "EV-73AC375A"
+      ]
+    },
+    {
+      "text": "Exploit signature matched on tcp/http from 10.10.3.102 to web-prod-02 for 2.8 seconds.",
+      "evidence_ids": [
+        "EV-B6F54801"
+      ]
+    },
+    {
+      "text": "Malware signature from 10.10.5.31 to web-prod-02 (10.10.2.11) on an unknown service.",
+      "evidence_ids": [
+        "EV-319DA3DE"
+      ]
+    },
+    {
+      "text": "Payload flagged from 10.10.3.101 to 10.10.2.11: 511 bytes in over 118 seconds.",
+      "evidence_ids": [
+        "EV-D92B7065"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "ws-eng-202",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.154",
+      "rationale": "External source of the attack-signature transfer to web-prod-02.",
+      "evidence_ids": [
+        "EV-73AC375A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D6CD557AA53C",
+      "rationale": "Tier-2 to review ws-eng-202 as the trigger source and the exploit and malware events against web-prod-02.",
+      "evidence_ids": [
+        "EV-D6CD557A",
+        "EV-B6F54801",
+        "EV-319DA3DE"
+      ]
+    }
+  ]
+}

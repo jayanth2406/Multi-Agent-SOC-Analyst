@@ -1,0 +1,15 @@
+{"executive_summary": "mail-01 received exploit-signature matches and high-rate traffic from several external addresses over the day. Triage rated the trigger, a udp/dns exploit match from 203.0.113.250, a true positive at Low severity. The same host sees repeated exploitation-like traffic from 203.0.113.38, 203.0.113.188 and 203.0.113.40, and no reputation was returned for these addresses. Tier-2 should block 203.0.113.250 and review mail-01 for any successful exploitation.",
+"severity": "Low",
+"severity_justification": "Kept at Low as triage set; the exploit matches are short and the dossier shows no successful compromise.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Exploit signature matched on udp/dns from external 203.0.113.250 to mail-01 (trigger alert).", "evidence_ids": ["EV-5B5A329A"]},
+{"text": "IDS exploitation signature on mail-01 port 179 by 203.0.113.188, 26 packets.", "evidence_ids": ["EV-EA672DEC"]},
+{"text": "Exploit signature on udp/520 from 203.0.113.38 talking to mail-01.", "evidence_ids": ["EV-E83A03CE"]},
+{"text": "203.0.113.40 flooded mail-01 with 13 packets over about 100 seconds.", "evidence_ids": ["EV-C096B6D7"]}
+],
+"affected_assets": ["mail-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.250", "rationale": "Source of the trigger exploit match; block at the perimeter.", "evidence_ids": ["EV-5B5A329A"]},
+{"action": "escalate_tier2", "target": "ALR-5B5A329A09BD", "rationale": "Tier-2 to check mail-01 logs for any exploit that returned a shell or new process after the matches.", "evidence_ids": ["EV-5B5A329A"]}
+]}

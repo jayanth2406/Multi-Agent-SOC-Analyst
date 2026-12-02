@@ -1,0 +1,17 @@
+{"executive_summary": "web-prod-02 talked to external 198.51.100.191 for 0.073 seconds and uploaded 210 bytes, and triage rated it a true positive at Critical. The same host shows possible beaconing to external 203.0.113.10 with 16 packets, a worm or backdoor-profile session from 198.51.100.202, and a traffic spike from 198.51.100.148. Those patterns point to command and control on a High-tier web server, so Tier-2 should isolate web-prod-02 and block the two external destinations pending investigation.",
+"severity": "Critical",
+"severity_justification": "Kept at Critical as triage set because the host shows beaconing and a backdoor-profile session alongside the outbound upload.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "External communication from web-prod-02 to 198.51.100.191 for 0.073 seconds with 210 bytes uploaded (trigger alert).", "evidence_ids": ["EV-5EBAB850"]},
+{"text": "Possible beaconing or data transfer from internal 10.10.2.11 (web-prod-02) to external 203.0.113.10, 16 packets.", "evidence_ids": ["EV-29E43A94"]},
+{"text": "Session to web-prod-02 from 198.51.100.202 fits a worm or backdoor profile, 472 bytes transferred.", "evidence_ids": ["EV-17A3EB45"]},
+{"text": "Traffic volume anomaly against web-prod-02: 3602.5 packets per second from 198.51.100.148 on tcp/45790.", "evidence_ids": ["EV-6CA4EDDA"]}
+],
+"affected_assets": ["web-prod-02"],
+"actions": [
+{"action": "isolate_host", "target": "web-prod-02", "rationale": "Command-and-control and beaconing indicators on a High-tier web server; isolate until the host is reviewed.", "evidence_ids": ["EV-5EBAB850"]},
+{"action": "block_ip", "target": "198.51.100.191", "rationale": "External destination of the trigger upload from web-prod-02.", "evidence_ids": ["EV-5EBAB850"]},
+{"action": "block_ip", "target": "203.0.113.10", "rationale": "External beacon destination seen from web-prod-02.", "evidence_ids": ["EV-29E43A94"]},
+{"action": "escalate_tier2", "target": "ALR-5EBAB8500529", "rationale": "Tier-2 to examine web-prod-02 for the backdoor-profile session and the beacon before restoring service.", "evidence_ids": ["EV-5EBAB850"]}
+]}

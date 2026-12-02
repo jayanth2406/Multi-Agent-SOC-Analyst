@@ -1,0 +1,42 @@
+{
+  "executive_summary": "Internal 10.10.3.104 sent an exploit-signature match over udp/dns toward app-prod-01 (10.10.2.20) at 04:16 UTC on 2026-11-12. Triage marked it a true positive at full confidence with Low severity, and both the asset_tier and repeat_source safeguards fired. The dossier lists 21 related events across app-prod-01 and db-prod-01, including a possible beaconing flow to an external address, so Tier 2 should review the whole set.",
+  "severity": "Low",
+  "severity_justification": "Matches triage Low: a single udp/dns exploit match, with a wider set of related events that needs Tier-2 review.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C4 exploitation, true positive at confidence 1.0.",
+      "evidence_ids": [
+        "EV-D178B128"
+      ]
+    },
+    {
+      "text": "Possible beaconing from app-prod-01 to external 203.0.113.73 over 7 packets.",
+      "evidence_ids": [
+        "EV-A4C296D5"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator on the wire between 10.10.9.11 and app-prod-01 over tcp, 20 packets.",
+      "evidence_ids": [
+        "EV-B1FEAA81"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "db-prod-01",
+    "10.10.3.104",
+    "10.10.2.20"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D178B1285025",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D178B128"
+      ]
+    }
+  ]
+}

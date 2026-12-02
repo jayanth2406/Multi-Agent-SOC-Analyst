@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Possible denial of service alert ALR-57D0B1CE9C2E concerns dev-lab-02: Service http on dev-lab-02 under heavy load from 203.0.113.218; 8 packets, 0.156s. Triage rated it Low severity with disposition TP (C7 Denial of service), and 7 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: block ip 203.0.113.218.",
+  "severity": "Low",
+  "severity_justification": "Triage severity Low with disposition TP; asset tier Low; safeguards []. Set to Low because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Possible denial of service trigger: Service http on dev-lab-02 under heavy load from 203.0.113.218; 8 packets, 0.156s. Triage category C7 (Denial of service) with disposition TP.",
+      "evidence_ids": [
+        "EV-57D0B1CE"
+      ]
+    },
+    {
+      "text": "7 related events were found in the same entities' history (network). Closest matches: EV-1F6AAFCE dev-lab-02 is receiving abnormal volume (0.2 pkt/s) on http; top talker 198.51.100.210; EV-75AB5F09 dev-lab-02 ftp under repeated login traffic (tcp) from 10.10.4.201, lasting 9.051s.",
+      "evidence_ids": [
+        "EV-1F6AAFCE",
+        "EV-75AB5F09"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts dev-lab-02; internal IPs 10.10.9.11; external IPs 203.0.113.218.",
+      "evidence_ids": [
+        "EV-57D0B1CE"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1498 Network Denial of Service by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-57D0B1CE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.218",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-57D0B1CE"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-57D0B1CE9C2E",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-57D0B1CE"
+      ]
+    }
+  ]
+}

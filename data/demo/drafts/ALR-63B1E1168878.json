@@ -1,0 +1,48 @@
+{
+  "executive_summary": "Brute force against a network service alert ALR-63B1E1168878 concerns web-prod-02: Watch 10.10.3.101: rapid-fire ssh logins against web-prod-02, 55 packets so far. Triage rated it Low severity with disposition TP (C2 Credential attack), and 45 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report.",
+  "severity": "Low",
+  "severity_justification": "Triage severity Low with disposition TP; asset tier High; safeguards ['asset_tier', 'repeat_source']. Set to Low because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Brute force against a network service trigger: Watch 10.10.3.101: rapid-fire ssh logins against web-prod-02, 55 packets so far. Triage category C2 (Credential attack) with disposition TP.",
+      "evidence_ids": [
+        "EV-63B1E116"
+      ]
+    },
+    {
+      "text": "45 related events were found in the same entities' history (auth, network). Closest matches: EV-57BA13BF Attack traffic suspected toward 10.10.2.11: source 10.10.3.104, service http, 0 bytes in, 0 bytes ba; EV-EC2568E4 Remote logon by adm.priya to web-prod-02 from 10.10.3.102 (kerberos); 3 host(s) reached in 46 min.",
+      "evidence_ids": [
+        "EV-57BA13BF",
+        "EV-EC2568E4"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts web-prod-02; internal IPs 10.10.3.101, 10.10.2.11.",
+      "evidence_ids": [
+        "EV-63B1E116"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1110 Brute Force by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-63B1E116"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.3.101",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-63B1E1168878",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-63B1E116"
+      ]
+    }
+  ]
+}

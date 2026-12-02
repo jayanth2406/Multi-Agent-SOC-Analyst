@@ -1,0 +1,72 @@
+{
+  "executive_summary": "The account k.rao logged on over kerberos to web-prod-02 from 10.10.3.102 across five hosts in 19 minutes, and triage confirmed a true positive at Critical severity. The dossier shows 39 failed attempts against k.rao from 198.51.100.185 and a chain of rdp logons by adm.rahul and adm.priya from 10.10.4.201 and 10.10.4.202. A svc_deploy shell on web-prod-02 closed unexpectedly. Treat this as active lateral movement. Reset and disable k.rao, and escalate to Tier 2 to review the admin chain and web-prod-02.",
+  "severity": "Critical",
+  "severity_justification": "Triage severity is Critical with confirmed true-positive disposition. Rapid multi-host lateral movement using a user account, plus an admin rdp chain onto a High-tier web server, supports Critical.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "k.rao had a kerberos session to web-prod-02 from 10.10.3.102, reaching 5 hosts in 19 minutes.",
+      "evidence_ids": [
+        "EV-7312546A"
+      ]
+    },
+    {
+      "text": "k.rao was locked out after 39 failed attempts from 198.51.100.185, and 10.10.3.102 had 23 kerberos failures against dc-01 in 10 minutes.",
+      "evidence_ids": [
+        "EV-C74B0422",
+        "EV-EF3AF02A"
+      ]
+    },
+    {
+      "text": "adm.rahul and adm.priya made a chain of rdp logons onto web-prod-02 from 10.10.4.201 and 10.10.4.202 within about 40 minutes.",
+      "evidence_ids": [
+        "EV-5908E09A",
+        "EV-E415CF40"
+      ]
+    },
+    {
+      "text": "An unexpected close by sh on web-prod-02 for svc_deploy happened at the end of the sequence.",
+      "evidence_ids": [
+        "EV-D37682A6"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "k.rao",
+    "10.10.3.102",
+    "adm.rahul",
+    "adm.priya",
+    "svc_deploy",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "k.rao",
+      "rationale": "Credential used for rapid multi-host kerberos sessions after heavy brute-force lockout.",
+      "evidence_ids": [
+        "EV-7312546A",
+        "EV-C74B0422"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "k.rao",
+      "rationale": "Disable until the lateral movement is contained.",
+      "evidence_ids": [
+        "EV-7312546A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7312546ADC18",
+      "rationale": "Hand over to a Tier-2 analyst with this report, including the admin rdp chain and the web-prod-02 shell event.",
+      "evidence_ids": [
+        "EV-7312546A",
+        "EV-D37682A6",
+        "EV-5908E09A"
+      ]
+    }
+  ]
+}

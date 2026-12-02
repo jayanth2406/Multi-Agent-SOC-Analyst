@@ -1,0 +1,61 @@
+{
+  "executive_summary": "An RDP logon for it.support from 10.10.4.201 to ws-mkt-301 was triaged as authorised activity (BTP, 0.95 confidence). The same source and account show about 19 related auth and endpoint events that day: it.support logged on over RDP to five hosts between 11:26 and 15:39 UTC, adm.rahul's directory was locked after 18 bad passwords from 10.10.4.201, and j.thomas was locked out after 14 failures from the same source. Tier 2 should confirm whether this it.support work was planned.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because of lockouts and a multi-host RDP chain from one source.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "RDP logon for it.support from 10.10.4.201 to ws-mkt-301, the trigger.",
+      "evidence_ids": [
+        "EV-505FFD53"
+      ]
+    },
+    {
+      "text": "it.support logged on over RDP to ws-eng-202, ws-fin-102, ws-fin-101, ws-hr-104 and ws-mkt-301 from 10.10.4.201 between 11:26 and 15:39 UTC.",
+      "evidence_ids": [
+        "EV-C2A167ED",
+        "EV-6F5095D4",
+        "EV-1AB1E524",
+        "EV-BABB58C2",
+        "EV-56020547"
+      ]
+    },
+    {
+      "text": "adm.rahul's directory was locked after 18 bad passwords from 10.10.4.201, and j.thomas was locked out after 14 failures from the same source.",
+      "evidence_ids": [
+        "EV-8E6350FF",
+        "EV-18C48408"
+      ]
+    },
+    {
+      "text": "Separately, 37 bad-password events for web-prod-01 from 203.0.113.53 and 37 failures against dc-01 from 198.51.100.239.",
+      "evidence_ids": [
+        "EV-31E8D141",
+        "EV-B6680BB1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "ws-eng-202",
+    "ws-fin-101",
+    "ws-fin-102",
+    "ws-hr-104",
+    "dc-01",
+    "it.support",
+    "j.thomas",
+    "adm.rahul"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-505FFD531094",
+      "rationale": "Multi-host RDP chain and lockouts from one source; confirm the it.support work is planned.",
+      "evidence_ids": [
+        "EV-505FFD53",
+        "EV-8E6350FF",
+        "EV-18C48408"
+      ]
+    }
+  ]
+}

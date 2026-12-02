@@ -1,0 +1,52 @@
+{
+ "executive_summary": "Alert ALR-B1FEAA7FD763 reports that authentication errors piling up on dc-01: 2 from 10.10.5.31, account r.das among them against dc-01, timed 2026-11-06 13:17:30 UTC. Triage rated it Informational on a Critical asset with disposition BTP at confidence 0.80, and 39 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-06 13:17:30 UTC: Authentication errors piling up on dc-01: 2 from 10.10.5.31, account r.das among them.",
+   "evidence_ids": [
+    "EV-B1FEAA7F"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-06 08:26:52 UTC: Repeated authentication failures from 10.10.3.104 against dc-01 (rdp): 27 in 13 min.",
+   "evidence_ids": [
+    "EV-B28FC252"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-06 09:00:47 UTC: Scanning behaviour from 198.51.100.145 toward 10.10.5.31; 2 packets observed against port 2002.",
+   "evidence_ids": [
+    "EV-EEEEA192"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-06 09:14:03 UTC: Failed sign-ins from 10.10.3.104: 4 attempts against dc-01, 1 account(s) involved.",
+   "evidence_ids": [
+    "EV-9629E1F0"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.80; 39 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B1FEAA7F"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "r.das"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B1FEAA7FD763",
+   "rationale": "Close per the BTP triage verdict on dc-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B1FEAA7F"
+   ]
+  }
+ ]
+}

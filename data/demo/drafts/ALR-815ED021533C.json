@@ -1,0 +1,50 @@
+{
+  "executive_summary": "An exploit signature match from external address 203.0.113.105 reached web-prod-01 over UDP/DNS, which triage confirmed as a true positive at full confidence. The same host saw several other exploit-like payloads and abnormal traffic from other external sources in the same day. The source is blocked and the case is handed to Tier 2.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low and the single exploit signature got no reply, so Low is kept, but the repeated payloads against this high-tier host justify tracking.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on UDP/DNS, with 203.0.113.105 talking to web-prod-01 for 0.0 seconds.",
+      "evidence_ids": [
+        "EV-815ED021"
+      ]
+    },
+    {
+      "text": "Exploit-like payloads from 203.0.113.45 and 203.0.113.136 reached web-prod-01 the same day.",
+      "evidence_ids": [
+        "EV-F8EA75EC",
+        "EV-4BDE134E"
+      ]
+    },
+    {
+      "text": "Possible password guessing against web-prod-01 FTP came from 203.0.113.163 earlier that day.",
+      "evidence_ids": [
+        "EV-35B46E15"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.105",
+      "rationale": "Block the external source of the exploit signature.",
+      "evidence_ids": [
+        "EV-815ED021"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "web-prod-01",
+      "rationale": "Hand over to Tier 2 to review the other exploit-like payloads and password guessing against this host.",
+      "evidence_ids": [
+        "EV-815ED021",
+        "EV-F8EA75EC",
+        "EV-35B46E15"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{"executive_summary": "A new rdp session for service account svc_sql opened on ws-eng-202 from external address 203.0.113.114 after one failed try. The same account has an rdp session on ws-fin-102 from 10.10.5.31 and kerberos sessions from 10.10.3.101, and user n.khan has suspicious execution events on ws-eng-202, so this looks like misuse of a service credential. Reset the svc_sql password, block the external source, reset n.khan, and escalate to Tier 2. Do not disable svc_sql outright because service dependencies would break.",
+"severity": "High",
+"severity_justification": "Kept at triage High because a service account logged on remotely from an external address and related endpoint activity sits on the same host.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "New remote session for svc_sql on ws-eng-202 via rdp from 203.0.113.114, after 1 failed try.", "evidence_ids": ["EV-7A7C7C9B"]},
+{"text": "New remote session for svc_sql on ws-fin-102 via rdp from 10.10.5.31.", "evidence_ids": ["EV-6AC52A77"]},
+{"text": "Suspicious execution on ws-eng-202: a cap_capable call by sshd under user n.khan.", "evidence_ids": ["EV-E34979BA"]},
+{"text": "10.10.3.104 produced 55 rejected rdp logons at web-prod-01 in 25 minutes.", "evidence_ids": ["EV-8D14F8E6"]},
+{"text": "rdp logins to app-prod-01 failed 53 times over 17 minutes from 203.0.113.78.", "evidence_ids": ["EV-A48C82D6"]}
+],
+"affected_assets": ["ws-eng-202", "ws-fin-102", "web-prod-01", "app-prod-01", "svc_sql", "n.khan"],
+"actions": [
+{"action": "reset_credentials", "target": "svc_sql", "rationale": "The service account logged on by rdp from an external address and also from an internal address on another workstation; rotating its credential contains the misuse without disabling dependent services.", "evidence_ids": ["EV-7A7C7C9B", "EV-6AC52A77"]},
+{"action": "block_ip", "target": "203.0.113.114", "rationale": "External source of the rdp session that used the service account; blocking it cuts that access path.", "evidence_ids": ["EV-7A7C7C9B"]},
+{"action": "reset_credentials", "target": "n.khan", "rationale": "Suspicious execution events on ws-eng-202 ran under this account, so its credential should be rotated.", "evidence_ids": ["EV-E34979BA", "EV-F2FF8C3F"]},
+{"action": "escalate_tier2", "target": "ALR-7A7C7C9B6C81", "rationale": "Tier 2 should review the svc_sql sessions on ws-eng-202 and ws-fin-102 and the rdp failures against web-prod-01 and app-prod-01 before deciding on any account disable.", "evidence_ids": ["EV-7A7C7C9B", "EV-8D14F8E6", "EV-A48C82D6"]}
+]}

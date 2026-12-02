@@ -1,0 +1,41 @@
+{
+  "executive_summary": "Attack traffic was suspected toward web-prod-01 (10.10.2.10) from external host 198.51.100.77 over a DNS-service signature, with 114 bytes in and none back. Triage classed it as authorised activity (BTP, confidence 0.95), the external address has no public reputation, and no corroborating malicious evidence was found. Close it as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with a BTP disposition, and the attack traffic drew no response bytes.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "198.51.100.77 sent 114 bytes to web-prod-01 on a DNS-service signature and received no response.",
+      "evidence_ids": [
+        "EV-A402656F"
+      ]
+    },
+    {
+      "text": "Triage applied the asset_tier and repeat_source safeguards and classed the activity as authorised.",
+      "evidence_ids": [
+        "EV-00F94C63"
+      ]
+    },
+    {
+      "text": "The destination has no public reputation and the correlated history shows no confirmed malicious indicator.",
+      "evidence_ids": [
+        "EV-06875DFF",
+        "EV-07FC2207"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A402656F0AB2",
+      "rationale": "Triage dismissed this as authorised activity with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A402656F"
+      ]
+    }
+  ]
+}

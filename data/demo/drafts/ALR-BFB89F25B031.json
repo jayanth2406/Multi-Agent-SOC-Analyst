@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Alert ALR-BFB89F25B031 reports that watch 203.0.113.177: rapid-fire ftp logins against dev-lab-02, 24 packets so far against dev-lab-02 from external address 203.0.113.177, timed 2026-11-08 05:37:20 UTC. Triage rated it Low on a Low asset with disposition TP at confidence 1.00, and 18 related events in the same entity history were correlated. Recommended response: block 203.0.113.177 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.177 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 18 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-08 05:37:20 UTC: Watch 203.0.113.177: rapid-fire ftp logins against dev-lab-02, 24 packets so far.",
+   "evidence_ids": [
+    "EV-BFB89F25"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-07 05:38:33 UTC: Login-service flood toward 10.10.1.10 (dc-01) from 10.10.9.11: 83 packets over 1.251s on ssh.",
+   "evidence_ids": [
+    "EV-48FB12CD"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-07 06:10:15 UTC: Service http on dev-lab-02 under heavy load from 10.10.3.104; 12 packets, 0.612s.",
+   "evidence_ids": [
+    "EV-86A9FDFF"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-07 06:17:58 UTC: Rate threshold exceeded on http at dev-lab-02: 198.51.100.182, 4 packets, 24 bytes.",
+   "evidence_ids": [
+    "EV-C4540A04"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 18 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BFB89F25"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dev-lab-02"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BFB89F25B031",
+   "rationale": "Escalate so a Tier 2 analyst can confirm the affected hosts and accounts.",
+   "evidence_ids": [
+    "EV-BFB89F25"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.177",
+   "rationale": "External source 203.0.113.177 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-BFB89F25"
+   ]
+  }
+ ]
+}

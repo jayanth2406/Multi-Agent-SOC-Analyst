@@ -1,0 +1,15 @@
+{"executive_summary": "The adm.priya account opened an rdp session to db-prod-01 from 10.10.4.202, and over about 40 minutes the same admin accounts (adm.priya and adm.rahul) logged on to several servers from 10.10.4.201 and 10.10.4.202. Twenty-two failed rdp logons to web-prod-01 came from external address 203.0.113.73 in the same window. Triage classed this as authorised administrator activity, but the number of hosts reached and the external failures do not fit a single planned session. Confidence is moderate. Block 203.0.113.73 and have Tier 2 confirm the sessions with the administrators before closing.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the admin logons span six hosts and are paired with external rdp failures against a web server.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "adm.priya opened an rdp session to db-prod-01 from 10.10.4.202 within nine minutes, on 2026-11-15 at 01:52 UTC.", "evidence_ids": ["EV-9EDD49F9"]},
+{"text": "adm.priya logged on to web-prod-01 via rdp from 10.10.4.202 after one failed attempt.", "evidence_ids": ["EV-41AFF9F3"]},
+{"text": "adm.rahul reached app-prod-01 and web-prod-02 over rdp within about 11 minutes.", "evidence_ids": ["EV-A0C062B6"]},
+{"text": "22 rdp logins to web-prod-01 failed from external address 203.0.113.73 over nine minutes.", "evidence_ids": ["EV-9BF46B1D"]}
+],
+"affected_assets": ["db-prod-01", "web-prod-01", "web-prod-02", "app-prod-01", "mail-01", "adm.priya", "adm.rahul"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.73", "rationale": "External source of the 22 failed rdp logins to web-prod-01; reputation is unknown and the source has no legitimate reason to use rdp.", "evidence_ids": ["EV-9BF46B1D"]},
+{"action": "escalate_tier2", "target": "ALR-9EDD49F94911", "rationale": "Tier 2 should confirm with adm.priya and adm.rahul that the sessions across six hosts were planned before the alert is closed.", "evidence_ids": ["EV-9EDD49F9", "EV-A0C062B6"]}
+]}

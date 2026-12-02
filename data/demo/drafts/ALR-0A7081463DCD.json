@@ -1,0 +1,52 @@
+{
+  "executive_summary": "A two-packet port scan from external address 198.51.100.74 reached app-prod-01 (10.10.2.20), and triage rated it a true positive at Low. The correlated history shows several exploit and injection-class signatures against the same host from internal and external sources. Block 198.51.100.74 and hand the case to Tier-2 for the exploitation indicators.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low; raised one level because several exploit signatures hit app-prod-01 in the same window.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is a port scan from 198.51.100.74 to 10.10.2.20 on an unknown service, with 2 packets, classed as reconnaissance (triage TP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0A708146"
+      ]
+    },
+    {
+      "text": "IDS signatures show possible exploitation of app-prod-01 over ssl by 10.10.3.104 and by 10.10.3.101 on port 514.",
+      "evidence_ids": [
+        "EV-FAA3A9F8",
+        "EV-D536F14A"
+      ]
+    },
+    {
+      "text": "An exploit-like payload was sent from 10.10.4.201 to app-prod-01 on http, with 432 bytes sent and 2280 returned.",
+      "evidence_ids": [
+        "EV-A85A2CDF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "198.51.100.74"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.74",
+      "rationale": "Containment default for reconnaissance; the source is external.",
+      "evidence_ids": [
+        "EV-0A708146"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0A7081463DCD",
+      "rationale": "Hand over to a Tier-2 analyst with this report, given the exploit signatures on app-prod-01.",
+      "evidence_ids": [
+        "EV-0A708146",
+        "EV-FAA3A9F8",
+        "EV-A85A2CDF"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "executive_summary": "A new remote SSH session was opened for n.khan on web-prod-01 from external address 203.0.113.38 after nine failed attempts. Related authentication activity shows lockouts for n.khan across dc-01 and web-prod-01 and a follow-on logon to three hosts, including ws-eng-202, within ten minutes. Triage rates this as a true positive at full confidence, so reset the account's credentials, disable it and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with a TP disposition, the account reached several hosts after repeated failures, and the target asset tier is High.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "An SSH remote session for n.khan opened on web-prod-01 from external 203.0.113.38 after nine failed tries.",
+      "evidence_ids": [
+        "EV-A209CC64"
+      ]
+    },
+    {
+      "text": "n.khan reached three hosts including ws-eng-202 within ten minutes and hit the Kerberos lockout threshold, with attempts from 198.51.100.14.",
+      "evidence_ids": [
+        "EV-CA40DDF1",
+        "EV-7560D2B4"
+      ]
+    },
+    {
+      "text": "Directory lockouts for n.khan also came from internal 10.10.4.202, and an RDP logon for s.iyer was accepted from 10.10.3.102 on web-prod-01 in the same window.",
+      "evidence_ids": [
+        "EV-12256AD0",
+        "EV-14A24341"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "dc-01",
+    "ws-eng-202",
+    "n.khan"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "n.khan",
+      "rationale": "Containment default for a C3 account compromise with a TP disposition.",
+      "evidence_ids": [
+        "EV-A209CC64"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "n.khan",
+      "rationale": "Stop further lateral movement while the account is investigated.",
+      "evidence_ids": [
+        "EV-A209CC64"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A209CC649E6E",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A209CC64"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Alert ALR-B05EB6D38516 reports that enumeration attempt? 203.0.113.21 kept knocking on port 16018 at 10.10.4.201 for 0.0 seconds against ws-eng-201 from external address 203.0.113.21, timed 2026-11-11 13:10:32 UTC. Triage rated it Low on a Standard asset with disposition TP at confidence 1.00, and 20 related events in the same entity history were correlated. Recommended response: block 203.0.113.21 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.21 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 20 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-11 13:10:32 UTC: Enumeration attempt? 203.0.113.21 kept knocking on port 16018 at 10.10.4.201 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-B05EB6D3"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 07:13:41 UTC: Port sweep suspected: 10.10.4.201 touched dc-01 port 1524 with 2 packets (0 bytes).",
+   "evidence_ids": [
+    "EV-E8082390"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 08:27:07 UTC: 10.10.4.201 sent 48246 bytes to test-vm-01 over tcp/smtp matching an attack signature.",
+   "evidence_ids": [
+    "EV-80B1A2BD"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 09:25:24 UTC: Malware signature: source 203.0.113.164, destination 10.10.4.201 (ws-eng-201), service an unknown se",
+   "evidence_ids": [
+    "EV-F6A3EDA4"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 20 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B05EB6D3"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-eng-201"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B05EB6D38516",
+   "rationale": "Escalate so a Tier 2 analyst can confirm the affected hosts and accounts.",
+   "evidence_ids": [
+    "EV-B05EB6D3"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.21",
+   "rationale": "External source 203.0.113.21 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-B05EB6D3"
+   ]
+  }
+ ]
+}

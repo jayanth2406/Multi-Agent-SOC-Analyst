@@ -1,0 +1,14 @@
+{"executive_summary": "ws-eng-202 exchanged 14 packets with external 203.0.113.125 over tcp/37094, mostly outbound, and triage marked the alert FP under the repeat_source safeguard. The same host shows svc_deploy systemd-udevd events and an n.khan dup2 event earlier in the day. The dossier has no malicious indicator tied to 203.0.113.125, which only appears in a short probe of siem-01, so this closes as benign with the svc_deploy events left for routine review.",
+"severity": "Informational",
+"severity_justification": "Triage set Informational and the dossier holds no indicator that raises it.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "14 packets exchanged between ws-eng-202 and 203.0.113.125 over tcp/37094, mostly outbound (trigger alert).", "evidence_ids": ["EV-5AF9AA83"]},
+{"text": "203.0.113.125 probed siem-01 (10.10.1.30) on port 1352 with 2 packets.", "evidence_ids": ["EV-DF67740E"]},
+{"text": "EDR flagged systemd-udevd (lstat) run by svc_deploy on ws-eng-202.", "evidence_ids": ["EV-7B93242F"]},
+{"text": "n.khan triggered dup2 through sshd on ws-eng-202 earlier the same day.", "evidence_ids": ["EV-CA684DA2"]}
+],
+"affected_assets": ["ws-eng-202", "n.khan", "svc_deploy"],
+"actions": [
+{"action": "close_benign", "target": "ALR-5AF9AA8376FF", "rationale": "Triage marked this FP. The external address shows only a short probe and no malicious indicator, and the svc_deploy process events are routine on this host.", "evidence_ids": ["EV-5AF9AA83"]}
+]}

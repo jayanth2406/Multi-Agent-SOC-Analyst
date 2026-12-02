@@ -1,0 +1,48 @@
+{
+  "executive_summary": "test-vm-01 exchanged 1,080 HTTP packets with 10.10.5.31 and returned about 1 MB, which triage dispositioned as a false positive. The dossier shows 10.10.5.31 as the source of an attack-signature DNS request to 10.10.9.10, a 61.5 packets-per-second load spike on web-prod-01 and repeated ssh probing of dc-01, so the source is not clean. Escalate at Low severity rather than closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and false positive. Kept as a Low escalation because the internal source has several attack-like events against other servers in the same window.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "test-vm-01 exchanged 1,080 HTTP packets with 10.10.5.31 and returned 1,069,052 bytes, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-21141DE1"
+      ]
+    },
+    {
+      "text": "10.10.5.31 sent an attack-signature DNS request to 10.10.9.10 and produced a load spike on web-prod-01 (61.5 packets per second).",
+      "evidence_ids": [
+        "EV-E9F15707",
+        "EV-C38D0C33"
+      ]
+    },
+    {
+      "text": "10.10.5.31 was also rapid-fire SSH probing of dc-01 in the same window.",
+      "evidence_ids": [
+        "EV-60CA58A7"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "web-prod-01",
+    "dc-01",
+    "10.10.5.31",
+    "10.10.9.10",
+    "10.10.9.20",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-21141DE10FF2",
+      "rationale": "Triage said false positive, but 10.10.5.31 has several attack-like events against other hosts. Tier 2 should confirm before closing.",
+      "evidence_ids": [
+        "EV-21141DE1",
+        "EV-C38D0C33",
+        "EV-E9F15707"
+      ]
+    }
+  ]
+}

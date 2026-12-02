@@ -1,0 +1,59 @@
+{
+  "executive_summary": "198.51.100.15 made rapid-fire ftp logins against web-prod-02 (10.10.2.11), with three packets in the trigger window. The host history also shows an ssh logon for adm.rahul from 10.10.5.31, a lab.tester remote session from 10.10.3.101 after three failed tries, and a flood of about 6,000 packets per second from 10.10.4.201. The brute-force and flood activity supports the TP call, and the lab.tester logon after failures raises severity to Medium. Block 198.51.100.15 and escalate to Tier 2 to confirm the lab.tester and adm.rahul sessions.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Low. Medium because a successful remote session followed failed attempts on the same web host, alongside a flood from an internal source.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Rapid ftp logins from 198.51.100.15 to web-prod-02, three packets so far (triage category C2, TP).",
+      "evidence_ids": [
+        "EV-31A8CB92"
+      ]
+    },
+    {
+      "text": "New remote ssh session for lab.tester on web-prod-02 from 10.10.3.101 after three failed tries.",
+      "evidence_ids": [
+        "EV-8C8123CB"
+      ]
+    },
+    {
+      "text": "ssh logon to web-prod-02 by adm.rahul from 10.10.5.31.",
+      "evidence_ids": [
+        "EV-5D6802F6"
+      ]
+    },
+    {
+      "text": "Possible DoS against 10.10.2.11 from 10.10.4.201 at about 6012 packets per second.",
+      "evidence_ids": [
+        "EV-61285ED0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "198.51.100.15",
+    "lab.tester",
+    "adm.rahul",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.15",
+      "rationale": "Source of the rapid ftp logins. External address.",
+      "evidence_ids": [
+        "EV-31A8CB92"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-31A8CB9282FD",
+      "rationale": "Tier 2 to confirm the lab.tester and adm.rahul sessions on web-prod-02.",
+      "evidence_ids": [
+        "EV-31A8CB92",
+        "EV-8C8123CB"
+      ]
+    }
+  ]
+}

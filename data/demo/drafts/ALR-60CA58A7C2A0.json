@@ -1,0 +1,15 @@
+{"executive_summary": "dc-01 received rapid ssh login traffic watched from 10.10.5.31, and triage marked it FP at 0.983 under the asset-tier and repeat_source safeguards. The domain controller also took a 4700 packet-per-second flow from 10.10.3.104, an ssh authentication burst from 10.10.9.20, a port sweep from external 203.0.113.243, and a possible DoS from external 198.51.100.250. Several sources are hitting a Critical-tier domain controller, so Tier-2 should review dc-01 and block 203.0.113.243.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because several separate sources targeted dc-01 with floods, auth bursts and a sweep in the same history.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "High packet rate toward dc-01 (10.10.1.10) from 10.10.3.104: 4700.2 packets per second on port 10313.", "evidence_ids": ["EV-32E07DF1"]},
+{"text": "Too many authentication exchanges from 10.10.9.20 to dc-01 over ssh.", "evidence_ids": ["EV-9E282DC2"]},
+{"text": "Port sweep suspected from external 203.0.113.243 touching dc-01 on port 7402.", "evidence_ids": ["EV-942C32AA"]},
+{"text": "Possible DoS against dc-01 from external 198.51.100.250 at about 0.5 packets per second.", "evidence_ids": ["EV-D3D80E53"]}
+],
+"affected_assets": ["dc-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.243", "rationale": "External port-sweep source against dc-01; block at the perimeter.", "evidence_ids": ["EV-942C32AA"]},
+{"action": "escalate_tier2", "target": "ALR-60CA58A7C2A0", "rationale": "Tier-2 to review dc-01 for the 4700 pps flow and the ssh authentication burst before the FP label is accepted.", "evidence_ids": ["EV-60CA58A7"]}
+]}

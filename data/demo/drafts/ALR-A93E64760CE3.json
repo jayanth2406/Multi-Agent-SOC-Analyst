@@ -1,0 +1,63 @@
+{
+  "executive_summary": "Alert ALR-A93E64760CE3 is a true positive: an EDR alert shows j.thomas running tar via execve on web-prod-02. The same host also shows an IDS exploitation hit from 198.51.100.239, a sleep behaviour-rule hit by lab.tester, and an HTTP injection attempt from 198.51.100.148. Isolate web-prod-02 and send the case to Tier-2, because the execution happened on a host already targeted by exploit traffic.",
+  "severity": "High",
+  "severity_justification": "Triage rates it High on a High-tier asset. The execution on a host targeted by exploit traffic supports High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "EDR alert: j.thomas ran tar (execve) on web-prod-02, the alert trigger.",
+      "evidence_ids": [
+        "EV-A93E6476"
+      ]
+    },
+    {
+      "text": "IDS flagged possible exploitation of web-prod-02 over HTTP from 198.51.100.239.",
+      "evidence_ids": [
+        "EV-3287C55F"
+      ]
+    },
+    {
+      "text": "Behaviour rule hit: lab.tester ran sleep on web-prod-02 with an fstat call.",
+      "evidence_ids": [
+        "EV-9655CAF0"
+      ]
+    },
+    {
+      "text": "Injection-style request from 198.51.100.148 to web-prod-02 over HTTP.",
+      "evidence_ids": [
+        "EV-D62AA04F"
+      ]
+    },
+    {
+      "text": "j.thomas also triggered security_file_open through sshd on ws-eng-201.",
+      "evidence_ids": [
+        "EV-27B84484"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "ws-eng-201",
+    "j.thomas",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "web-prod-02",
+      "rationale": "Containment default for this category; the host shows execution and exploit traffic.",
+      "evidence_ids": [
+        "EV-A93E6476",
+        "EV-3287C55F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A93E64760CE3",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A93E6476"
+      ]
+    }
+  ]
+}

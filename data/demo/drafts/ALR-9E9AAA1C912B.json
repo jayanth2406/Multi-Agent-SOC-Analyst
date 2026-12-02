@@ -1,0 +1,18 @@
+{"executive_summary": "dev-lab-01 (10.10.9.10) opened outbound tcp port 1847 to external address 198.51.100.247 and, in the same day, made several other outbound sessions to external hosts on port 8080 and to 203.0.113.235 and 203.0.113.87. The endpoint agent also flagged a uname command under the lab.tester account. Confidence is high that the lab host is beaconing or exfiltrating, because the pattern repeats across several external addresses. Isolate dev-lab-01, block the external destinations, and escalate to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at High as triaged: the lab host has repeated outbound sessions to several external addresses and an endpoint flag on the same account.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "dev-lab-01 exchanged 2 packets with external address 198.51.100.247 on tcp port 1847, mostly outbound, on 2026-11-12 at 09:18 UTC.", "evidence_ids": ["EV-9E9AAA1C"]},
+{"text": "dev-lab-01 exchanged 7 packets with 203.0.113.191 on tcp port 8080, mostly outbound.", "evidence_ids": ["EV-DA72CF6B"]},
+{"text": "Egress from 10.10.9.10 kept a tcp session open to 203.0.113.235 for about one second.", "evidence_ids": ["EV-B11A8F07"]},
+{"text": "The endpoint agent flagged uname on dev-lab-01 under the lab.tester account.", "evidence_ids": ["EV-38895906"]},
+{"text": "Credential-guessing traffic on ssh came from 198.51.100.94 toward 10.10.9.10.", "evidence_ids": ["EV-D0079460"]}
+],
+"affected_assets": ["dev-lab-01", "lab.tester"],
+"actions": [
+{"action": "isolate_host", "target": "dev-lab-01", "rationale": "The host shows repeated outbound sessions to several external addresses and an endpoint flag, so it is isolated to stop any further channel.", "evidence_ids": ["EV-9E9AAA1C", "EV-DA72CF6B", "EV-38895906"]},
+{"action": "block_ip", "target": "198.51.100.247", "rationale": "External destination of the outbound session on tcp port 1847; reputation is unknown.", "evidence_ids": ["EV-9E9AAA1C"]},
+{"action": "block_ip", "target": "203.0.113.191", "rationale": "External destination of the outbound traffic on port 8080 from dev-lab-01.", "evidence_ids": ["EV-DA72CF6B"]},
+{"action": "escalate_tier2", "target": "ALR-9E9AAA1C912B", "rationale": "Tier 2 should review the dev-lab-01 process list for the outbound sessions and the lab.tester uname activity.", "evidence_ids": ["EV-9E9AAA1C", "EV-38895906"]}
+]}

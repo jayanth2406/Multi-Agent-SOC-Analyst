@@ -1,0 +1,16 @@
+{"executive_summary": "dc-01 took a login-service flood on ftp from external 198.51.100.207, 24 packets in about nine seconds, and triage rated it a true positive at Medium on a Critical-tier domain controller. The same window shows 34 failed kerberos logons from external 198.51.100.230 across five accounts, and n.khan and k.rao were disabled after repeated bad passwords. Tier-2 should block both external sources and confirm that none of the locked accounts were reached.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium as triage set given the Critical asset tier; the dossier shows lockouts but no confirmed successful logon.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Login-service flood toward dc-01 from external 198.51.100.207: 24 packets over 8.9 seconds on ftp (trigger alert).", "evidence_ids": ["EV-5E8AF048"]},
+{"text": "34 failed logins to dc-01 via kerberos from external 198.51.100.230, across 5 accounts.", "evidence_ids": ["EV-0720098E"]},
+{"text": "dc-01 disabled sign-in for n.khan after 6 wrong passwords within 2 minutes.", "evidence_ids": ["EV-8DB02C97"]},
+{"text": "dc-01 disabled sign-in for k.rao after 5 wrong passwords within 6 minutes.", "evidence_ids": ["EV-5D2CBCF1"]}
+],
+"affected_assets": ["dc-01", "n.khan", "k.rao", "r.das"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.207", "rationale": "External source of the login-service flood against dc-01; block at the perimeter.", "evidence_ids": ["EV-5E8AF048"]},
+{"action": "block_ip", "target": "198.51.100.230", "rationale": "External source of 34 failed kerberos logons across five accounts; block at the perimeter.", "evidence_ids": ["EV-0720098E"]},
+{"action": "escalate_tier2", "target": "ALR-5E8AF0485FC6", "rationale": "Tier-2 to confirm that no locked account was signed in from either external source.", "evidence_ids": ["EV-5E8AF048"]}
+]}

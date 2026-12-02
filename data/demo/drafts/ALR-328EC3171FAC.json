@@ -1,0 +1,63 @@
+{
+  "executive_summary": "An attack-signature alert against db-prod-01 (10.10.1.20) from 198.51.100.147 was rated a Medium true positive on a critical database host. Other activity on the same host includes ssh credential guessing from 198.51.100.66 and an attack signature on udp/dns from 203.0.113.177, so several external sources are probing the database. The dossier shows no successful access. Block the two external sources and escalate to Tier-2 to confirm no logon succeeded.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium on a Critical asset; raised to High because several external sources are probing the database over ssh and dns.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "198.51.100.147 sent 114 bytes of dns-service attack traffic to 10.10.1.20 with none returned.",
+      "evidence_ids": [
+        "EV-328EC317"
+      ]
+    },
+    {
+      "text": "198.51.100.66 opened repeated ssh sessions to db-prod-01, matching credential guessing.",
+      "evidence_ids": [
+        "EV-2D1AA090"
+      ]
+    },
+    {
+      "text": "203.0.113.177 sent an attack-signature packet to db-prod-01 over udp/dns.",
+      "evidence_ids": [
+        "EV-D266E200"
+      ]
+    },
+    {
+      "text": "203.0.113.213 sent 300 bytes of payload-inspection-flagged udp traffic to 10.10.1.20.",
+      "evidence_ids": [
+        "EV-44AF25A5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "10.10.1.20"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.147",
+      "rationale": "Block the source of the attack-signature traffic against the database.",
+      "evidence_ids": [
+        "EV-328EC317"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.66",
+      "rationale": "Block the ssh credential-guessing source.",
+      "evidence_ids": [
+        "EV-2D1AA090"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-328EC3171FAC",
+      "rationale": "Tier-2 to confirm no ssh or dns logon succeeded on db-prod-01.",
+      "evidence_ids": [
+        "EV-328EC317",
+        "EV-2D1AA090"
+      ]
+    }
+  ]
+}

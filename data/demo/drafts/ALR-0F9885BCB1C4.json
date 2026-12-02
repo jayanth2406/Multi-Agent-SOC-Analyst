@@ -1,0 +1,73 @@
+{
+  "executive_summary": "Three external sources are sending flood-like traffic: 203.0.113.221 sustains about 4.6 packets per second of tcp toward 10.10.9.11; 203.0.113.249 sends about 2093 packets per second on port 6881 to dev-lab-02; and 203.0.113.149 sends about 666,667 packets per second on http to dev-lab-02. Triage rated it a true positive at 1.0 with Low severity because the asset tier is Low. Block the three sources and escalate only to confirm the volume is not a misconfigured client.",
+  "severity": "Low",
+  "severity_justification": "Kept at Low, matching triage, because the target assets are Low tier and the flood sources are external with no confirmed impact.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Availability risk for 10.10.9.11: sustained tcp traffic from 203.0.113.221 at 4.6 packets per second (triage TP, 1.0).",
+      "evidence_ids": [
+        "EV-0F9885BC"
+      ]
+    },
+    {
+      "text": "dev-lab-02 is receiving about 2093 packets per second on port 6881, with 203.0.113.249 as top talker.",
+      "evidence_ids": [
+        "EV-898F306F"
+      ]
+    },
+    {
+      "text": "Load spike on dev-lab-02 http: 203.0.113.149 drove about 666,667 packets per second.",
+      "evidence_ids": [
+        "EV-D13E356C"
+      ]
+    },
+    {
+      "text": "Internal 10.10.9.11 sent a suspicious request pattern against port 13716 on 10.10.9.10.",
+      "evidence_ids": [
+        "EV-7F82AC08"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "10.10.9.11",
+    "203.0.113.221",
+    "203.0.113.249",
+    "203.0.113.149"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.221",
+      "rationale": "External source of sustained tcp traffic toward 10.10.9.11.",
+      "evidence_ids": [
+        "EV-0F9885BC"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.249",
+      "rationale": "Top talker on dev-lab-02 port 6881.",
+      "evidence_ids": [
+        "EV-898F306F"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.149",
+      "rationale": "Source of the http flood on dev-lab-02.",
+      "evidence_ids": [
+        "EV-D13E356C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0F9885BCB1C4",
+      "rationale": "Confirm the volume is not a misconfigured internal client before closing.",
+      "evidence_ids": [
+        "EV-0F9885BC"
+      ]
+    }
+  ]
+}

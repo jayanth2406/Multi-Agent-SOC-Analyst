@@ -1,0 +1,13 @@
+{"executive_summary": "vpn-01 logged four failed authentications for account j.thomas from external address 198.51.100.87 at 06:00 UTC on 2026-11-04. Triage rated it as a user error with confidence 0.8, kept because the VPN is a High tier asset. The history shows no successful logon from 198.51.100.87, and the other failure bursts in the same window come from different sources, so the alert is closed as benign. Reputation for 198.51.100.87 is unknown because no feed returned data.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because the four failures are below the lockout threshold and no successful logon from the source is recorded.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Authentication errors piling up on vpn-01: 4 failures from 198.51.100.87, with account j.thomas among them, at 06:00 UTC on 2026-11-04.", "evidence_ids": ["EV-2B6AF9B0"]},
+{"text": "Repeated authentication failures from 198.51.100.116 against vpn-01 over the vpn service, 2 in 1 minute, earlier that day.", "evidence_ids": ["EV-1462B84C"]},
+{"text": "One account failed to log in to vpn-01 three times from 203.0.113.183 at 10:59 UTC.", "evidence_ids": ["EV-EBD3308F"]}
+],
+"affected_assets": ["vpn-01", "j.thomas"],
+"actions": [
+{"action": "close_benign", "target": "ALR-2B6AF9B07C97", "rationale": "Triage dismissed the alert as BTP at confidence 0.8. Four failures from one external address below the lockout threshold, with no successful logon from that address in the history.", "evidence_ids": ["EV-2B6AF9B0"]}
+]}

@@ -1,0 +1,74 @@
+{
+  "executive_summary": "ws-eng-201 (10.10.4.201) is receiving and sending malware-like traffic to several external addresses. One session from 203.0.113.180 sent 3114 bytes over http, a second from 203.0.113.171 matched a malware signature, and a 12 KB upload to 203.0.113.137 was followed by a 548 KB download. We are fairly confident the host is compromised and talking to attacker infrastructure. Isolate the workstation, block the external addresses, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage rated this High with a true-positive disposition. There are several malware signature hits and a large inbound transfer on the same workstation, so High is the right level. Not Critical because the dossier does not show lateral movement or data loss beyond this host.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "The trigger session from 203.0.113.180 sent 3114 bytes over tcp/http to ws-eng-201.",
+      "evidence_ids": [
+        "EV-E8935778"
+      ]
+    },
+    {
+      "text": "A malware signature match on port 143 came from 203.0.113.171 to ws-eng-201.",
+      "evidence_ids": [
+        "EV-94A66C43"
+      ]
+    },
+    {
+      "text": "ws-eng-201 uploaded 12892 bytes and downloaded 548008 bytes in a single session with 203.0.113.137, which suggests a payload download.",
+      "evidence_ids": [
+        "EV-DA7874E4"
+      ]
+    },
+    {
+      "text": "The host also made repeated ssh connection attempts to web-prod-02 (10.10.2.11), with 54 packets in about 12 seconds.",
+      "evidence_ids": [
+        "EV-E61D3814"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "web-prod-02",
+    "dev-lab-02"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-201",
+      "rationale": "Contains a host with malware signature hits and a large inbound download.",
+      "evidence_ids": [
+        "EV-E8935778",
+        "EV-DA7874E4"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.180",
+      "rationale": "Source of the trigger session. No public reputation data is available, so the block rests on the observed traffic.",
+      "evidence_ids": [
+        "EV-E8935778"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.137",
+      "rationale": "The 548 KB inbound transfer suggests a payload download from this address.",
+      "evidence_ids": [
+        "EV-DA7874E4"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E8935778FB48",
+      "rationale": "Tier 2 should confirm the malware family from host artefacts and check whether the ssh attempts to web-prod-02 succeeded.",
+      "evidence_ids": [
+        "EV-94A66C43",
+        "EV-E61D3814"
+      ]
+    }
+  ]
+}

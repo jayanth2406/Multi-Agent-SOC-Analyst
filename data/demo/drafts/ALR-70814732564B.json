@@ -1,0 +1,37 @@
+{
+  "executive_summary": "Triage dismissed this exploit-signature alert as benign user error (BTP, confidence 1.0). The trigger is a 115-second tcp/http session from internal host 10.10.3.104 to app-prod-01, and both endpoints are internal. The same entities show other network noise, but none of it is tied to this session. Close the alert as benign and keep the related alerts on their own tracks.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational and the disposition is BTP with full confidence. The only signal is a single internal-to-internal session on a high-asset-tier server.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "The trigger is an exploit signature matched on tcp/http from internal 10.10.3.104 to app-prod-01 for 115.5 seconds, with no external IP involved.",
+      "evidence_ids": [
+        "EV-70814732"
+      ]
+    },
+    {
+      "text": "Other network events in the same history come from external IPs (for example 203.0.113.98 and 203.0.113.227 against app-prod-01), but they are separate alerts and do not corroborate this session.",
+      "evidence_ids": [
+        "EV-936FB892",
+        "EV-1033A003",
+        "EV-C3BD5C82"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.3.104",
+    "10.10.2.20"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-70814732564B",
+      "rationale": "Triage disposition is BTP with confidence 1.0 and no corroborating malicious evidence is tied to this session.",
+      "evidence_ids": [
+        "EV-70814732"
+      ]
+    }
+  ]
+}

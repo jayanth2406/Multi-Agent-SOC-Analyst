@@ -1,0 +1,58 @@
+{
+  "executive_summary": "Dev-lab-01 took an ftp login flood of 24 packets from external address 203.0.113.146, and triage rated it a true positive at Low. The history adds ssh guessing from 203.0.113.185, 28 rejected kerberos logons attributed to 10.10.9.10, and outbound sessions from dev-lab-01 to 198.51.100.91. Block 203.0.113.146 and escalate to Tier-2 at Medium for the credential activity.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low; raised one level because the correlated credential failures and outbound sessions point to a wider attack against the host.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is a 24-packet login flood on ftp from 203.0.113.146 to dev-lab-01 (10.10.9.10), classed as a credential attack (triage TP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0AF4BEFC"
+      ]
+    },
+    {
+      "text": "Credential-guessing traffic on ssh from 203.0.113.185 hit dev-lab-01 in the same period.",
+      "evidence_ids": [
+        "EV-BDE1DD8C"
+      ]
+    },
+    {
+      "text": "28 rejected kerberos logons were attributed to 10.10.9.10 at app-prod-01 in 22 minutes.",
+      "evidence_ids": [
+        "EV-A8256935"
+      ]
+    },
+    {
+      "text": "Dev-lab-01 sent outbound traffic to 198.51.100.91 on port 8080.",
+      "evidence_ids": [
+        "EV-E5625902"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "10.10.9.10",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.146",
+      "rationale": "Containment default for credential attacks; the source is external.",
+      "evidence_ids": [
+        "EV-0AF4BEFC"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0AF4BEFC94B4",
+      "rationale": "Hand over to a Tier-2 analyst to review the outbound sessions from dev-lab-01.",
+      "evidence_ids": [
+        "EV-0AF4BEFC",
+        "EV-BDE1DD8C",
+        "EV-A8256935",
+        "EV-E5625902"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{"executive_summary": "it.support opened an rdp session to ws-mkt-301 from 10.10.4.201 after one failed try, and triage rated it authorised. The same source produced kerberos failures against dc-01, a lockout of j.thomas, and an rdp session by svc_deploy to ws-mkt-301 after 11 failed tries earlier that day. Those service-account and lockout events go beyond the trigger, so Tier-2 should confirm who used the it.support and svc_deploy logons from 10.10.4.201.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because a service account logged on over rdp after 11 failed tries from the same source that locked out j.thomas.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "New rdp session for it.support on ws-mkt-301 from 10.10.4.201 after one failed try (trigger alert).", "evidence_ids": ["EV-5C0C43D8"]},
+{"text": "svc_deploy opened an rdp session to ws-mkt-301 from 10.10.4.201 after 11 failed tries.", "evidence_ids": ["EV-7B98A39D"]},
+{"text": "j.thomas was locked out on dc-01 with the attempts coming from 10.10.4.201.", "evidence_ids": ["EV-CCBC0DB5"]},
+{"text": "Successful remote sign-ins as it.support at ws-fin-102 and ws-eng-202, both from 10.10.4.201.", "evidence_ids": ["EV-91650348", "EV-66313C00"]}
+],
+"affected_assets": ["ws-mkt-301", "dc-01", "ws-fin-102", "ws-eng-202", "it.support", "svc_deploy", "j.thomas"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-5C0C43D85193", "rationale": "Tier-2 to confirm with the it.support owner and the svc_deploy owner whether the rdp logons from 10.10.4.201 were expected.", "evidence_ids": ["EV-5C0C43D8"]}
+]}

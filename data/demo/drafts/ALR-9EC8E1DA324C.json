@@ -1,0 +1,18 @@
+{"executive_summary": "A login-service flood toward dc-01 (10.10.1.10) came from external address 198.51.100.113, and the same domain controller saw ssh and ftp floods from other external sources, including 198.51.100.93, which locked out the svc_sql directory account after 28 bad passwords. Confidence is high that the domain controller is under a sustained credential attack. Block the two external sources, reset the svc_sql credentials, and escalate the domain controller to Tier 2 for review.",
+"severity": "High",
+"severity_justification": "Raised from Medium because the target is the domain controller and a service account was locked out by an external source.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "A login-service flood of 3 packets reached dc-01 from external address 198.51.100.113 over ftp on 2026-11-08 at 01:46 UTC.", "evidence_ids": ["EV-9EC8E1DA"]},
+{"text": "Directory service locked svc_sql after 28 bad passwords within five minutes from origin 198.51.100.93.", "evidence_ids": ["EV-44E2301B"]},
+{"text": "198.51.100.113 also flooded 10.10.9.11 with 4 packets over 8.8 seconds, which points to the same source scanning more than one host.", "evidence_ids": ["EV-7BD0B664"]},
+{"text": "Repeated connection attempts from 203.0.113.86 hit ssh on dc-01 with two packets.", "evidence_ids": ["EV-CC0A28B6"]},
+{"text": "A traffic-volume event showed 9615 packets per second from 203.0.113.148 toward dc-01, which is a high-rate flood on the domain controller.", "evidence_ids": ["EV-BA4AAECD"]}
+],
+"affected_assets": ["dc-01", "svc_sql"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.113", "rationale": "External source of the ftp login flood against dc-01; reputation is unknown but the flood is direct.", "evidence_ids": ["EV-9EC8E1DA"]},
+{"action": "block_ip", "target": "198.51.100.93", "rationale": "External origin of the svc_sql directory lockout after 28 bad passwords.", "evidence_ids": ["EV-44E2301B"]},
+{"action": "reset_credentials", "target": "svc_sql", "rationale": "The service account was locked out by an external source, so its credentials are reset to stop any password guessing that got through.", "evidence_ids": ["EV-44E2301B"]},
+{"action": "escalate_tier2", "target": "ALR-9EC8E1DA324C", "rationale": "Tier 2 should review dc-01 logs for successful logons after the lockout and confirm whether the high-rate traffic from 203.0.113.148 affected authentication.", "evidence_ids": ["EV-9EC8E1DA", "EV-BA4AAECD"]}
+]}

@@ -1,0 +1,15 @@
+{"executive_summary": "app-prod-01 received repeated attack signatures from external 198.51.100.77 across pop3, ftp, http and port 179 within one day, and the trigger returned 30920 bytes back against 1036 bytes in. Triage marked the alert BTP, but repeated signature matches from one external source against the same host need Tier-2 review. No feed returned a reputation for 198.51.100.77, so the source should be blocked pending that review.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because one external source matched attack signatures on several services against app-prod-01 and returned about 30 KB.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Attack traffic from external 198.51.100.77 to 10.10.2.20 over pop3: 1036 bytes in, 30920 bytes back (trigger alert).", "evidence_ids": ["EV-5AE1A90C"]},
+{"text": "198.51.100.77 sent 1256 bytes to app-prod-01 over ftp matching an attack signature.", "evidence_ids": ["EV-15098A43"]},
+{"text": "198.51.100.77 sent 534 bytes to app-prod-01 over tcp/179 matching an attack signature.", "evidence_ids": ["EV-09062A52"]},
+{"text": "A request from 198.51.100.77 to http on web-prod-02 looked like an injection or overflow attempt.", "evidence_ids": ["EV-DBC7908E"]}
+],
+"affected_assets": ["app-prod-01", "web-prod-02"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-5AE1A90C9783", "rationale": "Hand over to Tier-2 to check whether any of the matched sessions on app-prod-01 reached a shell or returned data.", "evidence_ids": ["EV-5AE1A90C"]},
+{"action": "block_ip", "target": "198.51.100.77", "rationale": "Repeated attack signatures from one external source across several services; block pending review.", "evidence_ids": ["EV-5AE1A90C"]}
+]}

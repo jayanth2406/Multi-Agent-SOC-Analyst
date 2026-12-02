@@ -1,0 +1,37 @@
+{
+  "executive_summary": "adm.rahul was locked out on dc-01 after 18 bad passwords within nine minutes, with origin 10.10.4.201. The same source made remote logons as it.support in the prior days, and the history holds many failures against dc-01. This looks like a credential attack on a privileged admin account rather than a single mistyped password. Escalate to Tier-2 to confirm whether the password was guessed and to review the account's recent logons.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium. Kept at Medium because the account is privileged and the repeat source is noted.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: 18 bad passwords within nine minutes locked out adm.rahul on dc-01, origin 10.10.4.201.",
+      "evidence_ids": [
+        "EV-8E6350FF"
+      ]
+    },
+    {
+      "text": "The same source 10.10.4.201 made remote logons as it.support to ws-hr-104 in the prior days.",
+      "evidence_ids": [
+        "EV-EC7AE187"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "adm.rahul",
+    "10.10.4.201",
+    "ws-hr-104"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8E6350FFEBB4",
+      "rationale": "Confirm whether the password was guessed and review recent adm.rahul logons.",
+      "evidence_ids": [
+        "EV-8E6350FF",
+        "EV-EC7AE187"
+      ]
+    }
+  ]
+}

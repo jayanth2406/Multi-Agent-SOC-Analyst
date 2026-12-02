@@ -1,0 +1,17 @@
+{"executive_summary": "An exploit signature matched udp/dns traffic from external address 203.0.113.96 to web-prod-01 (10.10.2.10) for zero seconds. The same server received an exploit-like payload from internal host 10.10.4.202 that drew 982 bytes back, a request from 203.0.113.127 that looked like an injection attempt, and a possible DoS from 203.0.113.97. Confidence is moderate because the dns match is brief, but the returned data from the internal exploit-like payload needs checking. Block the two external sources and have Tier 2 review what the server returned to 10.10.4.202.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because an internal host sent an exploit-like payload to the web server and received a large reply, which goes beyond a single external signature match.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "An exploit signature matched udp/dns traffic from 203.0.113.96 to web-prod-01 for 0.0 seconds on 2026-11-03 at 15:30 UTC.", "evidence_ids": ["EV-9CF41DAE"]},
+{"text": "An exploit-like payload from 10.10.4.202 to web-prod-01 over http sent 393 bytes and got 982 bytes back.", "evidence_ids": ["EV-1ABE66FF"]},
+{"text": "10.10.4.202 sent 538 bytes to web-prod-01 over tcp/ssl that matched an attack signature.", "evidence_ids": ["EV-FB3F6AFF"]},
+{"text": "A request from 203.0.113.127 to web-prod-01 over http looked like an injection or overflow attempt.", "evidence_ids": ["EV-233E3EA9"]},
+{"text": "A possible DoS against web-prod-01 came from 203.0.113.97 at about 5.5 packets per second.", "evidence_ids": ["EV-3FCAE989"]}
+],
+"affected_assets": ["web-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.96", "rationale": "External source of the dns exploit signature on web-prod-01; reputation is unknown.", "evidence_ids": ["EV-9CF41DAE"]},
+{"action": "block_ip", "target": "203.0.113.127", "rationale": "External source of an injection-style request to web-prod-01; blocking it limits further attempts.", "evidence_ids": ["EV-233E3EA9"]},
+{"action": "escalate_tier2", "target": "ALR-9CF41DAE532E", "rationale": "Tier 2 should review the web-prod-01 response to 10.10.4.202 and confirm whether the internal payloads were authorised testing.", "evidence_ids": ["EV-1ABE66FF", "EV-FB3F6AFF"]}
+]}

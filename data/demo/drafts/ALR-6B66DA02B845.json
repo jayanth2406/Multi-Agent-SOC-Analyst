@@ -1,0 +1,42 @@
+{
+  "executive_summary": "Backup server backup-01 (10.10.2.40) sent repeated outbound transfers to external 203.0.113.50 over several ports, including 6881, 445, ftp-data and 14379, with about 8 to 12 KB uploaded in each session. Triage calls this authorised activity, but the pattern of many sessions to one external address across unusual ports looks more like beaconing or staged exfiltration than routine backup. Escalate to Tier 2 to confirm whether the destination is an approved backup target.",
+  "severity": "Low",
+  "severity_justification": "Triage classes this as authorised activity with 0.95 confidence, so severity stays at the low end. The outbound pattern and the unusual port spread justify a Tier 2 look rather than a silent close.",
+  "confidence": 0.65,
+  "key_findings": [
+    {
+      "text": "backup-01 uploaded 8928 bytes to 203.0.113.50 over ftp-data, with a further 11601-byte upload on port 14379 at 03:20Z.",
+      "evidence_ids": [
+        "EV-39004656",
+        "EV-3D35BF6B"
+      ]
+    },
+    {
+      "text": "A beaconing or data transfer pattern was flagged between 10.10.2.40 and 203.0.113.50 with 147 packets.",
+      "evidence_ids": [
+        "EV-CC492FFD"
+      ]
+    },
+    {
+      "text": "The same external address was reached over tcp/6881 with 674 packets, mostly outbound.",
+      "evidence_ids": [
+        "EV-6B66DA02"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.2.40"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6B66DA02B845",
+      "rationale": "Repeated outbound uploads from backup-01 to one external address on several ports need a Tier 2 check against the approved backup destinations.",
+      "evidence_ids": [
+        "EV-CC492FFD",
+        "EV-6B66DA02"
+      ]
+    }
+  ]
+}

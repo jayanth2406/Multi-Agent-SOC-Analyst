@@ -1,0 +1,65 @@
+{
+  "executive_summary": "Workstation ws-fin-102 (10.10.3.102) shows a behaviour rule hit on a process run by user s.iyer, and over about 11 hours it made several outbound contacts to external hosts that look like beaconing or periodic transfers. Triage rated this a true positive with high severity. Confidence is fairly high that the host is compromised, though the malware family is not identified. Isolate ws-fin-102 and escalate to Tier 2 with the list of external destinations.",
+  "severity": "High",
+  "severity_justification": "Triage rated it High on a standard-tier asset. The process behaviour plus repeated outbound contact matches High; Critical is not supported because no bulk transfer is shown.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "A behaviour rule fired on a process run by s.iyer on ws-fin-102, which opened a security-relevant file (/usr/lib/locale/locale-archive).",
+      "evidence_ids": [
+        "EV-D9143E5F"
+      ]
+    },
+    {
+      "text": "ws-fin-102 showed possible beaconing to 198.51.100.90 and periodic outbound flows of 20 packets to 203.0.113.227.",
+      "evidence_ids": [
+        "EV-537A4F3D",
+        "EV-B09FEA3C"
+      ]
+    },
+    {
+      "text": "Known-bad traffic shape from ws-fin-102 to 203.0.113.196 on port 5190, and a suspected malicious session with 203.0.113.198 (1296 bytes over http).",
+      "evidence_ids": [
+        "EV-0A28A4AB",
+        "EV-3C7BFD7F"
+      ]
+    },
+    {
+      "text": "Repeated small outbound sessions to 198.51.100.146, 198.51.100.127 (207 bytes over port 8080) and 198.51.100.253 (port 8080) add to the pattern.",
+      "evidence_ids": [
+        "EV-CEC6EB29",
+        "EV-705FF061",
+        "EV-C036D531"
+      ]
+    },
+    {
+      "text": "Threat intel could not verify the user account name as a domain (virustotal rate limited, otx error), so no external reputation confirms the activity.",
+      "evidence_ids": [
+        "EV-D9143E5F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "s.iyer"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Contain the workstation with the behaviour hit and repeated beacon-like outbound traffic.",
+      "evidence_ids": [
+        "EV-D9143E5F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D9143E5FA53B",
+      "rationale": "Hand over to Tier 2 to review the process and the external destinations.",
+      "evidence_ids": [
+        "EV-D9143E5F"
+      ]
+    }
+  ]
+}

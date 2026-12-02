@@ -1,0 +1,15 @@
+{"executive_summary": "An exploit signature matched on udp/dns from external address 198.51.100.175 toward web-prod-01 (10.10.2.10), lasting 0.0 seconds. The same host received 12 other related network events from several external sources in the same window, so the exposure is wider than this one packet exchange. Reputation for 198.51.100.175 is unknown because no threat feed returned a result. Block the source address and hand the case to Tier 2 to confirm whether the exploit attempt reached the service.",
+"severity": "Medium",
+"severity_justification": "Moved up one level from triage Low because web-prod-01 is a High-tier asset and it was targeted by multiple external sources within the same day.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Exploit signature matched on udp/dns with 198.51.100.175 talking to web-prod-01 for 0.0 seconds.", "evidence_ids": ["EV-73D3BBCE"]},
+{"text": "A request from 198.51.100.241 to dns on web-prod-01 looked like an injection or overflow attempt earlier the same day.", "evidence_ids": ["EV-5ACAC919"]},
+{"text": "A flood-like burst of 9 packets from 198.51.100.99 hit 10.10.2.10 within 0.15 seconds.", "evidence_ids": ["EV-61398D1F"]},
+{"text": "Reputation of 198.51.100.175 is unknown; neither the VirusTotal nor the OTX feed returned a result for it.", "evidence_ids": ["EV-73D3BBCE"]}
+],
+"affected_assets": ["web-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.175", "rationale": "External source of the exploit signature against a High-tier web server; blocking it stops further attempts from this address while the reputation check is open.", "evidence_ids": ["EV-73D3BBCE"]},
+{"action": "escalate_tier2", "target": "ALR-73D3BBCE6E02", "rationale": "Tier 2 should confirm from web server logs whether the dns exploit attempt produced any response and whether other sources in the history are part of one campaign.", "evidence_ids": ["EV-73D3BBCE", "EV-5ACAC919"]}
+]}

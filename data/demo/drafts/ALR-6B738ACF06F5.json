@@ -1,0 +1,47 @@
+{
+  "executive_summary": "A sustained TCP flood of about 2542 packets per second from 203.0.113.197 hit web-prod-02 (10.10.2.11), and triage marked it a false positive because the asset tier is High. The wider history shows malware signatures from 198.51.100.109, several beaconing-style outbound sessions from web-prod-02 to 203.0.113.95 and 203.0.113.86, and password guessing against ssh from 10.10.5.31. Escalate to Tier 2 to check the outbound beaconing before closing the flood.",
+  "severity": "Low",
+  "severity_justification": "The flood alone would close as a false positive, but the outbound beaconing from the same web server is the stronger concern. Low matches a benign triage disposition while keeping the case open.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Sustained TCP traffic of 2542.3 packets per second from 203.0.113.197 hit web-prod-02 at 10:00Z on 2026-11-09.",
+      "evidence_ids": [
+        "EV-6B738ACF"
+      ]
+    },
+    {
+      "text": "Possible beaconing from web-prod-02 (10.10.2.11) to external 203.0.113.95 with 6 packets.",
+      "evidence_ids": [
+        "EV-94EB5730"
+      ]
+    },
+    {
+      "text": "A malware signature from 198.51.100.109 targeted web-prod-02 on port 143.",
+      "evidence_ids": [
+        "EV-DAD30CA5"
+      ]
+    },
+    {
+      "text": "Possible beaconing from web-prod-02 to external 203.0.113.86.",
+      "evidence_ids": [
+        "EV-793F5A5C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6B738ACF06F5",
+      "rationale": "Triage marked the flood a false positive, but web-prod-02 shows outbound beaconing and malware signatures. Tier 2 should check before closing.",
+      "evidence_ids": [
+        "EV-6B738ACF",
+        "EV-94EB5730"
+      ]
+    }
+  ]
+}

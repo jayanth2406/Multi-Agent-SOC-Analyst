@@ -1,0 +1,83 @@
+{
+  "executive_summary": "ws-mkt-301 (10.10.5.31) sent 7 mostly outbound packets to external 203.0.113.40 on tcp/8080. Triage rated it a true positive at full confidence for command and control or exfiltration. The host also has large or periodic outbound flows to other external addresses and an unexpected file open under account r.das. Treat this as an active compromise: isolate the host, block the external destinations and escalate to Tier-2 to check for data loss.",
+  "severity": "High",
+  "severity_justification": "Triage rated High. Outbound flows to several external hosts and an unexpected file open under a user account support keeping High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "7 packets, mostly outbound, from ws-mkt-301 (10.10.5.31) to 203.0.113.40 on tcp/8080.",
+      "evidence_ids": [
+        "EV-D48CD83D"
+      ]
+    },
+    {
+      "text": "Large or periodic outbound flow from ws-mkt-301 to 203.0.113.184 (248 packets), and a smaller flow to 203.0.113.243 (7 packets).",
+      "evidence_ids": [
+        "EV-C7FAE516",
+        "EV-6CB91499"
+      ]
+    },
+    {
+      "text": "ws-mkt-301 sent 207 bytes to 203.0.113.191 on port 8080 and received 134 bytes back.",
+      "evidence_ids": [
+        "EV-53573D02"
+      ]
+    },
+    {
+      "text": "Unexpected openat by cat on ws-mkt-301 under account r.das.",
+      "evidence_ids": [
+        "EV-FD97D9C5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.5.31",
+    "r.das"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Active outbound channel to several external hosts. Isolate before further data leaves the network.",
+      "evidence_ids": [
+        "EV-D48CD83D",
+        "EV-C7FAE516"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.40",
+      "rationale": "Blocks the destination of the flagged tcp/8080 session, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D48CD83D"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.184",
+      "rationale": "Blocks the external host receiving the 248-packet periodic flow.",
+      "evidence_ids": [
+        "EV-C7FAE516"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "r.das",
+      "rationale": "Account appears in an unexpected file open on the host. Reset after the host review.",
+      "evidence_ids": [
+        "EV-FD97D9C5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D48CD83DE09C",
+      "rationale": "Tier-2 to check what data was sent on the outbound flows and whether 203.0.113.191 or 203.0.113.243 received anything sensitive.",
+      "evidence_ids": [
+        "EV-D48CD83D",
+        "EV-53573D02",
+        "EV-C7FAE516"
+      ]
+    }
+  ]
+}

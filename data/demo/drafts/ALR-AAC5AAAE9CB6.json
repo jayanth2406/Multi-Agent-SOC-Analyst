@@ -1,0 +1,70 @@
+{
+ "executive_summary": "ws-eng-202 exchanged 9 packets with external 203.0.113.9 over tcp/8080, mostly outbound. The host also has a suspected malicious session to 198.51.100.135, a malicious-software indicator with 198.51.100.33 and a suspected session to 10.10.9.10 on port 4444. Triage rated it a true positive with high severity. Isolate ws-eng-202, block 203.0.113.9 and escalate.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High and TP with confidence 1.0. Several independent malicious-session indicators on the same workstation support High.",
+ "confidence": 0.85,
+ "key_findings": [
+  {
+   "text": "ws-eng-202 exchanged 9 packets with external 203.0.113.9 over tcp/8080, mostly outbound (EV-AAC5AAAE), flagged as command and control or exfiltration.",
+   "evidence_ids": [
+    "EV-AAC5AAAE"
+   ]
+  },
+  {
+   "text": "A suspected malicious session from 198.51.100.135 sent 8682 bytes over tcp/http (EV-7C2D65A1).",
+   "evidence_ids": [
+    "EV-7C2D65A1"
+   ]
+  },
+  {
+   "text": "A suspected malicious session from 10.10.9.10 sent 620 bytes over tcp/port 4444 (EV-7F4D1E35), a port often used for backdoors.",
+   "evidence_ids": [
+    "EV-7F4D1E35"
+   ]
+  },
+  {
+   "text": "A malicious-software indicator links 198.51.100.33 and ws-eng-202 over 16 tcp packets (EV-310A645E).",
+   "evidence_ids": [
+    "EV-310A645E"
+   ]
+  },
+  {
+   "text": "sshd activity under n.khan on ws-eng-202 (EV-8CAA1575) needs to be checked against the user's expected activity.",
+   "evidence_ids": [
+    "EV-8CAA1575"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-eng-202",
+  "10.10.4.202",
+  "n.khan"
+ ],
+ "actions": [
+  {
+   "action": "isolate_host",
+   "target": "ws-eng-202",
+   "rationale": "Containment default for this category. The workstation has several malicious-session indicators.",
+   "evidence_ids": [
+    "EV-AAC5AAAE",
+    "EV-7C2D65A1"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.9",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-AAC5AAAE"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AAC5AAAE9CB6",
+   "rationale": "Hand over to a Tier-2 analyst with this report.",
+   "evidence_ids": [
+    "EV-AAC5AAAE"
+   ]
+  }
+ ]
+}

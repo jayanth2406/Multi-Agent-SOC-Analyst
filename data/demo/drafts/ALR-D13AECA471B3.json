@@ -1,0 +1,43 @@
+{
+  "executive_summary": "Internal host 10.10.3.101 sent 114 bytes of attack-pattern traffic to mail-01 (10.10.2.30) over dns at 03:58 UTC on 2026-11-03, with no bytes returned. Triage classed it as a true positive at full confidence and set Low severity on a High asset tier. Mail-01 had 19 related network events that day, including password guessing and brute-force traffic from external sources, so Tier 2 should review them together.",
+  "severity": "Low",
+  "severity_justification": "Matches triage Low: a small exploit-pattern send with no response, but the mail host has many related events.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C4 exploitation, true positive at confidence 1.0.",
+      "evidence_ids": [
+        "EV-D13AECA4"
+      ]
+    },
+    {
+      "text": "Possible password guessing and brute-force attempts hit mail-01 over ssh and ftp from external 203.0.113.83 and 198.51.100.175.",
+      "evidence_ids": [
+        "EV-51712CF4",
+        "EV-E5235D61"
+      ]
+    },
+    {
+      "text": "Port sweeps from 10.10.1.50 touched mail-01 on ports 19 and 1839.",
+      "evidence_ids": [
+        "EV-80933752",
+        "EV-E4D5C7E7"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D13AECA471B3",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D13AECA4"
+      ]
+    }
+  ]
+}

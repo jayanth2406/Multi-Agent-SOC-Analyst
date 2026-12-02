@@ -1,0 +1,49 @@
+{
+  "executive_summary": "Alert ALR-A8ABFB2E869F is a benign true positive: 10.10.3.101 caused a five-try lockout of a.mehta on dc-01. The wider window is busier, with repeated kerberos failures from 10.10.3.101 and 10.10.5.31, lockouts of r.das and a.mehta, and an exploit-style hit from 10.10.3.101 against web-prod-02. Escalate to Tier-2, because the cross-account lockouts and the exploit hit from the same source are not explained by user error.",
+  "severity": "Low",
+  "severity_justification": "Triage rates it Informational. Raised to Low because the same source produced an exploit-style hit and several account lockouts across hosts.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Five tries from 10.10.3.101 caused a lockout of a.mehta on dc-01, the alert trigger, classed as user error by triage.",
+      "evidence_ids": [
+        "EV-A8ABFB2E"
+      ]
+    },
+    {
+      "text": "Repeated kerberos failures against dc-01 from 10.10.3.101 and 10.10.5.31, including a lockout of r.das.",
+      "evidence_ids": [
+        "EV-934E3A26",
+        "EV-8AC61507"
+      ]
+    },
+    {
+      "text": "Exploit signature from 10.10.3.101 to web-prod-02 on tcp/http.",
+      "evidence_ids": [
+        "EV-C053E499"
+      ]
+    },
+    {
+      "text": "Web attack indicator from 10.10.3.101 against web-prod-01.",
+      "evidence_ids": [
+        "EV-84E3EAC6"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "web-prod-01 (10.10.2.10)",
+    "web-prod-02 (10.10.2.11)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A8ABFB2E869F",
+      "rationale": "Hand over to a Tier-2 analyst to review 10.10.3.101 across dc-01 and the web hosts.",
+      "evidence_ids": [
+        "EV-A8ABFB2E",
+        "EV-C053E499"
+      ]
+    }
+  ]
+}

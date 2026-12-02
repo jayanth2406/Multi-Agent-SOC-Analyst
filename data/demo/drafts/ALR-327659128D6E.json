@@ -1,0 +1,47 @@
+{
+  "executive_summary": "Triage marked this EDR alert on ws-fin-101 as a false positive: a.mehta's systemd lstat event looks routine. The same host, however, has network indicators that need a look, including a malware-pattern match with 10.10.3.101 and a flow to external 203.0.113.254 on tcp/8080. Those network events are not explained by this alert alone. Escalate to Tier-2 at low severity to confirm the host is clean before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and FP; kept at Low because the host has malware-pattern network events in the same window, so it should not be closed without review.",
+  "confidence": 0.55,
+  "key_findings": [
+    {
+      "text": "The trigger is a routine-looking systemd lstat event by a.mehta on ws-fin-101 that triage dismissed as a false positive.",
+      "evidence_ids": [
+        "EV-32765912"
+      ]
+    },
+    {
+      "text": "ws-fin-101 sent 207 bytes to 203.0.113.254 over tcp/8080.",
+      "evidence_ids": [
+        "EV-E6853127"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator on the wire involved 203.0.113.243 and 10.10.3.101, 16 packets over tcp.",
+      "evidence_ids": [
+        "EV-6A912327"
+      ]
+    },
+    {
+      "text": "198.51.100.95 sent traffic to 10.10.3.101 that matched a malware pattern over tcp.",
+      "evidence_ids": [
+        "EV-65B28F85"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-327659128D6E",
+      "rationale": "Triage dismissed the EDR event, but unresolved network malware-pattern hits on the same host need a Tier-2 check before closing.",
+      "evidence_ids": [
+        "EV-32765912",
+        "EV-6A912327"
+      ]
+    }
+  ]
+}

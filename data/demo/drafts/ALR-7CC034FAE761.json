@@ -1,0 +1,74 @@
+{
+  "executive_summary": "Service account svc_sql logged on to web-prod-02 over Kerberos from 10.10.5.31, which had already produced repeated failures against dc-01 and lockouts of r.das. A remote session for k.rao also came from 10.10.5.31 over SMB, and EDR shows sshd activity under lab.tester on web-prod-02. Confidence is high that this is account compromise and lateral movement. Reset and disable svc_sql, and escalate to Tier 2 to review 10.10.5.31.",
+  "severity": "Critical",
+  "severity_justification": "Triage severity is Critical. A service account logon from a source with many failures, plus lockouts of other accounts, matches the Critical rating.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Trigger: svc_sql kerberos session to web-prod-02 from 10.10.5.31, across three hosts in 27 minutes.",
+      "evidence_ids": [
+        "EV-7CC034FA"
+      ]
+    },
+    {
+      "text": "Repeated authentication failures from 10.10.5.31 against dc-01, four in three minutes.",
+      "evidence_ids": [
+        "EV-45E7E066"
+      ]
+    },
+    {
+      "text": "r.das was locked out after five failed attempts from 10.10.5.31 and could not log in later.",
+      "evidence_ids": [
+        "EV-DDF8A311",
+        "EV-FFF74384"
+      ]
+    },
+    {
+      "text": "k.rao opened a new SMB session on dc-01 from 10.10.5.31.",
+      "evidence_ids": [
+        "EV-7233FF6D"
+      ]
+    },
+    {
+      "text": "EDR alert for web-prod-02: lab.tester ran sshd (openat).",
+      "evidence_ids": [
+        "EV-A38E3896"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "dc-01",
+    "svc_sql",
+    "r.das",
+    "k.rao",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "svc_sql",
+      "rationale": "Service account used from a source with repeated failures; rotate its credentials.",
+      "evidence_ids": [
+        "EV-7CC034FA"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "svc_sql",
+      "rationale": "Containment default for this category; disable until Tier 2 confirms the logon was authorised.",
+      "evidence_ids": [
+        "EV-7CC034FA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7CC034FAE761",
+      "rationale": "Hand over to Tier 2 to review 10.10.5.31 and the lockouts of r.das and k.rao.",
+      "evidence_ids": [
+        "EV-7CC034FA",
+        "EV-FFF74384"
+      ]
+    }
+  ]
+}

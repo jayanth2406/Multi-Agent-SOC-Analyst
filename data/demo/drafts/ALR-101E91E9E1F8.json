@@ -1,0 +1,92 @@
+{
+  "executive_summary": "svc_backup opened an ssh session to dc-01 from 10.10.9.10, and triage rated it a true positive at 1.0 with Critical severity. The account had already been locked out after 29 failed kerberos attempts from 198.51.100.22, and 198.51.100.238 made 30 failed sign-ins against mail-01. Dozens of kerberos failures against dc-01 from internal hosts suggest a broader credential attack on the domain controller. Reset and disable svc_backup, block the two external sources, and escalate immediately.",
+  "severity": "Critical",
+  "severity_justification": "Matches the triage severity of Critical: a service account remote logon to a domain controller after repeated external failures.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "ssh session to dc-01 by svc_backup from 10.10.9.10, a remote logon that triage classed as lateral movement (C3).",
+      "evidence_ids": [
+        "EV-101E91E9"
+      ]
+    },
+    {
+      "text": "svc_backup was locked out after 29 failed kerberos attempts from 198.51.100.22.",
+      "evidence_ids": [
+        "EV-B9449441"
+      ]
+    },
+    {
+      "text": "198.51.100.238 made 30 failed sign-ins against mail-01 across 3 accounts.",
+      "evidence_ids": [
+        "EV-DE4EC7F1"
+      ]
+    },
+    {
+      "text": "Internal 10.10.3.102 produced 3 rejected kerberos logons at dc-01 within one minute, and k.rao was locked out after 6 failures from 10.10.3.104.",
+      "evidence_ids": [
+        "EV-D368D4A7",
+        "EV-A6569008"
+      ]
+    },
+    {
+      "text": "s.iyer recorded bad-password events on dc-01 from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-C2E0C4A1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "svc_backup",
+    "10.10.9.10",
+    "198.51.100.22",
+    "198.51.100.238",
+    "mail-01",
+    "k.rao",
+    "s.iyer"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "svc_backup",
+      "rationale": "Service account used for the remote logon to dc-01 and locked out by external failures.",
+      "evidence_ids": [
+        "EV-101E91E9",
+        "EV-B9449441"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "svc_backup",
+      "rationale": "Disable until the ssh session is confirmed; check that no backup job depends on it first.",
+      "evidence_ids": [
+        "EV-101E91E9"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.22",
+      "rationale": "External source of 29 failed kerberos attempts against svc_backup.",
+      "evidence_ids": [
+        "EV-B9449441"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.238",
+      "rationale": "External source of 30 failed sign-ins against mail-01.",
+      "evidence_ids": [
+        "EV-DE4EC7F1"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-101E91E9E1F8",
+      "rationale": "Hand over to a Tier 2 analyst immediately; dc-01 is Critical.",
+      "evidence_ids": [
+        "EV-101E91E9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "executive_summary": "app-prod-01 took an HTTP service load event from internal address 10.10.4.202 (7 packets over 0.46 seconds). Over the same day 10.10.4.202 also moved about 11.6 KB to external 198.51.100.141 on port 50051, and it has port sweeps, probes and injection-like requests against several internal servers. Triage rated it a true positive at Medium severity. Block 198.51.100.141 and escalate to Tier 2 to check the internal source.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium, true positive, on a high-tier asset. Kept at Medium because the source is internal and the external transfer is small, not a confirmed exfiltration.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "10.10.4.202 drove an HTTP service load event on app-prod-01 (7 packets over 0.46 seconds), the trigger for this alert.",
+      "evidence_ids": [
+        "EV-2195BDCE"
+      ]
+    },
+    {
+      "text": "ws-eng-202 (10.10.4.202) sent 11,607 bytes to external 198.51.100.141 on port 50051, and app-prod-01 sent a matching outbound flow to the same address.",
+      "evidence_ids": [
+        "EV-CE7B178E",
+        "EV-253B3326"
+      ]
+    },
+    {
+      "text": "10.10.4.202 probed ws-fin-102 and mail-01 and sent traffic to web-prod-02 in the same window.",
+      "evidence_ids": [
+        "EV-F2BA0060",
+        "EV-6ADDA920",
+        "EV-62CB806C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "web-prod-02",
+    "ws-eng-202",
+    "ws-fin-102",
+    "mail-01",
+    "10.10.4.202",
+    "198.51.100.141"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.141",
+      "rationale": "External destination of the 11.6 KB transfer from the internal source. Block until the destination is cleared.",
+      "evidence_ids": [
+        "EV-CE7B178E",
+        "EV-253B3326"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2195BDCEAD9F",
+      "rationale": "Hand over to Tier 2 to check ws-eng-202 (10.10.4.202) for scanning or compromise before any containment.",
+      "evidence_ids": [
+        "EV-2195BDCE",
+        "EV-F2BA0060"
+      ]
+    }
+  ]
+}

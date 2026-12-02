@@ -1,0 +1,51 @@
+{
+  "executive_summary": "app-prod-01 (10.10.2.20) was port-scanned from 203.0.113.100 on tcp/5190, which triage marked as a false positive at 1.0 confidence. The same host sent about 37 KB over smtp to each of two external IPs, and a possible beaconing flow to 198.51.100.161 is also in the history. Triage does not explain those events, so Tier 2 should check them before closing. Severity stays Low because the scan itself is weak.",
+  "severity": "Low",
+  "severity_justification": "Triage rated FP at 1.0, but the outbound SMTP uploads and beaconing-style flow on the same host are unexplained.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: 24 packets from 203.0.113.100 to app-prod-01 on tcp/5190, rated FP at 1.0 confidence.",
+      "evidence_ids": [
+        "EV-EF718EA5",
+        "EV-8EBFD406"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent about 37 KB to 198.51.100.208 and 198.51.100.99 over smtp, with about 3 KB returned each time.",
+      "evidence_ids": [
+        "EV-628AEC7B",
+        "EV-23A6002A"
+      ]
+    },
+    {
+      "text": "Possible beaconing or data transfer from 10.10.2.20 to external 198.51.100.161.",
+      "evidence_ids": [
+        "EV-7229DD7A"
+      ]
+    },
+    {
+      "text": "An exploit signature matched on tcp/445 from internal 10.10.3.101 to app-prod-01 for 1.1 s.",
+      "evidence_ids": [
+        "EV-282FB9AE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)",
+    "10.10.3.101",
+    "10.10.3.104"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EF718EA5A3F5",
+      "rationale": "Tier 2 should check the SMTP transfers and the beaconing-style flow from app-prod-01 before closing.",
+      "evidence_ids": [
+        "EV-EF718EA5",
+        "EV-628AEC7B",
+        "EV-7229DD7A"
+      ]
+    }
+  ]
+}

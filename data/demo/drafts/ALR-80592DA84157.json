@@ -1,0 +1,65 @@
+{
+  "executive_summary": "ws-mkt-301 at 10.10.5.31 made an external connection to 198.51.100.86 flagged as command-and-control, and the same host shows remote-access malware activity, a suspicious sshd execution under r.das, and beaconing to 203.0.113.110. Triage confirmed a true positive with High severity. The host should be isolated and the external source blocked.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High, and the host shows several linked indicators: malware-like session, beaconing and a large upload to an external address.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "ws-mkt-301 was involved in a session that looks like remote-access malware with peer 198.51.100.83.",
+      "evidence_ids": [
+        "EV-97F32B8D"
+      ]
+    },
+    {
+      "text": "A suspicious sshd execution on ws-mkt-301 ran under r.das.",
+      "evidence_ids": [
+        "EV-31B85E33"
+      ]
+    },
+    {
+      "text": "ws-mkt-301 beaconed to external 203.0.113.110 and uploaded 13,259 bytes to 203.0.113.10.",
+      "evidence_ids": [
+        "EV-D3B9FB99",
+        "EV-0D558572"
+      ]
+    },
+    {
+      "text": "The trigger is a 6-byte outbound session to 198.51.100.86 with no public reputation.",
+      "evidence_ids": [
+        "EV-80592DA8"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Isolate the host from the network while the remote-access session and beaconing are investigated.",
+      "evidence_ids": [
+        "EV-97F32B8D",
+        "EV-D3B9FB99",
+        "EV-80592DA8"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.86",
+      "rationale": "Block the external address that the trigger session contacted.",
+      "evidence_ids": [
+        "EV-80592DA8"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ws-mkt-301",
+      "rationale": "Escalate for host forensics on the r.das sshd activity and the remote-access session.",
+      "evidence_ids": [
+        "EV-31B85E33",
+        "EV-97F32B8D"
+      ]
+    }
+  ]
+}

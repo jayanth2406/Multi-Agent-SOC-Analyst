@@ -1,0 +1,48 @@
+{
+  "executive_summary": "10.10.1.50 probed about eight internal hosts in about 15 minutes on tcp, including app-prod-01, db-prod-01, web-prod-01 and mail-01, and the trigger on test-vm-01 is one of those probes. Triage marked the activity as authorised (BTP, confidence 0.95), which fits a scheduled scan, but the sweep reaches production hosts and test-vm-01 has a possible beaconing flow to 198.51.100.192. Tier-2 should confirm the scan is sanctioned before closing, and severity stays low.",
+  "severity": "Low",
+  "severity_justification": "Triage marked it authorised with confidence 0.95. Low is kept because the sweep reaches production hosts and the target host shows possible beaconing.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "10.10.1.50 probed about eight internal hosts in about 15 minutes over tcp, including app-prod-01, db-prod-01, web-prod-01 and mail-01.",
+      "evidence_ids": [
+        "EV-8EEF33D2",
+        "EV-EE085157",
+        "EV-E8929404",
+        "EV-450C7214"
+      ]
+    },
+    {
+      "text": "test-vm-01 (10.10.9.20) shows a possible beaconing or data transfer flow to external 198.51.100.192.",
+      "evidence_ids": [
+        "EV-5A9BB70D"
+      ]
+    },
+    {
+      "text": "The trigger is an 18-packet tcp/111 probe from 10.10.1.50 to 10.10.9.20, which triage rated as authorised activity.",
+      "evidence_ids": [
+        "EV-91234E4A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01 (10.10.9.20)",
+    "app-prod-01",
+    "db-prod-01",
+    "web-prod-01",
+    "mail-01",
+    "dev-lab-01 (10.10.9.10)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-91234E4AAA8A",
+      "rationale": "Triage says authorised, but the sweep reaches production hosts and test-vm-01 shows possible beaconing. Tier-2 should confirm the scan is sanctioned.",
+      "evidence_ids": [
+        "EV-91234E4A",
+        "EV-5A9BB70D"
+      ]
+    }
+  ]
+}

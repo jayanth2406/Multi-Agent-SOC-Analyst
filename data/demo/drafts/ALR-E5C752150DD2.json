@@ -1,0 +1,61 @@
+{
+  "executive_summary": "Sustained tcp traffic from external IP 198.51.100.7 at 0.7 packets per second reached dev-lab-02 (10.10.9.11) on 2026-11-05. Triage rated it a low-severity true positive denial-of-service risk. The host also received several other external floods and login bursts, and it sent a brute-force attempt to dev-lab-01 from inside, so the scope is wider than this one source. Block 198.51.100.7 and escalate to Tier 2 to review dev-lab-02's internal activity.",
+  "severity": "Medium",
+  "severity_justification": "The external source is low-rate, but dev-lab-02 also sent a brute-force attempt to dev-lab-01 and received several other attacks. That is one level above Low.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "198.51.100.7 sent sustained tcp traffic to dev-lab-02 (10.10.9.11) at 0.7 packets per second.",
+      "evidence_ids": [
+        "EV-E5C75215"
+      ]
+    },
+    {
+      "text": "Other external sources flooded or probed dev-lab-02, including 203.0.113.157 (79 ssh packets in 1.2 seconds), 203.0.113.202 (6 packets in 5.5 seconds) and 203.0.113.179 (13.9 packets per second on http).",
+      "evidence_ids": [
+        "EV-372B724B",
+        "EV-9A4ACCEB",
+        "EV-6BDC259D"
+      ]
+    },
+    {
+      "text": "203.0.113.109 sent 53 rapid authentication packets to the login service on 10.10.9.11.",
+      "evidence_ids": [
+        "EV-7C12E691"
+      ]
+    },
+    {
+      "text": "10.10.9.11 sent a brute-force signature on ftp to dev-lab-01 (10.10.9.10), so the host may also be a source.",
+      "evidence_ids": [
+        "EV-D034B3EE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "dev-lab-01",
+    "10.10.9.11",
+    "198.51.100.7",
+    "203.0.113.157",
+    "203.0.113.179"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.7",
+      "rationale": "Block the external source of the sustained traffic.",
+      "evidence_ids": [
+        "EV-E5C75215"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E5C752150DD2",
+      "rationale": "Hand over to Tier 2 to check dev-lab-02 for compromise, given its brute-force attempt toward dev-lab-01.",
+      "evidence_ids": [
+        "EV-E5C75215",
+        "EV-D034B3EE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+ "executive_summary": "web-prod-02 (10.10.2.11) was under heavy HTTP load from 198.51.100.42 for about 98 seconds, and triage confirmed a denial-of-service attempt. The host also shows exploitation-signature traffic from internal sources 10.10.5.31 and 10.10.3.101, a malware signature from 203.0.113.99, and credential guessing on ftp from 203.0.113.2. Confidence in the DoS finding is high. Block 198.51.100.42 and escalate to Tier 2 to review the other sources and the outbound connection to 198.51.100.70.",
+ "severity": "Medium",
+ "severity_justification": "Triage rated it Medium; the availability impact is real but the dossier shows no confirmed compromise, so Medium is kept.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "Trigger: HTTP service on web-prod-02 under heavy load from 198.51.100.42, 10 packets over 97.8 seconds.",
+   "evidence_ids": [
+    "EV-9422436A"
+   ]
+  },
+  {
+   "text": "Exploitation-signature traffic against web-prod-02 over ssl came from internal sources 10.10.5.31 and 10.10.3.101 (111 packets in one event).",
+   "evidence_ids": [
+    "EV-50292FCC",
+    "EV-0D55EF3C",
+    "EV-4120FDEA"
+   ]
+  },
+  {
+   "text": "A malware signature from 203.0.113.99 and credential guessing on ftp from 203.0.113.2 both hit web-prod-02.",
+   "evidence_ids": [
+    "EV-1E34F4AA",
+    "EV-B7ACE797"
+   ]
+  },
+  {
+   "text": "Sustained availability pressure on 10.10.2.11: a flood from internal 10.10.9.11 and sustained tcp from 203.0.113.19.",
+   "evidence_ids": [
+    "EV-7D6B7775",
+    "EV-BC39183C",
+    "EV-97B5BDB1"
+   ]
+  },
+  {
+   "text": "web-prod-02 made unusual outbound traffic to 198.51.100.70 on port 8080.",
+   "evidence_ids": [
+    "EV-DB4CD387"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "198.51.100.42",
+   "rationale": "External source of the DoS trigger; block it at the perimeter.",
+   "evidence_ids": [
+    "EV-9422436A"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-9422436AC087",
+   "rationale": "Tier 2 should review the internal sources and the outbound connection to 198.51.100.70.",
+   "evidence_ids": [
+    "EV-9422436A",
+    "EV-DB4CD387"
+   ]
+  }
+ ]
+}

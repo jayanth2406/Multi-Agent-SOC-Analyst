@@ -1,0 +1,52 @@
+{
+  "executive_summary": "Host 10.10.1.50 sent short probes to many internal systems between about 01:00 and 02:50Z on 2026-11-10, covering web-prod-01, web-prod-02, backup-01, vpn-01, mail-01, test-vm-01 and db-prod-01. Triage marked it as authorised activity, which may be true for a scanner, but the breadth across hosts is more than a single service check. Confirm with the owner of 10.10.1.50 that the scan was approved before closing. The flood-like rate reported from 10.10.4.202 in the same window looks like a measurement artefact and should be checked separately.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP. Severity is one level up because the scan spans many hosts and needs an authorisation check.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: 10.10.1.50 probed http on 10.10.2.10 (web-prod-01) for 0.709 seconds.",
+      "evidence_ids": [
+        "EV-845D2BDA"
+      ]
+    },
+    {
+      "text": "10.10.1.50 sent 2-packet probes to web-prod-02, backup-01, vpn-01, mail-01, test-vm-01 and db-prod-01 with short bursts.",
+      "evidence_ids": [
+        "EV-8652B296",
+        "EV-D77F10AB",
+        "EV-61F5099F",
+        "EV-6115C723",
+        "EV-9E4B4B19",
+        "EV-0AE110AA"
+      ]
+    },
+    {
+      "text": "A reported flood of 666,666 packets per second from 10.10.4.202 toward web-prod-01 is likely an artefact but is unverified.",
+      "evidence_ids": [
+        "EV-A54499A1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "web-prod-02",
+    "backup-01",
+    "vpn-01",
+    "mail-01",
+    "test-vm-01",
+    "db-prod-01",
+    "10.10.1.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-845D2BDAFC19",
+      "rationale": "Confirm whether 10.10.1.50 is an approved scanner before closing.",
+      "evidence_ids": [
+        "EV-845D2BDA",
+        "EV-D77F10AB"
+      ]
+    }
+  ]
+}

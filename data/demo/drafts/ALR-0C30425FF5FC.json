@@ -1,0 +1,54 @@
+{
+  "executive_summary": "Service account svc_deploy ran systemd-udevd on dev-lab-01, and triage marked it authorised activity. Related endpoint events show the same account running ps and systemd-udevd on other hosts, and a worm or backdoor-profile session to dev-lab-01 from 198.51.100.244. Escalate to Tier-2 at Low to confirm whether these runs are expected deployment work.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because the same service account shows out-of-place process runs across several hosts.",
+  "confidence": 0.55,
+  "key_findings": [
+    {
+      "text": "The trigger is svc_deploy running systemd-udevd on dev-lab-01 (triage BTP, confidence 0.95).",
+      "evidence_ids": [
+        "EV-0C30425F"
+      ]
+    },
+    {
+      "text": "Behaviour-rule hits show systemd-udevd run by svc_deploy on dev-lab-01, both on close and openat calls.",
+      "evidence_ids": [
+        "EV-01E837C9",
+        "EV-DF7B59CF"
+      ]
+    },
+    {
+      "text": "The endpoint agent flagged a ps run by svc_deploy on app-prod-01.",
+      "evidence_ids": [
+        "EV-DD55EA1D"
+      ]
+    },
+    {
+      "text": "A session to dev-lab-01 from 198.51.100.244 fits a worm or backdoor profile, with 640 bytes transferred.",
+      "evidence_ids": [
+        "EV-36843D97"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "app-prod-01",
+    "web-prod-02",
+    "ws-eng-202",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0C30425FF5FC",
+      "rationale": "Confirm the svc_deploy process runs against the deployment schedule and review the worm-profile session.",
+      "evidence_ids": [
+        "EV-0C30425F",
+        "EV-01E837C9",
+        "EV-DF7B59CF",
+        "EV-DD55EA1D",
+        "EV-36843D97"
+      ]
+    }
+  ]
+}

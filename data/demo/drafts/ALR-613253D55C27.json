@@ -1,0 +1,16 @@
+{"executive_summary": "j.thomas opened a new ssh session on mail-01 from 10.10.4.201 after 11 failed tries, and triage rated it a true positive at Critical with repeat_source and asset_tier safeguards. The same source produced a j.thomas lockout on dc-01, an it.support rdp session to ws-hr-104, and an unusual rdp logon on ws-fin-102, which points to lateral movement from one internal address. Tier-2 should reset and disable j.thomas and escalate to trace the sessions from 10.10.4.201.",
+"severity": "Critical",
+"severity_justification": "Kept at Critical as triage set: an account reached a mail server after 11 failures and the same source produced lockouts and rdp sessions on other hosts.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "New remote session for j.thomas on mail-01 via ssh from 10.10.4.201 after 11 failed tries (trigger alert).", "evidence_ids": ["EV-613253D5"]},
+{"text": "Lockout of j.thomas on dc-01 with the attempts coming from 10.10.4.201.", "evidence_ids": ["EV-45E53F20"]},
+{"text": "it.support opened an rdp session to ws-hr-104 from 10.10.4.201 after prior failures.", "evidence_ids": ["EV-AD69C7AA"]},
+{"text": "Unusual rdp logon for it.support on ws-fin-102 from 10.10.4.201.", "evidence_ids": ["EV-1DC3ECCC"]}
+],
+"affected_assets": ["mail-01", "dc-01", "ws-hr-104", "ws-fin-102", "j.thomas", "it.support"],
+"actions": [
+{"action": "reset_credentials", "target": "j.thomas", "rationale": "Account reached mail-01 after 11 failures from an internal source that also locked the account on dc-01.", "evidence_ids": ["EV-613253D5"]},
+{"action": "disable_user", "target": "j.thomas", "rationale": "Disable until the owner confirms the ssh session and the 10.10.4.201 activity.", "evidence_ids": ["EV-613253D5"]},
+{"action": "escalate_tier2", "target": "ALR-613253D55C27", "rationale": "Tier-2 to trace the sessions from 10.10.4.201 across mail-01, dc-01, ws-hr-104 and ws-fin-102.", "evidence_ids": ["EV-613253D5"]}
+]}

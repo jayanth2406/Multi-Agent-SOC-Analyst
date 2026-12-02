@@ -1,0 +1,51 @@
+{
+  "executive_summary": "Backup server backup-01 exchanged 690 packets with external 203.0.113.50 on tcp/ssh, and triage called it authorised activity. The history shows repeated possible beaconing and periodic outbound flows to the same address, plus an ftp-data upload of about 8.9 KB and an 11.6 KB upload. Escalate to Tier-2 at Low to confirm that the transfers are expected backup traffic.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because the repeated outbound transfers to one external address are not clearly explained by a backup job.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The trigger is 690 packets exchanged between backup-01 (10.10.2.40) and 203.0.113.50 on tcp/ssh, mostly outbound (triage BTP, confidence 0.95).",
+      "evidence_ids": [
+        "EV-0D713EFD"
+      ]
+    },
+    {
+      "text": "Possible beaconing or data transfer ran from 10.10.2.40 to 203.0.113.50 across several sessions.",
+      "evidence_ids": [
+        "EV-315B15F4",
+        "EV-3938F26E"
+      ]
+    },
+    {
+      "text": "backup-01 reached out to 203.0.113.50 over ftp-data, uploading 8,928 bytes.",
+      "evidence_ids": [
+        "EV-739294C9"
+      ]
+    },
+    {
+      "text": "backup-01 uploaded 11,607 bytes to 203.0.113.50 in a single session.",
+      "evidence_ids": [
+        "EV-B34D956B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.2.40",
+    "203.0.113.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0D713EFDD432",
+      "rationale": "Confirm the transfers to 203.0.113.50 match a known backup schedule before closure.",
+      "evidence_ids": [
+        "EV-0D713EFD",
+        "EV-315B15F4",
+        "EV-739294C9",
+        "EV-B34D956B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "executive_summary": "External 203.0.113.205 probed mail-01 (10.10.2.30) on tcp/6789 at 02:36 UTC on 2026-11-14 with two packets, a possible service discovery. Triage confirmed it as a true positive at full confidence with Low severity on a High asset tier. Mail-01 saw ten related network events that day, including ssh brute-force and flood traffic from several other external addresses, which Tier 2 should review alongside this probe. Block the probing address and escalate.",
+  "severity": "Low",
+  "severity_justification": "Matches triage Low: a single two-packet probe, but the host has heavy related activity.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C1 reconnaissance, true positive at confidence 1.0.",
+      "evidence_ids": [
+        "EV-D1228E88"
+      ]
+    },
+    {
+      "text": "A brute-force signature on tcp/ssh targeted mail-01 from 203.0.113.207.",
+      "evidence_ids": [
+        "EV-F5C95898"
+      ]
+    },
+    {
+      "text": "Repeated floods and ssh hammering at mail-01 came from 198.51.100.12, 198.51.100.172 and 203.0.113.230.",
+      "evidence_ids": [
+        "EV-0B023F7C",
+        "EV-F89DD051",
+        "EV-D742FD53"
+      ]
+    },
+    {
+      "text": "Threat intel has no public reputation for 203.0.113.205.",
+      "evidence_ids": [
+        "EV-D1228E88"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "203.0.113.205"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.205",
+      "rationale": "Block the external source of the reconnaissance probe.",
+      "evidence_ids": [
+        "EV-D1228E88"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D1228E88CF14",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D1228E88"
+      ]
+    }
+  ]
+}

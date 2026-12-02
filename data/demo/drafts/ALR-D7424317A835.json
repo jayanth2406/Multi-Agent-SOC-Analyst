@@ -1,0 +1,82 @@
+{
+  "executive_summary": "ws-eng-202 (10.10.4.202) made a one-second external session to 198.51.100.73 with no bytes uploaded. Triage rated it a true positive at full confidence for command and control or exfiltration. The host also has an exploit signature toward app-prod-01, an 11.6 KB upload to 198.51.100.125, sshd activity under n.khan, and repeated ssh hammering from 10.10.4.201. Isolate the host, block 198.51.100.73, reset n.khan's credentials and escalate.",
+  "severity": "High",
+  "severity_justification": "Triage rated High. Exploit traffic, sshd activity under a user account and a large upload point to a likely compromise.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "External communication from ws-eng-202 to 198.51.100.73 for 1.0 second.",
+      "evidence_ids": [
+        "EV-D7424317"
+      ]
+    },
+    {
+      "text": "ws-eng-202 uploaded 11,613 bytes to 198.51.100.125 on port 62226.",
+      "evidence_ids": [
+        "EV-D529BC75"
+      ]
+    },
+    {
+      "text": "sshd activity under user n.khan on ws-eng-202: openat and dup2 calls.",
+      "evidence_ids": [
+        "EV-236F0880",
+        "EV-CA684DA2"
+      ]
+    },
+    {
+      "text": "Exploit signature matched on tcp/http from 10.10.4.202 to app-prod-01 for 2.9 seconds.",
+      "evidence_ids": [
+        "EV-E7D87329"
+      ]
+    },
+    {
+      "text": "10.10.4.201 is hammering ssh on 10.10.4.202 with 54 packets.",
+      "evidence_ids": [
+        "EV-71EAEDE0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.202",
+    "app-prod-01",
+    "n.khan"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "Upload, sshd activity and exploit traffic from the host. Isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-D7424317",
+        "EV-236F0880"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.73",
+      "rationale": "Destination of the flagged external session, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D7424317"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "n.khan",
+      "rationale": "sshd activity under this account on the host. Reset after the host review.",
+      "evidence_ids": [
+        "EV-CA684DA2"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D7424317A835",
+      "rationale": "Tier-2 to check what was uploaded to 198.51.100.125 and whether the exploit against app-prod-01 succeeded.",
+      "evidence_ids": [
+        "EV-D7424317",
+        "EV-D529BC75",
+        "EV-E7D87329"
+      ]
+    }
+  ]
+}

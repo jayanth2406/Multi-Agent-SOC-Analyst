@@ -1,0 +1,51 @@
+{
+  "executive_summary": "A sustained TCP flood at 2,149.6 packets per second from 203.0.113.91 toward app-prod-01 (10.10.2.20) was judged a false positive at full confidence. The same host saw 14 related network events that day, including a 666,667 packet-per-second load spike from 198.51.100.6, rapid login traffic from 198.51.100.213 and a malware signature from 10.10.3.104. The unexplained volume on a high-tier application server means the alert should not be closed without a check. Tier 2 should confirm whether this was a load test.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because app-prod-01 is a high-tier asset and the traffic volume is unexplained.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Sustained TCP of 2,149.6 packets per second from 203.0.113.91 toward app-prod-01 (10.10.2.20), the trigger.",
+      "evidence_ids": [
+        "EV-419494D3"
+      ]
+    },
+    {
+      "text": "Load spike on app-prod-01 over HTTP from 198.51.100.6 at 666,666.7 packets per second, and rapid login traffic from 198.51.100.213 (45 packets).",
+      "evidence_ids": [
+        "EV-A7DE77FC",
+        "EV-8544FC6B"
+      ]
+    },
+    {
+      "text": "A malware signature from 10.10.3.104 to app-prod-01 over HTTP (0.5 s), and an IDS exploit hit from 10.10.9.11.",
+      "evidence_ids": [
+        "EV-BDABDCEF",
+        "EV-F9CFC391"
+      ]
+    },
+    {
+      "text": "Outbound flows from app-prod-01 to external hosts 198.51.100.182, 198.51.100.140 and 198.51.100.219 on port 8080.",
+      "evidence_ids": [
+        "EV-85104B8C",
+        "EV-DD3DC63C",
+        "EV-C932B6E1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)",
+    "203.0.113.91 (external)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-419494D34D57",
+      "rationale": "Traffic volume on app-prod-01 is unexplained; Tier 2 to confirm the load source before closing.",
+      "evidence_ids": [
+        "EV-419494D3",
+        "EV-A7DE77FC"
+      ]
+    }
+  ]
+}

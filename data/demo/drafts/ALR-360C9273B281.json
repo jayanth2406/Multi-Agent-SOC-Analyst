@@ -1,0 +1,35 @@
+{
+  "executive_summary": "Three bad-password events for dc-01 (10.10.3.104) within one minute, flagged as user error and dismissed as benign at 0.8 confidence. dc-01 is a Critical asset and the alert fired on asset tier alone. The related history has 44 events, including lockouts for a.mehta and an exploit-like payload from 10.10.3.104 to app-prod-01. This alert alone shows no external attacker, so close it as benign with the related items reviewed separately.",
+  "severity": "Informational",
+  "severity_justification": "Triage dismissed it as BTP, and the alert itself has no corroborating malicious evidence.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Three bad-password events for dc-01 from 10.10.3.104 within one minute.",
+      "evidence_ids": [
+        "EV-360C9273"
+      ]
+    },
+    {
+      "text": "An exploit-like payload went from 10.10.3.104 to app-prod-01 on dns, 114 bytes sent, 0 returned, on 2026-11-13.",
+      "evidence_ids": [
+        "EV-F3D5DD7B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "10.10.3.104",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-360C9273B281",
+      "rationale": "Triage dismissed this as BTP; no corroborating malicious evidence was found for this alert.",
+      "evidence_ids": [
+        "EV-360C9273"
+      ]
+    }
+  ]
+}

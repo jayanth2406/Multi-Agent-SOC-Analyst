@@ -1,0 +1,65 @@
+{
+  "executive_summary": "A login-service flood from 198.51.100.202 targeted ws-eng-201 (10.10.4.201) on ftp, with 24 packets over 9.7 seconds, classed as credential attack and a true positive at full confidence. The related history shows repeated kerberos failures against dc-01 from the same host, a Directory lock on it.support after 25 bad passwords, and a malware signature from 203.0.113.164 to ws-eng-201. Block the source address, isolate ws-eng-201 pending review, and escalate to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Low, but corroborating auth failures and a malware signature on the target raise it one level.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Brute-force flood from 198.51.100.202 to ws-eng-201 on ftp, 24 packets over 9.672 s (T1110).",
+      "evidence_ids": [
+        "EV-35FE8D7D"
+      ]
+    },
+    {
+      "text": "A malware signature matched traffic from 203.0.113.164 to ws-eng-201 on 2026-11-11.",
+      "evidence_ids": [
+        "EV-F6A3EDA4"
+      ]
+    },
+    {
+      "text": "Directory locked it.support after 25 bad passwords from 10.10.4.201 within two minutes.",
+      "evidence_ids": [
+        "EV-07639971"
+      ]
+    },
+    {
+      "text": "ws-eng-201 sent 48246 bytes to test-vm-01 over tcp/smtp, matching an attack signature.",
+      "evidence_ids": [
+        "EV-80B1A2BD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201 (10.10.4.201)",
+    "dc-01",
+    "ws-fin-102",
+    "test-vm-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.202",
+      "rationale": "Block the external brute-force source, as the category default.",
+      "evidence_ids": [
+        "EV-35FE8D7D"
+      ]
+    },
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-201",
+      "rationale": "Isolate while the malware signature and outbound attack-signature traffic are reviewed.",
+      "evidence_ids": [
+        "EV-F6A3EDA4",
+        "EV-80B1A2BD"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-35FE8D7D9E09",
+      "rationale": "Hand over to Tier 2 with the auth lockouts and malware signature.",
+      "evidence_ids": [
+        "EV-35FE8D7D"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "executive_summary": "198.51.100.93 scanned ws-eng-202 for service discovery on tcp/1494, and the workstation has other external and internal contacts in the same window. These include an ssh login flood from 203.0.113.26 and a malware-like exchange between ws-eng-202 and ws-eng-201. Block 198.51.100.93 and 203.0.113.26, and escalate to Tier 2 to review ws-eng-202.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low, but ws-eng-202 has an ssh login flood and a malware-like exchange with another internal workstation, so Medium is justified.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Service discovery against ws-eng-202 from 198.51.100.93 on tcp/1494; this is the trigger.",
+      "evidence_ids": [
+        "EV-53E081BE"
+      ]
+    },
+    {
+      "text": "ssh login flood toward ws-eng-202 from 203.0.113.26, 83 packets over 1.373 seconds.",
+      "evidence_ids": [
+        "EV-13F50588"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between ws-eng-202 and ws-eng-201 on http, 30 packets.",
+      "evidence_ids": [
+        "EV-3367D43B"
+      ]
+    },
+    {
+      "text": "ws-eng-202 reached out to 198.51.100.96 over port 8080 and received 18 bytes back.",
+      "evidence_ids": [
+        "EV-1CD27F6C"
+      ]
+    },
+    {
+      "text": "ws-eng-202 hammered ssh on 10.10.2.10 with 83 packets.",
+      "evidence_ids": [
+        "EV-9AF9D40C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202 (10.10.4.202)",
+    "ws-eng-201 (10.10.4.201)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.93",
+      "rationale": "Contain the external scanner of ws-eng-202.",
+      "evidence_ids": [
+        "EV-53E081BE"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.26",
+      "rationale": "Contain the external source of the ssh login flood against ws-eng-202.",
+      "evidence_ids": [
+        "EV-13F50588"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-53E081BEC250",
+      "rationale": "Review ws-eng-202 and the malware-like exchange with ws-eng-201.",
+      "evidence_ids": [
+        "EV-53E081BE",
+        "EV-3367D43B"
+      ]
+    }
+  ]
+}

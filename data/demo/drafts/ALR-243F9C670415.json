@@ -1,0 +1,70 @@
+{
+  "executive_summary": "ws-mkt-301 contacted external 198.51.100.28 with a six-byte upload, the trigger for a High TP alert on a Standard-tier workstation. The same host shows a chain of outbound sessions to several external addresses, including 14.5 KB over ssh to 198.51.100.56, and cat activity under r.das. Isolate ws-mkt-301, block 198.51.100.28, and escalate, since the pattern fits command-and-control and possible data leaving the host.",
+  "severity": "High",
+  "severity_justification": "Triage rated High with a TP disposition at confidence 1.0, and the correlated outbound pattern supports it, so the severity stays at High.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "ws-mkt-301 talked to 198.51.100.28 for 0.0 seconds and uploaded 6 bytes; this is the trigger.",
+      "evidence_ids": [
+        "EV-243F9C67"
+      ]
+    },
+    {
+      "text": "Outbound ssh from ws-mkt-301 to 198.51.100.56 carried 14,512 bytes.",
+      "evidence_ids": [
+        "EV-00596136"
+      ]
+    },
+    {
+      "text": "ws-mkt-301 sent small outbound flows to 198.51.100.110 on port 3846 and to 198.51.100.63 on port 4194.",
+      "evidence_ids": [
+        "EV-1841A804",
+        "EV-83EB81DA"
+      ]
+    },
+    {
+      "text": "cat activity under r.das was reported on ws-mkt-301.",
+      "evidence_ids": [
+        "EV-5D076167"
+      ]
+    },
+    {
+      "text": "Reconnaissance from 203.0.113.185 toward 10.10.5.31 (ws-mkt-301) on port 2605.",
+      "evidence_ids": [
+        "EV-641A2D8E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Containment default for this category; the host shows repeated outbound sessions and reconnaissance.",
+      "evidence_ids": [
+        "EV-243F9C67",
+        "EV-00596136"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.28",
+      "rationale": "The trigger destination is external; block it as the containment default.",
+      "evidence_ids": [
+        "EV-243F9C67"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-243F9C670415",
+      "rationale": "Review ws-mkt-301 for the r.das cat activity and the outbound transfers before clearing the host.",
+      "evidence_ids": [
+        "EV-243F9C67",
+        "EV-5D076167"
+      ]
+    }
+  ]
+}

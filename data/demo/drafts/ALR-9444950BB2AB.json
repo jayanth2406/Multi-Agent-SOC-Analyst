@@ -1,0 +1,46 @@
+{
+ "executive_summary": "An attack-traffic alert from 203.0.113.201 to db-prod-01 (10.10.1.20) was closed by triage as a false positive. The database host also has a hostile-input event from 198.51.100.222, a possible password-guessing attempt against SSH from 203.0.113.106, and a scan from an internal host. Confidence that the trigger alone is benign is moderate. Escalate to Tier 2 with low severity to review db-prod-01.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational; the other hostile activity on a critical database host justifies Low.",
+ "confidence": 0.5,
+ "key_findings": [
+  {
+   "text": "Trigger: attack traffic from 203.0.113.201 on service port 20508, 544 bytes in and 304 bytes back.",
+   "evidence_ids": [
+    "EV-9444950B"
+   ]
+  },
+  {
+   "text": "Malformed or hostile input reached db-prod-01 over http from 198.51.100.222, 7 packets.",
+   "evidence_ids": [
+    "EV-DDFC4987"
+   ]
+  },
+  {
+   "text": "Possible password guessing against db-prod-01 over ssh from 203.0.113.106.",
+   "evidence_ids": [
+    "EV-65FC557F"
+   ]
+  },
+  {
+   "text": "Scanning from internal 10.10.4.201 toward db-prod-01 on port 5810.",
+   "evidence_ids": [
+    "EV-C9C7D524"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "db-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-9444950BB2AB",
+   "rationale": "Triage closed this as FP, but the password-guessing and hostile-input events on db-prod-01 need a Tier-2 check.",
+   "evidence_ids": [
+    "EV-9444950B",
+    "EV-65FC557F"
+   ]
+  }
+ ]
+}

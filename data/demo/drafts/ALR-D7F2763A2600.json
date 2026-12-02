@@ -1,0 +1,71 @@
+{
+  "executive_summary": "A port probe from external 203.0.113.211 to ws-eng-201 (10.10.4.201) on tcp/4443 is a true positive at full confidence for reconnaissance. The host also received short connections from 203.0.113.38 and 203.0.113.30, repeated ssh logins from 203.0.113.69, and it scanned 10.10.5.31 itself. Block the probing address and the most active external sources, then escalate for a review of ws-eng-201.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Low. Reconnaissance from several sources with no confirmed success in the dossier keeps the rating at Low.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Possible service discovery against ws-eng-201: 203.0.113.211 to 10.10.4.201 on tcp/4443, 2 packets.",
+      "evidence_ids": [
+        "EV-D7F2763A"
+      ]
+    },
+    {
+      "text": "Repeated ssh logins against ws-eng-201 from 203.0.113.69, lasting 1.27 seconds.",
+      "evidence_ids": [
+        "EV-C8884644"
+      ]
+    },
+    {
+      "text": "Many short connections from 203.0.113.38 to ws-eng-201 on port 58080, 2 packets.",
+      "evidence_ids": [
+        "EV-12ECC2A8"
+      ]
+    },
+    {
+      "text": "Many short connections from 203.0.113.30 to ws-eng-201 on port 1998, 2 packets.",
+      "evidence_ids": [
+        "EV-BDE8CEF6"
+      ]
+    },
+    {
+      "text": "ws-eng-201 scanned 10.10.5.31 (ws-mkt-301) on port 9503, 2 packets.",
+      "evidence_ids": [
+        "EV-783585FE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "ws-mkt-301"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.211",
+      "rationale": "Source of the port probe, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D7F2763A"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.69",
+      "rationale": "Source of the repeated ssh logins against the host.",
+      "evidence_ids": [
+        "EV-C8884644"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D7F2763A2600",
+      "rationale": "Tier-2 to review ws-eng-201, including its scan toward 10.10.5.31.",
+      "evidence_ids": [
+        "EV-D7F2763A",
+        "EV-783585FE",
+        "EV-12ECC2A8"
+      ]
+    }
+  ]
+}

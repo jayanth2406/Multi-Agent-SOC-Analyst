@@ -1,0 +1,53 @@
+{
+  "executive_summary": "External IP 198.51.100.170 sent a dns-service attack to app-prod-01 (10.10.2.20), and triage confirmed a true positive at Low severity. The same host shows a port sweep from 198.51.100.46, password guessing from 198.51.100.14, and large outbound transfers to 203.0.113.42 and 198.51.100.35. The attack pattern on app-prod-01 is broader than the trigger. Raise severity to Medium, block 198.51.100.170, and escalate to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low, but app-prod-01 is High tier and sees a broader external attack pattern plus large outbound uploads. One level up is justified.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "198.51.100.170 sent 114 bytes over dns to app-prod-01 (10.10.2.20), with no reply, which matches the C4 exploitation category.",
+      "evidence_ids": [
+        "EV-7AEEFD51"
+      ]
+    },
+    {
+      "text": "A port sweep from 198.51.100.46 touched app-prod-01 with 14 packets, and password guessing against ftp came from 198.51.100.14.",
+      "evidence_ids": [
+        "EV-90FF1F1A",
+        "EV-60233367"
+      ]
+    },
+    {
+      "text": "app-prod-01 talked to 198.51.100.35 for 75.6 seconds and uploaded 11613 bytes, with a second upload to 203.0.113.42.",
+      "evidence_ids": [
+        "EV-BCB6B42C",
+        "EV-79B4F81C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "198.51.100.170",
+    "198.51.100.35"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.170",
+      "rationale": "External source of the dns exploitation attempt against app-prod-01.",
+      "evidence_ids": [
+        "EV-7AEEFD51"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7AEEFD5145D3",
+      "rationale": "Hand over to a Tier-2 analyst with this report, including the large outbound uploads from app-prod-01.",
+      "evidence_ids": [
+        "EV-7AEEFD51",
+        "EV-BCB6B42C"
+      ]
+    }
+  ]
+}

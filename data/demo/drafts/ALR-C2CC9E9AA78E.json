@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Port scan detected on dev-lab-02 from external address 203.0.113.239 was recorded at 2026-11-11 14:08:04 UTC: Possible service discovery against dev-lab-02: 203.0.113.239 -> 10.10.9.11, tcp/port 987, 2 pkts. Triage rated it Low on a Low asset with disposition TP at confidence 1.00, and 7 related events in the same entity history were correlated. Recommended response: block 203.0.113.239 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.239 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 7 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-11 14:08:04 UTC: Possible service discovery against dev-lab-02: 203.0.113.239 -> 10.10.9.11, tcp/port 987, 2 pkts.",
+   "evidence_ids": [
+    "EV-C2CC9E9A"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 09:48:27 UTC: dev-lab-02 ftp under repeated login traffic (tcp) from 10.10.4.201, lasting 9.051s.",
+   "evidence_ids": [
+    "EV-75AB5F09"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 10:04:28 UTC: Recon activity logged for 10.10.9.11. Origin 10.10.3.104, protocol tcp, 0.0s of probing.",
+   "evidence_ids": [
+    "EV-FE469BDF"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 11:40:24 UTC: Possible DoS: target 10.10.9.11 (dev-lab-02), source 203.0.113.32, rate 1686.7 packets per second.",
+   "evidence_ids": [
+    "EV-06503892"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 7 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C2CC9E9A"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dev-lab-02"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-C2CC9E9AA78E",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-C2CC9E9A"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.239",
+   "rationale": "External source 203.0.113.239 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-C2CC9E9A"
+   ]
+  }
+ ]
+}

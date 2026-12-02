@@ -1,0 +1,51 @@
+{
+  "executive_summary": "A heavy HTTP load against app-prod-01 (10.10.2.20) from external 198.51.100.157 is a confirmed denial-of-service attempt. The same server shows a larger wave of attacks in the same window, including a 500000 packet-per-second flood from 198.51.100.113 and outbound smtp transfers of about 37 KB from app-prod-01 to 198.51.100.208 and 198.51.100.99. Block 198.51.100.157 and hand the case to Tier 2, which should also check the outbound smtp transfers.",
+  "severity": "Medium",
+  "severity_justification": "Triage confirmed the alert as a true positive with full confidence and rated it Medium. The High asset tier and the wider flood history support Medium rather than Critical.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "HTTP service on app-prod-01 was under heavy load from 198.51.100.157, with 12 packets over 84.94 seconds.",
+      "evidence_ids": [
+        "EV-6C0EAB83"
+      ]
+    },
+    {
+      "text": "High packet rate toward app-prod-01 from 198.51.100.113, at 500000 packets per second on http.",
+      "evidence_ids": [
+        "EV-29850987"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent 37508 bytes over smtp to 198.51.100.208, with a further 37232-byte transfer to 198.51.100.99.",
+      "evidence_ids": [
+        "EV-628AEC7B",
+        "EV-23A6002A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "198.51.100.157"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.157",
+      "rationale": "Containment default for this category. The source is an external address confirmed as the flood source.",
+      "evidence_ids": [
+        "EV-6C0EAB83"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6C0EAB83BCD9",
+      "rationale": "Hand over to a Tier 2 analyst with this report, including the outbound smtp transfers from app-prod-01.",
+      "evidence_ids": [
+        "EV-6C0EAB83",
+        "EV-628AEC7B"
+      ]
+    }
+  ]
+}

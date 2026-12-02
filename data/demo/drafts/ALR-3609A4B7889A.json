@@ -1,0 +1,48 @@
+{
+  "executive_summary": "Attack traffic from 203.0.113.201 hit test-vm-01 (10.10.9.20) on dns, 114 bytes in and none back, classed as exploitation and a true positive at full confidence. The related history adds a behaviour rule hit for svc_deploy and a worm or backdoor-profile session from 203.0.113.223 with 3024 bytes. Block the source address and escalate, since the test host shows follow-on activity.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Low on a low-tier asset, but the worm-profile session and beaconing on the same host raise it one level.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Exploit traffic from 203.0.113.201 to test-vm-01 on dns, 114 bytes in and 0 bytes back (T1190).",
+      "evidence_ids": [
+        "EV-3609A4B7"
+      ]
+    },
+    {
+      "text": "A session to test-vm-01 from 203.0.113.223 fits a worm or backdoor profile, with 3024 bytes transferred.",
+      "evidence_ids": [
+        "EV-F53DCEA8"
+      ]
+    },
+    {
+      "text": "test-vm-01 showed possible beaconing to external 203.0.113.233 on 2026-11-07.",
+      "evidence_ids": [
+        "EV-953956E1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01 (10.10.9.20)",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.201",
+      "rationale": "Block the external exploit source, as the category default.",
+      "evidence_ids": [
+        "EV-3609A4B7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-3609A4B7889A",
+      "rationale": "Hand over to Tier 2 with the worm-profile session and beaconing on test-vm-01.",
+      "evidence_ids": [
+        "EV-3609A4B7"
+      ]
+    }
+  ]
+}

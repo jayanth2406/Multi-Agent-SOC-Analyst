@@ -1,0 +1,52 @@
+{
+ "executive_summary": "On 2026-11-11 08:04:18 UTC, eDR alert for dev-lab-01: lab.tester ran lscpu (fstat) with [{'name': 'fd', 'type': 'int', 'value': 5}, {'name': 'statbuf', 'type': 'struct stat*', 'value': '0x7FFC8C065160'}] on dev-lab-01. Triage rated it Medium on a Low asset with disposition TP at confidence 0.99, and 11 related events in the same entity history were correlated. Recommended response: keep the host under watch while Tier 2 confirms scope; hand off to Tier 2 with this report.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 11 correlated events supports that rating.",
+ "confidence": 0.99,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-11 08:04:18 UTC: EDR alert for dev-lab-01: lab.tester ran lscpu (fstat) with [{'name': 'fd', 'type': 'int', 'value': 5}, {'name': 'statbuf', 'type': 'struct stat*', 'value': '0x7FFC8C065160'}].",
+   "evidence_ids": [
+    "EV-AE105DB4"
+   ]
+  },
+  {
+   "text": "Related endpoint event at 2026-11-11 05:14:57 UTC: Suspicious execution on app-prod-01: close by systemd, user lab.tester, args [{'name': 'fd', 'type':",
+   "evidence_ids": [
+    "EV-E6B1AC5D"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 05:14:59 UTC: Malware-like traffic between 10.10.4.202 and dev-lab-01 (10.10.9.10) on http: 18 packets.",
+   "evidence_ids": [
+    "EV-0269EA74"
+   ]
+  },
+  {
+   "text": "Related endpoint event at 2026-11-11 05:29:12 UTC: sshd (getdents64) on test-vm-01 looked out of place for lab.tester.",
+   "evidence_ids": [
+    "EV-05BB28DC"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 0.99; 11 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-AE105DB4"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dev-lab-01",
+  "lab.tester"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AE105DB4CDE2",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-AE105DB4"
+   ]
+  }
+ ]
+}

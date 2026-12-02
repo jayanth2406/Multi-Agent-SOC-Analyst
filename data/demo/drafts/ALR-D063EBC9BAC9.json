@@ -1,0 +1,41 @@
+{
+  "executive_summary": "A single 0.0-second port 137 probe from external 203.0.113.196 hit db-prod-01 (10.10.1.20) at 23:25 UTC on 2026-11-04. Triage dismissed it as a false positive at confidence 0.999, and the alert was investigated only because the asset_tier safeguard fired on a Critical asset. The dossier lists 8 related network events on db-prod-01 but gives no corroboration that this probe is malicious. Close as benign.",
+  "severity": "Informational",
+  "severity_justification": "Matches triage: false positive at confidence 0.999 with a single brief probe and no corroboration.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C1 reconnaissance and a false positive at confidence 0.999.",
+      "evidence_ids": [
+        "EV-D063EBC9"
+      ]
+    },
+    {
+      "text": "The probe lasted 0.0 seconds against the Critical asset 10.10.1.20, with no follow-up from 203.0.113.196 in the dossier.",
+      "evidence_ids": [
+        "EV-D063EBC9"
+      ]
+    },
+    {
+      "text": "Threat intel has no public reputation for 203.0.113.196.",
+      "evidence_ids": [
+        "EV-D063EBC9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "10.10.1.20",
+    "203.0.113.196"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-D063EBC9BAC9",
+      "rationale": "Triage false positive with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-D063EBC9"
+      ]
+    }
+  ]
+}

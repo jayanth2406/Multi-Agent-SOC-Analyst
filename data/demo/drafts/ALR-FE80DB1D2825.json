@@ -1,0 +1,51 @@
+{
+  "executive_summary": "adm.rahul was locked out by 23 bad passwords from external 198.51.100.153, and within about an hour both adm.rahul and adm.priya logged on over rdp to several Critical hosts, including dc-01, db-prod-01 and web-prod-01, mostly from 10.10.4.201 and 10.10.4.202. Triage rated the trigger a benign true positive at 0.95 confidence, but the dossier does not explain a lockout followed by admin logons across domain controller and database hosts. The alert is escalated at Low so a Tier-2 analyst can confirm the sessions with the account owners before any closure.",
+  "severity": "Low",
+  "severity_justification": "Triage is Informational with BTP at confidence 0.95. Raised one step to Low because of an external lockout followed by admin-account logons to Critical hosts.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "adm.rahul locked out after 23 bad passwords within 4 minutes from external 198.51.100.153.",
+      "evidence_ids": [
+        "EV-F7DE446A"
+      ]
+    },
+    {
+      "text": "rdp sessions for adm.rahul opened on web-prod-01, dc-01 and db-prod-01 between 22:09 and 23:06 UTC from 10.10.4.201 and 10.10.4.202.",
+      "evidence_ids": [
+        "EV-653A6940",
+        "EV-B7A60A96",
+        "EV-735C78DB"
+      ]
+    },
+    {
+      "text": "adm.priya logged on to web-prod-01, web-prod-02 and app-prod-01 from 10.10.4.201, two of them as successful remote sign-ins.",
+      "evidence_ids": [
+        "EV-EA7159BB",
+        "EV-2894D72A",
+        "EV-6D2D54F8"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "adm.rahul",
+    "adm.priya",
+    "db-prod-01",
+    "dc-01",
+    "web-prod-01",
+    "10.10.4.201",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FE80DB1D2825",
+      "rationale": "Confirm the admin sessions with the account owners, given the external lockout that preceded them.",
+      "evidence_ids": [
+        "EV-F7DE446A",
+        "EV-B7A60A96",
+        "EV-EA7159BB"
+      ]
+    }
+  ]
+}

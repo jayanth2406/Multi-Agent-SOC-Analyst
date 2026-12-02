@@ -1,0 +1,14 @@
+{"executive_summary": "dev-lab-02 (10.10.9.11) saw a two-packet heavy-load event on the http service from the internal host 10.10.5.31 at 12:43 UTC on 2026-11-11. Triage marked it as a false positive with confidence 1.0, but the same internal address sent attack-signature traffic to app-prod-01, web-prod-01 and web-prod-02 earlier that morning, and triggered an exploit-like payload on web-prod-02. That is more than the trigger shows, so the alert should not be closed on the triage verdict alone. Escalate to Tier 2 to review 10.10.5.31.",
+"severity": "Low",
+"severity_justification": "Raised from Informational to Low because the same internal address has several attack-signature events against production servers in the same morning.",
+"confidence": 0.55,
+"key_findings": [
+{"text": "Service http on dev-lab-02 under heavy load from internal host 10.10.5.31, 2 packets, at 12:43 UTC on 2026-11-11.", "evidence_ids": ["EV-2F557ACE"]},
+{"text": "10.10.5.31 sent 123 bytes to app-prod-01 over tcp/ssl, matching an attack signature.", "evidence_ids": ["EV-16DE5286"]},
+{"text": "Exploit signature matched on tcp/ssl: 10.10.5.31 talking to web-prod-01 for 64.073 seconds.", "evidence_ids": ["EV-C62CDC52"]},
+{"text": "Exploit-like payload from 10.10.5.31 to web-prod-02 (10.10.2.11) on http, 6 bytes sent and 6 returned.", "evidence_ids": ["EV-A11B1B54"]}
+],
+"affected_assets": ["dev-lab-02", "app-prod-01", "web-prod-01", "web-prod-02"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-2F557ACE077B", "rationale": "Triage marked this as FP, but 10.10.5.31 has several attack-signature events against production servers. Tier 2 should review that host before closing the alert.", "evidence_ids": ["EV-C62CDC52", "EV-A11B1B54", "EV-2F557ACE"]}
+]}

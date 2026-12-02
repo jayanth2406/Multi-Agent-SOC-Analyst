@@ -1,0 +1,41 @@
+{
+  "executive_summary": "Internal 10.10.5.31 knocked on port 44501 at 10.10.2.40 (backup-01) at 14:27 UTC on 2026-11-14 for 0.0 seconds, a port scan triage marked as a true positive at full confidence with Low severity. The source has 8 other related network events, including outbound contact with external 203.0.113.228 and 198.51.100.11 on tcp/8080 and a DNS probe toward 10.10.9.10. Escalate to Tier 2 to review that host's outbound pattern.",
+  "severity": "Low",
+  "severity_justification": "Matches triage Low: a brief internal scan, but the source has several outbound contacts to review.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C1 reconnaissance, true positive at confidence 1.0.",
+      "evidence_ids": [
+        "EV-D2A1ED0E"
+      ]
+    },
+    {
+      "text": "ws-mkt-301 (10.10.5.31) sent 207 bytes to external 198.51.100.11 over tcp/8080.",
+      "evidence_ids": [
+        "EV-0995DDF6"
+      ]
+    },
+    {
+      "text": "Possible beaconing from 10.10.5.31 to external 203.0.113.228 over 2 packets.",
+      "evidence_ids": [
+        "EV-2A28170F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.5.31",
+    "10.10.2.40"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D2A1ED0E1144",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D2A1ED0E"
+      ]
+    }
+  ]
+}

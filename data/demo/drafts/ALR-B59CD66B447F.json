@@ -1,0 +1,51 @@
+{
+ "executive_summary": "On 2026-11-03 02:10:08 UTC, external communication flagged: backup-01 talked to 203.0.113.50 for 93.559s, 11607 bytes uploaded on backup-01 from external address 203.0.113.50. Triage rated it Informational on a High asset with disposition BTP at confidence 0.95, and 14 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.95,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-03 02:10:08 UTC: External communication flagged: backup-01 talked to 203.0.113.50 for 93.559s, 11607 bytes uploaded.",
+   "evidence_ids": [
+    "EV-B59CD66B"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 21:04:05 UTC: 203.0.113.73 sent 2 probe packets to backup-01 over tcp, service port 19842.",
+   "evidence_ids": [
+    "EV-983D2A6B"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 22:44:07 UTC: Scanning behaviour from 198.51.100.176 toward 10.10.2.40; 18 packets observed against port 111.",
+   "evidence_ids": [
+    "EV-66EF008E"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 23:05:19 UTC: Enumeration attempt? 203.0.113.105 kept knocking on port 8084 at 10.10.2.40 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-151BA46B"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.95; 14 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B59CD66B"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "backup-01"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B59CD66B447F",
+   "rationale": "Close per the BTP triage verdict on backup-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B59CD66B"
+   ]
+  }
+ ]
+}

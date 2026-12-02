@@ -1,0 +1,59 @@
+{
+  "executive_summary": "dev-lab-01 (10.10.9.10) sent 207 bytes to external host 198.51.100.148 in under 0.1 seconds, a command-and-control and exfiltration pattern that triage rates as a true positive at full confidence. The same host also shows recon traffic from 10.10.9.11, an unexpected openat by svc_deploy, and SSH guessing from 203.0.113.185. Confidence is high that the host is compromised, so isolate dev-lab-01, block 198.51.100.148 and hand the case to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with a TP disposition at confidence 1.0, and the correlated history shows several corroborating signals on the same host; the asset tier is Low, so the rating is not raised.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "dev-lab-01 uploaded 207 bytes to 198.51.100.148 over a 0.077 second session, the trigger for the C6 command-and-control and exfiltration alert.",
+      "evidence_ids": [
+        "EV-A2025374"
+      ]
+    },
+    {
+      "text": "An unexpected openat by systemd ran on dev-lab-01 under the svc_deploy account, which points to possible credential or service misuse on the host.",
+      "evidence_ids": [
+        "EV-57CC3EF8"
+      ]
+    },
+    {
+      "text": "Probe traffic reached dev-lab-01 from 10.10.9.11 and 203.0.113.167, and SSH credential guessing came from 203.0.113.185.",
+      "evidence_ids": [
+        "EV-06B88C6F",
+        "EV-A2025374"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "10.10.9.10",
+    "198.51.100.148"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "dev-lab-01",
+      "rationale": "Containment default for C6 with a TP disposition; the host shows outbound upload and account misuse.",
+      "evidence_ids": [
+        "EV-A2025374",
+        "EV-57CC3EF8"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.148",
+      "rationale": "External destination of the 207-byte upload; no public reputation was available, so block it at the edge.",
+      "evidence_ids": [
+        "EV-A2025374"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A2025374CC68",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A2025374"
+      ]
+    }
+  ]
+}

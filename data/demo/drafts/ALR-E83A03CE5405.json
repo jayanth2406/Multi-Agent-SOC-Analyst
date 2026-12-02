@@ -1,0 +1,59 @@
+{
+  "executive_summary": "An exploit signature matched on udp/520 from external IP 203.0.113.38 toward mail-01 (10.10.2.30) on 2026-11-06. Triage rated it a low-severity true positive exploitation attempt. The same host received many other external probes, malformed-input floods and a 4587 packet-per-second burst, so mail-01 is being actively scanned. Block 203.0.113.38 and escalate to Tier 2 to confirm no exploit succeeded.",
+  "severity": "Low",
+  "severity_justification": "Triage rated it Low. The exploit match is a single short event, and the other probes are scans or floods without evidence of success.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "An exploit signature matched on udp/520 from 203.0.113.38 to mail-01 (10.10.2.30) for 0.0 seconds. Triage classed this as C4 exploitation, true positive.",
+      "evidence_ids": [
+        "EV-E83A03CE"
+      ]
+    },
+    {
+      "text": "203.0.113.66 sent a burst of 4587.2 packets per second on port 3708 to mail-01.",
+      "evidence_ids": [
+        "EV-8BA9D6C5"
+      ]
+    },
+    {
+      "text": "Malformed input reached mail-01 from 203.0.113.48 (78 packets on port 33408) and from 10.10.9.20 (16 packets over http).",
+      "evidence_ids": [
+        "EV-EB18B2B8",
+        "EV-29092E23"
+      ]
+    },
+    {
+      "text": "An exploit signature on udp/dns from 203.0.113.250 and a suspicious request pattern from 203.0.113.15 were also logged against mail-01.",
+      "evidence_ids": [
+        "EV-5B5A329A",
+        "EV-77444BCD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "203.0.113.38",
+    "203.0.113.66",
+    "203.0.113.48"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.38",
+      "rationale": "Block the external source of the exploit signature.",
+      "evidence_ids": [
+        "EV-E83A03CE"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E83A03CE5405",
+      "rationale": "Hand over to Tier 2 to confirm the exploit attempt did not succeed on mail-01.",
+      "evidence_ids": [
+        "EV-E83A03CE"
+      ]
+    }
+  ]
+}

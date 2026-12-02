@@ -1,0 +1,16 @@
+{"executive_summary": "A port scan from internal host 10.10.4.201 hit 10.10.3.102 (ws-fin-102) on 15 November, and the same host shows malware-like traffic with 10.10.9.10 plus a possible beaconing flow to external 203.0.113.26. No threat feed returned a reputation for these addresses. The beaconing and malware pattern on a finance workstation outweighs a Low-rated scan, so Tier-2 should review ws-fin-102 and block 203.0.113.26.",
+"severity": "Medium",
+"severity_justification": "Raised from Low by one level because ws-fin-102 shows possible beaconing to an external host and malware-like traffic in the same window.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Port scan on 10.10.3.102 (ws-fin-102) from 10.10.4.201 (trigger alert).", "evidence_ids": ["EV-59C1B3C0"]},
+{"text": "Malware-like traffic between 10.10.9.10 and ws-fin-102 over http, 18 packets.", "evidence_ids": ["EV-4676A346"]},
+{"text": "Possible beaconing from internal 10.10.3.102 (ws-fin-102) to external 203.0.113.26, 2 packets.", "evidence_ids": ["EV-598CB797"]},
+{"text": "Possible password guessing against ws-eng-202 ssh from 10.10.3.102.", "evidence_ids": ["EV-60377EB2"]},
+{"text": "Suspicious dns request pattern against 10.10.9.10 from 10.10.4.201.", "evidence_ids": ["EV-7E1920B8"]}
+],
+"affected_assets": ["ws-fin-102", "ws-eng-202", "dev-lab-01"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-59C1B3C0100B", "rationale": "Tier-2 to review ws-fin-102 for the beacon and malware traffic and to check 10.10.4.201 for the scan source.", "evidence_ids": ["EV-59C1B3C0"]},
+{"action": "block_ip", "target": "203.0.113.26", "rationale": "External beacon target seen from ws-fin-102; block at the perimeter while the host is reviewed.", "evidence_ids": ["EV-598CB797"]}
+]}

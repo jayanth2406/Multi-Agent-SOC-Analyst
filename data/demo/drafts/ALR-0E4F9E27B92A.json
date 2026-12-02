@@ -1,0 +1,75 @@
+{
+  "executive_summary": "web-prod-01 (10.10.2.10) is under a denial-of-service pattern from 198.51.100.169 (16 packets over 98 seconds). The same host shows a much larger flood from 203.0.113.147 at about 8071 packets per second, and an exploit-like payload from 203.0.113.210 on an unknown service. Triage rated it a true positive at 1.0 with Medium severity; several attack vectors on one host justify High. Block the two flood sources and escalate to check web-prod-01 for the exploit payload.",
+  "severity": "High",
+  "severity_justification": "Raised from Medium to High because the host is under concurrent flood and exploit traffic from several external sources.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Service http on web-prod-01 was under heavy load from 198.51.100.169 (16 packets over 98 s).",
+      "evidence_ids": [
+        "EV-0E4F9E27"
+      ]
+    },
+    {
+      "text": "Possible DoS against web-prod-01 from 203.0.113.147 at about 8071 packets per second.",
+      "evidence_ids": [
+        "EV-32F67488"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 203.0.113.210 to web-prod-01 on an unknown service (180 bytes).",
+      "evidence_ids": [
+        "EV-D6E389E0"
+      ]
+    },
+    {
+      "text": "Recon and attack indicators from 198.51.100.202, 203.0.113.115 and 198.51.100.139 (608 bytes sent on port 3306).",
+      "evidence_ids": [
+        "EV-E259BCC4",
+        "EV-0594EE23",
+        "EV-A59AADE8"
+      ]
+    },
+    {
+      "text": "Internal sources 10.10.5.31 (ssh exchanges) and 10.10.9.11 (scan-like probe) also hit web-prod-01; they are not blocked but need a review.",
+      "evidence_ids": [
+        "EV-C03CF94E",
+        "EV-B6F95FD6"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "198.51.100.169",
+    "203.0.113.147",
+    "203.0.113.210"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.169",
+      "rationale": "External source of the sustained http load on web-prod-01.",
+      "evidence_ids": [
+        "EV-0E4F9E27"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.147",
+      "rationale": "External source of the flood of about 8071 packets per second.",
+      "evidence_ids": [
+        "EV-32F67488"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0E4F9E27B92A",
+      "rationale": "Tier 2 should check web-prod-01 for the exploit-like payload from 203.0.113.210.",
+      "evidence_ids": [
+        "EV-0E4F9E27",
+        "EV-D6E389E0"
+      ]
+    }
+  ]
+}

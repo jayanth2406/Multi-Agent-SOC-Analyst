@@ -1,0 +1,76 @@
+{
+  "executive_summary": "Workstation ws-eng-202 (10.10.4.202) shows a suspicious process running under the svc_deploy service account, with systemd-udevd-named binaries doing unusual file and process activity. The same host then made several small outbound sessions to external addresses, including 203.0.113.145, 198.51.100.94, 203.0.113.54 and a suspected beacon to 203.0.113.190. We are fairly confident this is command and control with possible data exfiltration. Isolate the host, block the external address, and hand the case to Tier 2 for memory and process review.",
+  "severity": "High",
+  "severity_justification": "Triage rated this High with a true-positive disposition. The host shows repeated process activity under a service account plus several outbound sessions to different external IPs, which fits command and control. Not raised to Critical because the uploads are small (about 200 bytes each) and no lateral movement is confirmed in the dossier.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger session from 10.10.4.202 to 203.0.113.145 uploaded 208 bytes in 0.077s, matching a command and control pattern.",
+      "evidence_ids": [
+        "EV-E8440075"
+      ]
+    },
+    {
+      "text": "svc_deploy ran systemd-udevd with lstat and fstat calls on ws-eng-202, and later triggered a close through systemd-udevd, which looks like a masqueraded process.",
+      "evidence_ids": [
+        "EV-7B93242F",
+        "EV-8C87A31C",
+        "EV-F64EDF0E"
+      ]
+    },
+    {
+      "text": "ws-eng-202 sent 207 bytes to 198.51.100.94 and 213 bytes to 203.0.113.54 on tcp/8080, both small outbound sessions to external hosts.",
+      "evidence_ids": [
+        "EV-2FCEEA66",
+        "EV-4F9AFA76"
+      ]
+    },
+    {
+      "text": "A network event flagged possible beaconing from 10.10.4.202 to 203.0.113.190 with 12 packets.",
+      "evidence_ids": [
+        "EV-631B6AF9"
+      ]
+    },
+    {
+      "text": "Activity on the host was also seen under n.khan (systemd security_file_open) and ps activity under svc_deploy, so more than one account touched the host.",
+      "evidence_ids": [
+        "EV-9B52A091",
+        "EV-950CB0C6"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.202",
+    "svc_deploy account",
+    "n.khan account"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "Stops further outbound command and control traffic from the workstation while the investigation runs.",
+      "evidence_ids": [
+        "EV-E8440075",
+        "EV-631B6AF9"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.145",
+      "rationale": "Trigger destination for the suspicious session. No public reputation was available, so the block is based on the behaviour alone.",
+      "evidence_ids": [
+        "EV-E8440075"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E844007551FB",
+      "rationale": "Tier 2 should review process memory, the svc_deploy credential use, and the other external destinations.",
+      "evidence_ids": [
+        "EV-7B93242F",
+        "EV-4F9AFA76"
+      ]
+    }
+  ]
+}

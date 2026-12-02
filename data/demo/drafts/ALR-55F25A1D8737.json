@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Possible denial of service alert ALR-55F25A1D8737 concerns web-prod-02: Availability risk for 10.10.2.11: sustained tcp traffic from 203.0.113.200 at 0.1 pkt/s. Triage rated it Medium severity with disposition TP (C7 Denial of service), and 14 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: block ip 203.0.113.200.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity Medium with disposition TP; asset tier High; safeguards ['asset_tier']. Set to Medium because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Possible denial of service trigger: Availability risk for 10.10.2.11: sustained tcp traffic from 203.0.113.200 at 0.1 pkt/s. Triage category C7 (Denial of service) with disposition TP.",
+      "evidence_ids": [
+        "EV-55F25A1D"
+      ]
+    },
+    {
+      "text": "14 related events were found in the same entities' history (network). Closest matches: EV-8433B4CE IDS signature hit: possible exploitation of web-prod-02 (10.10.2.11) dns by 198.51.100.191; 2 packet; EV-08BD070E Payload inspection flagged traffic to 10.10.2.11: 203.0.113.92, udp, 114 bytes in 0.0s.",
+      "evidence_ids": [
+        "EV-8433B4CE",
+        "EV-08BD070E"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts web-prod-02; internal IPs 10.10.2.11; external IPs 203.0.113.200.",
+      "evidence_ids": [
+        "EV-55F25A1D"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1498 Network Denial of Service by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-55F25A1D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.200",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-55F25A1D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-55F25A1D8737",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-55F25A1D"
+      ]
+    }
+  ]
+}

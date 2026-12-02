@@ -1,0 +1,16 @@
+{"executive_summary": "dev-lab-02 (10.10.9.11) shows sustained tcp traffic from external 203.0.113.189 at about 167 packets per second, and triage rated it a true positive at Low. The same host has possible DoS flows from 198.51.100.123 at about 4130 packets per second and from 198.51.100.251, plus a credential-guessing session on ssh from 203.0.113.201. Tier-2 should block the two highest-rate sources and review dev-lab-02 for availability impact.",
+"severity": "Low",
+"severity_justification": "Kept at Low as triage set: dev-lab-02 is a Low-tier asset and the dossier shows no compromise, only sustained traffic.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Availability risk for 10.10.9.11: sustained tcp traffic from external 203.0.113.189 at 166.6 packets per second (trigger alert).", "evidence_ids": ["EV-5FA5BDAD"]},
+{"text": "Possible DoS against 10.10.9.11 (dev-lab-02) from external 198.51.100.123 at about 4130 packets per second.", "evidence_ids": ["EV-1EF636ED"]},
+{"text": "Possible DoS against dev-lab-02 from external 198.51.100.251 at about 8.8 packets per second.", "evidence_ids": ["EV-732BDFFB"]},
+{"text": "Credential-guessing pattern on ssh from 203.0.113.201 against dev-lab-02.", "evidence_ids": ["EV-EF1C12EA"]}
+],
+"affected_assets": ["dev-lab-02"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.189", "rationale": "External source of the trigger sustained flow against dev-lab-02; block at the perimeter.", "evidence_ids": ["EV-5FA5BDAD"]},
+{"action": "block_ip", "target": "198.51.100.123", "rationale": "Highest-rate external DoS source against dev-lab-02; block at the perimeter.", "evidence_ids": ["EV-1EF636ED"]},
+{"action": "escalate_tier2", "target": "ALR-5FA5BDAD540A", "rationale": "Tier-2 to confirm dev-lab-02 service impact and to review the ssh credential-guessing source.", "evidence_ids": ["EV-5FA5BDAD"]}
+]}

@@ -1,0 +1,16 @@
+{"executive_summary": "External address 203.0.113.106 is running rapid-fire ssh logins against app-prod-01 (10.10.2.20), with 55 packets seen so far. The same host also shows a 37 KB upload to 203.0.113.42 and an 11.6 KB upload to external 198.51.100.35 that lasted 75 seconds, which could be data leaving the server rather than a normal session. Block the brute-force source and both upload destinations, and escalate to Tier 2 to decide whether app-prod-01 needs isolation.",
+"severity": "Medium",
+"severity_justification": "Moved up one level from triage Low because the host is High-tier and shows large outbound uploads alongside the login attack.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Rapid-fire ssh logins came from 203.0.113.106 against app-prod-01, with 55 packets so far.", "evidence_ids": ["EV-75224703"]},
+{"text": "app-prod-01 talked to 198.51.100.35 for 75.577 seconds and uploaded 11613 bytes.", "evidence_ids": ["EV-BCB6B42C"]},
+{"text": "app-prod-01 talked to 203.0.113.42 for 1.017 seconds and uploaded 37288 bytes.", "evidence_ids": ["EV-79B4F81C"]},
+{"text": "Possible password guessing against app-prod-01 over ftp came from 198.51.100.14.", "evidence_ids": ["EV-60233367"]}
+],
+"affected_assets": ["app-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.106", "rationale": "Source of the brute-force ssh logins against app-prod-01; blocking it stops the guessing.", "evidence_ids": ["EV-75224703"]},
+{"action": "block_ip", "target": "198.51.100.35", "rationale": "Destination of an 11.6 KB upload that lasted 75 seconds; blocking it stops any remaining transfer from the server.", "evidence_ids": ["EV-BCB6B42C"]},
+{"action": "escalate_tier2", "target": "ALR-752247036535", "rationale": "Tier 2 should review the app-prod-01 uploads to 203.0.113.42 and 198.51.100.35 and decide whether the host should be isolated.", "evidence_ids": ["EV-79B4F81C", "EV-BCB6B42C"]}
+]}

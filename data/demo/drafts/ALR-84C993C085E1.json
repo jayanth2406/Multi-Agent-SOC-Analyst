@@ -1,0 +1,52 @@
+{
+  "executive_summary": "The trigger is r.das locked out on dc-01 after five bad passwords from 10.10.5.31. The same window shows repeated lockouts for k.rao and a.mehta from 10.10.3.104 and 10.10.3.101, plus exploit-style traffic from 10.10.5.31 against web-prod-02. Triage marked it benign, but 10.10.5.31 appears in both the lockout and the exploit traffic, so a Tier-2 review is warranted before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP. Severity is one level up because one source is linked to lockouts and to exploit traffic on another host.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Lockout of r.das on dc-01 after five bad passwords from 10.10.5.31 within seven minutes.",
+      "evidence_ids": [
+        "EV-84C993C0"
+      ]
+    },
+    {
+      "text": "k.rao was locked out on dc-01 twice from 10.10.3.104, after 6 and 5 failures.",
+      "evidence_ids": [
+        "EV-A6569008",
+        "EV-D5F13AB8"
+      ]
+    },
+    {
+      "text": "a.mehta was locked out on dc-01 after five failures from 10.10.3.101.",
+      "evidence_ids": [
+        "EV-BD7A9D1E"
+      ]
+    },
+    {
+      "text": "IDS signature hit for possible exploitation of web-prod-02 (10.10.2.11) over ssl from 10.10.5.31, 21 packets.",
+      "evidence_ids": [
+        "EV-50292FCC"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "web-prod-02",
+    "10.10.5.31",
+    "k.rao",
+    "r.das",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-84C993C085E1",
+      "rationale": "Triage said benign, but 10.10.5.31 is linked to lockouts and exploit traffic. Confirm before closing.",
+      "evidence_ids": [
+        "EV-84C993C0",
+        "EV-50292FCC"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+ "executive_summary": "On 2026-11-12 08:59:53 UTC, exploit signature matched on udp/dns. 198.51.100.146 talking to dev-lab-01 for 0.0 seconds on dev-lab-01 from external address 198.51.100.146. Triage rated it Low on a Low asset with disposition TP at confidence 1.00, and 15 related events in the same entity history were correlated. Recommended response: block 198.51.100.146 at the perimeter; hand off to Tier 2 with this report. External reputation for 198.51.100.146 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 15 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-12 08:59:53 UTC: Exploit signature matched on udp/dns. 198.51.100.146 talking to dev-lab-01 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-BAE067E2"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 04:03:36 UTC: Login service at 10.10.9.10 saw 24 packets of rapid authentication traffic from 203.0.113.149.",
+   "evidence_ids": [
+    "EV-1C70C7CE"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 05:04:03 UTC: 198.51.100.94 is hammering ssh on 10.10.9.10; 2 packets, 0 bytes sent.",
+   "evidence_ids": [
+    "EV-D0079460"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 06:10:14 UTC: Availability risk for 10.10.1.10: sustained tcp traffic from 10.10.9.10 at 0.2 pkt/s.",
+   "evidence_ids": [
+    "EV-BC86A57F"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 15 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BAE067E2"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dev-lab-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BAE067E2155F",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-BAE067E2"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.146",
+   "rationale": "External source 198.51.100.146 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-BAE067E2"
+   ]
+  }
+ ]
+}

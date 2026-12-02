@@ -1,0 +1,18 @@
+{"executive_summary": "Workstation ws-mkt-301 talked to external address 198.51.100.152 for 0.997 seconds, and endpoint events show whoami and a shell process started by user r.das on the same machine. Together these point to an interactive session with an outbound contact on a marketing workstation. Isolate ws-mkt-301, block 198.51.100.152, reset the password for r.das, and escalate to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at triage High because an external contact is paired with user-driven shell and reconnaissance commands on the same workstation.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "ws-mkt-301 talked to 198.51.100.152 for 0.997 seconds with 0 bytes uploaded.", "evidence_ids": ["EV-75BD51B0"]},
+{"text": "The whoami process was started by r.das on ws-mkt-301.", "evidence_ids": ["EV-66B8FD20"]},
+{"text": "A shell process on ws-mkt-301 was flagged as out of place for r.das.", "evidence_ids": ["EV-32417900"]},
+{"text": "An exploit-like payload from 10.10.5.31 reached web-prod-02 over ssl with 1344 bytes sent.", "evidence_ids": ["EV-86E3C49D"]},
+{"text": "ws-mkt-301 reached 203.0.113.191 over port 8080, uploading 207 bytes and downloading 134 bytes.", "evidence_ids": ["EV-53573D02"]}
+],
+"affected_assets": ["ws-mkt-301", "web-prod-02", "r.das"],
+"actions": [
+{"action": "isolate_host", "target": "ws-mkt-301", "rationale": "The host made an external contact and ran shell and whoami processes for r.das; isolation stops any further channel while it is examined.", "evidence_ids": ["EV-75BD51B0", "EV-32417900"]},
+{"action": "block_ip", "target": "198.51.100.152", "rationale": "The external peer of the 0.997-second session; blocking it cuts the observed contact.", "evidence_ids": ["EV-75BD51B0"]},
+{"action": "reset_credentials", "target": "r.das", "rationale": "The account was the user context for the shell and whoami activity, so its password should be rotated.", "evidence_ids": ["EV-66B8FD20", "EV-32417900"]},
+{"action": "escalate_tier2", "target": "ALR-75BD51B0F83E", "rationale": "Tier 2 should check ws-mkt-301 for the 203.0.113.191 transfers and confirm whether the r.das session was expected.", "evidence_ids": ["EV-53573D02", "EV-66B8FD20"]}
+]}

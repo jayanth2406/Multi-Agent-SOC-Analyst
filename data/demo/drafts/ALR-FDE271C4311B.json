@@ -1,0 +1,75 @@
+{
+  "executive_summary": "ws-fin-102 exchanged packets with external 198.51.100.229 on tcp/53735, and triage rated it a true positive at full confidence and High severity. The host also shows an unexpected security_file_open by cut and an out-of-place sshd close under the s.iyer account, plus an exploitation attempt from 10.10.3.102 against db-prod-01. The recommended response is to isolate ws-fin-102, block 198.51.100.229, reset s.iyer's credentials, and escalate to Tier-2. Involvement of this host is highly likely, but the dossier does not confirm data loss.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High at TP confidence 1.0. A finance workstation shows suspicious file access, ssh anomalies and an exploit attempt against a production database.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "2 packets exchanged with 198.51.100.229 on tcp/53735, mostly outbound, from ws-fin-102.",
+      "evidence_ids": [
+        "EV-FDE271C4"
+      ]
+    },
+    {
+      "text": "Unexpected security_file_open by cut on ws-fin-102 under account s.iyer.",
+      "evidence_ids": [
+        "EV-1F14B1E4"
+      ]
+    },
+    {
+      "text": "sshd close on ws-fin-102 looked out of place for s.iyer.",
+      "evidence_ids": [
+        "EV-9BB8D9E1"
+      ]
+    },
+    {
+      "text": "IDS signature for possible exploitation of db-prod-01 over http from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-CEC149FA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "s.iyer",
+    "198.51.100.229",
+    "db-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Contain a finance workstation with C2-pattern traffic and suspicious file and ssh activity.",
+      "evidence_ids": [
+        "EV-FDE271C4"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.229",
+      "rationale": "Cut the tcp/53735 channel to the external peer.",
+      "evidence_ids": [
+        "EV-FDE271C4"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "s.iyer",
+      "rationale": "Suspicious activity recorded under this account on the affected host.",
+      "evidence_ids": [
+        "EV-1F14B1E4",
+        "EV-9BB8D9E1"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FDE271C4311B",
+      "rationale": "Hand to Tier-2 to check the exploit attempt against db-prod-01 and scope other contacts.",
+      "evidence_ids": [
+        "EV-FDE271C4",
+        "EV-CEC149FA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "executive_summary": "203.0.113.21 made 27 failed logins against app-prod-01, spread across several accounts including a.mehta, svc_backup, adm.priya and j.thomas. A separate 15-failure ssh run on web-prod-01 from 198.51.100.150 and vpn-01 failures from other external sources suggest a wider credential attack. Block 203.0.113.21 and escalate to Tier 2 to check for any successful logon on the listed accounts.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium; a Critical-tier host, several targeted accounts and related sources justify High.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "27 failed logins from 203.0.113.21 against app-prod-01, including account a.mehta; this is the trigger.",
+      "evidence_ids": [
+        "EV-52B40ED9"
+      ]
+    },
+    {
+      "text": "15 failed ssh logins to web-prod-01 from 198.51.100.150 across 3 accounts.",
+      "evidence_ids": [
+        "EV-FE4770D2"
+      ]
+    },
+    {
+      "text": "22 authentication errors on web-prod-01 from 10.10.3.104, including adm.rahul.",
+      "evidence_ids": [
+        "EV-0C2AD0B0"
+      ]
+    },
+    {
+      "text": "Repeated kerberos failures on dc-01 from 10.10.3.101: 4 failed logins against one account.",
+      "evidence_ids": [
+        "EV-BEBD113F"
+      ]
+    },
+    {
+      "text": "VPN failures against vpn-01 from 198.51.100.163 (4 times) and from 203.0.113.94 (4 in 1 minute).",
+      "evidence_ids": [
+        "EV-862E66CD",
+        "EV-7D538CF2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (Critical tier)",
+    "web-prod-01",
+    "vpn-01",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.21",
+      "rationale": "Contain the source of the credential spray against app-prod-01; external address.",
+      "evidence_ids": [
+        "EV-52B40ED9"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-52B40ED94E76",
+      "rationale": "Check for successful logons on a.mehta, svc_backup, adm.priya and j.thomas, and review the other sources.",
+      "evidence_ids": [
+        "EV-52B40ED9",
+        "EV-FE4770D2"
+      ]
+    }
+  ]
+}

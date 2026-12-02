@@ -1,0 +1,41 @@
+{
+  "executive_summary": "A single 0.024-second probe from 198.51.100.50 hit port 24423 on dc-01 (10.10.1.10). Triage closed it as a false positive with full confidence, and it was only investigated because dc-01 is a Critical asset. The same host has other noisy activity in its history, including ssh credential guessing from 198.51.100.66, so Tier-2 should confirm the probe in that context before closing it.",
+  "severity": "Low",
+  "severity_justification": "Triage rates the probe a false positive with confidence 1.0 and it is very short. Low rather than Informational because dc-01 is a Critical domain controller with credential-guessing and load events in the same history.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "The trigger is a 0.024-second probe on port 24423 from 198.51.100.50 to dc-01 (10.10.1.10). Triage rated it a false positive.",
+      "evidence_ids": [
+        "EV-8F5C791F"
+      ]
+    },
+    {
+      "text": "dc-01 history includes ssh credential-guessing sessions from 198.51.100.66 and a possible DoS from 203.0.113.5 at 27.5 packets per second.",
+      "evidence_ids": [
+        "EV-933D0FAC",
+        "EV-84830B15"
+      ]
+    },
+    {
+      "text": "198.51.100.50 appears in no other event in the dossier, so the probe itself has no corroborating activity.",
+      "evidence_ids": [
+        "EV-8F5C791F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8F5C791F8CC6",
+      "rationale": "Tier-2 should check the dc-01 credential-guessing and load events before closing the probe as benign.",
+      "evidence_ids": [
+        "EV-8F5C791F",
+        "EV-933D0FAC"
+      ]
+    }
+  ]
+}

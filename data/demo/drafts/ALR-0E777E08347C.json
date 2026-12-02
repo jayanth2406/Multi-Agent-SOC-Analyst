@@ -1,0 +1,58 @@
+{
+  "executive_summary": "Triage marked this endpoint alert as a false positive at 0.994 confidence, because it was flagged only on repeat-source grounds. The host ws-fin-102 has correlated network activity that does not look like a clean false positive: an exchange with 198.51.100.131 on an unknown service, a possible beaconing flow to 203.0.113.174, and known-bad traffic from 203.0.113.201. Rather than close it, escalate at Low severity so an analyst can confirm the sh execution and the beaconing before closing.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because correlated network events on the same host contradict a clean false-positive call.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "EDR flagged sh (stat) under s.iyer on ws-fin-102; triage calls it a false positive.",
+      "evidence_ids": [
+        "EV-0E777E08"
+      ]
+    },
+    {
+      "text": "Possible beaconing or data transfer from 10.10.3.102 (ws-fin-102) to external 203.0.113.174.",
+      "evidence_ids": [
+        "EV-9526B310"
+      ]
+    },
+    {
+      "text": "Known-bad traffic shape from 203.0.113.201 to ws-fin-102 on port 41751.",
+      "evidence_ids": [
+        "EV-C7CBAC7C"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 198.51.100.131 and ws-fin-102 on an unknown service (8 packets).",
+      "evidence_ids": [
+        "EV-79784D21"
+      ]
+    },
+    {
+      "text": "sleep activity under s.iyer on ws-fin-102, and 6 bytes sent to external 198.51.100.115 over tcp.",
+      "evidence_ids": [
+        "EV-26AF6B8C",
+        "EV-4DEB6B17"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "s.iyer",
+    "10.10.3.102",
+    "203.0.113.174",
+    "203.0.113.201",
+    "198.51.100.131"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0E777E08347C",
+      "rationale": "Confirm the sh execution and the beaconing-like flow before any closure.",
+      "evidence_ids": [
+        "EV-0E777E08",
+        "EV-9526B310"
+      ]
+    }
+  ]
+}

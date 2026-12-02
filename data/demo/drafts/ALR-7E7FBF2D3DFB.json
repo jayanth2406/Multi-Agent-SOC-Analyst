@@ -1,0 +1,53 @@
+{
+  "executive_summary": "it.support opened RDP sessions on several workstations from 10.10.4.201 within about two hours, and triage classed this as authorised activity (BTP). The same source also produced repeated lockouts of j.thomas and one of adm.rahul. The breadth of sessions from one source warrants a check that the activity was sanctioned. Confidence is moderate. Escalate to Tier 2 at low severity to confirm the work was authorised.",
+  "severity": "Low",
+  "severity_justification": "Triage rated this Informational and BTP, but RDP sessions across four hosts from one source alongside account lockouts are raised one level to Low.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: it.support new RDP session on ws-fin-101 from 10.10.4.201, one failed try first.",
+      "evidence_ids": [
+        "EV-7E7FBF2D"
+      ]
+    },
+    {
+      "text": "it.support logged on to ws-eng-202 and ws-hr-104 over RDP from 10.10.4.201 within about two hours.",
+      "evidence_ids": [
+        "EV-F243ACEC",
+        "EV-29BF314B"
+      ]
+    },
+    {
+      "text": "j.thomas hit the lockout threshold via Kerberos, with attempts from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-027ABD2A",
+        "EV-DCE78D61"
+      ]
+    },
+    {
+      "text": "adm.rahul was locked out after 28 failed attempts from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-B7FB7D89"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "ws-eng-202",
+    "ws-hr-104",
+    "ws-mkt-301",
+    "it.support",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7E7FBF2D3DFB",
+      "rationale": "Triage marked BTP, but RDP reach across four hosts with lockouts needs a check that it.support's activity was authorised.",
+      "evidence_ids": [
+        "EV-7E7FBF2D",
+        "EV-DCE78D61"
+      ]
+    }
+  ]
+}

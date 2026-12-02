@@ -1,0 +1,16 @@
+{"executive_summary": "dc-01 (Critical asset) logged 47 authentication failures from external address 203.0.113.5 on 2026-11-11 at 01:27 UTC, with account j.thomas among the targets. The same window shows lockouts and failure bursts from other external sources, including 53 failures from 198.51.100.13 across four accounts, 33 failed kerberos logons from 198.51.100.195, and 3824 packets per second of abnormal volume against dc-01. No successful logon from these sources is recorded. Confidence is moderate to high that this is an active credential attack. Block the top sources and escalate to Tier 2.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium, matching triage, because no successful logon is recorded, although the target is a Critical domain controller.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Authentication errors piling up on dc-01: 47 failures from 203.0.113.5, with account j.thomas among them, at 01:27 UTC on 2026-11-11.", "evidence_ids": ["EV-2F7FC2BB"]},
+{"text": "Login failure burst on dc-01 from 198.51.100.13 over kerberos: 53 failures across four accounts.", "evidence_ids": ["EV-21F0934F"]},
+{"text": "kerberos logins to dc-01 kept failing, 33 times in 5 minutes, from 198.51.100.195.", "evidence_ids": ["EV-E23644BD"]},
+{"text": "Repeated connection attempts from 203.0.113.132 to ssh on dc-01: 83 packets in 1.4 seconds.", "evidence_ids": ["EV-40BCD047"]}
+],
+"affected_assets": ["dc-01", "j.thomas", "k.rao", "svc_sql"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.5", "rationale": "External source of the 47-failure burst against dc-01, with j.thomas among the targets.", "evidence_ids": ["EV-2F7FC2BB"]},
+{"action": "block_ip", "target": "198.51.100.13", "rationale": "Source of 53 kerberos failures across four accounts on dc-01.", "evidence_ids": ["EV-21F0934F"]},
+{"action": "escalate_tier2", "target": "ALR-2F7FC2BB84CE", "rationale": "The attack spans several accounts and sources on a Critical domain controller. Tier 2 should confirm that no logon succeeded and review the k.rao remote session that followed.", "evidence_ids": ["EV-2F7FC2BB", "EV-CBEAD37B"]}
+]}

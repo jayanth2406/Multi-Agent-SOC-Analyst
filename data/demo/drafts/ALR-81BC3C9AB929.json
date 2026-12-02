@@ -1,0 +1,49 @@
+{
+  "executive_summary": "An exploit signature from external address 203.0.113.22 reached test-vm-01 over UDP/DNS, which triage confirmed as a true positive at full confidence. The test VM also received exploit-like payloads from two internal hosts, and an endpoint agent flagged sshd under svc_deploy. The external source is blocked and the case goes to Tier 2.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low on a low-tier test VM, so Low is kept, but the internal sources and the svc_deploy flag need a Tier 2 look.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on UDP/DNS, with 203.0.113.22 talking to test-vm-01 for 0.0 seconds.",
+      "evidence_ids": [
+        "EV-81BC3C9A"
+      ]
+    },
+    {
+      "text": "Exploit-like payloads from internal hosts 10.10.3.102 and 10.10.3.101 reached test-vm-01 on DNS and HTTP.",
+      "evidence_ids": [
+        "EV-AC9B9B9F",
+        "EV-AC40CA9A"
+      ]
+    },
+    {
+      "text": "The endpoint agent flagged sshd on test-vm-01 under svc_deploy.",
+      "evidence_ids": [
+        "EV-A3B57236"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.22",
+      "rationale": "Block the external source of the exploit signature.",
+      "evidence_ids": [
+        "EV-81BC3C9A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "test-vm-01",
+      "rationale": "Hand over to Tier 2 to review the internal exploit-like traffic and the svc_deploy sshd activity on this host.",
+      "evidence_ids": [
+        "EV-AC40CA9A",
+        "EV-A3B57236"
+      ]
+    }
+  ]
+}

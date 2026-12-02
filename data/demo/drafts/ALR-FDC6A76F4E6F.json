@@ -1,0 +1,56 @@
+{
+  "executive_summary": "An exploit signature on tcp/57463 shows 198.51.100.158 talking to the Critical database host db-prod-01 for about 0.18 seconds. Triage rated it a true positive at full confidence with Medium severity, and the same host also shows a 46-second exploit-signature session from 198.51.100.63 and ssh credential guessing from 10.10.4.202. Block 198.51.100.158 and hand the case to Tier-2 to check whether db-prod-01 was successfully exploited. Exploitation of a Critical database is the main risk, so the check should be prompt.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Medium at TP confidence 1.0. The asset tier is Critical, but the exploit exchange is short and the dossier shows no confirmed compromise.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on tcp/57463 between 198.51.100.158 and db-prod-01 for 0.184 seconds.",
+      "evidence_ids": [
+        "EV-FDC6A76F"
+      ]
+    },
+    {
+      "text": "Exploit-signature session from 198.51.100.63 to db-prod-01 lasting 46 seconds on tcp/http.",
+      "evidence_ids": [
+        "EV-6ED2ABBF"
+      ]
+    },
+    {
+      "text": "Credential-guessing pattern on ssh from 10.10.4.202 against db-prod-01.",
+      "evidence_ids": [
+        "EV-68843D16"
+      ]
+    },
+    {
+      "text": "Malformed input from 203.0.113.99 reached db-prod-01 on port 135 (22 packets).",
+      "evidence_ids": [
+        "EV-AEA6AEDD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "198.51.100.158",
+    "198.51.100.63"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.158",
+      "rationale": "Block the source of the exploit signature against a Critical database.",
+      "evidence_ids": [
+        "EV-FDC6A76F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FDC6A76F4E6F",
+      "rationale": "Check db-prod-01 for signs of successful exploitation before closing.",
+      "evidence_ids": [
+        "EV-FDC6A76F",
+        "EV-6ED2ABBF"
+      ]
+    }
+  ]
+}

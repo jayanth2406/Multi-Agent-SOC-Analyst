@@ -1,0 +1,58 @@
+{
+  "executive_summary": "The trigger is a two-packet service-discovery probe from 198.51.100.173 against ws-eng-201 on tcp/6689, which triage rated Low TP. The host has a longer record of scanning and login-style traffic: 182 probe packets from 203.0.113.101 on tcp/29628, repeated ftp activity from 198.51.100.240 and 198.51.100.59, and a backdoor-like flow from 198.51.100.107. Block 198.51.100.173 as the baseline step and escalate, with the wider ws-eng-201 investigation handled under ALR-97000F9E492A.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Low and disposition TP. The trigger is a short probe, so Low is kept.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger is a two-packet service discovery from 198.51.100.173 against ws-eng-201 on tcp/6689.",
+      "evidence_ids": [
+        "EV-A1CC6558"
+      ]
+    },
+    {
+      "text": "203.0.113.101 sent 182 probe packets to ws-eng-201 over tcp on port 29628.",
+      "evidence_ids": [
+        "EV-30B95255"
+      ]
+    },
+    {
+      "text": "Repeated connection attempts to ftp on ws-eng-201 came from 198.51.100.59 and 198.51.100.240.",
+      "evidence_ids": [
+        "EV-22C766EF",
+        "EV-2F1A8F0F"
+      ]
+    },
+    {
+      "text": "A possible service discovery from 10.10.9.10 hit ws-eng-201 on tcp/5903 and the host later made the outbound contact flagged in ALR-97000F9E492A.",
+      "evidence_ids": [
+        "EV-31BE957A",
+        "EV-97000F9E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "198.51.100.173",
+    "203.0.113.101"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.173",
+      "rationale": "Containment default for this category; block the scanning source.",
+      "evidence_ids": [
+        "EV-A1CC6558"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A1CC6558A91A",
+      "rationale": "Hand over to a Tier-2 analyst alongside ALR-97000F9E492A.",
+      "evidence_ids": [
+        "EV-A1CC6558",
+        "EV-30B95255"
+      ]
+    }
+  ]
+}

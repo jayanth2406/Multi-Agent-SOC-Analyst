@@ -1,0 +1,59 @@
+{
+ "executive_summary": "On 2026-11-03 05:54:13 UTC, login-service flood toward 10.10.9.11 (dev-lab-02) from 203.0.113.215: 24 packets over 9.728s on ftp on dev-lab-02 from external address 203.0.113.215. Triage rated it Low on a Low asset with disposition TP at confidence 1.00, and 18 related events in the same entity history were correlated. Recommended response: block 203.0.113.215 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.215 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 18 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-03 05:54:13 UTC: Login-service flood toward 10.10.9.11 (dev-lab-02) from 203.0.113.215: 24 packets over 9.728s on ftp.",
+   "evidence_ids": [
+    "EV-B358EBFF"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 06:47:54 UTC: Availability risk for 10.10.9.11: sustained tcp traffic from 198.51.100.211 at 2177.7 pkt/s.",
+   "evidence_ids": [
+    "EV-2905E1F8"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 07:24:59 UTC: 198.51.100.225 is flooding 10.10.9.11 with 90 packets over 0.026s.",
+   "evidence_ids": [
+    "EV-5AC0A072"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 07:35:41 UTC: Watch 198.51.100.10: rapid-fire ssh logins against dev-lab-02, 2 packets so far.",
+   "evidence_ids": [
+    "EV-2E470477"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 18 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B358EBFF"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dev-lab-02"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B358EBFFCA6F",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-B358EBFF"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.215",
+   "rationale": "External source 203.0.113.215 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-B358EBFF"
+   ]
+  }
+ ]
+}

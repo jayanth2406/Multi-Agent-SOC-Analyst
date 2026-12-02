@@ -1,0 +1,72 @@
+{
+ "executive_summary": "web-prod-02 was hit by an exploit signature from external 198.51.100.63. The host also has exploit traffic from internal 10.10.3.101 and 10.10.3.102, a 37 KB attack-signature transfer from 198.51.100.154 and rapid ssh logins from 198.51.100.45. Triage rated it a true positive at Low severity. Block the exploit source and the 198.51.100.154 transfer source, then escalate because the pattern is broader than one event.",
+ "severity": "Medium",
+ "severity_justification": "Triage rated it Low and TP with confidence 1.0. Raised one level to Medium because of the internal exploit traffic and the multi-source attack pattern.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "An exploit signature matched on tcp/http from external 198.51.100.63 toward web-prod-02 (EV-AA6E8C3A).",
+   "evidence_ids": [
+    "EV-AA6E8C3A"
+   ]
+  },
+  {
+   "text": "Internal 10.10.3.101 talked to web-prod-02 over ssl for 116 seconds with an exploit signature (EV-01A97A18), and 10.10.3.102 produced another (EV-2BCB92A0).",
+   "evidence_ids": [
+    "EV-01A97A18",
+    "EV-2BCB92A0"
+   ]
+  },
+  {
+   "text": "198.51.100.154 sent 37252 bytes to web-prod-02 over tcp/25 matching an attack signature (EV-73AC375A).",
+   "evidence_ids": [
+    "EV-73AC375A"
+   ]
+  },
+  {
+   "text": "198.51.100.45 made rapid-fire ssh logins against web-prod-02, 83 packets so far (EV-61A5AEB3).",
+   "evidence_ids": [
+    "EV-61A5AEB3"
+   ]
+  },
+  {
+   "text": "Outbound traffic from web-prod-02 to 203.0.113.51 on ftp-data (EV-A0FB96FB) needs review.",
+   "evidence_ids": [
+    "EV-A0FB96FB"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02",
+  "10.10.2.11",
+  "lab.tester"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "198.51.100.63",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-AA6E8C3A"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.154",
+   "rationale": "Attack-signature transfer of 37 KB to web-prod-02.",
+   "evidence_ids": [
+    "EV-73AC375A"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AA6E8C3AFF7A",
+   "rationale": "Hand over to a Tier-2 analyst. Internal exploit traffic and ssh brute-force need review.",
+   "evidence_ids": [
+    "EV-AA6E8C3A",
+    "EV-01A97A18",
+    "EV-61A5AEB3"
+   ]
+  }
+ ]
+}

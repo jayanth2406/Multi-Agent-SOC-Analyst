@@ -1,0 +1,57 @@
+{
+  "executive_summary": "Triage marked the rdp session by it.support onto ws-mkt-301 as benign authorised activity. The same account and source 10.10.4.201 have logged on to several other hosts over roughly five hours, alongside Kerberos failures and a lockout of j.thomas from the same source. A separate external source also hit app-prod-01 with rdp failures. This is more than one admin session, so the alert goes to Tier-2 at low severity rather than being closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and BTP; raised to Low because one source reached multiple hosts and caused account lockouts.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "it.support opened an rdp session on ws-mkt-301 from 10.10.4.201, which triage marked as authorised activity.",
+      "evidence_ids": [
+        "EV-33C71902"
+      ]
+    },
+    {
+      "text": "it.support reached several hosts (ws-eng-202, ws-fin-102, ws-hr-104, ws-mkt-301) from 10.10.4.201 over rdp.",
+      "evidence_ids": [
+        "EV-599512C7",
+        "EV-D6AEE73C",
+        "EV-50149C11",
+        "EV-A96E0129",
+        "EV-C145D597"
+      ]
+    },
+    {
+      "text": "Kerberos failures against dc-01 came from 10.10.4.201, and j.thomas was locked out from the same source.",
+      "evidence_ids": [
+        "EV-659F4B51",
+        "EV-5EB70122",
+        "EV-21B920B3"
+      ]
+    },
+    {
+      "text": "A separate source, 203.0.113.229, produced 46 rdp authentication failures against app-prod-01 in 8 minutes.",
+      "evidence_ids": [
+        "EV-B7EEFB81"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "ws-eng-202",
+    "ws-fin-102",
+    "ws-hr-104",
+    "dc-01",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-33C71902D0CA",
+      "rationale": "Confirm the it.support activity with the account owner and review the lockouts from 10.10.4.201 before closing.",
+      "evidence_ids": [
+        "EV-33C71902",
+        "EV-D6AEE73C"
+      ]
+    }
+  ]
+}

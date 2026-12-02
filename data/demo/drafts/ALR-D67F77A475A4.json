@@ -1,0 +1,72 @@
+{
+  "executive_summary": "Heavy HTTP load on web-prod-01 (10.10.2.10) from external 198.51.100.54, 13 packets over about 69 seconds, is a true positive at full confidence for denial of service. The same host is targeted by flood traffic from 198.51.100.96, ssh credential guessing from 198.51.100.91, ftp password guessing from 203.0.113.163 and exploit-like traffic from 203.0.113.117. Block the two main external sources and escalate. Internal host 10.10.4.202 also scanned the host, so review it separately.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium. Several sources are attacking a public-facing web host, with no service loss shown in the dossier, so the rating stays at Medium.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Heavy HTTP load on web-prod-01 from 198.51.100.54: 13 packets over 68.9 seconds.",
+      "evidence_ids": [
+        "EV-D67F77A4"
+      ]
+    },
+    {
+      "text": "Flood-like traffic: 2 packets from 198.51.100.96 hit 10.10.2.10 within 0 seconds.",
+      "evidence_ids": [
+        "EV-B789E253"
+      ]
+    },
+    {
+      "text": "Repeated ssh logins against web-prod-01 from 198.51.100.91.",
+      "evidence_ids": [
+        "EV-BD37723A"
+      ]
+    },
+    {
+      "text": "Possible password guessing against web-prod-01 over ftp from 203.0.113.163.",
+      "evidence_ids": [
+        "EV-35B46E15"
+      ]
+    },
+    {
+      "text": "Scanning from internal 10.10.4.202 toward 10.10.2.10 on port 2119, and a malformed input from the same address.",
+      "evidence_ids": [
+        "EV-B517C8E2",
+        "EV-ECEA0260"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.54",
+      "rationale": "Source of the heavy HTTP load, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D67F77A4"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.91",
+      "rationale": "Source of repeated ssh logins against the same host.",
+      "evidence_ids": [
+        "EV-BD37723A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D67F77A475A4",
+      "rationale": "Tier-2 to review the credential guessing and the internal scan from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-D67F77A4",
+        "EV-B789E253",
+        "EV-B517C8E2"
+      ]
+    }
+  ]
+}

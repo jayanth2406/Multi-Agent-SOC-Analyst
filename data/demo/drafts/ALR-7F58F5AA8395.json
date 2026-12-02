@@ -1,0 +1,41 @@
+{
+  "executive_summary": "ws-eng-201 sent 8928 bytes to 198.51.100.121 in a short session, and triage classed this as a false positive from the repeat-source safeguard. The wider history shows many scans and login bursts against ws-eng-201 and a backdoor-like traffic pattern from 198.51.100.107. Confidence in the false-positive call is moderate. Escalate to Tier 2 at low severity to check the backdoor-like traffic before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated this Informational and FP, but backdoor-like traffic toward the same host is raised one level to Low.",
+  "confidence": 0.65,
+  "key_findings": [
+    {
+      "text": "Trigger: ws-eng-201 talked to 198.51.100.121 for 0.154 seconds and uploaded 8928 bytes.",
+      "evidence_ids": [
+        "EV-7F58F5AA"
+      ]
+    },
+    {
+      "text": "Traffic resembling a backdoor or worm reached ws-eng-201 from 198.51.100.107, 548 bytes.",
+      "evidence_ids": [
+        "EV-B99992AE"
+      ]
+    },
+    {
+      "text": "j.thomas triggered openat through systemd on ws-eng-201.",
+      "evidence_ids": [
+        "EV-6C0DFDF7"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7F58F5AA8395",
+      "rationale": "Triage marked FP, but backdoor-like traffic toward ws-eng-201 needs review before closing.",
+      "evidence_ids": [
+        "EV-B99992AE",
+        "EV-7F58F5AA"
+      ]
+    }
+  ]
+}

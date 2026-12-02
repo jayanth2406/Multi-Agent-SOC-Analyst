@@ -1,0 +1,77 @@
+{
+  "executive_summary": "The lab.tester account logged on over SMB to ws-mkt-301 from 10.10.3.104 and touched six hosts within 49 minutes. Endpoint agents also flagged its activity on web-prod-02 and test-vm-01, and the same window shows a lockout of k.rao from 10.10.3.104 and 57 failed IMAP logins from 198.51.100.49. Together this matches account misuse and lateral movement, so treat the account as compromised: reset its credentials, disable it, and hand the case to Tier 2 now.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated Critical with a TP disposition at confidence 1.0, and the correlated history supports that, so the severity stays at Critical.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "lab.tester logged on over SMB to ws-mkt-301 from 10.10.3.104, touching six hosts within 49 minutes; this is the trigger.",
+      "evidence_ids": [
+        "EV-2252BC76"
+      ]
+    },
+    {
+      "text": "An endpoint agent flagged sd-executor on web-prod-02 under lab.tester, and cat ran as lab.tester on test-vm-01.",
+      "evidence_ids": [
+        "EV-C5A7B74F",
+        "EV-20EA22AD"
+      ]
+    },
+    {
+      "text": "lab.tester triggered file-access events on app-prod-01, and rm activity on web-prod-02 looked out of place for the account.",
+      "evidence_ids": [
+        "EV-1B6D260F",
+        "EV-46A22206"
+      ]
+    },
+    {
+      "text": "k.rao was locked out on dc-01 from 10.10.3.104, and that address made four failed sign-ins against dc-01.",
+      "evidence_ids": [
+        "EV-E4E2361A",
+        "EV-437A6815",
+        "EV-4FD11A03"
+      ]
+    },
+    {
+      "text": "it.support logged on to ws-mkt-301 over RDP from 10.10.4.201 after prior failures, and 57 failed IMAP logins came from 198.51.100.49 across three accounts.",
+      "evidence_ids": [
+        "EV-4F6FCDE7",
+        "EV-6177D971"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "web-prod-02",
+    "test-vm-01",
+    "app-prod-01",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "lab.tester",
+      "rationale": "The account shows lateral movement and endpoint alerts, so reset it to contain access.",
+      "evidence_ids": [
+        "EV-2252BC76"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "lab.tester",
+      "rationale": "Disable the account until Tier 2 confirms the activity is not legitimate.",
+      "evidence_ids": [
+        "EV-2252BC76"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2252BC76850B",
+      "rationale": "Hand over to Tier 2 with the endpoint flags on web-prod-02 and test-vm-01.",
+      "evidence_ids": [
+        "EV-2252BC76",
+        "EV-C5A7B74F"
+      ]
+    }
+  ]
+}

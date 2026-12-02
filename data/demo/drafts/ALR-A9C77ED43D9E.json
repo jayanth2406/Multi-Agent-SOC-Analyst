@@ -1,0 +1,43 @@
+{
+ "executive_summary": "203.0.113.212 probed port 545 on 10.10.2.50 (vpn-01), and a second external source, 203.0.113.146, probed port 12345 on the same address a few hours later. Triage marked this a true positive at Low severity with confidence 0.986. Block the first source and escalate for review.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Low and TP with confidence 0.986. Both events are single-packet reconnaissance against a VPN endpoint, with no follow-on activity in the dossier.",
+ "confidence": 0.9,
+ "key_findings": [
+  {
+   "text": "203.0.113.212 probed port 545 on 10.10.2.50 (vpn-01) and triage marked the probe a true positive.",
+   "evidence_ids": [
+    "EV-A9C77ED4"
+   ]
+  },
+  {
+   "text": "A second external source, 203.0.113.146, probed port 12345 on the same address about 5 hours later.",
+   "evidence_ids": [
+    "EV-79F91EC7"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "vpn-01",
+  "10.10.2.50"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "203.0.113.212",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-A9C77ED4"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-A9C77ED43D9E",
+   "rationale": "Hand over to a Tier-2 analyst with this report.",
+   "evidence_ids": [
+    "EV-A9C77ED4",
+    "EV-79F91EC7"
+   ]
+  }
+ ]
+}

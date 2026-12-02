@@ -1,0 +1,14 @@
+{"executive_summary": "App-prod-01 (10.10.2.20) uploaded 37288 bytes to external address 203.0.113.42 over a 1.017-second session. Triage marked the alert false positive, but the same server is also described as part of a session that resembles remote-access malware, and it has repeated scans and password guessing from other external sources. The false positive verdict does not clearly hold for a production application server, so escalate to Tier 2 before closing.",
+"severity": "Low",
+"severity_justification": "Moved up one level from triage Informational because the server has a remote-access malware-like session in its history alongside the outbound upload.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "app-prod-01 talked to 203.0.113.42 for 1.017 seconds and uploaded 37288 bytes.", "evidence_ids": ["EV-79B4F81C"]},
+{"text": "app-prod-01 was involved in a session that looks like remote-access malware.", "evidence_ids": ["EV-16EFC6ED"]},
+{"text": "A load spike on app-prod-01 over http came from 198.51.100.137 at 27777.8 packets per second.", "evidence_ids": ["EV-000F23E7"]},
+{"text": "Possible password guessing against app-prod-01 over ftp came from 198.51.100.14.", "evidence_ids": ["EV-60233367"]}
+],
+"affected_assets": ["app-prod-01"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-79B4F81CC2BB", "rationale": "Triage marked the upload FP, but the server also has a remote-access malware-like session and a large upload in the same history, so Tier 2 should confirm the destination before closing.", "evidence_ids": ["EV-79B4F81C", "EV-16EFC6ED"]}
+]}

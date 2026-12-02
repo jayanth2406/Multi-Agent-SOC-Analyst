@@ -1,0 +1,43 @@
+{
+  "executive_summary": "An SMTP exploit signature from 10.10.4.202 to test-vm-01 was dismissed by triage as a false positive. The same internal source 10.10.4.202 also shows repeated exploit signatures against app-prod-01 and web-prod-01 in the wider history, so it needs a look. Confidence in the false-positive call is moderate. Escalate to Tier 2 at low severity to check 10.10.4.202 before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated this Informational and FP, but the repeated exploit traffic from the same internal source is raised one level to Low.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Trigger: 37210 bytes sent to test-vm-01 over SMTP from 10.10.4.202 and 3172 bytes returned.",
+      "evidence_ids": [
+        "EV-7D9CE3BC"
+      ]
+    },
+    {
+      "text": "Exploit signature matched on HTTP from 10.10.4.202 to app-prod-01 for 2.9 seconds.",
+      "evidence_ids": [
+        "EV-E7D87329"
+      ]
+    },
+    {
+      "text": "Malformed or hostile input reached web-prod-01 over SSL from 10.10.4.202, 40 packets.",
+      "evidence_ids": [
+        "EV-E7E833E5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "app-prod-01",
+    "web-prod-01",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7D9CE3BC7349",
+      "rationale": "Triage marked FP, but 10.10.4.202 shows repeated exploit signatures against other hosts; Tier 2 to confirm before closing.",
+      "evidence_ids": [
+        "EV-7D9CE3BC",
+        "EV-E7E833E5"
+      ]
+    }
+  ]
+}

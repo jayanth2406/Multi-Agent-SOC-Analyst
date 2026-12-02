@@ -1,0 +1,43 @@
+{
+  "executive_summary": "An exploit signature on tcp/179 from internal host 10.10.3.104 to app-prod-01 (10.10.2.20) is a true positive with 92 percent confidence and Low severity. The same server shows many other attempts in the same window, including HTTP service load from 203.0.113.19 and 203.0.113.130 and a burst of outbound traffic from app-prod-01 to 203.0.113.175. Escalate to Tier 2 to review app-prod-01 and the internal source.",
+  "severity": "Low",
+  "severity_justification": "Triage's true positive call is at 0.924 confidence and the asset tier is High. The surrounding traffic is broad but not confirmed as successful, so Low matches triage and an escalation is the baseline.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on tcp/179 between 10.10.3.104 and app-prod-01 for 0.584 seconds.",
+      "evidence_ids": [
+        "EV-6E5E2BD6"
+      ]
+    },
+    {
+      "text": "Service http on app-prod-01 was under heavy load from 203.0.113.19 and 203.0.113.130, with 4 and 8 packets respectively.",
+      "evidence_ids": [
+        "EV-642B1E67",
+        "EV-43E227D1"
+      ]
+    },
+    {
+      "text": "External communication from app-prod-01 to 203.0.113.175 lasted 0.071 seconds, with 206 bytes uploaded.",
+      "evidence_ids": [
+        "EV-D76D89D5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "10.10.3.104"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6E5E2BD66EB9",
+      "rationale": "Hand over to a Tier 2 analyst with this report, since app-prod-01 is the target of an exploit signature from an internal source.",
+      "evidence_ids": [
+        "EV-6E5E2BD6",
+        "EV-D76D89D5"
+      ]
+    }
+  ]
+}

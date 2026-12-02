@@ -1,0 +1,35 @@
+{
+  "executive_summary": "app-prod-01 sent 7,151 bytes to external address 198.51.100.114 over a 49-second session, flagged as outbound command-and-control. Triage marked it as a false positive with full confidence, and no reputation data is available for the address. The host was targeted by several other attack signatures in the same period, so the alert is closed as benign but the host is noted for review.",
+  "severity": "Low",
+  "severity_justification": "Informational would be accurate for this flow alone, but the host is a high-tier asset with many attack signatures nearby, so Low is kept.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The 49-second session from app-prod-01 to 198.51.100.114 uploaded 7,151 bytes, with no reputation data available.",
+      "evidence_ids": [
+        "EV-7FF2BB6E"
+      ]
+    },
+    {
+      "text": "app-prod-01 was hit by several attack-signature events in the same window, including an injection attempt from 198.51.100.114.",
+      "evidence_ids": [
+        "EV-DCF97CFE",
+        "EV-A2FA0E28",
+        "EV-4875286F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-7FF2BB6E9B32",
+      "rationale": "Triage marked this flow as a false positive with confidence 1.0 and no malicious reputation was found for the external address.",
+      "evidence_ids": [
+        "EV-7FF2BB6E"
+      ]
+    }
+  ]
+}

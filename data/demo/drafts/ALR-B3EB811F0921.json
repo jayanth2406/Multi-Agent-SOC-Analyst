@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-B3EB811F0921 reports that check app-prod-01: it exchanged 26 packets with 203.0.113.233 (tcp/port 138), mostly outbound against app-prod-01 from external address 203.0.113.233, timed 2026-11-12 02:20:03 UTC. Triage rated it Informational on a High asset with disposition FP at confidence 1.00, and 21 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as FP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-12 02:20:03 UTC: Check app-prod-01: it exchanged 26 packets with 203.0.113.233 (tcp/port 138), mostly outbound.",
+   "evidence_ids": [
+    "EV-B3EB811F"
+   ]
+  },
+  {
+   "text": "Related endpoint event at 2026-11-11 20:33:50 UTC: Process systemd-udevd started by svc_deploy on app-prod-01; event close, arguments: [{'name': 'fd',",
+   "evidence_ids": [
+    "EV-147E2A1B"
+   ]
+  },
+  {
+   "text": "Related endpoint event at 2026-11-11 20:41:20 UTC: Endpoint agent flagged ps on app-prod-01 (user svc_deploy).",
+   "evidence_ids": [
+    "EV-DD55EA1D"
+   ]
+  },
+  {
+   "text": "Related endpoint event at 2026-11-11 20:41:52 UTC: Behaviour rule hit: systemd-udevd by svc_deploy on app-prod-01, close, [{'name': 'fd', 'type': 'int'",
+   "evidence_ids": [
+    "EV-113422D8"
+   ]
+  },
+  {
+   "text": "Triage set disposition FP at confidence 1.00; 21 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B3EB811F"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B3EB811F0921",
+   "rationale": "Close per the FP triage verdict on app-prod-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B3EB811F"
+   ]
+  }
+ ]
+}

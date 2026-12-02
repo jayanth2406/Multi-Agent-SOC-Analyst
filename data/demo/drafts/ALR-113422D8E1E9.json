@@ -1,0 +1,67 @@
+{
+  "executive_summary": "Triage classed this as a benign true positive at 0.95: svc_deploy closed systemd-udevd on app-prod-01. The same svc_deploy account appears in an out-of-place ps execution on ws-eng-202, and app-prod-01 shows attack traffic from 10.10.5.31 and 10.10.4.202, a large outbound flow to 203.0.113.28, and an attack from 203.0.113.207 over dns. Severity is raised to Low, 203.0.113.207 is blocked, and Tier 2 should confirm that the svc_deploy activity is expected.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because app-prod-01 shows attack traffic and an unexplained outbound flow in the same window.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Behaviour rule hit: systemd-udevd close by svc_deploy on app-prod-01 (fd 15).",
+      "evidence_ids": [
+        "EV-113422D8"
+      ]
+    },
+    {
+      "text": "ps executed as svc_deploy on ws-eng-202 was flagged as out of place (security_file_open).",
+      "evidence_ids": [
+        "EV-4A41564A",
+        "EV-88C71E44"
+      ]
+    },
+    {
+      "text": "Attack traffic toward app-prod-01 (10.10.2.20) from 203.0.113.207 over dns, 146 bytes in.",
+      "evidence_ids": [
+        "EV-52FBB881"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent a large or periodic flow (6 packets) to external 203.0.113.28.",
+      "evidence_ids": [
+        "EV-F6D57F1E"
+      ]
+    },
+    {
+      "text": "10.10.5.31 sent 6 bytes to app-prod-01 over tcp/http matching an attack signature.",
+      "evidence_ids": [
+        "EV-735C486F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "svc_deploy",
+    "ws-eng-202",
+    "dev-lab-01",
+    "203.0.113.207",
+    "203.0.113.28",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.207",
+      "rationale": "External source of attack traffic toward app-prod-01 over dns.",
+      "evidence_ids": [
+        "EV-52FBB881"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-113422D8E1E9",
+      "rationale": "Tier 2 should confirm the svc_deploy activity and review the outbound flow to 203.0.113.28.",
+      "evidence_ids": [
+        "EV-113422D8",
+        "EV-F6D57F1E"
+      ]
+    }
+  ]
+}

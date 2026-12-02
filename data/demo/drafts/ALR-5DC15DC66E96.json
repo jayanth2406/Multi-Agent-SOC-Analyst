@@ -1,0 +1,15 @@
+{"executive_summary": "adm.priya signed in over rdp to dc-01 from 10.10.4.201, and triage rated it authorised activity. The same window shows adm.rahul and adm.priya sessions to dc-01, web-prod-01, web-prod-02 and ws-fin-102 from 10.10.4.201 and 10.10.4.202. The adm.rahul account was locked after 23 bad passwords from external 198.51.100.153. Privileged sessions across a domain controller and web hosts go beyond the BTP label, so Tier-2 should block 198.51.100.153 and verify the admin sessions.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because privileged accounts moved across the domain controller and web hosts after a lockout driven from an external address.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "rdp session for adm.priya to dc-01 from 10.10.4.201 (trigger alert).", "evidence_ids": ["EV-5DC15DC6"]},
+{"text": "adm.rahul was locked after 23 bad passwords within 4 minutes from external 198.51.100.153.", "evidence_ids": ["EV-F7DE446A"]},
+{"text": "rdp sessions for adm.rahul opened on web-prod-01 and dc-01 from 10.10.4.201 within minutes.", "evidence_ids": ["EV-653A6940", "EV-B7A60A96"]},
+{"text": "Unusual smb logon for adm.priya on ws-fin-102 from 10.10.4.202.", "evidence_ids": ["EV-DE7C38D8"]}
+],
+"affected_assets": ["dc-01", "web-prod-01", "web-prod-02", "ws-fin-102", "adm.priya", "adm.rahul"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.153", "rationale": "External address behind the lockout of a privileged account; block pending review.", "evidence_ids": ["EV-F7DE446A"]},
+{"action": "escalate_tier2", "target": "ALR-5DC15DC66E96", "rationale": "Tier-2 to verify the adm.priya and adm.rahul sessions with their owners and check dc-01 for the same source.", "evidence_ids": ["EV-5DC15DC6"]}
+]}

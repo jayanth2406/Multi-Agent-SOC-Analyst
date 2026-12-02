@@ -1,0 +1,34 @@
+{
+  "executive_summary": "198.51.100.102 spent about 94 seconds probing port 57785 on 10.10.2.50, the vpn-01 host. Triage marked it a false positive with full confidence. The only other events in the history are two short probes against the same host from other sources, and neither is from 198.51.100.102. Close as benign, since no corroborating activity was found.",
+  "severity": "Informational",
+  "severity_justification": "Triage rates it a false positive with confidence 1.0. The only other activity is two short probes from other sources, with no link to 198.51.100.102.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "198.51.100.102 probed port 57785 on 10.10.2.50 for 93.6 seconds.",
+      "evidence_ids": [
+        "EV-92D2A7BB"
+      ]
+    },
+    {
+      "text": "Two short probes against the same host came from 10.10.3.101 and from 198.51.100.244, and neither links to 198.51.100.102.",
+      "evidence_ids": [
+        "EV-3330FE6E",
+        "EV-D144CF0F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01 (10.10.2.50)"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-92D2A7BB472A",
+      "rationale": "Triage false positive, confidence 1.0. No corroborating malicious evidence was found.",
+      "evidence_ids": [
+        "EV-92D2A7BB"
+      ]
+    }
+  ]
+}

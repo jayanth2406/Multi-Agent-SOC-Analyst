@@ -1,0 +1,59 @@
+{
+  "executive_summary": "203.0.113.53 probed ws-hr-104 (10.10.3.104) on tcp/1461 with two packets, a light service-discovery scan. The same host has malware-like traffic with 203.0.113.210 on port 21554 and a 28-packet malicious-software indicator with 203.0.113.189. The scan alone would be Low, but the malware indicators on the same host make a compromise plausible, so the TP call holds at Medium. Block 203.0.113.53 and escalate to Tier 2 to check ws-hr-104 for malware before closing.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Low. Medium because two malware-like indicators on the same host follow the scan.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Service-discovery scan from 203.0.113.53 to ws-hr-104 on tcp/1461, two packets (triage category C1, TP).",
+      "evidence_ids": [
+        "EV-25A1628A"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 203.0.113.210 and ws-hr-104 on port 21554, 18 packets.",
+      "evidence_ids": [
+        "EV-99B5689C"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator on the wire between 203.0.113.189 and 10.10.3.104, 28 packets over ospf.",
+      "evidence_ids": [
+        "EV-E7A87AD8"
+      ]
+    },
+    {
+      "text": "A web attack indicator on web-prod-01 has ws-hr-104 (10.10.3.104) as its client, with a 5322-byte response.",
+      "evidence_ids": [
+        "EV-D772D143"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "10.10.3.104",
+    "web-prod-01",
+    "203.0.113.53",
+    "203.0.113.210",
+    "203.0.113.189"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.53",
+      "rationale": "Source of the service-discovery scan. External address.",
+      "evidence_ids": [
+        "EV-25A1628A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-25A1628ADEF5",
+      "rationale": "Tier 2 to check ws-hr-104 for malware, given the malicious-software indicator on the wire.",
+      "evidence_ids": [
+        "EV-25A1628A",
+        "EV-E7A87AD8"
+      ]
+    }
+  ]
+}

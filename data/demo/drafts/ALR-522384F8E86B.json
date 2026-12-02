@@ -1,0 +1,57 @@
+{
+  "executive_summary": "Triage classed the lockout of s.iyer from 10.10.3.102 on dc-01 as a benign true positive at 0.8 confidence. The history also includes a logon that web-prod-01 accepted over rdp for s.iyer from the same origin, which triage did not weigh. Escalate to Tier 2 to confirm that logon was expected before the lockout is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP, but a successful rdp logon for s.iyer from the same origin after the lockouts justifies Low.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "s.iyer was locked out on dc-01 after 5 to 6 failures from 10.10.3.102; this is the trigger.",
+      "evidence_ids": [
+        "EV-6A3AE3C1",
+        "EV-39E20487"
+      ]
+    },
+    {
+      "text": "web-prod-01 accepted an rdp logon from 10.10.3.102 for s.iyer at 11:28 UTC on 2026-11-06, after the lockout activity.",
+      "evidence_ids": [
+        "EV-14A24341"
+      ]
+    },
+    {
+      "text": "Two failed attempts against dc-01 from 10.10.3.102 earlier in the same window.",
+      "evidence_ids": [
+        "EV-889510DD"
+      ]
+    },
+    {
+      "text": "ws-fin-102 (10.10.3.102) sent 0 bytes to external 203.0.113.31 over tcp/8080.",
+      "evidence_ids": [
+        "EV-98AC75EE"
+      ]
+    },
+    {
+      "text": "Other failures in the window (10.10.4.202 on dc-01, and svc_backup from 203.0.113.17) are not directly linked to this origin.",
+      "evidence_ids": [
+        "EV-ADF2C44E",
+        "EV-205DB7E5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "web-prod-01",
+    "ws-fin-102 (10.10.3.102)",
+    "s.iyer (account)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-522384F8E86B",
+      "rationale": "Confirm whether the rdp logon to web-prod-01 for s.iyer was expected, then close the lockout.",
+      "evidence_ids": [
+        "EV-14A24341",
+        "EV-6A3AE3C1"
+      ]
+    }
+  ]
+}

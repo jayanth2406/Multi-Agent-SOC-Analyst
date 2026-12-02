@@ -1,0 +1,15 @@
+{"executive_summary": "r.das was locked out on mail-01 after 34 attempts driven from internal host 10.10.3.102. Later the same account signed in successfully to mail-01 from 10.10.4.202 after 10 earlier failures, and an adm.rahul rdp logon to mail-01 followed. Confidence is moderate that a password attack succeeded, so Tier-2 should check the sign-in source and reset the r.das credentials.",
+"severity": "Medium",
+"severity_justification": "Raised from Low by one level because the lockout was followed by a successful sign-in after 10 failures on the same account.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "r.das locked out on mail-01 after 34 tries from 10.10.3.102 (trigger alert).", "evidence_ids": ["EV-59885DEE"]},
+{"text": "Successful remote sign-in as r.das at mail-01 from 10.10.4.202 after 10 earlier failures.", "evidence_ids": ["EV-5AFBE843"]},
+{"text": "adm.rahul reached ws-eng-201 via smb from 10.10.3.102 after prior failures.", "evidence_ids": ["EV-E415CF40"]},
+{"text": "Suspected malicious session to ws-fin-102 from external 203.0.113.10, 19306 bytes over tcp/80, in the same account history.", "evidence_ids": ["EV-6B989E39"]}
+],
+"affected_assets": ["mail-01", "r.das", "adm.rahul"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-59885DEEC84E", "rationale": "Tier-2 to confirm whether the 10.10.4.202 sign-in as r.das was the account owner and to trace the adm.rahul rdp logon.", "evidence_ids": ["EV-59885DEE"]},
+{"action": "reset_credentials", "target": "r.das", "rationale": "Account locked after a burst of failures and then signed in successfully; reset until the sign-in source is confirmed.", "evidence_ids": ["EV-5AFBE843"]}
+]}

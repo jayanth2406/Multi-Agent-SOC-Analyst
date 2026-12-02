@@ -1,0 +1,35 @@
+{
+  "executive_summary": "Triage marked a 24,224-byte outbound session on tcp/6881 from 10.10.4.202 toward ws-fin-101 as a false positive at full confidence. The trigger is a single session, and the repeat-source safeguard fired without corroborating malicious evidence in the dossier. Other scanning and flow events in the history come from different sources and are not tied to this trigger. Close this alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with FP confidence 1.0. Asset tier is Standard.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "24,224 bytes sent over tcp/6881 from 10.10.4.202 toward ws-fin-101, the trigger flow.",
+      "evidence_ids": [
+        "EV-FE88C6DF"
+      ]
+    },
+    {
+      "text": "A separate outbound flow from ws-eng-202 to 198.51.100.149 (123 packets) is in the same history and is not part of this trigger.",
+      "evidence_ids": [
+        "EV-5B5CCB51"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.4.202",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-FE88C6DF9C55",
+      "rationale": "Triage FP at confidence 1.0; the single session is not linked to malicious execution in the dossier.",
+      "evidence_ids": [
+        "EV-FE88C6DF"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "executive_summary": "Alert ALR-A64C81F8F2B5 shows test-vm-01 (10.10.9.20) with heavy outbound transfers to several external addresses on port 8080 and high ports, which is consistent with command-and-control or exfiltration. The same host has suspicious svc_deploy and lab.tester process activity, a load spike against dc-01, and SSH guessing against dev-lab-02. This is a true positive that needs immediate containment.",
+  "severity": "High",
+  "severity_justification": "Triage rates it High. Tens of kilobytes to tens of thousands of kilobytes flowing outbound from a host with a DC-directed load spike and credential guessing supports keeping it at High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Six-packet, mostly outbound session from test-vm-01 to 203.0.113.228 on tcp/8080, the alert trigger.",
+      "evidence_ids": [
+        "EV-A64C81F8"
+      ]
+    },
+    {
+      "text": "Large outbound transfers from 10.10.9.20: 49951 bytes to 198.51.100.43 and 11607 bytes to 203.0.113.67, plus a 94-packet periodic flow to 198.51.100.23.",
+      "evidence_ids": [
+        "EV-C32747C3",
+        "EV-03AD1ACF",
+        "EV-3DCC8A69"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 198.51.100.241 to test-vm-01, with 76980 bytes sent.",
+      "evidence_ids": [
+        "EV-4E97A552"
+      ]
+    },
+    {
+      "text": "Suspicious process activity: systemd by svc_deploy (stat), an EDR alert for svc_deploy running rm, and lab.tester triggering security_file_open via grep.",
+      "evidence_ids": [
+        "EV-63AE5C44",
+        "EV-99978A02",
+        "EV-39F3DE98"
+      ]
+    },
+    {
+      "text": "10.10.9.20 drove a load spike of about 6274 packets per second at dc-01, and it opened repeated SSH sessions to dev-lab-02.",
+      "evidence_ids": [
+        "EV-80D581B5",
+        "EV-C8283481"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01 (10.10.9.20)",
+    "dc-01 (10.10.1.10)",
+    "dev-lab-02 (10.10.9.11)"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "test-vm-01",
+      "rationale": "Containment default for this category; the host shows multiple outbound transfers and privileged-account process activity.",
+      "evidence_ids": [
+        "EV-A64C81F8",
+        "EV-99978A02"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.228",
+      "rationale": "Block the external address in the alert trigger.",
+      "evidence_ids": [
+        "EV-A64C81F8"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A64C81F8F2B5",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A64C81F8"
+      ]
+    }
+  ]
+}

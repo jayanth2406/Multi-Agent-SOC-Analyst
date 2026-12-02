@@ -1,0 +1,80 @@
+{
+  "executive_summary": "203.0.113.95 produced 37 failed logins against dc-01 (10.10.1.10), with adm.rahul among the targeted accounts. Several other external sources ran password attacks against dc-01 and its domain accounts in the same window, and svc_sql was locked out. Triage rated it a true positive on a Critical asset, so block the repeat external sources, reset svc_sql, and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Raised one level from Medium. The target is a Critical domain controller, several external sources are attacking it, and a service account is locked out.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "203.0.113.95 produced 37 authentication failures against dc-01, with adm.rahul among the targeted accounts.",
+      "evidence_ids": [
+        "EV-9087B544"
+      ]
+    },
+    {
+      "text": "svc_sql was locked out over kerberos after 11 failed attempts from 203.0.113.66.",
+      "evidence_ids": [
+        "EV-321EFF90"
+      ]
+    },
+    {
+      "text": "27 failed logins to dc-01 over kerberos from 198.51.100.153, across four accounts.",
+      "evidence_ids": [
+        "EV-1FE703CB"
+      ]
+    },
+    {
+      "text": "21 bad-password events for svc_backup and others on dc-01 from 203.0.113.1.",
+      "evidence_ids": [
+        "EV-FF85C3F3"
+      ]
+    },
+    {
+      "text": "A flood-like burst of 86 packets from 203.0.113.129 hit 10.10.1.10 within 0.013 seconds.",
+      "evidence_ids": [
+        "EV-45715B06"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "svc_sql",
+    "svc_backup",
+    "adm.rahul",
+    "n.khan",
+    "it.support"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.95",
+      "rationale": "Source of the triggering failures against dc-01.",
+      "evidence_ids": [
+        "EV-9087B544"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.153",
+      "rationale": "Repeat source of kerberos failures against dc-01.",
+      "evidence_ids": [
+        "EV-1FE703CB"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "svc_sql",
+      "rationale": "Service account locked out after repeated failures.",
+      "evidence_ids": [
+        "EV-321EFF90"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-9087B544D19E",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-9087B544"
+      ]
+    }
+  ]
+}

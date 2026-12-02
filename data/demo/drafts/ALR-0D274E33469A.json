@@ -1,0 +1,50 @@
+{
+  "executive_summary": "A heavy-load event on web-prod-02 from internal host 10.10.9.11 was triaged as authorised activity. The history adds a flood of 12 packets from 203.0.113.140 toward 10.10.9.11, sustained traffic at 28.8 packets per second from 203.0.113.128 toward 10.10.2.11, and a login-service flood on ftp from 10.10.5.31. Escalate to Tier-2 at Low to check the external sources before closure.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because the same host shows external floods and a login-service flood in the same window.",
+  "confidence": 0.55,
+  "key_findings": [
+    {
+      "text": "The trigger is a 10-packet http load event on web-prod-02 from internal 10.10.9.11 (triage BTP, confidence 0.95).",
+      "evidence_ids": [
+        "EV-0D274E33"
+      ]
+    },
+    {
+      "text": "12 packets from 203.0.113.140 hit 10.10.9.11 over about 86 seconds.",
+      "evidence_ids": [
+        "EV-752F7528"
+      ]
+    },
+    {
+      "text": "Sustained tcp traffic from 203.0.113.128 toward 10.10.2.11 ran at 28.8 packets per second.",
+      "evidence_ids": [
+        "EV-C2BC1131"
+      ]
+    },
+    {
+      "text": "A login-service flood toward 10.10.2.11 came from 10.10.5.31 on ftp.",
+      "evidence_ids": [
+        "EV-CEFF6C2C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0D274E33469A",
+      "rationale": "External flood and login-service flood on web-prod-02 need an analyst check before closure.",
+      "evidence_ids": [
+        "EV-0D274E33",
+        "EV-C2BC1131",
+        "EV-CEFF6C2C",
+        "EV-662F9D4F"
+      ]
+    }
+  ]
+}

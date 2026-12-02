@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Port scan detected alert ALR-636072D4B079 concerns app-prod-01: Enumeration attempt? 203.0.113.124 kept knocking on port 10243 at 10.10.2.20 for 0.0 seconds. Triage rated it Low severity with disposition TP (C1 Reconnaissance), and 14 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: block ip 203.0.113.124.",
+  "severity": "Low",
+  "severity_justification": "Triage severity Low with disposition TP; asset tier High; safeguards ['asset_tier']. Set to Low because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Port scan detected trigger: Enumeration attempt? 203.0.113.124 kept knocking on port 10243 at 10.10.2.20 for 0.0 seconds. Triage category C1 (Reconnaissance) with disposition TP.",
+      "evidence_ids": [
+        "EV-636072D4"
+      ]
+    },
+    {
+      "text": "14 related events were found in the same entities' history (network). Closest matches: EV-81AFC870 Flood-like traffic: 13 packets from 198.51.100.218 hit 10.10.2.20 within 100.393 seconds; EV-A6AC6AC4 Possible beaconing or data transfer: internal 10.10.2.20 (app-prod-01) -> external 203.0.113.10, 6 p.",
+      "evidence_ids": [
+        "EV-81AFC870",
+        "EV-A6AC6AC4"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts app-prod-01; internal IPs 10.10.2.20; external IPs 203.0.113.124.",
+      "evidence_ids": [
+        "EV-636072D4"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1046 Network Service Discovery by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-636072D4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.124",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-636072D4"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-636072D4B079",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-636072D4"
+      ]
+    }
+  ]
+}

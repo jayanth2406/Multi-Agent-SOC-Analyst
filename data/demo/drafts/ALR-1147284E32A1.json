@@ -1,0 +1,66 @@
+{
+  "executive_summary": "Triage marked this as a false positive at 1.0 for a 666-packet exchange between ws-fin-102 and 198.51.100.171 on port 6881. The same host also shows a malware signature from 198.51.100.229, a suspected malicious session from 198.51.100.227, an sh execution by s.iyer, and an exploit signature from 10.10.3.102 to web-prod-01. Severity is raised to Low, 198.51.100.229 is blocked, and Tier 2 should review ws-fin-102 together with its other alerts before closing.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because the same host shows malware-signature and session activity that is not explained by the false-positive call.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "666 packets exchanged between ws-fin-102 and 198.51.100.171 on tcp/6881; triage calls it a false positive.",
+      "evidence_ids": [
+        "EV-1147284E"
+      ]
+    },
+    {
+      "text": "Malware signature on traffic from 198.51.100.229 to 10.10.3.102 (ws-fin-102) over http.",
+      "evidence_ids": [
+        "EV-002D0DC6"
+      ]
+    },
+    {
+      "text": "Suspected malicious session to ws-fin-102: 198.51.100.227 sent 1402 bytes over tcp/http.",
+      "evidence_ids": [
+        "EV-906CEE5E"
+      ]
+    },
+    {
+      "text": "Endpoint agent flagged sh on ws-fin-102 under s.iyer.",
+      "evidence_ids": [
+        "EV-BC6450C1"
+      ]
+    },
+    {
+      "text": "Exploit signature from 10.10.3.102 to web-prod-01 on tcp/http for 115 s.",
+      "evidence_ids": [
+        "EV-EBDCCE48"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "s.iyer",
+    "10.10.3.102",
+    "198.51.100.171",
+    "198.51.100.229",
+    "198.51.100.227",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.229",
+      "rationale": "External source of the malware signature on ws-fin-102.",
+      "evidence_ids": [
+        "EV-002D0DC6"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1147284E32A1",
+      "rationale": "Review ws-fin-102 together with its other alerts before closing this false positive.",
+      "evidence_ids": [
+        "EV-1147284E",
+        "EV-BC6450C1"
+      ]
+    }
+  ]
+}

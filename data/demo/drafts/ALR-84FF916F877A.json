@@ -1,0 +1,91 @@
+{
+  "executive_summary": "r.das opened an rdp session to web-prod-01 from internal 10.10.4.202 after five failed tries, and the same account then reached db-prod-01 and web-prod-01 from 10.10.5.31, touching five hosts in under an hour. Separate remote logons for adm.priya, adm.rahul and it.support from the same 10.10.4.202 source point to lateral movement rather than one bad password. Treat the account as compromised, reset and disable it, block the external lockout source, and escalate for Tier-2 host review.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated Critical. One account reaching five hosts with logons from multiple internal sources supports Critical.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "New rdp session for r.das on web-prod-01 from 10.10.4.202 after five failed tries, the trigger.",
+      "evidence_ids": [
+        "EV-84FF916F"
+      ]
+    },
+    {
+      "text": "r.das reached db-prod-01 over kerberos from 10.10.5.31, with five hosts reached in 49 minutes.",
+      "evidence_ids": [
+        "EV-DCADDC85"
+      ]
+    },
+    {
+      "text": "r.das logged on to web-prod-01 over smb from 10.10.5.31 after two failed attempts.",
+      "evidence_ids": [
+        "EV-539397F7"
+      ]
+    },
+    {
+      "text": "r.das was locked out after 14 kerberos failures from external 198.51.100.137.",
+      "evidence_ids": [
+        "EV-7A84050C"
+      ]
+    },
+    {
+      "text": "adm.priya, adm.rahul and it.support logged on remotely from 10.10.4.202 to app-prod-01, web-prod-02 and web-prod-01 in the same period.",
+      "evidence_ids": [
+        "EV-F4C22FB6",
+        "EV-12B348DD",
+        "EV-3AAA906B"
+      ]
+    },
+    {
+      "text": "An openat on ws-mkt-301 looked out of place for r.das.",
+      "evidence_ids": [
+        "EV-72C83640"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "db-prod-01",
+    "app-prod-01",
+    "web-prod-02",
+    "dc-01",
+    "ws-mkt-301",
+    "10.10.4.202",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "r.das",
+      "rationale": "The account is likely compromised across several hosts.",
+      "evidence_ids": [
+        "EV-84FF916F",
+        "EV-DCADDC85"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "r.das",
+      "rationale": "Disable until the account owner is confirmed and sessions are cleared.",
+      "evidence_ids": [
+        "EV-84FF916F"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.137",
+      "rationale": "Block the external source of the lockout failures.",
+      "evidence_ids": [
+        "EV-7A84050C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-84FF916F877A",
+      "rationale": "Hand over to Tier-2 for host review across the reached systems.",
+      "evidence_ids": [
+        "EV-84FF916F"
+      ]
+    }
+  ]
+}

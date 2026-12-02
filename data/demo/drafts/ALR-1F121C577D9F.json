@@ -1,0 +1,57 @@
+{
+  "executive_summary": "ws-eng-202 had a 74-second external session with 203.0.113.149 that uploaded 11.6 KB. Triage dispositioned this as a false positive. The surrounding dossier, however, shows 10.10.4.202 sending injection-like and flood-like traffic to app-prod-01, web-prod-02 and 10.10.2.20, plus probes toward ws-hr-104, so the host may be a scan source rather than a clean endpoint. Escalate at Low severity for a check of the host before it is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and false positive. Lowered the risk call to Low, not closed, because the internal source has many attack-like events in the same window that triage did not weigh.",
+  "confidence": 0.55,
+  "key_findings": [
+    {
+      "text": "The trigger is ws-eng-202 talking to 203.0.113.149 for 74.3 seconds with 11,613 bytes uploaded, which triage called a false positive.",
+      "evidence_ids": [
+        "EV-1F121C57"
+      ]
+    },
+    {
+      "text": "10.10.4.202 sent injection- or overflow-like requests to web-prod-02 and app-prod-01 and flood-like traffic to 10.10.2.20 in the same day.",
+      "evidence_ids": [
+        "EV-FC11D57F",
+        "EV-678A753D",
+        "EV-297DD193"
+      ]
+    },
+    {
+      "text": "10.10.4.202 probed ws-hr-104 and sent attack-like traffic to 10.10.2.11, which is more than a single false positive would explain.",
+      "evidence_ids": [
+        "EV-8C602B76",
+        "EV-371BC5E6"
+      ]
+    },
+    {
+      "text": "Several other external IPs hit ws-eng-202 with short, repeated logins (ssh and ftp), so the host is an external target as well.",
+      "evidence_ids": [
+        "EV-0FF59614",
+        "EV-CE0BFCB3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "app-prod-01",
+    "web-prod-02",
+    "ws-hr-104",
+    "10.10.2.11",
+    "10.10.2.20",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1F121C577D9F",
+      "rationale": "Triage said false positive, but the internal source has many attack-like events. Tier 2 should confirm whether ws-eng-202 is a scanning or compromised host before closing.",
+      "evidence_ids": [
+        "EV-1F121C57",
+        "EV-FC11D57F",
+        "EV-297DD193"
+      ]
+    }
+  ]
+}

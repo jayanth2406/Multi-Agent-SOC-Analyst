@@ -1,0 +1,52 @@
+{
+ "executive_summary": "On 2026-11-04 17:59:46 UTC, auth monitor: 2 bad-password events for dc-01 from 10.10.3.102 within 2 minutes on dc-01. Triage rated it Informational on a Critical asset with disposition BTP at confidence 0.80, and 38 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-04 17:59:46 UTC: Auth monitor: 2 bad-password events for dc-01 from 10.10.3.102 within 2 minutes.",
+   "evidence_ids": [
+    "EV-B50BFF71"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-04 12:01:20 UTC: Auth monitor: 2 bad-password events for dc-01 from 10.10.3.104 within 3 minutes.",
+   "evidence_ids": [
+    "EV-EF680804"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-04 12:07:50 UTC: Authentication errors piling up on dc-01: 37 from 198.51.100.239, account adm.priya among them.",
+   "evidence_ids": [
+    "EV-B6680BB1"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-04 12:26:03 UTC: Failed sign-ins from 10.10.5.31: 2 attempts against dc-01, 1 account(s) involved.",
+   "evidence_ids": [
+    "EV-167123C4"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.80; 38 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B50BFF71"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "s.iyer"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B50BFF716B13",
+   "rationale": "Close per the BTP triage verdict on dc-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B50BFF71"
+   ]
+  }
+ ]
+}

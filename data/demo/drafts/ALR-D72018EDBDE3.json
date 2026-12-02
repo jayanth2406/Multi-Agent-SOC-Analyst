@@ -1,0 +1,82 @@
+{
+  "executive_summary": "A port probe from external 198.51.100.4 against ws-mkt-301 (10.10.5.31) on port 8081 is a true positive at full confidence. ws-mkt-301 is the more serious issue. In the same period it sent about 5,593 packets per second to 10.10.2.30, showed possible beaconing to 203.0.113.173, and attempted service discovery on ws-eng-202. Escalate, isolate ws-mkt-301 and block the two external addresses while Tier-2 reviews.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. The sustained outbound traffic comes from the same internal host, so one level higher is justified.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Port probe from 198.51.100.4 at 10.10.5.31 on port 8081, 0 seconds of probing.",
+      "evidence_ids": [
+        "EV-D72018ED"
+      ]
+    },
+    {
+      "text": "Sustained TCP traffic from ws-mkt-301 (10.10.5.31) to 10.10.2.30 at about 5,593 packets per second.",
+      "evidence_ids": [
+        "EV-7F879967"
+      ]
+    },
+    {
+      "text": "Possible beaconing from 10.10.5.31 to external 203.0.113.173, 7 packets.",
+      "evidence_ids": [
+        "EV-CE1CE9A4"
+      ]
+    },
+    {
+      "text": "Possible service discovery from ws-mkt-301 to ws-eng-202 on tcp/6881, 34 packets.",
+      "evidence_ids": [
+        "EV-066AA14F"
+      ]
+    },
+    {
+      "text": "Too many authentication exchanges from 10.10.5.31 to web-prod-01 over ssh.",
+      "evidence_ids": [
+        "EV-C03CF94E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.5.31",
+    "mail-01",
+    "ws-eng-202",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Sustained flood-level traffic and possible beaconing from this host. Isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-7F879967",
+        "EV-CE1CE9A4"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.4",
+      "rationale": "Source of the port probe, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D72018ED"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.173",
+      "rationale": "Possible beaconing destination from ws-mkt-301.",
+      "evidence_ids": [
+        "EV-CE1CE9A4"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D72018EDBDE3",
+      "rationale": "Tier-2 to review the flood toward mail-01 and the ssh activity toward web-prod-01.",
+      "evidence_ids": [
+        "EV-D72018ED",
+        "EV-066AA14F",
+        "EV-C03CF94E"
+      ]
+    }
+  ]
+}

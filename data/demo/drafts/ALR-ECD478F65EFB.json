@@ -1,0 +1,48 @@
+{
+  "executive_summary": "Triage dismissed the heavy HTTP load on web-prod-02 from 10.10.9.11 as authorised activity (BTP), but the wider history for that host holds 25 related network events. Those include an injection or overflow attempt, probes from several external IPs, and abnormal HTTP volume. The trigger alone does not justify closure. Escalate to Tier 2 to confirm the source is authorised before the alert is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated this Informational and benign, but related probes and suspicious requests against the same host are not explained by the dossier.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: 9 packets in 0.04 s from 10.10.9.11 to web-prod-02 under heavy HTTP load, rated BTP at 0.95 confidence.",
+      "evidence_ids": [
+        "EV-ECD478F6"
+      ]
+    },
+    {
+      "text": "An injection or overflow attempt on ssl came from 10.10.3.102 to web-prod-02 (812 bytes).",
+      "evidence_ids": [
+        "EV-0C3A8D3A"
+      ]
+    },
+    {
+      "text": "Probes and reconnaissance hit web-prod-02 from external IPs, including 203.0.113.45 (2 packets on port 22939) and 203.0.113.254 (tcp recon).",
+      "evidence_ids": [
+        "EV-3F8A6658",
+        "EV-0D29E456"
+      ]
+    },
+    {
+      "text": "web-prod-02 received abnormal HTTP volume of 70.1 packets/s, with 10.10.9.11 as the top talker.",
+      "evidence_ids": [
+        "EV-6D5677C4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "10.10.9.11 (trigger source)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-ECD478F65EFB",
+      "rationale": "Tier 2 should confirm with the owner that 10.10.9.11 is authorised before closing.",
+      "evidence_ids": [
+        "EV-ECD478F6",
+        "EV-6D5677C4"
+      ]
+    }
+  ]
+}

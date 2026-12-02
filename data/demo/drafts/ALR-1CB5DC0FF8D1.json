@@ -1,0 +1,38 @@
+{
+  "executive_summary": "On 2026-11-05 web-prod-02 was under heavy HTTP load from 10.10.9.11, with 13 packets over about 100 seconds. The same host had earlier attack and exploitation attempts from 203.0.113.195 and 10.10.5.31, which share the window. Triage classed the trigger as authorised activity (BTP) at 0.95 confidence, and the load pattern itself does not show outage or compromise. Close as benign, while the wider web-prod-02 exploitation attempts stay covered by the related alert.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational as authorised; the load is noisy but no outage or compromise is recorded.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "10.10.9.11 kept 13 packets flowing into web-prod-02 over about 100 seconds, which is the trigger.",
+      "evidence_ids": [
+        "EV-1CB5DC0F"
+      ]
+    },
+    {
+      "text": "Exploitation and injection attempts hit web-prod-02 the same morning from 10.10.5.31 and 10.10.3.101, which the related alert covers.",
+      "evidence_ids": [
+        "EV-50292FCC",
+        "EV-0D55EF3C",
+        "EV-7CE0A98F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "dev-lab-02",
+    "10.10.9.11",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-1CB5DC0FF8D1",
+      "rationale": "Triage dismissed this as BTP; the load alone is not an outage or compromise.",
+      "evidence_ids": [
+        "EV-1CB5DC0F"
+      ]
+    }
+  ]
+}

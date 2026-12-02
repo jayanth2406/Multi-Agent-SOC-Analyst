@@ -1,0 +1,73 @@
+{
+  "executive_summary": "test-vm-01 exchanged six packets with external 198.51.100.211 on tcp/8080, mostly outbound, and triage rated it a true positive at full confidence and High severity. An EDR alert shows j.thomas running sh on the same host, and the host also sent traffic to two other external peers on tcp/8080 and tcp/53535. The recommended response is to isolate test-vm-01, block 198.51.100.211, reset j.thomas's credentials, and escalate to Tier-2. The asset tier is Low, but command-and-control traffic together with interactive shell activity justifies containment.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High at TP confidence 1.0, with C2-pattern traffic and interactive shell execution. Kept at High to match triage even though the asset tier is Low.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "6 packets exchanged with 198.51.100.211 on tcp/8080, mostly outbound, from test-vm-01.",
+      "evidence_ids": [
+        "EV-FECFC422"
+      ]
+    },
+    {
+      "text": "EDR alert: j.thomas ran sh on test-vm-01.",
+      "evidence_ids": [
+        "EV-83772FDB"
+      ]
+    },
+    {
+      "text": "210 bytes sent from 10.10.9.20 to external 203.0.113.237 over tcp/8080.",
+      "evidence_ids": [
+        "EV-6B1E9D4C"
+      ]
+    },
+    {
+      "text": "Outbound session from 10.10.9.20 to 203.0.113.21 with 100,082 bytes sent out.",
+      "evidence_ids": [
+        "EV-37202758"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "10.10.9.20",
+    "j.thomas",
+    "198.51.100.211"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "test-vm-01",
+      "rationale": "Contain a host with C2-pattern traffic and interactive shell activity.",
+      "evidence_ids": [
+        "EV-FECFC422"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.211",
+      "rationale": "Cut the tcp/8080 channel to the external peer.",
+      "evidence_ids": [
+        "EV-FECFC422"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "j.thomas",
+      "rationale": "The account ran a shell on the affected host; reset to limit reuse.",
+      "evidence_ids": [
+        "EV-83772FDB"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FECFC422E9CD",
+      "rationale": "Hand to Tier-2 to scope the other external peers contacted from 10.10.9.20.",
+      "evidence_ids": [
+        "EV-FECFC422",
+        "EV-37202758"
+      ]
+    }
+  ]
+}

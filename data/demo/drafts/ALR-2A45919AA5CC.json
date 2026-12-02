@@ -1,0 +1,13 @@
+{"executive_summary": "A two-packet heavy-load event on the http service of web-prod-02 (10.10.2.11) came from the internal host 10.10.9.11 at 14:33 UTC on 2026-11-05. The trigger carries no external address and no payload, and triage rated it as benign with confidence 0.95, reviewing it only because of the High asset tier and a repeat source. The alert is closed as benign. Other attack-traffic and flood alerts for these hosts in the same period are separate records and are not covered by this closure.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because the trigger is a two-packet internal event with no external address.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Service http on web-prod-02 was under heavy load from internal host 10.10.9.11 (2 packets, 0.0 seconds) at 14:33 UTC on 2026-11-05.", "evidence_ids": ["EV-2A45919A"]},
+{"text": "dev-lab-02 saw abnormal http volume with top talker 10.10.4.201 earlier that day.", "evidence_ids": ["EV-B2D00258"]},
+{"text": "Attack traffic from internal host 10.10.4.201 targeted 10.10.2.11 over ssl, 611 bytes in, earlier on 2026-11-05.", "evidence_ids": ["EV-4EAF5CFE"]}
+],
+"affected_assets": ["web-prod-02", "dev-lab-02"],
+"actions": [
+{"action": "close_benign", "target": "ALR-2A45919AA5CC", "rationale": "Triage dismissed the alert as BTP. The trigger is a short internal event with no external address, and the separate attack-traffic records for these hosts are tracked on their own alerts.", "evidence_ids": ["EV-2A45919A"]}
+]}

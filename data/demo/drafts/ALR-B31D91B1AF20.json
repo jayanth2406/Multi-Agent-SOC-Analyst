@@ -1,0 +1,68 @@
+{
+ "executive_summary": "Alert ALR-B31D91B1AF20 reports that 198.51.100.163 caused a lockout of n.khan on dc-01 (13 tries) against dc-01 from external address 198.51.100.163, timed 2026-11-06 00:08:47 UTC. Triage rated it Medium on a Critical asset with disposition TP at confidence 1.00, and 44 related events in the same entity history were correlated. Recommended response: block 198.51.100.163 at the perimeter, reset the password for n.khan; hand off to Tier 2 with this report. External reputation for 198.51.100.163 is unknown because the threat feeds returned no verdict.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 44 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-06 00:08:47 UTC: 198.51.100.163 caused a lockout of n.khan on dc-01 (13 tries).",
+   "evidence_ids": [
+    "EV-B31D91B1"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-05 01:51:59 UTC: Unusual ssh logon for n.khan on db-prod-01 from 10.10.3.101.",
+   "evidence_ids": [
+    "EV-7419F2D0"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 01:58:19 UTC: Rate threshold exceeded on http at dc-01: 198.51.100.238, 13 packets, 56 bytes.",
+   "evidence_ids": [
+    "EV-6B077829"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-05 02:03:48 UTC: dc-01 accepted a kerberos logon from 10.10.3.102 for svc_sql.",
+   "evidence_ids": [
+    "EV-4060C5E3"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 44 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B31D91B1"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "n.khan"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B31D91B1AF20",
+   "rationale": "Escalate so a Tier 2 analyst can confirm the affected hosts and accounts.",
+   "evidence_ids": [
+    "EV-B31D91B1"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.163",
+   "rationale": "External source 198.51.100.163 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-B31D91B1"
+   ]
+  },
+  {
+   "action": "reset_credentials",
+   "target": "n.khan",
+   "rationale": "Reset the password for n.khan; the trigger and correlated events show repeated failed or anomalous sign-ins on this account.",
+   "evidence_ids": [
+    "EV-B31D91B1"
+   ]
+  }
+ ]
+}

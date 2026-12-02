@@ -1,0 +1,51 @@
+{
+  "executive_summary": "10.10.1.50 sent a TCP probe to web-prod-01 (port 24800, 2 packets). The same internal address then probed backup-01, vpn-01 and other hosts across ports within about 7 minutes, which is a sweep rather than a one-off. Triage dispositioned it as authorised activity (BTP, confidence 0.95). Because the internal source is sweeping several hosts, escalate at Low severity to confirm whether it is an authorised scanner before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and benign. Kept at Low, not closed, because the internal source probed several servers in one short window.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "10.10.1.50 sent 2 packets to web-prod-01 (10.10.2.10) on tcp/24800, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-20D57AD8"
+      ]
+    },
+    {
+      "text": "10.10.1.50 probed backup-01, vpn-01 and other internal addresses within about 7 minutes (ports 1984, 7625, 10001 and 9111).",
+      "evidence_ids": [
+        "EV-D77F10AB",
+        "EV-FF3A0980",
+        "EV-61F5099F",
+        "EV-8652B296"
+      ]
+    },
+    {
+      "text": "Recon was also logged for 10.10.2.50 and 10.10.1.30 from the same origin, which matches a discovery sweep.",
+      "evidence_ids": [
+        "EV-24479BB4",
+        "EV-68B78868"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "web-prod-02",
+    "backup-01",
+    "vpn-01",
+    "10.10.1.50",
+    "10.10.2.10",
+    "10.10.2.40"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-20D57AD8E3AC",
+      "rationale": "Triage said authorised, but the sweep across several servers needs a Tier 2 check against the scanner allow-list before closing.",
+      "evidence_ids": [
+        "EV-20D57AD8",
+        "EV-D77F10AB",
+        "EV-FF3A0980"
+      ]
+    }
+  ]
+}

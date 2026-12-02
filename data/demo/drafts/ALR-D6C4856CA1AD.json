@@ -1,0 +1,72 @@
+{
+  "executive_summary": "A 2-packet HTTP service load event on dev-lab-02 (10.10.9.11) from 198.51.100.109 was marked a true positive for denial of service. The wider history is heavier. 198.51.100.100 sent about 410 packets per second at the host, a second external source flooded it, and dev-lab-02 was itself reported flooding web-prod-02 (10.10.2.11). Raise to Medium, block the external sources and escalate to check whether the host is a flood source.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. The flood rate and the host flooding another server justify one level higher.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Service http on dev-lab-02 under load from 198.51.100.109, 2 packets.",
+      "evidence_ids": [
+        "EV-D6C4856C"
+      ]
+    },
+    {
+      "text": "Possible denial of service from 198.51.100.100 toward 10.10.9.11 at 410.2 packets per second.",
+      "evidence_ids": [
+        "EV-9AD194D7"
+      ]
+    },
+    {
+      "text": "198.51.100.10 flooded 10.10.9.11 with 5 packets in 0.013 seconds.",
+      "evidence_ids": [
+        "EV-87A52C4D"
+      ]
+    },
+    {
+      "text": "10.10.9.11 is flooding web-prod-02 (10.10.2.11) with 12 packets over about 99 seconds.",
+      "evidence_ids": [
+        "EV-7D6B7775"
+      ]
+    },
+    {
+      "text": "Flood-like traffic: 12 packets from 10.10.3.104 hit 10.10.9.11 over about 99 seconds.",
+      "evidence_ids": [
+        "EV-78280109"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "10.10.9.11",
+    "web-prod-02",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.109",
+      "rationale": "Source of the flagged load, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D6C4856C"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.100",
+      "rationale": "Source of the highest-rate flood against dev-lab-02.",
+      "evidence_ids": [
+        "EV-9AD194D7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D6C4856CA1AD",
+      "rationale": "Tier-2 to check whether dev-lab-02 is compromised, since it is reported flooding web-prod-02.",
+      "evidence_ids": [
+        "EV-D6C4856C",
+        "EV-7D6B7775",
+        "EV-9AD194D7"
+      ]
+    }
+  ]
+}

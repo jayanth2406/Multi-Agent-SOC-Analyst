@@ -1,0 +1,84 @@
+{
+  "executive_summary": "svc_deploy ran date on app-prod-01 (reading /etc/localtime through openat), and triage rated it a true positive at 0.999 with High severity. The host also shows a possible beaconing flow to external 203.0.113.73, a malware-like exchange with 203.0.113.250, a DoS source at 198.51.100.91, and a web attack from 198.51.100.72. Isolate app-prod-01, reset svc_deploy credentials, block the beaconing destination, and escalate for forensics.",
+  "severity": "High",
+  "severity_justification": "Matches the triage severity of High; beaconing, malware-like traffic and attack traffic on the same host support the true-positive call.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "EDR alert: svc_deploy ran date via openat on app-prod-01, reading /etc/localtime.",
+      "evidence_ids": [
+        "EV-0F920B16"
+      ]
+    },
+    {
+      "text": "Possible beaconing from app-prod-01 (10.10.2.20) to external 203.0.113.73 over 7 packets.",
+      "evidence_ids": [
+        "EV-A4C296D5"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator: 10.10.9.11 and 10.10.2.20 exchanged 20 packets over tcp; malware-like traffic from 203.0.113.250 on port 47262.",
+      "evidence_ids": [
+        "EV-B1FEAA81",
+        "EV-8B2C8C09"
+      ]
+    },
+    {
+      "text": "Outbound flow from app-prod-01 to 203.0.113.219 on port 8080 (208 bytes out), and a DoS at about 1562 packets per second from 198.51.100.91.",
+      "evidence_ids": [
+        "EV-FB1A11D9",
+        "EV-C060A37E"
+      ]
+    },
+    {
+      "text": "Suspicious http request pattern against 10.10.2.20 from 198.51.100.72.",
+      "evidence_ids": [
+        "EV-61A26313"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "svc_deploy",
+    "203.0.113.73",
+    "203.0.113.250",
+    "203.0.113.219",
+    "198.51.100.91",
+    "198.51.100.72"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Containment for a host with beaconing, malware-like traffic and an EDR-flagged execution.",
+      "evidence_ids": [
+        "EV-0F920B16",
+        "EV-A4C296D5"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "svc_deploy",
+      "rationale": "The account ran the flagged command on the host; reset its credentials.",
+      "evidence_ids": [
+        "EV-0F920B16"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.73",
+      "rationale": "External destination of the beaconing flow from app-prod-01.",
+      "evidence_ids": [
+        "EV-A4C296D5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0F920B160FE6",
+      "rationale": "Hand over to a Tier 2 analyst with this report.",
+      "evidence_ids": [
+        "EV-0F920B16"
+      ]
+    }
+  ]
+}

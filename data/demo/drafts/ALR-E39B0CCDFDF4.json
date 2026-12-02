@@ -1,0 +1,64 @@
+{
+  "executive_summary": "The http service on dev-lab-02 was under heavy load on 2026-11-08 from external IP 198.51.100.116, with 15 packets over about 85 seconds. Triage rated it a true positive denial-of-service attempt at low severity. The host 10.10.9.11 also appears as the source of recon and suspicious sessions toward web-prod-01, web-prod-02 and app-prod-01 in the same period, which raises the risk. Block 198.51.100.116 and escalate to Tier 2 to check whether dev-lab-02 is itself compromised.",
+  "severity": "Medium",
+  "severity_justification": "The attack itself is low-volume, but the affected host is also the source of recon and suspicious sessions toward production hosts. That is one level above triage's Low.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "http on dev-lab-02 (10.10.9.11) was under heavy load from 198.51.100.116 (15 packets over 84.969s).",
+      "evidence_ids": [
+        "EV-E39B0CCD"
+      ]
+    },
+    {
+      "text": "Other external sources also hit dev-lab-02: 198.51.100.131 flooded it with 7 packets, 198.51.100.220 sent a possible DoS at 0.1 pkt/s, and 203.0.113.74 exceeded the http rate threshold.",
+      "evidence_ids": [
+        "EV-FE4A50A3",
+        "EV-045EFACB",
+        "EV-2BB3683F"
+      ]
+    },
+    {
+      "text": "10.10.9.11 is the source of reconnaissance toward web-prod-01 (10.10.2.10), a suspicious session to app-prod-01, and high packet rate toward web-prod-02.",
+      "evidence_ids": [
+        "EV-BCCF7AAA",
+        "EV-45038E8B",
+        "EV-D93F7516"
+      ]
+    },
+    {
+      "text": "No public reputation is available for 198.51.100.116 (privacy guard: no public reputation).",
+      "evidence_ids": [
+        "EV-E39B0CCD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "10.10.9.11",
+    "198.51.100.116",
+    "web-prod-01",
+    "web-prod-02",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.116",
+      "rationale": "Block the external source of the heavy-load traffic.",
+      "evidence_ids": [
+        "EV-E39B0CCD"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E39B0CCDFDF4",
+      "rationale": "Hand over to Tier 2 to check whether dev-lab-02 (10.10.9.11) is the source of the recon toward production hosts.",
+      "evidence_ids": [
+        "EV-E39B0CCD",
+        "EV-BCCF7AAA",
+        "EV-45038E8B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "executive_summary": "On 2026-11-12 10.10.9.11 sent two TCP packets to probe siem-01 on port 8383, which is a service-discovery pattern. The same internal source and several external addresses probed dev-lab-02, vpn-01, siem-01 and web-prod-01 over the previous day. Triage classed it as a true positive at 1.0 confidence and the spread suggests reconnaissance rather than a one-off. Escalate to Tier-2 to check whether 10.10.9.11 is compromised and why it is scanning the SIEM.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Medium; the reconnaissance is broad and touches a Critical SIEM, but no exploitation is recorded, so Medium is kept.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "10.10.9.11 sent two packets to siem-01 on TCP 8383 in a service-discovery pattern, which is the trigger.",
+      "evidence_ids": [
+        "EV-136674A5"
+      ]
+    },
+    {
+      "text": "10.10.9.11 also sent short connections to vpn-01 and a malicious-software indicator with 10.10.2.20 the same day.",
+      "evidence_ids": [
+        "EV-A242E22A",
+        "EV-B1FEAA81"
+      ]
+    },
+    {
+      "text": "Reconnaissance from external sources targeted dev-lab-02 and 10.10.9.11 over the same period.",
+      "evidence_ids": [
+        "EV-9E4F150F",
+        "EV-378DF9F7"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "siem-01",
+    "dev-lab-02",
+    "vpn-01",
+    "10.10.9.11",
+    "10.10.1.30"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-136674A5964B",
+      "rationale": "Internal source is scanning the SIEM and shows a malware indicator; a Tier-2 host check is needed.",
+      "evidence_ids": [
+        "EV-136674A5",
+        "EV-B1FEAA81"
+      ]
+    }
+  ]
+}

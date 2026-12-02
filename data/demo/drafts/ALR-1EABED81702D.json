@@ -1,0 +1,47 @@
+{
+  "executive_summary": "Three failed logons to vpn-01 from 203.0.113.18 came in on the lab.tester account. Triage dispositioned this as user error (BTP, confidence 0.8). The dossier does show separate brute-force noise on web-prod-01 and other VPN sources, but those belong to other alerts and do not change this one's disposition. Close as benign, with a pointer to the other alerts.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated Informational, benign. Three failed attempts on a VPN with no success is consistent with user error.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Three authentication errors hit vpn-01 from 203.0.113.18, with lab.tester among the accounts. The dossier has no successful logon for this source.",
+      "evidence_ids": [
+        "EV-1EABED81"
+      ]
+    },
+    {
+      "text": "lab.tester also had a Kerberos lockout on mail-01 (20 failures in 2 minutes), which is a separate event from this VPN failure.",
+      "evidence_ids": [
+        "EV-3CBAD1BC"
+      ]
+    },
+    {
+      "text": "Other failed VPN sources (198.51.100.144, 203.0.113.94, 198.51.100.163, 198.51.100.215) are separate alerts and are not tied to this trigger.",
+      "evidence_ids": [
+        "EV-6889FE7E",
+        "EV-7D538CF2",
+        "EV-862E66CD",
+        "EV-B5F4236F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "mail-01",
+    "ws-eng-202",
+    "lab.tester",
+    "203.0.113.18"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-1EABED81702D",
+      "rationale": "Triage dispositioned this as user error with no corroborating malicious evidence for this source. Close, and link the separate lab.tester lockout on mail-01 for review.",
+      "evidence_ids": [
+        "EV-1EABED81",
+        "EV-3CBAD1BC"
+      ]
+    }
+  ]
+}

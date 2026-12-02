@@ -1,0 +1,84 @@
+{
+  "executive_summary": "ws-fin-102 shows a behaviour rule hit for find/fstat run under account s.iyer, and triage rated it a true positive at 1.0 confidence. The host also has a suspected malicious session from 198.51.100.192 (1684 bytes over tcp/http), a port sweep from 10.10.9.20, outbound contact from 10.10.3.102 to 203.0.113.124, and an external probe from 198.51.100.182. Treat ws-fin-102 as compromised: isolate it, reset the s.iyer credentials, block the external session source, and hand over to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Matches the triage severity of High; several endpoint and network events on the same host corroborate the true-positive call.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Behaviour rule hit: find running fstat under s.iyer on ws-fin-102, and EDR flagged a systemd stat execution and a dirname access by the same account.",
+      "evidence_ids": [
+        "EV-0D8A0D81",
+        "EV-97787D58",
+        "EV-EAD996DC"
+      ]
+    },
+    {
+      "text": "Unexpected openat by head on ws-fin-102 under s.iyer earlier the same day.",
+      "evidence_ids": [
+        "EV-CC16FBB2"
+      ]
+    },
+    {
+      "text": "Suspected malicious session: 198.51.100.192 sent 1684 bytes to ws-fin-102 over tcp/http.",
+      "evidence_ids": [
+        "EV-DFA1D1BE"
+      ]
+    },
+    {
+      "text": "Reconnaissance touched the host: a port sweep from 10.10.9.20 (port 7676) and a probe from 198.51.100.182 on tcp/3851.",
+      "evidence_ids": [
+        "EV-7CB6535E",
+        "EV-46C6EFAE"
+      ]
+    },
+    {
+      "text": "Internal 10.10.3.102 kept a tcp session open with 203.0.113.124 (egress anomaly).",
+      "evidence_ids": [
+        "EV-58EF7E54"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "s.iyer",
+    "10.10.3.102",
+    "198.51.100.192",
+    "198.51.100.182"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Containment for a compromised workstation with active malicious session evidence.",
+      "evidence_ids": [
+        "EV-0D8A0D81",
+        "EV-97787D58"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "s.iyer",
+      "rationale": "The account ran the suspicious commands on the host; reset its credentials.",
+      "evidence_ids": [
+        "EV-CC16FBB2",
+        "EV-EAD996DC"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.192",
+      "rationale": "External source of the suspected malicious session.",
+      "evidence_ids": [
+        "EV-DFA1D1BE"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0D8A0D81C82F",
+      "rationale": "Hand over to a Tier 2 analyst with this report.",
+      "evidence_ids": [
+        "EV-0D8A0D81"
+      ]
+    }
+  ]
+}

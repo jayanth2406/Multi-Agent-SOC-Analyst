@@ -1,0 +1,47 @@
+{
+  "executive_summary": "Possible denial of service alert ALR-553C509B18EB concerns web-prod-01: Availability risk for 10.10.2.10: sustained tcp traffic from 203.0.113.223 at 1900.5 pkt/s. Triage rated it Informational severity with disposition FP (C7 Denial of service), and 14 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: close as benign after confirming the dossier shows no corroborating malicious evidence.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity Informational with disposition FP; asset tier High; safeguards ['asset_tier']. Set to Informational because no corroborating malicious evidence was found, so severity is stepped down one level.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Possible denial of service trigger: Availability risk for 10.10.2.10: sustained tcp traffic from 203.0.113.223 at 1900.5 pkt/s. Triage category C7 (Denial of service) with disposition FP.",
+      "evidence_ids": [
+        "EV-553C509B"
+      ]
+    },
+    {
+      "text": "14 related events were found in the same entities' history (network). Closest matches: EV-DADB0995 Traffic volume anomaly against web-prod-01: 284.0 pkt/s from 203.0.113.94, tcp/http; EV-92DEE5F3 Possible password guessing against web-prod-01 ftp from 203.0.113.22.",
+      "evidence_ids": [
+        "EV-DADB0995",
+        "EV-92DEE5F3"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts web-prod-01; internal IPs 10.10.2.10; external IPs 203.0.113.223.",
+      "evidence_ids": [
+        "EV-553C509B"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1498 Network Denial of Service by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-553C509B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-553C509B18EB",
+      "rationale": "Triage marked this as FP for C7 (Denial of service); the dossier lists no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-553C509B"
+      ]
+    }
+  ]
+}

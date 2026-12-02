@@ -1,0 +1,60 @@
+{
+ "executive_summary": "Suspicious remote logon on ws-eng-201 was recorded at 2026-11-14 15:54:08 UTC: Logon anomaly for svc_sql: smb session to ws-eng-201 from 10.10.5.31, 3 host(s) within 40 minutes. Triage rated it Critical on a High asset with disposition TP at confidence 1.00, and 28 related events in the same entity history were correlated. Recommended response: reset the password for svc_sql; hand off to Tier 2 with this report.",
+ "severity": "Critical",
+ "severity_justification": "Kept at triage severity Critical: a TP verdict with 28 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-14 15:54:08 UTC: Logon anomaly for svc_sql: smb session to ws-eng-201 from 10.10.5.31, 3 host(s) within 40 minutes.",
+   "evidence_ids": [
+    "EV-BAFF4061"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-13 16:38:01 UTC: Bad password events for r.das and others: 2 on dc-01 from 10.10.5.31.",
+   "evidence_ids": [
+    "EV-4DAC265E"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-13 17:58:53 UTC: web-prod-01 accepted a rdp logon from 10.10.3.104 for svc_sql.",
+   "evidence_ids": [
+    "EV-25AD93AA"
+   ]
+  },
+  {
+   "text": "Related endpoint event at 2026-11-13 19:37:17 UTC: Process systemd started by j.thomas on ws-eng-201; event openat, arguments: [{'name': 'dirfd', 'type",
+   "evidence_ids": [
+    "EV-445D4FA0"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 28 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BAFF4061"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-eng-201",
+  "svc_sql"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BAFF40612E2F",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-BAFF4061"
+   ]
+  },
+  {
+   "action": "reset_credentials",
+   "target": "svc_sql",
+   "rationale": "Reset the password for svc_sql; the trigger and correlated events show repeated failed or anomalous sign-ins on this account.",
+   "evidence_ids": [
+    "EV-BAFF4061"
+   ]
+  }
+ ]
+}

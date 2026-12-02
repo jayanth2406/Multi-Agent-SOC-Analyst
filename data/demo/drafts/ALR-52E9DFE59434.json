@@ -1,0 +1,63 @@
+{
+  "executive_summary": "External IP 203.0.113.43 put heavy load on the mail-01 http service for about 21 seconds across 24 packets, and triage rated it a true positive. Internal host 10.10.1.50 probed many servers in the same window, and 10.10.9.10 sent an exploit-like payload to mail-01 on port 445. Block 203.0.113.43 and escalate to Tier 2 to review the internal sources.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium with 0.877 confidence and the mail server is High tier, so Medium is kept.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Heavy load on mail-01 http from 203.0.113.43, 24 packets over 20.884 seconds; this is the trigger.",
+      "evidence_ids": [
+        "EV-52E9DFE5"
+      ]
+    },
+    {
+      "text": "IDS saw possible exploitation of mail-01 over http by 198.51.100.189, 20 packets.",
+      "evidence_ids": [
+        "EV-28B891BB"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 10.10.9.10 to mail-01 on port 445, 534 bytes sent.",
+      "evidence_ids": [
+        "EV-ED53ADE0"
+      ]
+    },
+    {
+      "text": "Internal host 10.10.1.50 swept mail-01 ports and probed other servers between 01:28 and 01:50 UTC on 2026-11-10.",
+      "evidence_ids": [
+        "EV-6115C723",
+        "EV-4A01FAFE",
+        "EV-705F7030"
+      ]
+    },
+    {
+      "text": "10.10.5.31 sent 158 short connections to mail-01 on port 20331.",
+      "evidence_ids": [
+        "EV-63190F78"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01 (10.10.2.30)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.43",
+      "rationale": "Contain the external source of the heavy load on mail-01.",
+      "evidence_ids": [
+        "EV-52E9DFE5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-52E9DFE59434",
+      "rationale": "Review internal sources 10.10.1.50, 10.10.9.10 and 10.10.5.31 for scanning and the exploit-like payload.",
+      "evidence_ids": [
+        "EV-52E9DFE5",
+        "EV-ED53ADE0",
+        "EV-705F7030"
+      ]
+    }
+  ]
+}

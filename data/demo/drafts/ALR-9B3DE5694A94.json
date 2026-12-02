@@ -1,0 +1,17 @@
+{"executive_summary": "An exploit signature matched traffic from external address 203.0.113.219 to test-vm-01 (10.10.9.20) for about nine seconds. The same test VM received exploit-like payloads from 198.51.100.209 and 203.0.113.208, sent an outbound transfer to 203.0.113.236, and pushed about 45000 packets per second toward mail-01. Confidence is moderate because the exploit payloads are not confirmed to have succeeded, but the volume from a test host is unusual. Block the two external attackers and escalate the test VM to Tier 2.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because the test VM was targeted by several exploit-like payloads and also generated a high-rate flow toward mail-01.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "An exploit signature matched ospf or unknown-service traffic from 203.0.113.219 to test-vm-01 for 9.455 seconds on 2026-11-06 at 18:41 UTC.", "evidence_ids": ["EV-9B3DE569"]},
+{"text": "An exploit-like payload of 433 bytes sent from 198.51.100.209 to test-vm-01 over http.", "evidence_ids": ["EV-04DB55AB"]},
+{"text": "An exploit-like payload from 203.0.113.208 to test-vm-01 on port 445 sent 3048 bytes.", "evidence_ids": ["EV-FFA0CA11"]},
+{"text": "An IDS hit flagged possible exploitation of test-vm-01 over http from 203.0.113.123, 83 packets.", "evidence_ids": ["EV-D6EA5DDD"]},
+{"text": "test-vm-01 sent an outbound flow on port 8080 to external address 203.0.113.236, 206 bytes leaving the network.", "evidence_ids": ["EV-203B305F"]}
+],
+"affected_assets": ["test-vm-01", "mail-01", "svc_deploy"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.219", "rationale": "External source of the exploit signature on test-vm-01; reputation is unknown.", "evidence_ids": ["EV-9B3DE569"]},
+{"action": "block_ip", "target": "198.51.100.209", "rationale": "External source of an exploit-like payload to the test VM; blocking it limits repeated attempts.", "evidence_ids": ["EV-04DB55AB"]},
+{"action": "escalate_tier2", "target": "ALR-9B3DE5694A94", "rationale": "Tier 2 should check test-vm-01 for signs of successful exploitation and review the high-rate flow toward mail-01.", "evidence_ids": ["EV-9B3DE569", "EV-014CB428"]}
+]}

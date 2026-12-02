@@ -1,0 +1,14 @@
+{"executive_summary": "External address 198.51.100.174 knocked on port 1009 at siem-01 (10.10.1.30), a critical-tier asset, for 0.0 seconds in what looks like an enumeration attempt. The same source earlier sent a malware signature exchange to web-prod-02 (10.10.2.11) over http, so it has already touched the environment. Reputation for 198.51.100.174 is unknown because no feed returned a result. Block the source and escalate to Tier 2 to check siem-01 and web-prod-02 for any response.",
+"severity": "High",
+"severity_justification": "Moved up one level from triage Medium because the same external source earlier matched a malware signature against a web server, and the target is a Critical-tier host.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Enumeration attempt from 198.51.100.174 on port 1009 at 10.10.1.30 lasted 0.0 seconds.", "evidence_ids": ["EV-774E09B7"]},
+{"text": "A malware signature matched traffic from 198.51.100.174 to web-prod-02 over http for 1.006 seconds.", "evidence_ids": ["EV-A2E0A243"]},
+{"text": "Reputation of 198.51.100.174 is unknown; neither the VirusTotal nor the OTX feed returned a result.", "evidence_ids": ["EV-774E09B7"]}
+],
+"affected_assets": ["siem-01", "web-prod-02"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.174", "rationale": "External source of the enumeration on siem-01 and the earlier malware signature on web-prod-02; blocking it stops further contact.", "evidence_ids": ["EV-774E09B7", "EV-A2E0A243"]},
+{"action": "escalate_tier2", "target": "ALR-774E09B79F61", "rationale": "Tier 2 should check siem-01 and web-prod-02 for any response to 198.51.100.174 after the malware signature.", "evidence_ids": ["EV-A2E0A243", "EV-774E09B7"]}
+]}

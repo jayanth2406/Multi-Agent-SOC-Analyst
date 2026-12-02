@@ -1,0 +1,59 @@
+{
+  "executive_summary": "An http attack attempt from 203.0.113.184 targeted dev-lab-01 (10.10.9.10). The dev-lab-01 host is also showing outbound activity of concern: it sent 620 bytes over tcp/4444 to ws-eng-202 and flooded dc-01 with 84 packets, and lab.tester used a mv access on the host. We are moderately confident the lab host has been used or misused, not just attacked. Block the attacker address and escalate to Tier 2 to review the lab host.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated this Low. The lab host sent traffic on tcp/4444, a common backdoor port, and flooded a domain controller, which raises it one level to Medium. The attack itself is a single http event.",
+  "confidence": 0.65,
+  "key_findings": [
+    {
+      "text": "The trigger was an attack on dev-lab-01 from 203.0.113.184 over http, with 916 bytes in and 268 bytes back.",
+      "evidence_ids": [
+        "EV-E9AE636C"
+      ]
+    },
+    {
+      "text": "dev-lab-01 (10.10.9.10) sent 620 bytes over tcp/4444 to ws-eng-202, a port often used by backdoors.",
+      "evidence_ids": [
+        "EV-7F4D1E35"
+      ]
+    },
+    {
+      "text": "dev-lab-01 flooded dc-01 (10.10.1.10) with 84 packets in 0.021s.",
+      "evidence_ids": [
+        "EV-B5680AB7"
+      ]
+    },
+    {
+      "text": "lab.tester ran a mv access on dev-lab-01 at 23:57 UTC, which is worth checking against normal lab use.",
+      "evidence_ids": [
+        "EV-BB0D860E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "10.10.9.10",
+    "ws-eng-202",
+    "dc-01",
+    "lab.tester account"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.184",
+      "rationale": "Source of the http attack on dev-lab-01. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-E9AE636C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E9AE636CC1FF",
+      "rationale": "Tier 2 should check dev-lab-01 for a backdoor on tcp/4444 and review the lab.tester activity and the flood against dc-01.",
+      "evidence_ids": [
+        "EV-7F4D1E35",
+        "EV-B5680AB7",
+        "EV-BB0D860E"
+      ]
+    }
+  ]
+}

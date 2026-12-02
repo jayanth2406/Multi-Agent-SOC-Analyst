@@ -1,0 +1,52 @@
+{
+ "executive_summary": "Alert ALR-BA602D00F200 reports that 10.10.5.31 caused a lockout of r.das on dc-01 (6 tries) against dc-01, timed 2026-11-12 09:28:21 UTC. Triage rated it Informational on a Critical asset with disposition BTP at confidence 0.80, and 41 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-12 09:28:21 UTC: 10.10.5.31 caused a lockout of r.das on dc-01 (6 tries).",
+   "evidence_ids": [
+    "EV-BA602D00"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-12 04:31:40 UTC: Lockout event: a.mehta, 27 failures, origin 10.10.5.31, service kerberos.",
+   "evidence_ids": [
+    "EV-13C9BFD5"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 05:55:44 UTC: Repeated connection attempts from 198.51.100.97 to ssh on dc-01 (10.10.1.10): 53 packets in 12.572s.",
+   "evidence_ids": [
+    "EV-5881EDC6"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 06:32:20 UTC: Possible DoS: target 10.10.1.10 (dc-01), source 203.0.113.142, rate 0.5 packets per second.",
+   "evidence_ids": [
+    "EV-D8ACD230"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.80; 41 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BA602D00"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "r.das"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-BA602D00F200",
+   "rationale": "Close per the BTP triage verdict on dc-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-BA602D00"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{"executive_summary": "Host 10.10.1.50 made a run of short tcp and udp probes against about ten internal servers in 30 minutes, including mail-01, backup-01, web-prod-01, db-prod-01, vpn-01 and siem-01 (10.10.1.30). The sweep is consistent with a network scanner, but no owner has confirmed it as an authorised scan in the dossier. Confidence is moderate that this is reconnaissance from an internal source. Escalate to Tier 2 to confirm the scan with the owner of 10.10.1.50 before closing.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because a single internal source probed many critical hosts, which the Informational authorised-activity label does not cover without an owner confirmation.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "10.10.1.50 probed siem-01 (10.10.1.30) with 2 packets on tcp/port 1087 on 2026-11-10 at 01:54 UTC.", "evidence_ids": ["EV-A0A14FDC"]},
+{"text": "10.10.1.50 probed backup-01 on port 7625 and vpn-01 on port 10001 within six minutes.", "evidence_ids": ["EV-FF3A0980", "EV-61F5099F"]},
+{"text": "Probe traffic from 10.10.1.50 hit web-prod-01 and test-vm-01 with 2 packets each.", "evidence_ids": ["EV-7DEE5E3D", "EV-9E4B4B19"]},
+{"text": "A port sweep from 10.10.1.50 touched db-prod-01 on udp/port 7200 range and mail-01 on port 9002.", "evidence_ids": ["EV-FD65C596", "EV-6115C723"]},
+{"text": "The IDS recorded a reconnaissance pattern from 10.10.1.50 against web-prod-01 on port 6.", "evidence_ids": ["EV-52D0CC18"]}
+],
+"affected_assets": ["siem-01"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-A0A14FDC5BED", "rationale": "Tier 2 should confirm with the owner of 10.10.1.50 whether this is an approved vulnerability scan and review the probes against backup-01, vpn-01 and db-prod-01 if it is not.", "evidence_ids": ["EV-A0A14FDC", "EV-8652B296"]}
+]}

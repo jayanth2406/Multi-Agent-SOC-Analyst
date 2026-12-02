@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Possible denial of service on web-prod-01 from external address 198.51.100.80 was recorded at 2026-11-04 22:46:20 UTC: Availability risk for 10.10.2.10: sustained tcp traffic from 198.51.100.80 at 0.1 pkt/s. Triage rated it Medium on a High asset with disposition TP at confidence 1.00, and 13 related events in the same entity history were correlated. Recommended response: block 198.51.100.80 at the perimeter; hand off to Tier 2 with this report. External reputation for 198.51.100.80 is unknown because the threat feeds returned no verdict.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 13 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-04 22:46:20 UTC: Availability risk for 10.10.2.10: sustained tcp traffic from 198.51.100.80 at 0.1 pkt/s.",
+   "evidence_ids": [
+    "EV-B5A88ED5"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-04 16:57:58 UTC: Attack traffic suspected toward 10.10.2.10: source 203.0.113.10, service http, 12 bytes in, 0 bytes",
+   "evidence_ids": [
+    "EV-51506923"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-04 17:28:20 UTC: Exploit signature matched on tcp/http. 10.10.3.101 talking to web-prod-01 for 6.452 seconds.",
+   "evidence_ids": [
+    "EV-D3006DBE"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-04 19:11:41 UTC: Payload inspection flagged traffic to 10.10.2.10: 10.10.3.101, tcp, 441 bytes in 0.056s.",
+   "evidence_ids": [
+    "EV-F42B0535"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 13 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B5A88ED5"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B5A88ED5651B",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-B5A88ED5"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.80",
+   "rationale": "External source 198.51.100.80 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-B5A88ED5"
+   ]
+  }
+ ]
+}

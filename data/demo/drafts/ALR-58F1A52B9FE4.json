@@ -1,0 +1,14 @@
+{"executive_summary": "A sshd behaviour rule fired on test-vm-01 when svc_deploy opened /etc/login.defs, and triage marked it a false positive. Nearby events include an exploit-signature match from 10.10.3.101 and a short outbound flow to external 203.0.113.200, but nothing in the dossier ties them to this file access. Closing as benign; reputation for login.defs was not returned because VirusTotal was rate limited and OTX errored.",
+"severity": "Informational",
+"severity_justification": "Triage set Informational and no evidence in the dossier raises it.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "sshd running as svc_deploy on test-vm-01 opened /etc/login.defs (security_file_open); triage marked the alert FP.", "evidence_ids": ["EV-58F1A52B"]},
+{"text": "lab.tester account showed an unexpected getdents64 by sshd on test-vm-01 in the same window.", "evidence_ids": ["EV-52413B4D"]},
+{"text": "Exploit signature matched on tcp/8300 from 10.10.3.101 to test-vm-01 for 1.342 seconds.", "evidence_ids": ["EV-D12455A9"]},
+{"text": "test-vm-01 talked to external 203.0.113.200 for 0.105 seconds and uploaded 206 bytes.", "evidence_ids": ["EV-40DEBC6B"]}
+],
+"affected_assets": ["test-vm-01", "svc_deploy", "lab.tester"],
+"actions": [
+{"action": "close_benign", "target": "ALR-58F1A52B9FE4", "rationale": "Triage marked this FP. The file read matches a service account on a lab VM, and the nearby flows are low volume with no confirmed compromise.", "evidence_ids": ["EV-58F1A52B"]}
+]}

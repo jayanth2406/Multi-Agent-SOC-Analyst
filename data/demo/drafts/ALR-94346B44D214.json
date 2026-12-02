@@ -1,0 +1,58 @@
+{
+ "executive_summary": "A behaviour-rule hit shows j.thomas running grep on ws-eng-201 with unusual file opens, and the host also shows svc_deploy service-account activity by systemd-udevd. The host sent 8928 bytes upstream to 198.51.100.121 and had backdoor-like and outbound sessions with 198.51.100.107 and 198.51.100.192. Confidence that the host is compromised is high. Isolate ws-eng-201 and hand over to Tier 2.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High and the host shows execution, unexpected service-account access and large outbound uploads, so High is kept.",
+ "confidence": 0.85,
+ "key_findings": [
+  {
+   "text": "Trigger: behaviour-rule hit on ws-eng-201 for grep by j.thomas with openat on locale files.",
+   "evidence_ids": [
+    "EV-94346B44"
+   ]
+  },
+  {
+   "text": "Unexpected access by systemd-udevd under service account svc_deploy on ws-eng-201, with repeated close and fstat events.",
+   "evidence_ids": [
+    "EV-A5400590",
+    "EV-B647101F",
+    "EV-0064B83B"
+   ]
+  },
+  {
+   "text": "ws-eng-201 talked to 198.51.100.121 for 0.154 seconds and uploaded 8928 bytes.",
+   "evidence_ids": [
+    "EV-7F58F5AA"
+   ]
+  },
+  {
+   "text": "Backdoor or worm-like traffic from 198.51.100.107 and 7 mostly outbound packets with 198.51.100.192 on tcp/8080.",
+   "evidence_ids": [
+    "EV-B99992AE",
+    "EV-3225B003"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-eng-201"
+ ],
+ "actions": [
+  {
+   "action": "isolate_host",
+   "target": "ws-eng-201",
+   "rationale": "Containment default for this category; the host shows execution, service-account misuse and outbound uploads.",
+   "evidence_ids": [
+    "EV-94346B44",
+    "EV-7F58F5AA"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-94346B44D214",
+   "rationale": "Hand over to a Tier-2 analyst to identify the process and check svc_deploy and j.thomas.",
+   "evidence_ids": [
+    "EV-94346B44",
+    "EV-A5400590"
+   ]
+  }
+ ]
+}

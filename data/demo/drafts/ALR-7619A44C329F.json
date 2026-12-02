@@ -1,0 +1,14 @@
+{"executive_summary": "Internal host 10.10.3.101 probed mail-01 (10.10.2.30) on tcp/7625 with 2 packets, and earlier sent 18 packets against siem-01 on port 111. Mail-01 also sees ssh guessing from 203.0.113.77 and a possible DoS from 198.51.100.145, so the probe is one of several scans on this host. Low risk on its own, but Tier 2 should confirm whether 10.10.3.101 is an approved scanner or a compromised workstation.",
+"severity": "Low",
+"severity_justification": "Kept at triage Low because the probe is two packets on one port, although the same source also swept siem-01.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Possible service discovery against mail-01 from 10.10.3.101 on tcp/port 7625 with 2 packets.", "evidence_ids": ["EV-7619A44C"]},
+{"text": "10.10.3.101 touched siem-01 on port 111 with 18 packets, a port sweep.", "evidence_ids": ["EV-1885A253"]},
+{"text": "Repeated connection attempts from 203.0.113.77 to ssh on mail-01 reached 50 packets in 11.835 seconds.", "evidence_ids": ["EV-86F46366"]},
+{"text": "A possible DoS against mail-01 came from 198.51.100.145 at 6.0 packets per second.", "evidence_ids": ["EV-7B36FDED"]}
+],
+"affected_assets": ["mail-01", "siem-01"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-7619A44C329F", "rationale": "The source is internal and no block is justified by a two-packet probe, so Tier 2 should confirm whether 10.10.3.101 is an approved scanner and check its sweep of siem-01.", "evidence_ids": ["EV-7619A44C", "EV-1885A253"]}
+]}

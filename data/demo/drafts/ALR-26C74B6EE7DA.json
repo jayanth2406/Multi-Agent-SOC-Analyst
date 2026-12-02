@@ -1,0 +1,71 @@
+{
+  "executive_summary": "k.rao was locked out on dc-01 after 39 bad passwords in 11 minutes from 203.0.113.75, and dc-01 disabled sign-in for the account after six wrong passwords. The wider history shows failed sign-ins against dc-01 from internal 10.10.3.104, an rdp logon for k.rao on ws-eng-201 from 10.10.3.101, and a lockout of adm.rahul on mail-01 from 203.0.113.113. This is a credential attack with some internal activity, so the TP call holds at Medium. Block 203.0.113.75, reset k.rao's credentials, and escalate to Tier 2 to check the rdp logon.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Low. Medium because the same campaign locked out a second account, and an rdp logon for the targeted account came from an internal host.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "39 bad passwords for k.rao within 11 minutes from 203.0.113.75 (triage category C2, TP). dc-01 disabled sign-in after six wrong passwords.",
+      "evidence_ids": [
+        "EV-26C74B6E",
+        "EV-0FE9AC5A"
+      ]
+    },
+    {
+      "text": "Unusual rdp logon for k.rao on ws-eng-201 from 10.10.3.101.",
+      "evidence_ids": [
+        "EV-F68F53E5"
+      ]
+    },
+    {
+      "text": "adm.rahul was locked out on mail-01 after 28 Kerberos failures from 10.10.4.201, then 32 tries from 203.0.113.113.",
+      "evidence_ids": [
+        "EV-B7FB7D89",
+        "EV-6937A715"
+      ]
+    },
+    {
+      "text": "Failed sign-ins against dc-01 from internal 10.10.3.104, including three attempts and a second failure set on account k.rao.",
+      "evidence_ids": [
+        "EV-BFFC55B0",
+        "EV-AF2E1EFA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "mail-01",
+    "ws-eng-201",
+    "k.rao",
+    "adm.rahul",
+    "203.0.113.75",
+    "203.0.113.113"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.75",
+      "rationale": "Source of the 39 bad passwords. External address.",
+      "evidence_ids": [
+        "EV-26C74B6E"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "k.rao",
+      "rationale": "Account disabled for wrong passwords and targeted by the campaign. Reset before re-enabling.",
+      "evidence_ids": [
+        "EV-0FE9AC5A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-26C74B6EE7DA",
+      "rationale": "Tier 2 to confirm the rdp logon for k.rao from 10.10.3.101 and the adm.rahul lockout.",
+      "evidence_ids": [
+        "EV-26C74B6E",
+        "EV-F68F53E5"
+      ]
+    }
+  ]
+}

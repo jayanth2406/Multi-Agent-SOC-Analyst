@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-BB21FAC1283A reports that external communication flagged: backup-01 talked to 203.0.113.50 for 98.723s, 11595 bytes uploaded against backup-01 from external address 203.0.113.50, timed 2026-11-09 03:07:32 UTC. Triage rated it Informational on a High asset with disposition BTP at confidence 0.95, and 7 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.95,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-09 03:07:32 UTC: External communication flagged: backup-01 talked to 203.0.113.50 for 98.723s, 11595 bytes uploaded.",
+   "evidence_ids": [
+    "EV-BB21FAC1"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 22:15:49 UTC: Probe traffic hit backup-01 from 198.51.100.1 - 2 packets, tcp/port 7007, 6 bytes answered.",
+   "evidence_ids": [
+    "EV-47C43BEE"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-09 02:00:22 UTC: Possible beaconing or data transfer: internal 10.10.2.40 (backup-01) -> external 203.0.113.50, 1114",
+   "evidence_ids": [
+    "EV-288674D7"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-09 02:15:40 UTC: Outbound port 59339 from backup-01: destination 203.0.113.50, 11607 bytes leaving the network.",
+   "evidence_ids": [
+    "EV-6A24A9F0"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.95; 7 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BB21FAC1"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "backup-01"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-BB21FAC1283A",
+   "rationale": "Close per the BTP triage verdict on backup-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-BB21FAC1"
+   ]
+  }
+ ]
+}

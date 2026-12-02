@@ -1,0 +1,15 @@
+{"executive_summary": "Internal host 10.10.9.10 knocked on port 2382 at siem-01 (10.10.1.30) on 13 November, the same host that sent hostile input to app-prod-01 earlier that day. External 203.0.113.25 scanned 10.10.9.10 on port 111, and 203.0.113.210 probed siem-01 earlier. Triage rated it a true positive at Medium on a Critical-tier asset. Tier-2 should block 203.0.113.25 and check 10.10.9.10 for compromise.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium as triage set given the Critical asset tier and the repeated probing of the SIEM host.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Enumeration attempt from 10.10.9.10 at 10.10.1.30 (siem-01), port 2382 (trigger alert).", "evidence_ids": ["EV-5CB0CB11"]},
+{"text": "Malformed or hostile input reached app-prod-01 over http from 10.10.9.10, 7 packets.", "evidence_ids": ["EV-596DCDB3"]},
+{"text": "Scanning from external 203.0.113.25 toward 10.10.9.10, 8 packets against port 111.", "evidence_ids": ["EV-4A160003"]},
+{"text": "Earlier enumeration of siem-01 on port 49165 from external 203.0.113.210.", "evidence_ids": ["EV-5C2A58A3"]}
+],
+"affected_assets": ["siem-01", "app-prod-01", "dev-lab-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.25", "rationale": "External scanner of 10.10.9.10; block at the perimeter pending review.", "evidence_ids": ["EV-4A160003"]},
+{"action": "escalate_tier2", "target": "ALR-5CB0CB1102A3", "rationale": "Tier-2 to review 10.10.9.10 for the hostile input and the siem-01 probes before the host is cleared.", "evidence_ids": ["EV-5CB0CB11"]}
+]}

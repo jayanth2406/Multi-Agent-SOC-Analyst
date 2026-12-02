@@ -1,0 +1,43 @@
+{
+  "executive_summary": "A sustained TCP traffic toward dev-lab-02's address 10.10.9.11 from internal host 10.10.3.102 is a confirmed availability risk, and the surrounding history is mixed. The same internal address also shows a 15464 packet-per-second flood from 203.0.113.233, several web attack indicators against dev-lab-01, and a malicious-payload transfer from 10.10.3.102 to web-prod-01. Escalate to Tier 2 to confirm the scope, since the asset tier is Low and the activity is spread across several hosts.",
+  "severity": "Low",
+  "severity_justification": "Triage confirmed a true positive at Low severity with an asset tier of Low, and the wider activity does not justify raising the rating. Escalation is the baseline action.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Sustained TCP traffic from 10.10.3.102 hit 10.10.9.11 at 0.2 packets per second at 13:55Z on 2026-11-04.",
+      "evidence_ids": [
+        "EV-6DE311A9"
+      ]
+    },
+    {
+      "text": "A flood of 15463.9 packets per second from 203.0.113.233 targeted 10.10.9.11 earlier that day.",
+      "evidence_ids": [
+        "EV-821AE1B6"
+      ]
+    },
+    {
+      "text": "10.10.3.102 sent 7672 bytes to web-prod-01 over tcp/ssl, matching an attack signature.",
+      "evidence_ids": [
+        "EV-A0D6A1E0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02",
+    "10.10.9.11",
+    "10.10.3.102",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6DE311A90D04",
+      "rationale": "Hand over to a Tier 2 analyst with this report, since the activity touches several hosts including web-prod-01.",
+      "evidence_ids": [
+        "EV-6DE311A9",
+        "EV-A0D6A1E0"
+      ]
+    }
+  ]
+}

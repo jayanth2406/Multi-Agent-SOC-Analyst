@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Port scan detected on db-prod-01 from external address 203.0.113.1 was recorded at 2026-11-08 21:22:25 UTC: Enumeration attempt? 203.0.113.1 kept knocking on port 36894 at 10.10.1.20 for 5.806 seconds. Triage rated it Informational on a Critical asset with disposition FP at confidence 1.00, and 7 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as FP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-08 21:22:25 UTC: Enumeration attempt? 203.0.113.1 kept knocking on port 36894 at 10.10.1.20 for 5.806 seconds.",
+   "evidence_ids": [
+    "EV-C16E2F13"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 15:24:38 UTC: Suspicious request pattern against http on 10.10.1.20 from 198.51.100.27.",
+   "evidence_ids": [
+    "EV-7DA76BD7"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 15:27:05 UTC: Attack traffic suspected toward 10.10.1.20: source 198.51.100.229, service http, 372 bytes in, 17380",
+   "evidence_ids": [
+    "EV-0DC6F7D9"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 18:09:17 UTC: Credential-guessing pattern on ftp: 203.0.113.206 opened session after session to db-prod-01.",
+   "evidence_ids": [
+    "EV-748EC587"
+   ]
+  },
+  {
+   "text": "Triage set disposition FP at confidence 1.00; 7 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C16E2F13"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "db-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-C16E2F136A5F",
+   "rationale": "Close per the FP triage verdict on db-prod-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-C16E2F13"
+   ]
+  }
+ ]
+}

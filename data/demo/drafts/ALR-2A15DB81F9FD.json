@@ -1,0 +1,13 @@
+{"executive_summary": "adm.priya opened an RDP session on db-prod-01 from internal host 10.10.4.201 at 01:54 UTC on 2026-11-08, after one failed attempt. The surrounding history is a run of internal RDP and SMB logons by adm.priya and adm.rahul between internal hosts on the evening of 2026-11-07, with no external address and no malware or endpoint signal. Triage rated the alert as authorised activity with confidence 0.95, and the alert is closed as benign.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because every related event is an internal authentication with no external source.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "adm.priya logged on to db-prod-01 over RDP from 10.10.4.201 after one failed attempt.", "evidence_ids": ["EV-2A15DB81"]},
+{"text": "Earlier on 2026-11-07, adm.priya logged on to web-prod-02 over RDP from internal host 10.10.4.202 with no failures.", "evidence_ids": ["EV-BE455806"]},
+{"text": "A successful remote sign-in for adm.priya at app-prod-01 from 10.10.4.201 had one earlier failure.", "evidence_ids": ["EV-6D2D54F8"]}
+],
+"affected_assets": ["db-prod-01", "adm.priya"],
+"actions": [
+{"action": "close_benign", "target": "ALR-2A15DB81F9FD", "rationale": "Triage dismissed the alert as BTP at confidence 0.95. The logons come from internal addresses to internal servers and the history has no external or malware evidence.", "evidence_ids": ["EV-2A15DB81"]}
+]}

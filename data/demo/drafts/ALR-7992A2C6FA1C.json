@@ -1,0 +1,17 @@
+{"executive_summary": "External address 203.0.113.66 ran a two-packet service discovery scan against mail-01 (10.10.2.30) on tcp/1034. Mail-01 is also seeing a brute-force ssh signature from 198.51.100.45, rapid-fire ssh logins from 198.51.100.128 and an exploit signature on dns from 198.51.100.43, so the server is under several concurrent attacks. Block the scanning source and the ssh brute-force source, and escalate to Tier 2 to review mail-01 authentication logs.",
+"severity": "Medium",
+"severity_justification": "Moved up one level from triage Low because mail-01 is a High-tier asset and is receiving concurrent ssh brute-force and exploit traffic from several external sources.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Possible service discovery against mail-01 came from 203.0.113.66 on tcp/port 1034, with 2 packets.", "evidence_ids": ["EV-7992A2C6"]},
+{"text": "A brute-force signature on tcp/ssh came from source 198.51.100.45 against mail-01.", "evidence_ids": ["EV-19D08E66"]},
+{"text": "Rapid-fire ssh logins from 198.51.100.128 were logged against mail-01, with 2 packets so far.", "evidence_ids": ["EV-BF84D746"]},
+{"text": "An exploit signature matched on udp/dns with 198.51.100.43 talking to mail-01 for 0.0 seconds.", "evidence_ids": ["EV-5E3FB157"]},
+{"text": "10.10.3.101 flooded 10.10.2.30 with 12 packets over 101.042 seconds.", "evidence_ids": ["EV-2602BC49"]}
+],
+"affected_assets": ["mail-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.66", "rationale": "External source of the service discovery against mail-01; blocking it stops the scan from this address.", "evidence_ids": ["EV-7992A2C6"]},
+{"action": "block_ip", "target": "198.51.100.45", "rationale": "Source of the ssh brute-force signature against mail-01; blocking it stops the guessing from this address.", "evidence_ids": ["EV-19D08E66"]},
+{"action": "escalate_tier2", "target": "ALR-7992A2C6FA1C", "rationale": "Tier 2 should review mail-01 ssh logs for successful logins from 198.51.100.45 and 198.51.100.128, and confirm the dns exploit attempt produced no response.", "evidence_ids": ["EV-19D08E66", "EV-BF84D746", "EV-5E3FB157"]}
+]}

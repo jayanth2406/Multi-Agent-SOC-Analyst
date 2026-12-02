@@ -1,0 +1,41 @@
+{
+  "executive_summary": "Internal 10.10.9.11 knocked on port 42 at ws-hr-104 (10.10.3.104) at 02:05 UTC on 2026-11-15, a port scan triage classed as a true positive at full confidence with Low severity. The 21 related events show repeated probes and login bursts across ws-hr-104, app-prod-01 and db-prod-01, including an ssh flood from external 203.0.113.144 toward 10.10.9.11. Escalate to Tier 2 to review the internal scanning source.",
+  "severity": "Low",
+  "severity_justification": "Matches triage Low: a single internal scan with no safeguards fired, but the related activity needs review.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C1 reconnaissance, true positive at confidence 1.0, with no safeguards fired.",
+      "evidence_ids": [
+        "EV-D3A1F1ED"
+      ]
+    },
+    {
+      "text": "External 203.0.113.144 hammered ssh on 10.10.9.11 with 83 packets.",
+      "evidence_ids": [
+        "EV-ECD451F4"
+      ]
+    },
+    {
+      "text": "Rapid-fire ftp logins from 10.10.9.11 targeted db-prod-01.",
+      "evidence_ids": [
+        "EV-0E407657"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "10.10.3.104",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D3A1F1EDF0DD",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D3A1F1ED"
+      ]
+    }
+  ]
+}

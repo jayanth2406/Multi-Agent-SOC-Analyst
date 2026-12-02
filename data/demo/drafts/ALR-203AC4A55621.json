@@ -1,0 +1,70 @@
+{
+  "executive_summary": "dev-lab-01 talked to external address 203.0.113.78 for about one second. The dossier shows dev-lab-01's internal address 10.10.9.10 is the source of several attack-like events: an IDS exploitation signature against app-prod-01, a worm-like session to ws-mkt-301, and malware-like traffic with ws-fin-102 over HTTP. Triage rated it a true positive at High severity. Isolate dev-lab-01, block 203.0.113.78 and escalate.",
+  "severity": "High",
+  "severity_justification": "Triage rated High, true positive. The host shows a worm-like session, an exploitation signature and malware-like traffic toward another workstation, so High holds.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "dev-lab-01 talked to 203.0.113.78 for 1.025 seconds with no bytes uploaded, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-203AC4A5"
+      ]
+    },
+    {
+      "text": "An IDS signature fired on possible exploitation of app-prod-01 by 10.10.9.10 (46 packets).",
+      "evidence_ids": [
+        "EV-405C45D7"
+      ]
+    },
+    {
+      "text": "A session from 10.10.9.10 to ws-mkt-301 fits a worm or backdoor profile (1,540 bytes transferred).",
+      "evidence_ids": [
+        "EV-3CFEB3C6"
+      ]
+    },
+    {
+      "text": "Malware-like traffic ran between 10.10.9.10 and ws-fin-102 over HTTP (18 packets).",
+      "evidence_ids": [
+        "EV-4676A346"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "app-prod-01",
+    "ws-mkt-301",
+    "ws-fin-102",
+    "ws-hr-104",
+    "10.10.9.10",
+    "203.0.113.78"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "dev-lab-01",
+      "rationale": "Containment default for this category. Host shows worm-like and malware-like traffic to internal hosts.",
+      "evidence_ids": [
+        "EV-203AC4A5",
+        "EV-3CFEB3C6",
+        "EV-4676A346"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.78",
+      "rationale": "External destination with no public reputation. Block at the edge.",
+      "evidence_ids": [
+        "EV-203AC4A5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-203AC4A55621",
+      "rationale": "Hand over to Tier 2 to scope the spread from dev-lab-01 to ws-mkt-301 and ws-fin-102.",
+      "evidence_ids": [
+        "EV-203AC4A5",
+        "EV-3CFEB3C6"
+      ]
+    }
+  ]
+}

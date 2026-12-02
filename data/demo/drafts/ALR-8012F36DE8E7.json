@@ -1,0 +1,44 @@
+{
+  "executive_summary": "A short HTTP load event on mail-01 from external address 198.51.100.203 was flagged as denial of service. Triage marked it as a false positive, but with only 0.78 confidence and a low-confidence safeguard, so it is not closed yet. Mail-01 was the target of many other floods in the same period.",
+  "severity": "Low",
+  "severity_justification": "Informational is the triage level, but the low-confidence safeguard and the many nearby floods on this host justify Low and a Tier 2 look.",
+  "confidence": 0.55,
+  "key_findings": [
+    {
+      "text": "The trigger was two packets from 198.51.100.203 with a 0.001-second load window.",
+      "evidence_ids": [
+        "EV-8012F36D"
+      ]
+    },
+    {
+      "text": "198.51.100.203 also exceeded the HTTP rate threshold on web-prod-02 earlier that day.",
+      "evidence_ids": [
+        "EV-7E62DA44"
+      ]
+    },
+    {
+      "text": "mail-01 received many other floods and attack-like payloads from several external sources during the same day.",
+      "evidence_ids": [
+        "EV-4D0C17DF",
+        "EV-92F1CBE7",
+        "EV-1C31B76D",
+        "EV-F97D220E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "web-prod-02"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "198.51.100.203",
+      "rationale": "Triage confidence is low and the host has many floods. A Tier 2 analyst should confirm the event before closing.",
+      "evidence_ids": [
+        "EV-8012F36D",
+        "EV-7E62DA44"
+      ]
+    }
+  ]
+}

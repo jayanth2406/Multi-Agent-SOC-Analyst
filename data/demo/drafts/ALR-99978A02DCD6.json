@@ -1,0 +1,18 @@
+{"executive_summary": "The EDR flagged the svc_deploy service account running rm and other filesystem calls on test-vm-01 (10.10.9.20), and the same account shows unexpected activity on dev-lab-01, web-prod-02 and app-prod-01. test-vm-01 then sent 49951 bytes to external address 198.51.100.43 and received an exploit-like payload of about 77 KB from 198.51.100.241. Confidence is high that this is a compromised or misused service account on a test host. Isolate test-vm-01, reset the svc_deploy credentials, and block the external destinations.",
+"severity": "High",
+"severity_justification": "Kept at High as triaged: the service account is active across several hosts and the test VM has large outbound transfers.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "The EDR reported svc_deploy running rm (fstat) on test-vm-01 on 2026-11-05 at 04:14 UTC.", "evidence_ids": ["EV-99978A02"]},
+{"text": "test-vm-01 sent 49951 bytes to external address 198.51.100.43 over tcp port 54677.", "evidence_ids": ["EV-C32747C3"]},
+{"text": "An exploit-like payload of about 77 KB was sent from 198.51.100.241 to test-vm-01 over http.", "evidence_ids": ["EV-4E97A552"]},
+{"text": "svc_deploy ran whoami on web-prod-02 and triggered unexpected openat by sshd on dev-lab-01, so the account is active on more than one host.", "evidence_ids": ["EV-06AF44C3", "EV-E96E64B9"]},
+{"text": "test-vm-01 exchanged 6 packets with external address 203.0.113.228 on tcp port 8080, mostly outbound.", "evidence_ids": ["EV-A64C81F8"]}
+],
+"affected_assets": ["test-vm-01", "web-prod-02", "dev-lab-01", "app-prod-01", "svc_deploy"],
+"actions": [
+{"action": "isolate_host", "target": "test-vm-01", "rationale": "test-vm-01 shows the EDR alert, a large outbound transfer and an inbound exploit-like payload, so it is isolated to stop the transfer.", "evidence_ids": ["EV-99978A02", "EV-C32747C3"]},
+{"action": "reset_credentials", "target": "svc_deploy", "rationale": "The service account is active on four hosts with unexpected commands, so its credentials are reset rather than the account being disabled, which would break pipelines.", "evidence_ids": ["EV-99978A02", "EV-06AF44C3"]},
+{"action": "block_ip", "target": "198.51.100.43", "rationale": "External destination of the 49951-byte transfer from test-vm-01; reputation is unknown.", "evidence_ids": ["EV-C32747C3"]},
+{"action": "escalate_tier2", "target": "ALR-99978A02DCD6", "rationale": "Tier 2 should review svc_deploy activity on app-prod-01 and dev-lab-01 and confirm whether the test VM was used for a legitimate job.", "evidence_ids": ["EV-99978A02", "EV-D86F02DD"]}
+]}

@@ -1,0 +1,73 @@
+{
+  "executive_summary": "The trigger is a small port scan from 10.10.9.10 toward app-prod-01 (10.10.2.20), which triage rated a true positive at Low. The wider history on app-prod-01 is more serious: a flood of about 1562 packets per second from 198.51.100.91, malware-like traffic from 203.0.113.250, a malicious-software indicator with 198.51.100.102, and outbound traffic from app-prod-01 to 203.0.113.219. Severity is raised to Medium, the two malware sources are blocked, and Tier 2 should check app-prod-01 for compromise.",
+  "severity": "Medium",
+  "severity_justification": "Raised from Low to Medium because app-prod-01 (High asset tier) shows malware indicators and outbound traffic alongside the scan.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Port scan from 10.10.9.10 to 10.10.2.20 on tcp/2717, 2 packets.",
+      "evidence_ids": [
+        "EV-0DCA0AB3"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 203.0.113.250 and app-prod-01 on port 47262 (6 packets).",
+      "evidence_ids": [
+        "EV-8B2C8C09"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator on the wire between 198.51.100.102 and 10.10.2.20 (16 packets, tcp).",
+      "evidence_ids": [
+        "EV-0E7224A4"
+      ]
+    },
+    {
+      "text": "Possible DoS against 10.10.2.20 from 198.51.100.91 at about 1562 packets per second.",
+      "evidence_ids": [
+        "EV-C060A37E"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent 208 bytes out on port 8080 to external 203.0.113.219.",
+      "evidence_ids": [
+        "EV-FB1A11D9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "10.10.9.10",
+    "203.0.113.250",
+    "198.51.100.102",
+    "198.51.100.91"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.250",
+      "rationale": "External source of malware-like traffic to app-prod-01.",
+      "evidence_ids": [
+        "EV-8B2C8C09"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.102",
+      "rationale": "Malicious-software indicator on the wire with app-prod-01.",
+      "evidence_ids": [
+        "EV-0E7224A4"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0DCA0AB380EF",
+      "rationale": "Tier 2 should check app-prod-01 for compromise, including the outbound flow to 203.0.113.219.",
+      "evidence_ids": [
+        "EV-0DCA0AB3",
+        "EV-C060A37E"
+      ]
+    }
+  ]
+}

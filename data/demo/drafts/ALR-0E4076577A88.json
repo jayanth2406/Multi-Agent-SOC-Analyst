@@ -1,0 +1,80 @@
+{
+  "executive_summary": "db-prod-01 (10.10.1.20) is the target of rapid ftp logins from internal address 10.10.9.11. The same source later logged svc_backup onto ws-fin-101 via kerberos after 3 failed attempts, and sent heavy traffic to dc-01 and web-prod-02. Triage rated it a true positive at 1.0 on a Critical asset, and this pattern suggests an internal foothold rather than a single noisy scanner, so severity is raised to High. Reset svc_backup credentials, block the two external sources, and escalate for host forensics on 10.10.9.11.",
+  "severity": "High",
+  "severity_justification": "Raised from Medium to High because the Critical database is under brute force and the source also used a service account successfully on another host.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Brute-force pattern: rapid ftp logins against db-prod-01 from 10.10.9.11, and IDS hits on db-prod-01 from 10.10.9.20 and 203.0.113.119.",
+      "evidence_ids": [
+        "EV-0E407657",
+        "EV-44D37680",
+        "EV-6167D5D4"
+      ]
+    },
+    {
+      "text": "svc_backup logged on to ws-fin-101 via kerberos from 10.10.9.11 after 3 failed attempts.",
+      "evidence_ids": [
+        "EV-39036472"
+      ]
+    },
+    {
+      "text": "10.10.9.11 sent about 1662 packets per second on tcp/6881 at dc-01 and was the top talker for about 90 packets per second of http traffic to web-prod-02.",
+      "evidence_ids": [
+        "EV-717437D7",
+        "EV-E4B6E8B7"
+      ]
+    },
+    {
+      "text": "198.51.100.194 flooded 10.10.9.11 with 114 packets in 0.021 s, and 203.0.113.232 ran repeated ssh login traffic against dev-lab-02.",
+      "evidence_ids": [
+        "EV-E4999DBE",
+        "EV-28B14EED"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "ws-fin-101",
+    "web-prod-02",
+    "dc-01",
+    "svc_backup",
+    "10.10.9.11"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "svc_backup",
+      "rationale": "Service account used successfully from the brute-forcing source; reset it.",
+      "evidence_ids": [
+        "EV-39036472",
+        "EV-0E407657"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.194",
+      "rationale": "External source flooding 10.10.9.11.",
+      "evidence_ids": [
+        "EV-E4999DBE"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.232",
+      "rationale": "External source of repeated ssh login traffic.",
+      "evidence_ids": [
+        "EV-28B14EED"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0E4076577A88",
+      "rationale": "Tier 2 should run host forensics on 10.10.9.11 and check ws-fin-101 for svc_backup activity.",
+      "evidence_ids": [
+        "EV-0E407657",
+        "EV-39036472"
+      ]
+    }
+  ]
+}

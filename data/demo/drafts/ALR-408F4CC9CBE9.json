@@ -1,0 +1,50 @@
+{
+  "executive_summary": "Triage classed the RDP logon for adm.priya from 10.10.4.202 to web-prod-01 as authorised activity (BTP, 0.95 confidence). Between 21:58 and 22:47 UTC on 2026-11-14, the admin accounts adm.priya and adm.rahul made about a dozen RDP sessions across web-prod-01, web-prod-02, mail-01 and app-prod-01, from both 10.10.4.201 and 10.10.4.202, several after failed attempts. No malicious indicator was found, but the pattern is unusual enough for a check. Tier 2 should confirm with the admins that this was planned work before closing.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because the admin RDP chain spans four critical hosts within about 50 minutes. Not higher because no malicious indicator was found.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Admin RDP sessions for adm.priya and adm.rahul reached web-prod-01, web-prod-02, mail-01 and app-prod-01 within about 50 minutes, from 10.10.4.201 and 10.10.4.202.",
+      "evidence_ids": [
+        "EV-6B126C2B",
+        "EV-ABBFBDC0",
+        "EV-C973D2BA",
+        "EV-CE0F605A",
+        "EV-A0C062B6"
+      ]
+    },
+    {
+      "text": "Several of these logons followed failed attempts, for example one failed try before adm.rahul's mail-01 session and one before adm.priya's web-prod-01 session.",
+      "evidence_ids": [
+        "EV-C498746C",
+        "EV-41AFF9F3"
+      ]
+    },
+    {
+      "text": "Threat intel could not check the adm.priya identity: VirusTotal was rate-limited and OTX returned an error.",
+      "evidence_ids": [
+        "EV-408F4CC9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "web-prod-02",
+    "mail-01",
+    "app-prod-01",
+    "adm.priya",
+    "adm.rahul"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-408F4CC9CBE9",
+      "rationale": "Confirm the admin RDP chain was planned before closing; the baseline close was not used because of the host spread.",
+      "evidence_ids": [
+        "EV-408F4CC9",
+        "EV-C498746C"
+      ]
+    }
+  ]
+}

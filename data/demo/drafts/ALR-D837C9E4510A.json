@@ -1,0 +1,66 @@
+{
+  "executive_summary": "app-prod-01 (10.10.2.20) sent a 6-byte outbound transfer to 203.0.113.54 at 18:19 UTC on 2026-11-12, which triage classed as a true positive for command and control or exfiltration. The host is also the target of 17 related network and endpoint events from several external sources, including exploit signatures and volume spikes. Confidence is high that the host is under attack and that the outbound contact needs containment, but the 6-byte size alone does not prove data theft. Isolate app-prod-01, block 203.0.113.54, and hand the case to Tier 2 for host forensics.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated it Critical on a high-tier asset with a repeat-source safeguard. The host shows an outbound contact plus many inbound attack indicators, so Critical matches the triage.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "app-prod-01 made an outbound contact with 203.0.113.54 (0.0s, 6 bytes uploaded). Triage classed this as C6 command and control or exfiltration, true positive.",
+      "evidence_ids": [
+        "EV-D837C9E4"
+      ]
+    },
+    {
+      "text": "app-prod-01 received an exploit signature match from 203.0.113.43 and abnormal volume from 203.0.113.90 (4222.5 pkt/s on port 8862), and a load spike of 8438.8 pkt/s on http from 198.51.100.197.",
+      "evidence_ids": [
+        "EV-360B3635",
+        "EV-4D925A18",
+        "EV-6F0FD5E9"
+      ]
+    },
+    {
+      "text": "Payload inspection flagged traffic from internal hosts 10.10.3.102 and 10.10.3.104 to 10.10.2.20, so the attack surface is not limited to external sources.",
+      "evidence_ids": [
+        "EV-7C43BB94",
+        "EV-9AE0F00E"
+      ]
+    },
+    {
+      "text": "Threat intel returned no reputation for 203.0.113.54 (privacy guard: no public reputation), so the destination is unverified and not yet known to be malicious.",
+      "evidence_ids": [
+        "EV-D837C9E4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "203.0.113.54"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Contain the host that made the outbound contact and is taking repeated attack traffic.",
+      "evidence_ids": [
+        "EV-D837C9E4"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.54",
+      "rationale": "Block the outbound destination pending reputation review.",
+      "evidence_ids": [
+        "EV-D837C9E4"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D837C9E4510A",
+      "rationale": "Hand over to Tier 2 for host forensics on app-prod-01.",
+      "evidence_ids": [
+        "EV-D837C9E4"
+      ]
+    }
+  ]
+}

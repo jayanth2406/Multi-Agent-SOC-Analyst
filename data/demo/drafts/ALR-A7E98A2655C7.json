@@ -1,0 +1,54 @@
+{
+  "executive_summary": "Alert ALR-A7E98A2655C7 is a true positive: mail-01 showed heavy HTTP load from 198.51.100.157 over about 99 seconds. The same host also saw rapid SSH logins from 203.0.113.59, with 71 packets so far, and malformed input from another source. Block the trigger address and send the case to Tier-2 to review the SSH login pattern.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Medium on a High-tier asset. The DoS pattern and the SSH login burst support Medium; no compromise is shown in the dossier.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "HTTP service on mail-01 under heavy load from 198.51.100.157 over about 99 seconds, the alert trigger.",
+      "evidence_ids": [
+        "EV-A7E98A26"
+      ]
+    },
+    {
+      "text": "Rapid-fire SSH logins against mail-01 from 203.0.113.59, 71 packets so far.",
+      "evidence_ids": [
+        "EV-9B1D9810"
+      ]
+    },
+    {
+      "text": "Malformed or hostile input reached mail-01 over DNS.",
+      "evidence_ids": [
+        "EV-50210467"
+      ]
+    },
+    {
+      "text": "Attack-pattern traffic from 198.51.100.79 to mail-01 with a 4202-byte response.",
+      "evidence_ids": [
+        "EV-96C1CECB"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01 (10.10.2.30)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.157",
+      "rationale": "Block the source of the heavy-load session in the alert trigger.",
+      "evidence_ids": [
+        "EV-A7E98A26"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A7E98A2655C7",
+      "rationale": "Hand over to a Tier-2 analyst to review the SSH login burst against mail-01.",
+      "evidence_ids": [
+        "EV-A7E98A26",
+        "EV-9B1D9810"
+      ]
+    }
+  ]
+}

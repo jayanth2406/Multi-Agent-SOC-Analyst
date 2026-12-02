@@ -1,0 +1,72 @@
+{
+ "executive_summary": "Alert ALR-AF26C628B63D reports that auth monitor: 44 bad-password events for web-prod-01 from 198.51.100.188 within 6 minutes against web-prod-01 from external address 198.51.100.188, timed 2026-11-14 14:31:10 UTC. Triage rated it Medium on a Critical asset with disposition TP at confidence 1.00, and 49 related events in the same entity history were correlated. Recommended response: block 198.51.100.188 at the perimeter, reset the password for j.thomas; hand off to Tier 2 with this report. External reputation for 198.51.100.188 is unknown because the threat feeds returned no verdict.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 49 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-14 14:31:10 UTC: Auth monitor: 44 bad-password events for web-prod-01 from 198.51.100.188 within 6 minutes.",
+   "evidence_ids": [
+    "EV-AF26C628"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 14:33:32 UTC: Network IDS saw a reconnaissance pattern: source 198.51.100.59, target 10.10.2.10 (web-prod-01), por",
+   "evidence_ids": [
+    "EV-BA869E41"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-13 14:52:42 UTC: Successful remote sign-in: it.support at ws-hr-104, source 10.10.4.201, 1 earlier failure(s).",
+   "evidence_ids": [
+    "EV-200283F4"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-13 15:27:46 UTC: New remote session: it.support on ws-hr-104 via rdp (10.10.4.201), 0 failed tries first.",
+   "evidence_ids": [
+    "EV-85279994"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 49 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-AF26C628"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-01",
+  "j.thomas",
+  "it.support",
+  "svc_backup",
+  "adm.priya",
+  "adm.rahul"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AF26C628B63D",
+   "rationale": "Escalate so a Tier 2 analyst can confirm the affected hosts and accounts.",
+   "evidence_ids": [
+    "EV-AF26C628"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.188",
+   "rationale": "External source 198.51.100.188 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-AF26C628"
+   ]
+  },
+  {
+   "action": "reset_credentials",
+   "target": "j.thomas",
+   "rationale": "Reset the password for j.thomas; the trigger and correlated events show repeated failed or anomalous sign-ins on this account.",
+   "evidence_ids": [
+    "EV-AF26C628"
+   ]
+  }
+ ]
+}

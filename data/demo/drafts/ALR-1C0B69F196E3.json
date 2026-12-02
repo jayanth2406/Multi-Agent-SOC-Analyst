@@ -1,0 +1,47 @@
+{
+  "executive_summary": "On 2026-11-13 lab.tester logged on over SMB to ws-fin-101 from 10.10.4.201 within 27 minutes, and the same source made remote sessions to six hosts including ws-fin-102, ws-hr-104 and mail-01 that day. Triage classed the activity as authorised (BTP) at 0.95 confidence with a repeat-source safeguard, and no malicious evidence is recorded. Close as benign, but confirm with the owners that lab.tester and the it.support sessions from 10.10.4.201 were planned.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational as authorised; the remote logons are broad but no malicious execution is recorded.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "lab.tester logged on over SMB to ws-fin-101 from 10.10.4.201 on 2026-11-13, which is the trigger.",
+      "evidence_ids": [
+        "EV-1C0B69F1"
+      ]
+    },
+    {
+      "text": "The same source made remote sessions to several workstations and mail-01 the same afternoon under it.support.",
+      "evidence_ids": [
+        "EV-1FB80275",
+        "EV-CD4C757F",
+        "EV-542EFCFD"
+      ]
+    },
+    {
+      "text": "Failed logons from 10.10.4.201 hit dc-01 earlier in the day, including 25 failed attempts across seven accounts.",
+      "evidence_ids": [
+        "EV-F8B02DDC"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "ws-fin-102",
+    "ws-hr-104",
+    "mail-01",
+    "dc-01",
+    "10.10.4.201",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-1C0B69F196E3",
+      "rationale": "Triage dismissed this as BTP; no malicious evidence is recorded for the sessions.",
+      "evidence_ids": [
+        "EV-1C0B69F1"
+      ]
+    }
+  ]
+}

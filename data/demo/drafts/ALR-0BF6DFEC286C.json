@@ -1,0 +1,67 @@
+{
+  "executive_summary": "A suspected malicious session on ws-eng-202 with 203.0.113.237 sent 3,214 bytes over tcp/http, and triage rated it a true positive at High. The history shows an 18-packet exchange with 203.0.113.146 on port 30029 and an endpoint session tied to user n.khan on the same workstation. Isolate ws-eng-202, block 203.0.113.237, and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Kept at the triage severity of High; the malicious session is confirmed by the IDS and the endpoint events support it.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "The trigger is a suspected malicious session from external 203.0.113.237 to ws-eng-202 (10.10.4.202), with 3,214 bytes over tcp/http (triage TP, confidence 0.979).",
+      "evidence_ids": [
+        "EV-0BF6DFEC"
+      ]
+    },
+    {
+      "text": "A behaviour-rule hit shows user n.khan running sort on ws-eng-202 with an fstat call.",
+      "evidence_ids": [
+        "EV-03491AFD"
+      ]
+    },
+    {
+      "text": "18 packets were exchanged between 203.0.113.146 and ws-eng-202 on port 30029.",
+      "evidence_ids": [
+        "EV-CD48F974"
+      ]
+    },
+    {
+      "text": "Test-vm-01 sent outbound traffic to 203.0.113.237 on port 8080 in the same period.",
+      "evidence_ids": [
+        "EV-9FEB27EF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.202",
+    "n.khan"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "Containment default for confirmed malware; isolation stops the session and lateral movement.",
+      "evidence_ids": [
+        "EV-0BF6DFEC",
+        "EV-03491AFD"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.237",
+      "rationale": "Block the external source of the malicious session.",
+      "evidence_ids": [
+        "EV-0BF6DFEC",
+        "EV-9FEB27EF"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0BF6DFEC286C",
+      "rationale": "Hand over to a Tier-2 analyst with this report for host forensics.",
+      "evidence_ids": [
+        "EV-0BF6DFEC",
+        "EV-03491AFD",
+        "EV-CD48F974"
+      ]
+    }
+  ]
+}

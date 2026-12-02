@@ -1,0 +1,86 @@
+{
+ "executive_summary": "app-prod-01 (10.10.2.20) uploaded 206 bytes to external 198.51.100.183 in under a second, and triage confirmed command-and-control or exfiltration at Critical severity. The host also shows a malware-like session with 198.51.100.71 on port 34324 and repeated attack-signature traffic from 198.51.100.77. svc_deploy activity appears on the same host. Confidence in compromise is high. Isolate app-prod-01, block the three external IPs, and escalate to Tier 2 immediately.",
+ "severity": "Critical",
+ "severity_justification": "Triage rated it Critical; a confirmed C2 pattern plus malware-like sessions on a High-tier production server supports Critical.",
+ "confidence": 0.9,
+ "key_findings": [
+  {
+   "text": "Trigger: app-prod-01 talked to external 198.51.100.183 for 0.088 seconds and uploaded 206 bytes.",
+   "evidence_ids": [
+    "EV-968C9EE6"
+   ]
+  },
+  {
+   "text": "Malware-like session between 198.51.100.71 and app-prod-01 on port 34324, 18 packets.",
+   "evidence_ids": [
+    "EV-120018FE"
+   ]
+  },
+  {
+   "text": "Repeated attack-signature traffic from 198.51.100.77 to app-prod-01 over http, port 179 and port 143.",
+   "evidence_ids": [
+    "EV-1108B688",
+    "EV-FD8B76D2",
+    "EV-7ABCDFF5"
+   ]
+  },
+  {
+   "text": "Payload of 1010 bytes from 198.51.100.77 reached 10.10.2.20 over 1.76 seconds.",
+   "evidence_ids": [
+    "EV-D1B955E0"
+   ]
+  },
+  {
+   "text": "systemd ran on app-prod-01 as service account svc_deploy (lstat), which should be checked.",
+   "evidence_ids": [
+    "EV-6A13E40A"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "isolate_host",
+   "target": "app-prod-01",
+   "rationale": "Containment default for this category; the host shows C2 and malware-like sessions.",
+   "evidence_ids": [
+    "EV-968C9EE6"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.183",
+   "rationale": "External destination of the C2 trigger; block it at the perimeter.",
+   "evidence_ids": [
+    "EV-968C9EE6"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.77",
+   "rationale": "Repeated attack-signature source against app-prod-01.",
+   "evidence_ids": [
+    "EV-1108B688"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.71",
+   "rationale": "Peer of the malware-like session on port 34324.",
+   "evidence_ids": [
+    "EV-120018FE"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-968C9EE64342",
+   "rationale": "Hand over to a Tier-2 analyst immediately; check the svc_deploy activity and the malware-like session.",
+   "evidence_ids": [
+    "EV-968C9EE6",
+    "EV-120018FE"
+   ]
+  }
+ ]
+}

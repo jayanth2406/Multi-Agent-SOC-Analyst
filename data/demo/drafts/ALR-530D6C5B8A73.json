@@ -1,0 +1,69 @@
+{
+  "executive_summary": "A watch on 198.51.100.160 shows rapid ssh logins against web-prod-01, and the same host sees much larger brute-force and flood activity from other sources. 203.0.113.127 produced 55 rejected ssh logons, and internal host 10.10.9.11 sustained a high packet rate on http. Block 198.51.100.160 and 203.0.113.127, and escalate to Tier 2 to review web-prod-01 and the internal source 10.10.9.11.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low; sustained flood and brute-force volume against a High-tier web server raise it to Medium.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Rapid ssh logins against web-prod-01 from 198.51.100.160; this is the trigger.",
+      "evidence_ids": [
+        "EV-530D6C5B"
+      ]
+    },
+    {
+      "text": "203.0.113.127 produced 55 rejected ssh logons at web-prod-01 in 23 minutes.",
+      "evidence_ids": [
+        "EV-E52F4949"
+      ]
+    },
+    {
+      "text": "203.0.113.18 produced 32 rejected kerberos logons at web-prod-01 in 21 minutes.",
+      "evidence_ids": [
+        "EV-09541C3E"
+      ]
+    },
+    {
+      "text": "Login-service flood toward web-prod-01 from 198.51.100.12, 83 packets over 1.331 seconds.",
+      "evidence_ids": [
+        "EV-A5961EF5"
+      ]
+    },
+    {
+      "text": "Internal host 10.10.9.11 sent sustained tcp traffic at 272.1 pkt/s to 10.10.2.10, and its http traffic loaded the same host.",
+      "evidence_ids": [
+        "EV-C8D7D934",
+        "EV-DE96EB56"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.160",
+      "rationale": "Contain the external source of the ssh brute force.",
+      "evidence_ids": [
+        "EV-530D6C5B"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.127",
+      "rationale": "Contain the external source of the rejected ssh logons against web-prod-01.",
+      "evidence_ids": [
+        "EV-E52F4949"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-530D6C5B8A73",
+      "rationale": "Review web-prod-01 and the internal source 10.10.9.11; do not block internal addresses without review.",
+      "evidence_ids": [
+        "EV-530D6C5B",
+        "EV-C8D7D934"
+      ]
+    }
+  ]
+}

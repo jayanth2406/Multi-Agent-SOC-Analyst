@@ -1,0 +1,51 @@
+{
+  "executive_summary": "Triage marked two failed vpn logons for j.thomas from external 198.51.100.185 as user error at confidence 0.8. The wider history shows repeated Kerberos lockouts of j.thomas with attempts from internal 10.10.4.201, a disabled sign-in on dc-01, and vpn failure bursts from several external addresses. The lockout pattern is too repetitive to close on the triage verdict, so raise it to Low and escalate to Tier 2.",
+  "severity": "Low",
+  "severity_justification": "Raised one level above triage Informational because the lockout pattern repeats across the domain controller and VPN.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Triage classed it as B2 user error, BTP at confidence 0.8.",
+      "evidence_ids": [
+        "EV-D31872A0"
+      ]
+    },
+    {
+      "text": "j.thomas hit the Kerberos lockout threshold repeatedly, with attempts from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-027ABD2A",
+        "EV-059CDE1A",
+        "EV-7ED2CF35"
+      ]
+    },
+    {
+      "text": "dc-01 disabled sign-in for j.thomas after 6 wrong passwords.",
+      "evidence_ids": [
+        "EV-5C6AD2B8"
+      ]
+    },
+    {
+      "text": "vpn failure bursts on vpn-01 came from external 198.51.100.224, 198.51.100.220 and 198.51.100.208.",
+      "evidence_ids": [
+        "EV-319FC79E",
+        "EV-41E71E5D",
+        "EV-DE078003"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "dc-01",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D31872A03C7D",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D31872A0"
+      ]
+    }
+  ]
+}

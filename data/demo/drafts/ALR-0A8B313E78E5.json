@@ -1,0 +1,58 @@
+{
+  "executive_summary": "Attack traffic toward mail-01 (10.10.2.30) came from 203.0.113.222 over dns, with 114 bytes in and none back, and triage rated it a true positive at Low. The correlated history adds a 2,000,000 packets-per-second flood on the same host from internal source 10.10.3.102 and malformed smtp input from 203.0.113.94. Block 203.0.113.222 and escalate to Tier-2 at Medium because the host is under sustained abuse.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low; raised one level because the correlated flood and malformed SMTP input target the same mail host.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is 114 bytes inbound over dns from 203.0.113.222 to mail-01 (10.10.2.30), classed as exploitation (triage TP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0A8B313E"
+      ]
+    },
+    {
+      "text": "A flood of 2,000,000 packets per second reached mail-01 from internal source 10.10.3.102.",
+      "evidence_ids": [
+        "EV-961F4F66"
+      ]
+    },
+    {
+      "text": "Malformed or hostile input reached mail-01 on smtp from 203.0.113.94, with 90 packets.",
+      "evidence_ids": [
+        "EV-9737A471"
+      ]
+    },
+    {
+      "text": "An ssh authentication pattern of 2008 bytes out came from 203.0.113.160 to mail-01.",
+      "evidence_ids": [
+        "EV-427D098F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "203.0.113.222",
+    "10.10.3.102"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.222",
+      "rationale": "Containment default for exploitation; the source is external.",
+      "evidence_ids": [
+        "EV-0A8B313E"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0A8B313E78E5",
+      "rationale": "Hand over to a Tier-2 analyst; the flood from internal 10.10.3.102 needs a source check.",
+      "evidence_ids": [
+        "EV-0A8B313E",
+        "EV-961F4F66",
+        "EV-9737A471"
+      ]
+    }
+  ]
+}

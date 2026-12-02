@@ -1,0 +1,79 @@
+{
+  "executive_summary": "ws-mkt-301 (10.10.5.31) exchanged 7 mostly outbound packets with 198.51.100.201 on tcp/8080. Triage rated it a true positive at full confidence for command and control or exfiltration. The host also sent 207 bytes outbound to 198.51.100.110 on tcp/8080, showed a malware traffic pattern from 198.51.100.61, and was scanned from several external sources. Isolate the host, block 198.51.100.201 and 198.51.100.110 and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Triage rated High. Outbound traffic on the same port to two external hosts, plus a malware pattern, supports High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "7 mostly outbound packets from ws-mkt-301 to 198.51.100.201 on tcp/8080.",
+      "evidence_ids": [
+        "EV-D8344B09"
+      ]
+    },
+    {
+      "text": "ws-mkt-301 sent 207 bytes to 198.51.100.110 over tcp/8080.",
+      "evidence_ids": [
+        "EV-3FD33391"
+      ]
+    },
+    {
+      "text": "A malware traffic pattern over tcp between 198.51.100.61 and 10.10.5.31.",
+      "evidence_ids": [
+        "EV-36CCA48A"
+      ]
+    },
+    {
+      "text": "Scanning from 198.51.100.64 toward 10.10.5.31, 18 packets against smtp.",
+      "evidence_ids": [
+        "EV-CE6B55C5"
+      ]
+    },
+    {
+      "text": "Threat pattern: 16 packets between 203.0.113.27 and ws-mkt-301 on port 514.",
+      "evidence_ids": [
+        "EV-70CFCA65"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Outbound channel to external hosts plus a malware traffic pattern. Isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-D8344B09",
+        "EV-36CCA48A"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.201",
+      "rationale": "Destination of the flagged tcp/8080 exchange, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D8344B09"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.110",
+      "rationale": "Destination of the 207-byte outbound send over tcp/8080.",
+      "evidence_ids": [
+        "EV-3FD33391"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D8344B09B0AE",
+      "rationale": "Tier-2 to check what was sent to 198.51.100.110 and 198.51.100.201.",
+      "evidence_ids": [
+        "EV-D8344B09",
+        "EV-3FD33391",
+        "EV-36CCA48A"
+      ]
+    }
+  ]
+}

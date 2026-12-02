@@ -1,0 +1,51 @@
+{
+ "executive_summary": "On 2026-11-08 12:50:02 UTC, enumeration attempt? 203.0.113.18 kept knocking on port 60421 at 10.10.2.11 for 0.013 seconds on web-prod-02 from external address 203.0.113.18. Triage rated it Informational on a High asset with disposition FP at confidence 1.00, and 15 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as FP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-08 12:50:02 UTC: Enumeration attempt? 203.0.113.18 kept knocking on port 60421 at 10.10.2.11 for 0.013 seconds.",
+   "evidence_ids": [
+    "EV-BD741CFD"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 06:58:04 UTC: Payload inspection flagged traffic to 10.10.2.11: 10.10.9.11, tcp, 12 bytes in 0.0s.",
+   "evidence_ids": [
+    "EV-56293E55"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 07:30:19 UTC: Service http on web-prod-02 under heavy load from 198.51.100.3; 13 packets, 85.734s.",
+   "evidence_ids": [
+    "EV-15A91538"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-08 07:33:45 UTC: Possible DoS: target 10.10.2.11 (web-prod-02), source 198.51.100.56, rate 41666.7 packets per second",
+   "evidence_ids": [
+    "EV-B47E4C3C"
+   ]
+  },
+  {
+   "text": "Triage set disposition FP at confidence 1.00; 15 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BD741CFD"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-BD741CFD78D5",
+   "rationale": "Close per the FP triage verdict on web-prod-02; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-BD741CFD"
+   ]
+  }
+ ]
+}

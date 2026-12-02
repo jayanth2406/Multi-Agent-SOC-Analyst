@@ -1,0 +1,44 @@
+{
+  "executive_summary": "Four bad-password events hit vpn-01 from external IP 203.0.113.26, and triage marked it as benign user error (BTP, confidence 0.8). The dossier shows repeated recon from internal 10.10.1.50 against vpn-01 and 10.10.2.50 over many ports, plus rejected vpn logons from 198.51.100.220. The confidence is only 0.8 and the reconnaissance is ongoing. Escalate to Tier 2 with Low severity rather than closing it.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational with confidence 0.8. Repeated recon and rejected vpn logons against a High-tier VPN gateway raise it one level to Low.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "vpn-01 had 4 bad-password events from 203.0.113.26 within 3 minutes.",
+      "evidence_ids": [
+        "EV-7B2E8B75"
+      ]
+    },
+    {
+      "text": "Recon and probe traffic from 10.10.1.50 against vpn-01 and 10.10.2.50 repeated over several hours, including the port sweep and the enumeration attempts.",
+      "evidence_ids": [
+        "EV-61F5099F",
+        "EV-A7919332"
+      ]
+    },
+    {
+      "text": "198.51.100.220 produced 2 rejected vpn logons at vpn-01 in 4 minutes.",
+      "evidence_ids": [
+        "EV-C5D9040A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "203.0.113.26",
+    "198.51.100.220",
+    "10.10.1.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7B2E8B750BD9",
+      "rationale": "Confidence is 0.8 and the repeated recon against the VPN gateway is ongoing, so a human check is needed before closure.",
+      "evidence_ids": [
+        "EV-7B2E8B75",
+        "EV-C5D9040A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "executive_summary": "An ls by svc_deploy on app-prod-01 fired a behaviour rule, and triage marked it as a false positive (FP, confidence 0.953). The dossier shows a lot of unrelated external noise on app-prod-01 and test-vm-01, but none of it is tied to this process. Close the alert as benign and keep the noise on its own tracks.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with false-positive disposition. The only signal is a routine directory listing by a service account.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "The behaviour rule fired for an ls run by svc_deploy on app-prod-01, closing a file descriptor, which is a routine service action.",
+      "evidence_ids": [
+        "EV-732D9F15"
+      ]
+    },
+    {
+      "text": "Other events on app-prod-01 and test-vm-01 are external network noise and do not involve this process.",
+      "evidence_ids": [
+        "EV-5171EBA9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-732D9F15D5A4",
+      "rationale": "Triage marked it a false positive at 0.953 confidence, and no corroborating malicious evidence is tied to this process.",
+      "evidence_ids": [
+        "EV-732D9F15"
+      ]
+    }
+  ]
+}

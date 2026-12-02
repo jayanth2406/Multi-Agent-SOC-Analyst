@@ -1,0 +1,73 @@
+{
+ "executive_summary": "k.rao was locked out on dc-01 after 38 tries from external 198.51.100.173. The same domain controller saw 58 failed rdp logins from 198.51.100.207 across three accounts, and 46 rejected Kerberos logons from 203.0.113.26 at web-prod-01. Triage rated it a true positive at Medium. Block both external sources and escalate to Tier 2.",
+ "severity": "Medium",
+ "severity_justification": "Triage rated it Medium and TP with confidence 1.0. The attack is credential-focused against a Critical-tier domain controller, which supports keeping Medium.",
+ "confidence": 0.85,
+ "key_findings": [
+  {
+   "text": "198.51.100.173 caused a lockout of k.rao on dc-01 after 38 tries (EV-AB2ACAD9), and triage marked it a true positive.",
+   "evidence_ids": [
+    "EV-AB2ACAD9"
+   ]
+  },
+  {
+   "text": "58 failed logins to dc-01 over rdp came from 198.51.100.207 across 3 accounts (EV-666121C0).",
+   "evidence_ids": [
+    "EV-666121C0"
+   ]
+  },
+  {
+   "text": "203.0.113.26 produced 46 rejected Kerberos logons at web-prod-01 in 3 minutes (EV-7C0A32FE).",
+   "evidence_ids": [
+    "EV-7C0A32FE"
+   ]
+  },
+  {
+   "text": "203.0.113.240 locked out j.thomas on dc-01 after 20 failures (EV-253B4A4D).",
+   "evidence_ids": [
+    "EV-253B4A4D"
+   ]
+  },
+  {
+   "text": "Internal 10.10.3.104 also caused a lockout of k.rao (EV-2C9B0193). It is internal, so it is not blocked here.",
+   "evidence_ids": [
+    "EV-2C9B0193"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "k.rao",
+  "j.thomas",
+  "web-prod-01",
+  "198.51.100.173",
+  "198.51.100.207"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "198.51.100.173",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-AB2ACAD9"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.207",
+   "rationale": "Repeated rdp credential attempts against dc-01 from this source.",
+   "evidence_ids": [
+    "EV-666121C0"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AB2ACAD9C788",
+   "rationale": "Hand over to a Tier-2 analyst with this report.",
+   "evidence_ids": [
+    "EV-AB2ACAD9",
+    "EV-666121C0"
+   ]
+  }
+ ]
+}

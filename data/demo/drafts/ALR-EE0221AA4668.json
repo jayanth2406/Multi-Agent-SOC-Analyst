@@ -1,0 +1,65 @@
+{
+  "executive_summary": "ws-fin-102 triggered a behaviour rule for security_file_open on /etc/ld.so.cache under user s.iyer, classified as malware execution at 1.0 confidence. Related network events show a malware-pattern session between 203.0.113.243 and 10.10.3.102, and a 74-second open session to 203.0.113.97. Isolate the workstation, reset s.iyer's credentials, and escalate to Tier 2 for process review. External reputation checks were rate limited or errored, so the case rests on the observed behaviour.",
+  "severity": "High",
+  "severity_justification": "Triage rated High with TP at 1.0 confidence. The behaviour hit and malware-pattern traffic on the same host have no benign explanation in the dossier.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Trigger: a behaviour rule fired on ws-fin-102 for security_file_open of /etc/ld.so.cache under s.iyer, mapped to MITRE T1059.",
+      "evidence_ids": [
+        "EV-EE0221AA"
+      ]
+    },
+    {
+      "text": "A malware-pattern match linked 203.0.113.243 with 10.10.3.102 on tcp, and 198.51.100.179 with 10.10.3.102 over 18 packets.",
+      "evidence_ids": [
+        "EV-B53CEC12",
+        "EV-23B6BD99"
+      ]
+    },
+    {
+      "text": "10.10.3.102 kept a tcp session with 203.0.113.97 open for 74.3 s, and sent 207 bytes out to 203.0.113.211.",
+      "evidence_ids": [
+        "EV-2CE60CB1",
+        "EV-665F6AB0"
+      ]
+    },
+    {
+      "text": "A probe from 203.0.113.114 hit ws-fin-102 on udp/111.",
+      "evidence_ids": [
+        "EV-0A3A04FD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102 (10.10.3.102)",
+    "s.iyer (user)"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Contain the host while the behaviour and traffic are reviewed.",
+      "evidence_ids": [
+        "EV-EE0221AA"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "s.iyer",
+      "rationale": "The behaviour hit ran under this account. Reset the credentials after containment.",
+      "evidence_ids": [
+        "EV-EE0221AA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EE0221AA4668",
+      "rationale": "Tier 2 should review process activity on ws-fin-102 and the external destinations.",
+      "evidence_ids": [
+        "EV-EE0221AA",
+        "EV-B53CEC12"
+      ]
+    }
+  ]
+}

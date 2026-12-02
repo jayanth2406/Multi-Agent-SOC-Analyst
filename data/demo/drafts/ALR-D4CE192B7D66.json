@@ -1,0 +1,83 @@
+{
+  "executive_summary": "Triage rated the FTP login flood from 10.10.3.102 to ws-eng-201 (10.10.4.201) a true positive at Low severity. The wider history is more serious. The same source locked out k.rao, made an unusual Kerberos logon as adm.priya, swept app-prod-01 on smtp, and exchanged traffic with a malicious-software indicator at 198.51.100.179. Raise to Medium, isolate ws-fin-102 (10.10.3.102), reset adm.priya's credentials and block 198.51.100.179 while Tier-2 reviews.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. The source host has credential and malware-related events in the same window, so one level higher is justified.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "24 login packets in 9.2 seconds from 10.10.3.102 to ws-eng-201 (10.10.4.201) over ftp.",
+      "evidence_ids": [
+        "EV-D4CE192B"
+      ]
+    },
+    {
+      "text": "Account k.rao was locked out on dc-01 after 11 failures from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-2D9541D5"
+      ]
+    },
+    {
+      "text": "Unusual Kerberos logon for adm.priya on ws-eng-201 from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-FC04FAC9"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator on the wire involving 198.51.100.179 and 10.10.3.102, 18 packets over tcp.",
+      "evidence_ids": [
+        "EV-23B6BD99"
+      ]
+    },
+    {
+      "text": "Port sweep: 10.10.3.102 touched app-prod-01 on smtp with 96 packets (37,860 bytes).",
+      "evidence_ids": [
+        "EV-AF0C9C3F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "ws-fin-102",
+    "10.10.3.102",
+    "k.rao",
+    "adm.priya"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "10.10.3.102 is the source of the login flood, the malware indicator and the port sweep. Isolate pending review.",
+      "evidence_ids": [
+        "EV-23B6BD99",
+        "EV-AF0C9C3F"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.179",
+      "rationale": "Blocks the external side of the malware indicator.",
+      "evidence_ids": [
+        "EV-23B6BD99"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "adm.priya",
+      "rationale": "Unusual Kerberos logon from the same source. Reset after the host review.",
+      "evidence_ids": [
+        "EV-FC04FAC9"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D4CE192B7D66",
+      "rationale": "Tier-2 to review the k.rao lockout and the port sweep toward app-prod-01.",
+      "evidence_ids": [
+        "EV-D4CE192B",
+        "EV-2D9541D5",
+        "EV-AF0C9C3F"
+      ]
+    }
+  ]
+}

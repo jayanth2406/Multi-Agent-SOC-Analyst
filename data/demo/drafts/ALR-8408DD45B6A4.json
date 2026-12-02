@@ -1,0 +1,34 @@
+{
+  "executive_summary": "Attack traffic from 198.51.100.53 toward mail-01 over http was flagged, with 477 bytes in and 534 bytes back. Triage marked it as a false positive. The surrounding history is mostly low-volume probing and ftp noise from many external addresses, with no focused attack on this host. No corroborating malicious activity was found, so the alert can be closed as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated Informational as FP, and no evidence in the dossier raises it.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: 477 bytes in and 534 bytes back from 198.51.100.53 to mail-01 over http, marked FP by triage.",
+      "evidence_ids": [
+        "EV-8408DD45"
+      ]
+    },
+    {
+      "text": "Other traffic toward mail-01 is low-rate probing from several external addresses, including three ftp login packets from 203.0.113.78.",
+      "evidence_ids": [
+        "EV-0138B1A9",
+        "EV-1646B919"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-8408DD45B6A4",
+      "rationale": "Triage marked this as a false positive and no corroborating malicious evidence was found.",
+      "evidence_ids": [
+        "EV-8408DD45"
+      ]
+    }
+  ]
+}

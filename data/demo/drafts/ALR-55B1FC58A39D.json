@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Possible denial of service alert ALR-55B1FC58A39D concerns mail-01: Availability risk for 10.10.2.30: sustained tcp traffic from 203.0.113.40 at 134.7 pkt/s. Triage rated it Medium severity with disposition TP (C7 Denial of service), and 14 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: block ip 203.0.113.40.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity Medium with disposition TP; asset tier High; safeguards ['asset_tier']. Set to Medium because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Possible denial of service trigger: Availability risk for 10.10.2.30: sustained tcp traffic from 203.0.113.40 at 134.7 pkt/s. Triage category C7 (Denial of service) with disposition TP.",
+      "evidence_ids": [
+        "EV-55B1FC58"
+      ]
+    },
+    {
+      "text": "14 related events were found in the same entities' history (network). Closest matches: EV-EB18B2B8 Malformed or hostile input reached mail-01 port 33408; sender 203.0.113.48, 78 packets; EV-E83A03CE Exploit signature matched on udp/port 520. 203.0.113.38 talking to mail-01 for 0.0 seconds.",
+      "evidence_ids": [
+        "EV-EB18B2B8",
+        "EV-E83A03CE"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts mail-01; internal IPs 10.10.2.30; external IPs 203.0.113.40.",
+      "evidence_ids": [
+        "EV-55B1FC58"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1498 Network Denial of Service by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-55B1FC58"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.40",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-55B1FC58"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-55B1FC58A39D",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-55B1FC58"
+      ]
+    }
+  ]
+}

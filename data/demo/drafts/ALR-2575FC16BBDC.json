@@ -1,0 +1,67 @@
+{
+  "executive_summary": "198.51.100.244 made rapid ssh logins against app-prod-01 (10.10.2.20), with two packets in the trigger window. The host history shows lab.tester logged on over ssh from 10.10.3.104 after six failed attempts, and n.khan made a remote ssh logon that reached four hosts in 25 minutes. A success after repeated failures is the main concern, so the TP call holds and severity is raised to Medium. Block 198.51.100.244, reset lab.tester's credentials, and escalate to confirm whether the successful logons were authorised.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Low. Medium because successful interactive logons followed repeated failures on a high-value production host.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Rapid ssh logins from 198.51.100.244 against app-prod-01, two packets so far (triage category C2, TP).",
+      "evidence_ids": [
+        "EV-2575FC16"
+      ]
+    },
+    {
+      "text": "lab.tester logged on to app-prod-01 over ssh from 10.10.3.104 after six failed attempts.",
+      "evidence_ids": [
+        "EV-AC5BC936"
+      ]
+    },
+    {
+      "text": "n.khan made a remote ssh logon to app-prod-01 from 10.10.3.101 and reached four hosts within 25 minutes.",
+      "evidence_ids": [
+        "EV-092E3023"
+      ]
+    },
+    {
+      "text": "Authentication errors continued on app-prod-01 (33 from 10.10.9.20, including adm.rahul).",
+      "evidence_ids": [
+        "EV-62601211"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "lab.tester",
+    "n.khan",
+    "adm.rahul",
+    "198.51.100.244"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.244",
+      "rationale": "Source of the rapid ssh logins. External address.",
+      "evidence_ids": [
+        "EV-2575FC16"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "lab.tester",
+      "rationale": "Successful ssh logon after six failures. Reset until the logon is confirmed as authorised.",
+      "evidence_ids": [
+        "EV-AC5BC936"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2575FC16BBDC",
+      "rationale": "Tier 2 to confirm the n.khan and lab.tester sessions and the spread to four hosts.",
+      "evidence_ids": [
+        "EV-2575FC16",
+        "EV-092E3023"
+      ]
+    }
+  ]
+}

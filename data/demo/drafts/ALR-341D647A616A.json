@@ -1,0 +1,84 @@
+{
+  "executive_summary": "web-prod-02 (10.10.2.11) sent 207 bytes outbound to external 203.0.113.85, and triage rated it a Critical command-and-control or exfiltration true positive. The same server is under attack: ssh credential guessing from 203.0.113.227, a DoS-like flood from 203.0.113.220 at about 4,908 packets per second, and repeated ssh attempts from 198.51.100.212. Isolate web-prod-02, which is both under attack and sending data out, block the external destinations, and escalate to Tier-2 now.",
+  "severity": "Critical",
+  "severity_justification": "Matches triage Critical: outbound data to an external host from a High-tier server that is also under attack.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "web-prod-02 sent 207 bytes to 203.0.113.85, which triage marked as command-and-control or exfiltration.",
+      "evidence_ids": [
+        "EV-341D647A"
+      ]
+    },
+    {
+      "text": "web-prod-02 sent 207 bytes outbound to 203.0.113.135 on port 8080 earlier in the day.",
+      "evidence_ids": [
+        "EV-10BB496B"
+      ]
+    },
+    {
+      "text": "web-prod-02 had unusual outbound ssl traffic to 198.51.100.68.",
+      "evidence_ids": [
+        "EV-4A7524A0"
+      ]
+    },
+    {
+      "text": "203.0.113.227 ran credential guessing against web-prod-02 over ssh.",
+      "evidence_ids": [
+        "EV-85DC8458"
+      ]
+    },
+    {
+      "text": "203.0.113.220 produced a DoS-like flood at about 4,908 packets per second against 10.10.2.11.",
+      "evidence_ids": [
+        "EV-2D251996"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "web-prod-02",
+      "rationale": "Contain the server: it is sending data to external hosts while under attack.",
+      "evidence_ids": [
+        "EV-341D647A"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.85",
+      "rationale": "Block the external host that received the upload.",
+      "evidence_ids": [
+        "EV-341D647A"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.135",
+      "rationale": "Block the outbound port 8080 destination.",
+      "evidence_ids": [
+        "EV-10BB496B"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.68",
+      "rationale": "Block the unusual outbound ssl destination.",
+      "evidence_ids": [
+        "EV-4A7524A0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-341D647A616A",
+      "rationale": "Hand over to Tier-2 now with this report.",
+      "evidence_ids": [
+        "EV-341D647A"
+      ]
+    }
+  ]
+}

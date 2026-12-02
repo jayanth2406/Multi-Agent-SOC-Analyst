@@ -1,0 +1,54 @@
+{
+  "executive_summary": "it.support logged on over rdp to ws-eng-202 from 10.10.4.201, and triage rated the trigger a benign true positive at 0.95 confidence. The same source also shows it.support reaching several workstations between 12:50 and 15:40 UTC, j.thomas lockouts from that address, and failed logons against web-prod-01 and dc-01 from external hosts. A single account moving across many hosts from one source is not explained in the dossier, so the alert is escalated at Low for Tier-2 confirmation with the IT support team.",
+  "severity": "Low",
+  "severity_justification": "Triage is Informational with BTP at confidence 0.95. Raised one step to Low because one account reached several hosts from one source alongside lockouts of another account.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "it.support logged on to ws-eng-202 over rdp from 10.10.4.201 with no earlier failures.",
+      "evidence_ids": [
+        "EV-C2A167ED"
+      ]
+    },
+    {
+      "text": "it.support reached ws-mkt-301, ws-fin-102, ws-hr-104 and ws-fin-101 from 10.10.4.201 between 12:50 and 15:40 UTC.",
+      "evidence_ids": [
+        "EV-56020547",
+        "EV-6F5095D4",
+        "EV-BABB58C2",
+        "EV-1AB1E524"
+      ]
+    },
+    {
+      "text": "Lockouts of j.thomas with origin 10.10.4.201 (14 and 5 kerberos failures).",
+      "evidence_ids": [
+        "EV-18C48408",
+        "EV-5D228F28"
+      ]
+    },
+    {
+      "text": "37 bad-password events for web-prod-01 from external 203.0.113.53 within 15 minutes.",
+      "evidence_ids": [
+        "EV-31E8D141"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.201",
+    "it.support",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FEF6FFA5B0DB",
+      "rationale": "Confirm the it.support sessions with the IT support team and check the j.thomas lockouts from the same source.",
+      "evidence_ids": [
+        "EV-C2A167ED",
+        "EV-18C48408",
+        "EV-56020547"
+      ]
+    }
+  ]
+}

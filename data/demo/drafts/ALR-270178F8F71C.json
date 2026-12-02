@@ -1,0 +1,67 @@
+{
+  "executive_summary": "web-prod-02 (10.10.2.11) had a suspected malicious session with 198.51.100.101 on tcp/4444, with 620 bytes sent, a port often used by remote-access tools. Earlier the host was in a session that looked like remote-access malware with peer 198.51.100.154, and svc_deploy started a process named landscape-sysin on the host. These events together match the TP call at High. Isolate web-prod-02, block 198.51.100.101, and escalate to Tier 2 to check the svc_deploy process and the remote session.",
+  "severity": "High",
+  "severity_justification": "Matches triage High. A remote-access-style session plus an unexpected service-account process on a production web host.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Suspected malicious session to web-prod-02: 198.51.100.101 sent 620 bytes over tcp/4444 (triage category C5, TP).",
+      "evidence_ids": [
+        "EV-270178F8"
+      ]
+    },
+    {
+      "text": "web-prod-02 was in a session that looks like remote-access malware with peer 198.51.100.154.",
+      "evidence_ids": [
+        "EV-BBE7855F"
+      ]
+    },
+    {
+      "text": "A process named landscape-sysin was started by svc_deploy on web-prod-02.",
+      "evidence_ids": [
+        "EV-10DB5CC8"
+      ]
+    },
+    {
+      "text": "lab.tester ran a date command on web-prod-02 later the same night.",
+      "evidence_ids": [
+        "EV-26AD9944"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "svc_deploy",
+    "lab.tester",
+    "198.51.100.101",
+    "198.51.100.154"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "web-prod-02",
+      "rationale": "Contain the web host while the svc_deploy process and the remote session are examined.",
+      "evidence_ids": [
+        "EV-270178F8",
+        "EV-10DB5CC8"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.101",
+      "rationale": "Peer of the tcp/4444 session. External address.",
+      "evidence_ids": [
+        "EV-270178F8"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-270178F8F71C",
+      "rationale": "Tier 2 to review the landscape-sysin process and the remote-access session.",
+      "evidence_ids": [
+        "EV-270178F8"
+      ]
+    }
+  ]
+}

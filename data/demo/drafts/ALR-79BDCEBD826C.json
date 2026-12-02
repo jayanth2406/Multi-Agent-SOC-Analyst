@@ -1,0 +1,15 @@
+{"executive_summary": "Web-prod-02 (10.10.2.11) talked to external address 198.51.100.226 for 0.17 seconds and uploaded 5278 bytes. Triage marked this false positive, but the same server shows an IDS exploitation hit on dns, a flood from 203.0.113.1, a shell process started by svc_deploy and an EDR alert on user j.thomas running bash. Those endpoint and exploit events are more than the outbound contact alone, so escalate to Tier 2 before any close.",
+"severity": "Low",
+"severity_justification": "Moved up one level from triage Informational because the web server has an EDR alert and an IDS exploitation hit in the same window as the upload.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "web-prod-02 talked to 198.51.100.226 for 0.17 seconds with 5278 bytes uploaded.", "evidence_ids": ["EV-79BDCEBD"]},
+{"text": "IDS signature hit: possible exploitation of web-prod-02 (10.10.2.11) on dns.", "evidence_ids": ["EV-DD90A45A"]},
+{"text": "A sh process was started by svc_deploy on web-prod-02.", "evidence_ids": ["EV-217ABCE6"]},
+{"text": "EDR alert for web-prod-02: j.thomas ran bash with a stat call.", "evidence_ids": ["EV-3FDCCE86"]},
+{"text": "203.0.113.1 flooded 10.10.2.11 with 9 packets over 0.594 seconds.", "evidence_ids": ["EV-742B0090"]}
+],
+"affected_assets": ["web-prod-02", "svc_deploy", "j.thomas"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-79BDCEBD826C", "rationale": "Triage marked the upload FP, but an EDR alert, a shell process under a deploy account and an IDS exploitation hit all touch web-prod-02, so Tier 2 must review before the alert can be closed.", "evidence_ids": ["EV-79BDCEBD", "EV-3FDCCE86", "EV-217ABCE6", "EV-DD90A45A"]}
+]}

@@ -1,0 +1,54 @@
+{
+  "executive_summary": "Alert ALR-A7A25A70997D is a true positive: 114 bytes of attack-signature traffic from 203.0.113.219 reached web-prod-01 over DNS, with no reply. The same host also shows several other attack-pattern and high-volume flows from other external sources. Block the trigger source and send the case to Tier-2 to review the wider pattern.",
+  "severity": "Low",
+  "severity_justification": "Triage rates it Low on a High-tier asset. The attack signature got no response, so Low stays; the volume spikes are noted but not confirmed as an attack.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "203.0.113.219 sent 114 bytes of attack traffic to web-prod-01 over DNS with no reply, the alert trigger.",
+      "evidence_ids": [
+        "EV-A7A25A70"
+      ]
+    },
+    {
+      "text": "198.51.100.39 sent 114 bytes over udp/dns matching an attack signature.",
+      "evidence_ids": [
+        "EV-6E9A2D9E"
+      ]
+    },
+    {
+      "text": "Injection- or overflow-style request from 203.0.113.186 on DNS.",
+      "evidence_ids": [
+        "EV-E5675207"
+      ]
+    },
+    {
+      "text": "Abnormal volume toward web-prod-01 from 198.51.100.45 and 198.51.100.251.",
+      "evidence_ids": [
+        "EV-E4DBFDCC",
+        "EV-966CFBAA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.219",
+      "rationale": "Block the source of the attack traffic in the alert trigger.",
+      "evidence_ids": [
+        "EV-A7A25A70"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A7A25A70997D",
+      "rationale": "Hand over to a Tier-2 analyst to review the wider attack and volume pattern on web-prod-01.",
+      "evidence_ids": [
+        "EV-A7A25A70"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "executive_summary": "The EDR flagged ws-fin-101 on 2026-11-03 for user a.mehta running uname via a file-status call, and the same window shows an sshd close behaviour hit and a suspicious openat from systemd. Network telemetry shows an unusual outbound flow to 203.0.113.212 and possible beaconing to 203.0.113.133, plus recon from two external hosts. Triage rated this a true positive, high severity, with full confidence. Isolate ws-fin-101 and escalate to Tier 2 to confirm whether a.mehta's session was an attacker.",
+  "severity": "High",
+  "severity_justification": "Triage rated it High. The combination of EDR behaviour hits, outbound flows and external recon on a standard-tier workstation supports High.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "EDR alert: a.mehta ran uname (fstat) on ws-fin-101 at 04:19 UTC, which is an unusual system-information call for this user.",
+      "evidence_ids": [
+        "EV-E3A3CE31"
+      ]
+    },
+    {
+      "text": "Behaviour rule hits on ws-fin-101: an openat run by systemd for a.mehta, and an sshd close on a file descriptor.",
+      "evidence_ids": [
+        "EV-374E4419",
+        "EV-CD60E2D7"
+      ]
+    },
+    {
+      "text": "ws-fin-101 (10.10.3.101) sent an unusual outbound flow to 203.0.113.212 and showed possible beaconing or data transfer to 203.0.113.133.",
+      "evidence_ids": [
+        "EV-807DF66D",
+        "EV-68FBABF2"
+      ]
+    },
+    {
+      "text": "Recon against 10.10.3.101 from external hosts 203.0.113.115 and 198.51.100.33 was logged on the same day.",
+      "evidence_ids": [
+        "EV-6745B12C",
+        "EV-78A75E60"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "a.mehta",
+    "203.0.113.212",
+    "203.0.113.133"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Contain the workstation with EDR behaviour hits and beacon-like outbound traffic.",
+      "evidence_ids": [
+        "EV-E3A3CE31"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E3A3CE31AC5A",
+      "rationale": "Hand over to Tier 2 to confirm whether a.mehta's session was attacker-driven.",
+      "evidence_ids": [
+        "EV-E3A3CE31"
+      ]
+    }
+  ]
+}

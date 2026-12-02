@@ -1,0 +1,60 @@
+{
+  "executive_summary": "The trigger is a two-packet port probe from 203.0.113.23 against web-prod-02 on tcp/1972, which is low severity on its own. The same host also saw a malware signature from 198.51.100.109 on port 143, possible beaconing to 203.0.113.86 and 203.0.113.95, and a 2,542 packets-per-second flow from 203.0.113.197. Block 203.0.113.23 as the baseline step, and escalate so Tier-2 can review the beaconing and the flood, not just the scan.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low and disposition TP. Raised one level because the surrounding malware-signature, beaconing and flood activity on the same High-tier host is more serious than the scan.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger is a two-packet service discovery from 203.0.113.23 toward web-prod-02 on tcp/1972.",
+      "evidence_ids": [
+        "EV-97C139C7"
+      ]
+    },
+    {
+      "text": "A malware signature from 198.51.100.109 toward web-prod-02 on port 143 was logged about 80 minutes after the trigger.",
+      "evidence_ids": [
+        "EV-DAD30CA5"
+      ]
+    },
+    {
+      "text": "Possible beaconing from web-prod-02 to external 203.0.113.86 and 203.0.113.95 was logged at 06:12 and 09:00 on the same day.",
+      "evidence_ids": [
+        "EV-793F5A5C",
+        "EV-94EB5730"
+      ]
+    },
+    {
+      "text": "A sustained tcp flow from 203.0.113.197 toward web-prod-02 ran at 2,542.3 packets per second.",
+      "evidence_ids": [
+        "EV-6B738ACF",
+        "EV-C269E370"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "203.0.113.23",
+    "203.0.113.86",
+    "203.0.113.95"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.23",
+      "rationale": "Containment default for this category; block the scanning source.",
+      "evidence_ids": [
+        "EV-97C139C7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-97C139C72BBC",
+      "rationale": "Hand over to a Tier-2 analyst to review the beaconing and the flood against web-prod-02.",
+      "evidence_ids": [
+        "EV-97C139C7",
+        "EV-94EB5730",
+        "EV-6B738ACF"
+      ]
+    }
+  ]
+}

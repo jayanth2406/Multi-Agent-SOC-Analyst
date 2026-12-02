@@ -1,0 +1,75 @@
+{
+  "executive_summary": "A short login flood on ssh hit ws-eng-201 (10.10.4.201) from 203.0.113.181, which is a low-level credential attack. The bigger concern is the correlated history: j.thomas was locked out on dc-01 from 10.10.4.201, and svc_sql logged on successfully to ws-eng-201 from external address 198.51.100.229 with no earlier failures. We are moderately confident a service account was used without any failed attempts. Block both external sources, reset svc_sql credentials, and escalate to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated this Low. A successful service-account logon from an external address with no prior failures, plus lockouts from the same internal host, raises it one level to Medium.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "A login flood of 2 packets on ssh from 203.0.113.181 targeted ws-eng-201 in the trigger window.",
+      "evidence_ids": [
+        "EV-EB6BC791"
+      ]
+    },
+    {
+      "text": "svc_sql logged on to ws-eng-201 from external address 198.51.100.229 with 0 earlier failures.",
+      "evidence_ids": [
+        "EV-2A57C392"
+      ]
+    },
+    {
+      "text": "j.thomas was locked out on dc-01 after repeated kerberos failures from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-477136F9",
+        "EV-EF0A94B2"
+      ]
+    },
+    {
+      "text": "ws-eng-201 made a suspected beacon-like session to 198.51.100.43 with 7 packets in the window.",
+      "evidence_ids": [
+        "EV-C00FFC05"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "dc-01",
+    "svc_sql account",
+    "j.thomas account"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.181",
+      "rationale": "Source of the trigger login flood on ws-eng-201. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-EB6BC791"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.229",
+      "rationale": "External source of the successful svc_sql logon with no earlier failures.",
+      "evidence_ids": [
+        "EV-2A57C392"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "svc_sql",
+      "rationale": "A service account logged on from an external address without a failure first. Its credentials should be treated as exposed.",
+      "evidence_ids": [
+        "EV-2A57C392"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EB6BC7911E4F",
+      "rationale": "Tier 2 should check the svc_sql session and the ws-eng-201 beacon to 198.51.100.43.",
+      "evidence_ids": [
+        "EV-2A57C392",
+        "EV-C00FFC05"
+      ]
+    }
+  ]
+}

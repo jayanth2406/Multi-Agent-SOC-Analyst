@@ -1,0 +1,87 @@
+{
+  "executive_summary": "EDR flagged an rm by j.thomas on ws-eng-201 (10.10.4.201), and in the same window the host had a worm or backdoor-like session from 198.51.100.174 (1,684 bytes) and malware-like HTTP traffic with 198.51.100.205 (32 packets). The host also had FTP brute-force traffic from 203.0.113.6 and several reconnaissance hits earlier that day. Triage confirmed a true positive at full confidence. Isolate the workstation, block the two malicious sources, reset j.thomas, and escalate.",
+  "severity": "High",
+  "severity_justification": "Matches triage High: EDR flagged file deletion alongside malware-like and backdoor-like sessions on a workstation.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "EDR alert: j.thomas ran rm on ws-eng-201 with a security_file_open, followed by a find close event on the same host.",
+      "evidence_ids": [
+        "EV-414E6BF9",
+        "EV-11E213BC"
+      ]
+    },
+    {
+      "text": "Malware-like HTTP traffic between 198.51.100.205 and ws-eng-201 (32 packets), and a worm or backdoor profile session from 198.51.100.174 (1,684 bytes).",
+      "evidence_ids": [
+        "EV-462376D0",
+        "EV-543CFCC1"
+      ]
+    },
+    {
+      "text": "ws-eng-201 sent 6 bytes to external 198.51.100.41 on tcp/3668, and was the target of FTP brute-force traffic from 203.0.113.6.",
+      "evidence_ids": [
+        "EV-978E0D0C",
+        "EV-7E559816"
+      ]
+    },
+    {
+      "text": "Earlier that day a sshd fstat and reconnaissance hits from 198.51.100.209 and 198.51.100.47 preceded the alert.",
+      "evidence_ids": [
+        "EV-94C254DD",
+        "EV-8802108A",
+        "EV-9093C28A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201 (10.10.4.201)",
+    "j.thomas",
+    "198.51.100.205",
+    "198.51.100.174"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-201",
+      "rationale": "Malware-like and backdoor-like sessions plus EDR file deletion on the workstation.",
+      "evidence_ids": [
+        "EV-414E6BF9",
+        "EV-543CFCC1"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.205",
+      "rationale": "External peer in the malware-like HTTP traffic.",
+      "evidence_ids": [
+        "EV-462376D0"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.174",
+      "rationale": "External peer in the worm or backdoor-like session.",
+      "evidence_ids": [
+        "EV-543CFCC1"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "j.thomas",
+      "rationale": "Account that ran the flagged command on the compromised host.",
+      "evidence_ids": [
+        "EV-11E213BC",
+        "EV-414E6BF9"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-414E6BF91745",
+      "rationale": "Hand over the workstation timeline to Tier 2.",
+      "evidence_ids": [
+        "EV-414E6BF9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "executive_summary": "A pop3 service-discovery probe from 10.10.1.50 to test-vm-01 (10.10.9.20) was triaged as authorised activity (BTP, 0.95 confidence). The same source probed about eight internal hosts between 01:00 and 01:16 UTC on 2026-11-03, including db-prod-01, dev-lab-01, dev-lab-02, app-prod-01, web-prod-01, backup-01 and mail-01. That looks like an internal scan rather than a single check, and test-vm-01 also shows a possible beacon to 198.51.100.192. Tier 2 should confirm whether a scanner was approved for this window.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because the scan spanned about eight internal hosts within about 16 minutes.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The trigger: 10.10.1.50 probed test-vm-01 (10.10.9.20) on pop3 with 2 packets.",
+      "evidence_ids": [
+        "EV-4ED08796"
+      ]
+    },
+    {
+      "text": "Between 01:00 and 01:16 UTC the same source probed db-prod-01, dev-lab-01, dev-lab-02 (twice), app-prod-01, web-prod-01, backup-01 and mail-01.",
+      "evidence_ids": [
+        "EV-EE085157",
+        "EV-05683EC2",
+        "EV-27F3658E",
+        "EV-2F43F623",
+        "EV-C9401B04",
+        "EV-E8929404",
+        "EV-2DE96BFE",
+        "EV-450C7214"
+      ]
+    },
+    {
+      "text": "test-vm-01 (10.10.9.20) made a possible beaconing or data transfer to external 198.51.100.192 (about 6 packets).",
+      "evidence_ids": [
+        "EV-5A9BB70D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "10.10.1.50",
+    "test-vm-01 (10.10.9.20)",
+    "db-prod-01",
+    "dev-lab-01",
+    "dev-lab-02",
+    "app-prod-01",
+    "web-prod-01",
+    "backup-01",
+    "mail-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-4ED08796B195",
+      "rationale": "Internal multi-host probing and a possible beacon; confirm whether a scan was approved before closing.",
+      "evidence_ids": [
+        "EV-4ED08796",
+        "EV-5A9BB70D",
+        "EV-EE085157"
+      ]
+    }
+  ]
+}

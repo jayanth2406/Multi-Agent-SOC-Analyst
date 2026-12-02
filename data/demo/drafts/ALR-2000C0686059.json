@@ -1,0 +1,70 @@
+{
+  "executive_summary": "ws-eng-202 exchanged 2 packets with external address 203.0.113.191 on tcp/51733, mostly outbound. The host also shows an sshd session started by n.khan, repeated SSH logins from 10.10.3.102 and dev-lab-01, and rapid FTP logins from 203.0.113.251. Triage rated it a true positive at High severity. Isolate ws-eng-202, block 203.0.113.191 and escalate.",
+  "severity": "High",
+  "severity_justification": "Triage rated High, true positive, confidence 1.0. Outbound contact combined with an sshd session by n.khan and external login traffic supports keeping it High.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "ws-eng-202 exchanged 2 packets with 203.0.113.191 on tcp/51733, mostly outbound, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-2000C068"
+      ]
+    },
+    {
+      "text": "An sshd process was started by n.khan on ws-eng-202, which is the same host and account as the outbound contact.",
+      "evidence_ids": [
+        "EV-F70B2DFE"
+      ]
+    },
+    {
+      "text": "ws-eng-202 saw rapid FTP logins from 203.0.113.251 (43 packets) in the same hour.",
+      "evidence_ids": [
+        "EV-09ABE1E6"
+      ]
+    },
+    {
+      "text": "ws-eng-202 also took repeated SSH logins from 10.10.3.102 and talked to dev-lab-01 over SSH, which points to lateral movement risk.",
+      "evidence_ids": [
+        "EV-EA895DE1",
+        "EV-D90472FE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "dev-lab-01",
+    "ws-fin-101",
+    "app-prod-01",
+    "n.khan",
+    "203.0.113.191",
+    "203.0.113.251"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "Containment default for this category. Outbound contact plus sshd activity by n.khan on the host.",
+      "evidence_ids": [
+        "EV-2000C068",
+        "EV-F70B2DFE"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.191",
+      "rationale": "External C2 candidate with no public reputation. Block at the edge.",
+      "evidence_ids": [
+        "EV-2000C068"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2000C0686059",
+      "rationale": "Hand over to Tier 2 to check the sshd session and the SSH and FTP activity against dev-lab-01 and ws-fin-101.",
+      "evidence_ids": [
+        "EV-2000C068",
+        "EV-D90472FE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{"executive_summary": "Internal host 10.10.1.50 attempted an enumeration on port 993 at 10.10.2.50 (vpn-01) for 0.0 seconds. The same source has a run of probes across database, web and mail hosts in the same hour, which matches the scan pattern seen in the other alert from 10.10.1.50. Triage classed the alert as an authorised activity at 0.95 confidence, so close it as benign while noting that the scan pattern depends on that authorisation.",
+"severity": "Informational",
+"severity_justification": "Left at Informational because triage classed the alert as an authorised activity with 0.95 confidence and the source is internal.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Enumeration attempt from 10.10.1.50 on port 993 at 10.10.2.50 lasted 0.0 seconds.", "evidence_ids": ["EV-785A2A36"]},
+{"text": "Port sweep suspected: 203.0.113.202 touched vpn-01 on port 44501 with 2 packets.", "evidence_ids": ["EV-C32B335A"]},
+{"text": "Host 10.10.1.50 probed db-prod-01 (10.10.1.20) on port 5999 with 2 packets.", "evidence_ids": ["EV-EE085157"]},
+{"text": "Probe traffic hit web-prod-01 from 10.10.1.50 on tcp/port 1352 with 2 packets.", "evidence_ids": ["EV-E8929404"]}
+],
+"affected_assets": ["vpn-01", "db-prod-01", "web-prod-01"],
+"actions": [
+{"action": "close_benign", "target": "ALR-785A2A36F079", "rationale": "Triage classed the trigger as an authorised activity with 0.95 confidence and the source is internal; the wider probe pattern from 10.10.1.50 is tied to that authorisation and is noted for the same confirmation as the dc-01 scan.", "evidence_ids": ["EV-785A2A36"]}
+]}

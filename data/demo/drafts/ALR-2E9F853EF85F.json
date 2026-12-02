@@ -1,0 +1,14 @@
+{"executive_summary": "10.10.1.50 sent a two-packet probe to dev-lab-02 (10.10.9.11) on tcp port 7800 at 03:40 UTC on 2026-11-10. Triage classed it as authorised activity with confidence 0.95 and kept it only because of a repeat source. The same internal address touched many internal hosts over the next half hour with two-packet probes on varied ports, a pattern consistent with an authorised internal scan rather than an intrusion. No external address or payload is involved, so the alert is closed as benign.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because every related event is an internal two-packet probe with no external source or payload.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Possible service discovery against dev-lab-02: 10.10.1.50 to 10.10.9.11 on tcp port 7800, 2 packets, at 03:40 UTC on 2026-11-10.", "evidence_ids": ["EV-2E9F853E"]},
+{"text": "10.10.1.50 sent 2 probe packets to web-prod-02 over tcp, port 9111, a few minutes later.", "evidence_ids": ["EV-8652B296"]},
+{"text": "Probe traffic hit backup-01 from 10.10.1.50, 2 packets on tcp port 1984.", "evidence_ids": ["EV-D77F10AB"]},
+{"text": "Port sweep suspected: 10.10.1.50 touched mail-01 on port 9002 with 2 packets.", "evidence_ids": ["EV-6115C723"]}
+],
+"affected_assets": ["dev-lab-02"],
+"actions": [
+{"action": "close_benign", "target": "ALR-2E9F853EF85F", "rationale": "Triage dismissed the alert as BTP at confidence 0.95. The source is internal and the probes are two packets each with no payload, consistent with an authorised scanner. Confirm the scan owner separately.", "evidence_ids": ["EV-2E9F853E"]}
+]}

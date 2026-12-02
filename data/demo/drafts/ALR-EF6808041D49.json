@@ -1,0 +1,52 @@
+{
+  "executive_summary": "Two bad-password events hit dc-01 from 10.10.3.104 for account k.rao, which triage marked as user error (BTP) at 0.8 confidence. The wider history holds 44 related events across several accounts, including RDP and SSH guessing from external IPs and kerberos lockouts from internal hosts. That looks more like credential guessing than a typing mistake, so Tier 2 should review before closing. Confidence is moderate.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. The multi-account failure pattern on a Critical domain controller is more than one user error, so Low with escalation is the safer choice.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: two bad-password events for dc-01 from 10.10.3.104 for account k.rao within 3 minutes.",
+      "evidence_ids": [
+        "EV-EF680804"
+      ]
+    },
+    {
+      "text": "31 failed RDP logins hit dc-01 from external IP 203.0.113.225 across 6 accounts.",
+      "evidence_ids": [
+        "EV-1B65870D"
+      ]
+    },
+    {
+      "text": "Credential guessing over ssh toward dc-01 came from 203.0.113.210.",
+      "evidence_ids": [
+        "EV-BF7986E7"
+      ]
+    },
+    {
+      "text": "Internal 10.10.3.101 caused a kerberos lockout of a.mehta after 6 failures, and r.das was locked out after 6 failed kerberos attempts from 10.10.5.31.",
+      "evidence_ids": [
+        "EV-1444B487",
+        "EV-48D29683"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "k.rao",
+    "a.mehta",
+    "r.das",
+    "s.iyer"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EF6808041D49",
+      "rationale": "Tier 2 should review the multi-account failure pattern on dc-01 and the external sources before closing.",
+      "evidence_ids": [
+        "EV-EF680804",
+        "EV-1B65870D",
+        "EV-BF7986E7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{"executive_summary": "vpn-01 logged four authentication errors from external address 203.0.113.28, including the n.khan account. The same external sources made repeated failed logons against vpn-01 and web-prod-01 for several accounts, including 59 attempts from 203.0.113.217 against web-prod-01 across three accounts. Triage classed the alert as a benign user error, but the spread of failures across several external sources and services looks like password spraying. Confidence is moderate because each source's count is low. Block 203.0.113.28 and escalate so Tier 2 can check whether any of the accounts were accessed.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the failures span several external sources and accounts across the VPN and web servers.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Four authentication errors hit vpn-01 from external address 203.0.113.28, with n.khan among the accounts, on 2026-11-07 at 11:04 UTC.", "evidence_ids": ["EV-9F4C9530"]},
+{"text": "59 failed sign-ins from 203.0.113.217 hit web-prod-01 across three accounts.", "evidence_ids": ["EV-C8D43761"]},
+{"text": "Three failed logins to vpn-01 came from 203.0.113.252 with one account involved.", "evidence_ids": ["EV-38393014"]},
+{"text": "Repeated authentication failures against vpn-01 came from 203.0.113.126 over the vpn service, two in one minute.", "evidence_ids": ["EV-02236C60"]},
+{"text": "Reputation for 203.0.113.28 is unknown because the feeds returned no public reputation for it.", "evidence_ids": ["EV-9F4C9530"]}
+],
+"affected_assets": ["vpn-01", "web-prod-01", "n.khan", "lab.tester"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.28", "rationale": "External source of the failures against vpn-01 including n.khan; blocking it limits further guessing on the VPN.", "evidence_ids": ["EV-9F4C9530"]},
+{"action": "escalate_tier2", "target": "ALR-9F4C95304CFE", "rationale": "Tier 2 should review vpn-01 and web-prod-01 logs for successful logons from the external sources and confirm whether n.khan was accessed.", "evidence_ids": ["EV-9F4C9530", "EV-C8D43761"]}
+]}

@@ -1,0 +1,50 @@
+{
+  "executive_summary": "A port scan from external 198.51.100.209 against ws-fin-102 (10.10.3.102) on tcp/106 is a true positive at Low severity. The same host shows a malware-like exchange from 203.0.113.171, a port sweep from internal 10.10.4.201, and outbound traffic to 203.0.113.73 on port 8080. Block 198.51.100.209 and escalate to Tier 2 to check the workstation for the outbound and sweep activity.",
+  "severity": "Low",
+  "severity_justification": "Triage confirmed a true positive at full confidence with Low severity and a Standard asset tier. The reconnaissance is limited in scope, so Low holds.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Port scan from 198.51.100.209 against 10.10.3.102 on tcp/106 with 2 packets.",
+      "evidence_ids": [
+        "EV-705AFDDA"
+      ]
+    },
+    {
+      "text": "A malware traffic pattern from 203.0.113.171 reached 10.10.3.102 over tcp.",
+      "evidence_ids": [
+        "EV-5A933C71"
+      ]
+    },
+    {
+      "text": "A port sweep from 10.10.4.201 touched ws-fin-102 on port 111 with 18 packets.",
+      "evidence_ids": [
+        "EV-8A7DCE15"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "198.51.100.209"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.209",
+      "rationale": "Containment default for this category. The source is the external address running the scan.",
+      "evidence_ids": [
+        "EV-705AFDDA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-705AFDDA49B8",
+      "rationale": "Hand over to a Tier 2 analyst with this report, since the workstation also shows outbound and sweep activity.",
+      "evidence_ids": [
+        "EV-705AFDDA",
+        "EV-FD56A127"
+      ]
+    }
+  ]
+}

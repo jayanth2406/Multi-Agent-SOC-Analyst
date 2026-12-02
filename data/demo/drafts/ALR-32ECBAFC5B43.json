@@ -1,0 +1,81 @@
+{
+  "executive_summary": "ws-mkt-301 (10.10.5.31) exchanged packets with 203.0.113.9 on tcp/51723, and triage rated it a high-severity command-and-control or exfiltration true positive. The host also sent exploit-like payloads to internal web servers and app-prod-01, and r.das ran a process that touched local files. Together these point to a compromised workstation attacking internal servers and beaconing externally. Isolate ws-mkt-301, block the external peers, and escalate to Tier-2 now.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated High; raised to Critical because ws-mkt-301 is sending exploit-like payloads at internal servers as well as beaconing externally.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "ws-mkt-301 exchanged 2 packets with 203.0.113.9 on tcp/51723, mostly outbound.",
+      "evidence_ids": [
+        "EV-32ECBAFC"
+      ]
+    },
+    {
+      "text": "10.10.5.31 sent exploit-like payloads to web-prod-02 over http, and an exploit signature matched its traffic with web-prod-01.",
+      "evidence_ids": [
+        "EV-A11B1B54",
+        "EV-C62CDC52"
+      ]
+    },
+    {
+      "text": "10.10.5.31 sent an attack-signature packet to app-prod-01 over tcp/ssl.",
+      "evidence_ids": [
+        "EV-16DE5286"
+      ]
+    },
+    {
+      "text": "A process landscape-sysin ran fstat under r.das on ws-mkt-301, and r.das ran find and close on the host.",
+      "evidence_ids": [
+        "EV-75980215",
+        "EV-F91B8297"
+      ]
+    },
+    {
+      "text": "198.51.100.106 sent backdoor or worm-like traffic to ws-mkt-301, 5120 bytes.",
+      "evidence_ids": [
+        "EV-7F9D0A9D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-mkt-301",
+    "web-prod-02",
+    "app-prod-01",
+    "r.das"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-mkt-301",
+      "rationale": "Contain the workstation: it is attacking internal servers and beaconing externally.",
+      "evidence_ids": [
+        "EV-32ECBAFC"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.9",
+      "rationale": "Block the external peer that the host exchanged packets with.",
+      "evidence_ids": [
+        "EV-32ECBAFC",
+        "EV-57306A9B"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.106",
+      "rationale": "Block the backdoor-like source sending traffic to the workstation.",
+      "evidence_ids": [
+        "EV-7F9D0A9D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-32ECBAFC5B43",
+      "rationale": "Hand over to Tier-2 with this report.",
+      "evidence_ids": [
+        "EV-32ECBAFC"
+      ]
+    }
+  ]
+}

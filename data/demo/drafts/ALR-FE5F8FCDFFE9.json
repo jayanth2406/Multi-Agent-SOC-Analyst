@@ -1,0 +1,50 @@
+{
+  "executive_summary": "Sustained tcp traffic at about 0.1 packets per second from external 203.0.113.246 targets 10.10.2.30 (mail-01), and triage rated it a true positive at full confidence with Medium severity. The mail server history also shows other external sources hitting mail-01 with heavy-load and attack-signature traffic, including a 70-packet burst from 198.51.100.8. Block 203.0.113.246 and escalate to Tier-2 to confirm whether the mail service is degraded. The main risk is availability, and the dossier shows no confirmed intrusion.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Medium at TP confidence 1.0. The asset tier is High, but the evidence is availability pressure rather than confirmed intrusion.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Sustained tcp traffic from 203.0.113.246 to 10.10.2.30 at 0.1 packets per second, a denial-of-service pattern.",
+      "evidence_ids": [
+        "EV-FE5F8FCD"
+      ]
+    },
+    {
+      "text": "Heavy-load burst of 70 packets on mail-01 from 198.51.100.8.",
+      "evidence_ids": [
+        "EV-F8BC6DAC"
+      ]
+    },
+    {
+      "text": "Many short connections from 203.0.113.216 to mail-01 on port 2222.",
+      "evidence_ids": [
+        "EV-45A0B36D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "203.0.113.246"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.246",
+      "rationale": "Block the source of sustained traffic against the mail server.",
+      "evidence_ids": [
+        "EV-FE5F8FCD"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FE5F8FCDFFE9",
+      "rationale": "Confirm whether the mail service is degraded and whether the other external sources are part of the same pressure.",
+      "evidence_ids": [
+        "EV-FE5F8FCD",
+        "EV-F8BC6DAC"
+      ]
+    }
+  ]
+}

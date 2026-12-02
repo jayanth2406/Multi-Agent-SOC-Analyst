@@ -1,0 +1,64 @@
+{
+  "executive_summary": "Internal host 10.10.4.202 produced 23 bad-password events against web-prod-01 within 17 minutes, spread across several admin and service accounts. The same source also shows malware-like traffic with ws-eng-202, possible beaconing to 203.0.113.29, and a hostile-input hit on dev-lab-01, so this is more than password guessing. Confidence is moderate to high that an internal workstation is compromised or misused. Escalate to Tier-2, block the beacon destination, and check ws-eng-202.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium on the credential pattern alone. Beaconing and malware-like traffic from the same internal host, plus a Critical-tier target, justify one level up.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "23 bad-password events against web-prod-01 from internal host 10.10.4.202 within 17 minutes, touching five accounts including adm.priya, svc_sql and adm.rahul.",
+      "evidence_ids": [
+        "EV-82212F5A"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 198.51.100.89 and ws-eng-202 (10.10.4.202) on port 53336, 16 packets.",
+      "evidence_ids": [
+        "EV-05BD8584"
+      ]
+    },
+    {
+      "text": "Possible beaconing from 10.10.4.202 (ws-eng-202) to external 203.0.113.29 in the same period.",
+      "evidence_ids": [
+        "EV-2AE2FE23"
+      ]
+    },
+    {
+      "text": "Unusual rdp logon for s.iyer on ws-hr-104 from 10.10.4.202, after the failure burst.",
+      "evidence_ids": [
+        "EV-A73E8304"
+      ]
+    },
+    {
+      "text": "Hostile input from 10.10.4.202 reached dev-lab-01 over http, 24 packets.",
+      "evidence_ids": [
+        "EV-4C333F87"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "ws-eng-202",
+    "ws-hr-104",
+    "dev-lab-01",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.29",
+      "rationale": "Block the suspected beacon destination while ws-eng-202 is checked.",
+      "evidence_ids": [
+        "EV-2AE2FE23"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-82212F5A9F33",
+      "rationale": "Hand over to Tier-2 with the beacon and malware-like traffic from the same source.",
+      "evidence_ids": [
+        "EV-82212F5A",
+        "EV-2AE2FE23"
+      ]
+    }
+  ]
+}

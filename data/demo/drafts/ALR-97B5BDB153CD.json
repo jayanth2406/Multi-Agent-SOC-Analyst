@@ -1,0 +1,60 @@
+{
+  "executive_summary": "web-prod-02 is under mixed attack traffic: the trigger is a low-rate TCP flow from 203.0.113.19 at 0.2 packets per second, and the same host saw IDS exploitation hits from internal sources 10.10.3.101 and 10.10.5.31. High-rate traffic from 203.0.113.230 and 203.0.113.195, a malware signature from 203.0.113.99 and FTP credential guessing from 203.0.113.2 are also recorded. Block 203.0.113.19 as the baseline containment and escalate so Tier-2 can review the internal sources, not only the external ones.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium and disposition TP. The trigger rate is low, but the wider attack record on a High-tier host supports keeping Medium.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger is sustained tcp traffic from 203.0.113.19 toward 10.10.2.11 at 0.2 packets per second, which is a modest availability risk on its own.",
+      "evidence_ids": [
+        "EV-97B5BDB1"
+      ]
+    },
+    {
+      "text": "IDS exploitation hits on web-prod-02 came from internal 10.10.3.101 (111 packets) and 10.10.5.31 (21 packets).",
+      "evidence_ids": [
+        "EV-0D55EF3C",
+        "EV-50292FCC"
+      ]
+    },
+    {
+      "text": "High packet rates toward web-prod-02 came from 203.0.113.230 (0.3 packets per second) and 203.0.113.195 (9 packets in 1.28 seconds), and a 7-packet flood came from 198.51.100.84.",
+      "evidence_ids": [
+        "EV-70C8B9FF",
+        "EV-137B2395",
+        "EV-10B848B3"
+      ]
+    },
+    {
+      "text": "A malware signature from 203.0.113.99 and FTP credential guessing from 203.0.113.2 were both directed at web-prod-02.",
+      "evidence_ids": [
+        "EV-1E34F4AA",
+        "EV-B7ACE797"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.3.101",
+    "10.10.5.31"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.19",
+      "rationale": "Containment default for this category; block the source of the trigger flow.",
+      "evidence_ids": [
+        "EV-97B5BDB1"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-97B5BDB153CD",
+      "rationale": "Hand over to a Tier-2 analyst to review the internal sources 10.10.3.101 and 10.10.5.31.",
+      "evidence_ids": [
+        "EV-97B5BDB1",
+        "EV-0D55EF3C"
+      ]
+    }
+  ]
+}

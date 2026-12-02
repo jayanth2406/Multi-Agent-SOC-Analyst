@@ -1,0 +1,60 @@
+{
+  "executive_summary": "mail-01 is under sustained service-level attack from several external sources, including 198.51.100.5 which sent a heavy HTTP burst in under a second. Flood-like traffic from 203.0.113.117 and 203.0.113.186 reached the host, and exploit-style hits, malformed input on port 520 and FTP credential guessing from 203.0.113.78 were also logged. Triage rated this a TP Medium denial-of-service at a High-tier host, so block 198.51.100.5 and escalate for capacity and exposure review.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium and disposition TP. Multiple concurrent attack types against a High-tier mail host justify no change.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Service http on mail-01 was under heavy load from 198.51.100.5, with 8 packets in 0.851 seconds, which is the trigger.",
+      "evidence_ids": [
+        "EV-977CDCB2"
+      ]
+    },
+    {
+      "text": "Flood-like traffic from 203.0.113.117 (13 packets in 98.97 seconds) and from 203.0.113.186 (12 packets in 98.61 seconds) hit mail-01.",
+      "evidence_ids": [
+        "EV-CC98AF50",
+        "EV-12964081"
+      ]
+    },
+    {
+      "text": "Exploit-style web or service attacks against mail-01 came from 203.0.113.250 and 203.0.113.143, and an IDS exploitation hit came from 198.51.100.12.",
+      "evidence_ids": [
+        "EV-E711D344",
+        "EV-8D882F7F",
+        "EV-97ACE4F8"
+      ]
+    },
+    {
+      "text": "Malformed input reached mail-01 on port 520 from 198.51.100.213, and credential guessing against ftp came from 203.0.113.78.",
+      "evidence_ids": [
+        "EV-47DE439D",
+        "EV-19DC60F2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "ws-mkt-301"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.5",
+      "rationale": "Containment default for this category; it is the source of the trigger flood.",
+      "evidence_ids": [
+        "EV-977CDCB2"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-977CDCB2CA7F",
+      "rationale": "Hand over to a Tier-2 analyst to review capacity and the other attack sources against mail-01.",
+      "evidence_ids": [
+        "EV-977CDCB2",
+        "EV-CC98AF50"
+      ]
+    }
+  ]
+}

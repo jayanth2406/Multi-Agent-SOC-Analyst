@@ -1,0 +1,58 @@
+{
+  "executive_summary": "The http service on web-prod-01 (10.10.2.10) came under heavy load from 203.0.113.48, with five packets over 2.186 seconds. This is a short burst rather than a sustained flood, but the host also logged many probes and exploit-like events in the same window from other external addresses and once from internal 10.10.4.202. The TP call at Medium is supported, mainly by the combined probing pattern. Block 203.0.113.48 and escalate to Tier 2 to check whether the other sources are part of one campaign.",
+  "severity": "Medium",
+  "severity_justification": "Matches triage Medium. The burst itself is small, but it sits inside a wider pattern of probes and exploit-like payloads against the same production host.",
+  "confidence": 0.65,
+  "key_findings": [
+    {
+      "text": "Heavy http load from 203.0.113.48 on web-prod-01, five packets over 2.186s (triage category C7, TP).",
+      "evidence_ids": [
+        "EV-26A69ED4"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 203.0.113.45 to web-prod-01 on port 55226, 2542 bytes sent.",
+      "evidence_ids": [
+        "EV-F8EA75EC"
+      ]
+    },
+    {
+      "text": "web-prod-01 is receiving abnormal http volume with 10.10.4.202 as the top talker.",
+      "evidence_ids": [
+        "EV-0CDCF099"
+      ]
+    },
+    {
+      "text": "Too many ssh authentication exchanges from 198.51.100.107 to web-prod-01, with 0 bytes out.",
+      "evidence_ids": [
+        "EV-AC01368B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "203.0.113.48",
+    "203.0.113.45",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.48",
+      "rationale": "Source of the heavy http load. External address with no public reputation available.",
+      "evidence_ids": [
+        "EV-26A69ED4"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-26A69ED46CCA",
+      "rationale": "Tier 2 to check whether the other probing sources form one campaign and why 10.10.4.202 was the top talker.",
+      "evidence_ids": [
+        "EV-26A69ED4",
+        "EV-0CDCF099"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "executive_summary": "An exploit signature matched on http between internal host 10.10.4.202 and app-prod-01 on 2026-11-04. Triage classed it a benign true positive (BTP) with full confidence, and it was investigated only because of safeguards. The entity history includes a high-rate flood from 10.10.5.31 to app-prod-01 and a grep run by j.thomas on the same host in the surrounding hours, which triage does not explain. Escalate to Tier 2 at low severity to confirm those are benign before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated it Informational, but a high-rate flood to app-prod-01 and an unexplained exploit signature from an internal source in the same hours raise it one level.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "An exploit signature matched on tcp/http from 10.10.4.202 to app-prod-01 for 2.9 seconds. Triage classed this as BTP.",
+      "evidence_ids": [
+        "EV-E7D87329"
+      ]
+    },
+    {
+      "text": "High packet rate from 10.10.5.31 to app-prod-01 on http (500000 packets per second) was logged about 4 hours earlier in the same entity history.",
+      "evidence_ids": [
+        "EV-8679B853"
+      ]
+    },
+    {
+      "text": "j.thomas ran grep on app-prod-01 with openat calls, which is not explained by the dossier.",
+      "evidence_ids": [
+        "EV-737B8EAD"
+      ]
+    },
+    {
+      "text": "ws-eng-202 sent an unusual outbound flow to 198.51.100.191 on smtp, and an external communication flagged 1.015s with no bytes uploaded.",
+      "evidence_ids": [
+        "EV-52A89C53",
+        "EV-D7424317"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.4.202",
+    "ws-eng-202",
+    "10.10.5.31",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E7D873293198",
+      "rationale": "Hand over to Tier 2 at low severity to confirm the flood and the j.thomas activity are benign before closing the alert.",
+      "evidence_ids": [
+        "EV-E7D87329",
+        "EV-8679B853",
+        "EV-737B8EAD"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "executive_summary": "A brute-force alert against app-prod-01 ssh from external 198.51.100.239 was marked a false positive by triage at full confidence. The trigger shows an ssh login burst of 75 packets so far, and the dossier does not tie a successful login to this source. The app-prod-01 history includes other external sources and beacon-like flows, which are not connected to this trigger and should be reviewed separately if they recur. Close this alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with FP confidence 1.0 and asset tier High.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Ssh login burst of 75 packets from 198.51.100.239 against app-prod-01, classed as FP by triage.",
+      "evidence_ids": [
+        "EV-FD8731E7"
+      ]
+    },
+    {
+      "text": "A beacon-like flow from app-prod-01 to 198.51.100.87 is in the same history but is not part of this trigger.",
+      "evidence_ids": [
+        "EV-BD0A23AA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "198.51.100.239"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-FD8731E74A4E",
+      "rationale": "Triage FP at confidence 1.0; the login burst is not linked to a compromise in the dossier.",
+      "evidence_ids": [
+        "EV-FD8731E7"
+      ]
+    }
+  ]
+}

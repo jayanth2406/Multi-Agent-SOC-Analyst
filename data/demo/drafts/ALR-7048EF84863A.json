@@ -1,0 +1,43 @@
+{
+  "executive_summary": "Triage marked a suspected malicious session from internal 10.10.4.201 to ws-hr-104 as benign, but the same internal address shows probes against ws-fin-102, repeated ssh logins to mail-01, and an ftp credential-guessing pattern from 203.0.113.134 against ws-eng-201. Escalate to Tier 2 to review 10.10.4.201 and the hosts it has touched before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage calls this authorised activity at 0.95 confidence, but the same internal address is involved in several other suspicious events. Low matches the benign label with an escalation.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Suspected malicious session from 10.10.4.201 to ws-hr-104 sent 1292 bytes over tcp/http.",
+      "evidence_ids": [
+        "EV-7048EF84"
+      ]
+    },
+    {
+      "text": "10.10.4.201 probed ws-fin-102 on tcp/687 with 2 packets.",
+      "evidence_ids": [
+        "EV-EE5F2577"
+      ]
+    },
+    {
+      "text": "ssh traffic from 10.10.4.201 to mail-01 showed repeated logins lasting about 14 seconds.",
+      "evidence_ids": [
+        "EV-8FE52213"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "ws-fin-102",
+    "mail-01",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7048EF84863A",
+      "rationale": "Triage marked this benign, but 10.10.4.201 is probing and logging in to several internal hosts. Tier 2 should review before closing.",
+      "evidence_ids": [
+        "EV-7048EF84",
+        "EV-8FE52213"
+      ]
+    }
+  ]
+}

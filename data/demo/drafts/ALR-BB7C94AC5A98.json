@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Possible exploit or web attack on db-prod-01 from external address 203.0.113.14 was recorded at 2026-11-03 11:34:29 UTC: Exploit signature matched on udp/dns. 203.0.113.14 talking to db-prod-01 for 0.0 seconds. Triage rated it Medium on a Critical asset with disposition TP at confidence 1.00, and 7 related events in the same entity history were correlated. Recommended response: block 203.0.113.14 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.14 is unknown because the threat feeds returned no verdict.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 7 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-03 11:34:29 UTC: Exploit signature matched on udp/dns. 203.0.113.14 talking to db-prod-01 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-BB7C94AC"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-03 07:18:44 UTC: Exploit signature matched on argus/an unknown service. 198.51.100.115 talking to db-prod-01 for 0.0",
+   "evidence_ids": [
+    "EV-A7FE5ACC"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-03 09:36:51 UTC: Scanning behaviour from 198.51.100.166 toward 10.10.1.20; 2 packets observed against port 1029.",
+   "evidence_ids": [
+    "EV-71604A81"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-03 10:10:00 UTC: IDS signature hit: possible exploitation of db-prod-01 (10.10.1.20) dns by 10.10.3.101; 2 packets.",
+   "evidence_ids": [
+    "EV-7E7613E4"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 7 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BB7C94AC"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "db-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BB7C94AC5A98",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-BB7C94AC"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.14",
+   "rationale": "External source 203.0.113.14 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-BB7C94AC"
+   ]
+  }
+ ]
+}

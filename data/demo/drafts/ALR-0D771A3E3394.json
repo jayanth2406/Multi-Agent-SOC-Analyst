@@ -1,0 +1,52 @@
+{
+  "executive_summary": "Four failed logons from 10.10.3.104 hit dc-01 on account k.rao, and triage classed the alert as a benign true positive at 0.8 confidence. The alert was only investigated because dc-01 is a Critical asset. The same window shows other failure bursts on dc-01 from internal hosts and a separate external flood at 10.10.1.10, which the dossier does not link to this source. Escalate for a Tier 2 review of dc-01 authentication before closing; no containment is indicated by this alert alone.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because dc-01 is Critical and failures come from several internal sources; no external attacker is tied to the account failures.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Triage marked this as BTP (0.8): four failed logons from 10.10.3.104 against dc-01, with account k.rao among them.",
+      "evidence_ids": [
+        "EV-0D771A3E",
+        "EV-30A9A61E"
+      ]
+    },
+    {
+      "text": "Source 10.10.3.104 logged two rejected kerberos logons at dc-01 within about a minute.",
+      "evidence_ids": [
+        "EV-30A9A61E"
+      ]
+    },
+    {
+      "text": "Failure bursts on dc-01 also came from internal hosts 10.10.3.101, 10.10.3.102 and 10.10.4.202, so this is a pattern on the domain controller, not one account.",
+      "evidence_ids": [
+        "EV-ACA39AE2",
+        "EV-889510DD",
+        "EV-ADF2C44E",
+        "EV-010C4839"
+      ]
+    },
+    {
+      "text": "A flood-like burst of 98 packets in 0.016 s from 203.0.113.233 hit 10.10.1.10 in the same period; the dossier does not link it to this source.",
+      "evidence_ids": [
+        "EV-CC62C340"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "k.rao",
+    "10.10.3.104"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0D771A3E3394",
+      "rationale": "Tier 2 should review dc-01 auth failures across the internal sources before closing.",
+      "evidence_ids": [
+        "EV-0D771A3E",
+        "EV-30A9A61E"
+      ]
+    }
+  ]
+}

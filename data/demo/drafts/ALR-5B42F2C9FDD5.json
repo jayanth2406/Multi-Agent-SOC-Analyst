@@ -1,0 +1,15 @@
+{"executive_summary": "Internal host 10.10.1.50 probed dc-01 and at least seven other hosts, including web-prod-02, backup-01, vpn-01, web-prod-01, test-vm-01, mail-01 and db-prod-01, within about half an hour on 10 November. That is well beyond the single-port scan triage reviewed as BTP. Tier-2 should confirm whether 10.10.1.50 is an authorised scanner and check that host, and block 203.0.113.132, which sent repeated ssh traffic at dc-01.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because one internal source probed at least eight hosts in half an hour, beyond the single scan triage reviewed.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Port scan of dc-01 (10.10.1.10) from 10.10.1.50 on tcp/6666, 2 packets (trigger alert).", "evidence_ids": ["EV-5B42F2C9"]},
+{"text": "10.10.1.50 probed web-prod-02 on port 9111 and backup-01 on port 1984 within minutes.", "evidence_ids": ["EV-8652B296", "EV-D77F10AB"]},
+{"text": "10.10.1.50 also probed vpn-01 on port 10001, web-prod-01 on port 1600 and test-vm-01 on port 4662.", "evidence_ids": ["EV-61F5099F", "EV-7DEE5E3D", "EV-9E4B4B19"]},
+{"text": "Repeated ssh connection attempts from external 203.0.113.132 to dc-01: 83 packets in 1.4 seconds.", "evidence_ids": ["EV-40BCD047"]}
+],
+"affected_assets": ["dc-01", "web-prod-02", "backup-01", "vpn-01", "web-prod-01", "test-vm-01", "mail-01", "db-prod-01"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-5B42F2C9FDD5", "rationale": "Tier-2 to verify whether 10.10.1.50 is a sanctioned scanner and to review its host for the sweep.", "evidence_ids": ["EV-5B42F2C9"]},
+{"action": "block_ip", "target": "203.0.113.132", "rationale": "External source of a high-rate ssh burst at dc-01; block at the perimeter pending review.", "evidence_ids": ["EV-40BCD047"]}
+]}

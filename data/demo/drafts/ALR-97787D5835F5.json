@@ -1,0 +1,49 @@
+{
+  "executive_summary": "The endpoint trigger is s.iyer running systemd stat on a user-level systemd directory under a home folder on ws-fin-102. Triage rated it FP at full confidence, and the process-level evidence supports a benign user action. The nearby network activity, a 1,684-byte suspected session from 198.51.100.192 and port sweeps from 10.10.9.20, is not tied to this process, so close the trigger as benign and refer the 198.51.100.192 session for separate network review.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated Informational with FP confidence 1.0. The trigger has no malicious process evidence.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is a stat call on a user-level systemd directory under a home path by s.iyer, which triage rated FP at confidence 1.0.",
+      "evidence_ids": [
+        "EV-97787D58",
+        "EV-EAD996DC"
+      ]
+    },
+    {
+      "text": "Related fstat and find activity by s.iyer on ws-fin-102 is an ordinary file-listing pattern with no follow-on execution in the dossier.",
+      "evidence_ids": [
+        "EV-0D8A0D81",
+        "EV-CC16FBB2"
+      ]
+    },
+    {
+      "text": "A suspected malicious session from 198.51.100.192 sent 1,684 bytes to ws-fin-102 over tcp/http. This is not part of the trigger and needs separate review.",
+      "evidence_ids": [
+        "EV-DFA1D1BE"
+      ]
+    },
+    {
+      "text": "Port sweeps and scanning from 10.10.9.20 toward ws-fin-102 were logged earlier that morning.",
+      "evidence_ids": [
+        "EV-B6FE61C6",
+        "EV-7CB6535E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "s.iyer"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-97787D5835F5",
+      "rationale": "Triage dismissed this as FP at confidence 1.0 and the endpoint evidence shows a user-level file check. The 198.51.100.192 session is referred separately.",
+      "evidence_ids": [
+        "EV-97787D58"
+      ]
+    }
+  ]
+}

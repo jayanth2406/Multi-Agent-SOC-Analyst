@@ -1,0 +1,50 @@
+{
+  "executive_summary": "A udp/111 scan from internal host 10.10.1.50 hit db-prod-01 (10.10.1.20), and triage marked it authorised activity. The history shows the same source probing a dozen other internal and DMZ hosts within minutes, plus password guessing against db-prod-01 from 198.51.100.177. An internal host sweeping the estate is not explained by an authorised scan, so escalate to Tier-2 at Low.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because 10.10.1.50 probed many hosts in a short window.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger is a 2-packet udp/111 scan from 10.10.1.50 to 10.10.1.20 on db-prod-01 (triage BTP, confidence 0.95).",
+      "evidence_ids": [
+        "EV-0AE110AA"
+      ]
+    },
+    {
+      "text": "Within about 10 minutes, 10.10.1.50 sent probe traffic to 10.10.1.30, web-prod-02, backup-01, vpn-01, web-prod-01 and test-vm-01.",
+      "evidence_ids": [
+        "EV-24479BB4",
+        "EV-8652B296",
+        "EV-D77F10AB",
+        "EV-7DEE5E3D",
+        "EV-FF3A0980"
+      ]
+    },
+    {
+      "text": "Possible password guessing against db-prod-01 over ftp came from 198.51.100.177.",
+      "evidence_ids": [
+        "EV-D38CE79C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "10.10.1.20",
+    "10.10.1.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0AE110AA1424",
+      "rationale": "Check whether 10.10.1.50 is an authorised scanner; its sweep across many hosts is not explained by the trigger.",
+      "evidence_ids": [
+        "EV-0AE110AA",
+        "EV-24479BB4",
+        "EV-D77F10AB",
+        "EV-6115C723",
+        "EV-52D0CC18",
+        "EV-D38CE79C"
+      ]
+    }
+  ]
+}

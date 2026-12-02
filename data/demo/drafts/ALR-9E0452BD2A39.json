@@ -1,0 +1,16 @@
+{"executive_summary": "A port scan from ws-eng-202 (10.10.4.202) reached mail-01 (10.10.2.30) on tcp port 255. The same internal host also sent an exploit signature to app-prod-01, an exploit-like payload to web-prod-01, and was targeted by an ssh brute-force from 203.0.113.153. Confidence is moderate because a scan tool on a workstation would produce this pattern, but the attack-signature hits are not yet confirmed as successful. Block 203.0.113.153 and have Tier 2 decide whether ws-eng-202 should be isolated.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because the same internal host is the common source of several attack-signature and exploit-like events against three servers.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "10.10.4.202 scanned mail-01 (10.10.2.30) on tcp port 255 with 2 packets on 2026-11-03 at 15:58 UTC.", "evidence_ids": ["EV-9E0452BD"]},
+{"text": "An IDS hit flagged possible exploitation of app-prod-01 over ssl by 10.10.4.202, 26 packets.", "evidence_ids": ["EV-53FA4B0C"]},
+{"text": "An exploit-like payload of 393 bytes was sent from 10.10.4.202 to web-prod-01 over http.", "evidence_ids": ["EV-1ABE66FF"]},
+{"text": "A brute-force signature on tcp/ssh came from 203.0.113.153 toward ws-eng-202 (10.10.4.202).", "evidence_ids": ["EV-4F61F788"]},
+{"text": "App-prod-01 was under heavy http load from 10.10.4.202, 12 packets over 85 seconds.", "evidence_ids": ["EV-EC5E55D0"]}
+],
+"affected_assets": ["mail-01", "web-prod-01", "app-prod-01", "ws-eng-202"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.153", "rationale": "External source of the ssh brute-force against ws-eng-202; reputation is unknown but the attempts are a direct credential attack.", "evidence_ids": ["EV-4F61F788"]},
+{"action": "escalate_tier2", "target": "ALR-9E0452BD2A39", "rationale": "Tier 2 should check ws-eng-202 for the scanning and exploit traffic and decide whether it should be isolated; the scan and payloads are not yet confirmed as successful.", "evidence_ids": ["EV-9E0452BD", "EV-53FA4B0C", "EV-1ABE66FF"]}
+]}

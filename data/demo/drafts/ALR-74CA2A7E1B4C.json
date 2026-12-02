@@ -1,0 +1,18 @@
+{"executive_summary": "Workstation ws-fin-102 (10.10.3.102) talked to external address 203.0.113.172 for 1.03 seconds, and the same workstation shows a 26-packet exchange with 203.0.113.170 and an sshd connect executed as user s.iyer. The endpoint events and the outbound contact together point to a possible command-and-control channel on a finance workstation. Isolate ws-fin-102, block 203.0.113.172, reset the password for s.iyer, and escalate to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at triage High because a finance workstation shows external contact, a suspicious sshd connect and a user-level process event together.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "ws-fin-102 talked to 203.0.113.172 for 1.03 seconds with 0 bytes uploaded.", "evidence_ids": ["EV-74CA2A7E"]},
+{"text": "26 packets were exchanged between 203.0.113.170 and ws-fin-102 over http, with 1552 bytes returned, matching a threat pattern.", "evidence_ids": ["EV-808D280C"]},
+{"text": "Suspicious execution on ws-fin-102: a connect call by sshd under user s.iyer.", "evidence_ids": ["EV-A25894B0"]},
+{"text": "s.iyer triggered an fstat through cut on ws-fin-102 that was flagged by the endpoint agent.", "evidence_ids": ["EV-A4C1497F"]},
+{"text": "203.0.113.172 opened many short connections to vpn-01 on port 32770, 2 packets total.", "evidence_ids": ["EV-24A91442"]}
+],
+"affected_assets": ["ws-fin-102", "vpn-01", "s.iyer"],
+"actions": [
+{"action": "isolate_host", "target": "ws-fin-102", "rationale": "The endpoint shows a suspicious sshd connect and an external session; isolation stops any further channel while the host is examined.", "evidence_ids": ["EV-A25894B0", "EV-74CA2A7E"]},
+{"action": "block_ip", "target": "203.0.113.172", "rationale": "The external peer of the 1.03-second session; blocking it cuts the observed channel.", "evidence_ids": ["EV-74CA2A7E"]},
+{"action": "reset_credentials", "target": "s.iyer", "rationale": "The account was the user context for the suspicious sshd connect and the flagged fstat, so the credential should be rotated.", "evidence_ids": ["EV-A25894B0", "EV-A4C1497F"]},
+{"action": "escalate_tier2", "target": "ALR-74CA2A7E1B4C", "rationale": "Tier 2 should review vpn-01 logs for the 203.0.113.172 connections and confirm the sshd activity on ws-fin-102.", "evidence_ids": ["EV-24A91442", "EV-808D280C"]}
+]}

@@ -1,0 +1,46 @@
+{
+  "executive_summary": "Alert ALR-A87C8DAC1FC6 is a benign true positive: an exploit-style signature matched 198.51.100.77 against app-prod-01 for under a second. The same host has an FTP brute-force signature, a malware-pattern flow from 203.0.113.79, and a close action by lab.tester in the wider history. Triage marks the trigger as authorised activity, but the surrounding events are not explained, so Tier-2 should review them before the alert is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rates it Informational. Raised to Low because the same host has an FTP brute-force signature and a malware-pattern flow in the wider history.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched 198.51.100.77 against app-prod-01 for 0.98 s, the alert trigger, classed as authorised by triage.",
+      "evidence_ids": [
+        "EV-A87C8DAC"
+      ]
+    },
+    {
+      "text": "Brute-force signature on FTP against app-prod-01 from 198.51.100.159.",
+      "evidence_ids": [
+        "EV-3A842857"
+      ]
+    },
+    {
+      "text": "Malware-pattern flow from 203.0.113.79 to 10.10.2.20 over tcp.",
+      "evidence_ids": [
+        "EV-1642A0E9"
+      ]
+    },
+    {
+      "text": "lab.tester ran close through uname on app-prod-01.",
+      "evidence_ids": [
+        "EV-CB85B678"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A87C8DAC1FC6",
+      "rationale": "Tier-2 to review the FTP brute-force and malware-pattern events on app-prod-01 before the trigger is closed.",
+      "evidence_ids": [
+        "EV-A87C8DAC",
+        "EV-3A842857"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+ "executive_summary": "On 2026-11-14 18:01:56 UTC, service http on web-prod-02 under heavy load from 203.0.113.103; 3 packets, 3.003s on web-prod-02 from external address 203.0.113.103. Triage rated it Medium on a High asset with disposition TP at confidence 1.00, and 14 related events in the same entity history were correlated. Recommended response: block 203.0.113.103 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.103 is unknown because the threat feeds returned no verdict.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 14 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-14 18:01:56 UTC: Service http on web-prod-02 under heavy load from 203.0.113.103; 3 packets, 3.003s.",
+   "evidence_ids": [
+    "EV-AED8A7AA"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-14 12:59:58 UTC: IDS signature hit: possible exploitation of web-prod-02 (10.10.2.11) dns by 198.51.100.46; 2 packets",
+   "evidence_ids": [
+    "EV-F4CA5E47"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-14 13:30:29 UTC: Service http on web-prod-02 under heavy load from 10.10.9.10; 15 packets, 98.658s.",
+   "evidence_ids": [
+    "EV-E69FB136"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-14 13:34:39 UTC: Service http on web-prod-02 under heavy load from 203.0.113.157; 12 packets, 99.399s.",
+   "evidence_ids": [
+    "EV-CAAA724F"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 14 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-AED8A7AA"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AED8A7AA189C",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-AED8A7AA"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.103",
+   "rationale": "External source 203.0.113.103 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-AED8A7AA"
+   ]
+  }
+ ]
+}

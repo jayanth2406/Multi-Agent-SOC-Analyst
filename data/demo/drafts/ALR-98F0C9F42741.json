@@ -1,0 +1,16 @@
+{"executive_summary": "198.51.100.229 probed port 8002 on db-prod-01 (10.10.1.20) for about 0 seconds, and the same address also sent traffic toward dc-01 (10.10.1.10) at 0.6 packets per second on http. The database server also received an IDS-flagged exploitation attempt from 203.0.113.57 and an exploit-like payload from internal host 10.10.4.202. Confidence is moderate because the probe itself is brief and no reputation was returned for any external address. Block 198.51.100.229 and hand the database and domain controller logs to Tier 2.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium as triaged; the critical asset tier is offset by a short probe and no confirmed successful exploitation in the dossier.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "198.51.100.229 knocked on port 8002 at db-prod-01 (10.10.1.20) for 0.0 seconds at 2026-11-12 23:18 UTC.", "evidence_ids": ["EV-98F0C9F4"]},
+{"text": "An IDS signature flagged possible exploitation of db-prod-01 over http from external address 203.0.113.57, 20 packets.", "evidence_ids": ["EV-BD5574A7"]},
+{"text": "An exploit-like payload was sent from internal host 10.10.4.202 to db-prod-01 over http, 12 bytes sent and none returned.", "evidence_ids": ["EV-DD710A07"]},
+{"text": "198.51.100.229 also sent high-rate http traffic toward dc-01 (10.10.1.10), about 0.6 packets per second.", "evidence_ids": ["EV-C6DAB000"]},
+{"text": "Reputation for 198.51.100.229 is unknown because no threat feed returned a result for it.", "evidence_ids": ["EV-98F0C9F4"]}
+],
+"affected_assets": ["db-prod-01", "dc-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.229", "rationale": "External source that probed db-prod-01 and also touched dc-01; blocking it at the edge limits further reconnaissance without touching internal services.", "evidence_ids": ["EV-98F0C9F4", "EV-C6DAB000"]},
+{"action": "escalate_tier2", "target": "ALR-98F0C9F42741", "rationale": "Tier 2 should review db-prod-01 and dc-01 authentication logs and confirm whether 203.0.113.57 and 10.10.4.202 activity is related.", "evidence_ids": ["EV-98F0C9F4", "EV-BD5574A7"]}
+]}

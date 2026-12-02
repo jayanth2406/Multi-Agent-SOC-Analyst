@@ -1,0 +1,70 @@
+{
+  "executive_summary": "ws-fin-101 has a sustained outbound session to 198.51.100.211 on tcp/8080, and it sits inside a longer pattern of malware-like and exploit-like activity from 10.10.3.101. That includes malware-like traffic with web-prod-02, an IDS exploitation hit on app-prod-01, a malicious-software indicator shared with 10.10.5.31, and endpoint events under a.mehta. Isolate ws-fin-101, block 198.51.100.211, and escalate to Tier-2 to confirm the command-and-control activity and review a.mehta's account on the host.",
+  "severity": "High",
+  "severity_justification": "Triage rated High and disposition TP. Command-and-control indicators on a Standard-tier workstation with corroborating malware-like traffic.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-fin-101 exchanged 6 packets with external 198.51.100.211 on tcp/8080, mostly outbound, which is the trigger.",
+      "evidence_ids": [
+        "EV-978553FA"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 10.10.3.101 and web-prod-02 on http spanned 16 packets.",
+      "evidence_ids": [
+        "EV-E3670727"
+      ]
+    },
+    {
+      "text": "An IDS exploitation hit from 10.10.3.101 against app-prod-01 and an injection-style request to app-prod-01 were logged the same day.",
+      "evidence_ids": [
+        "EV-4155EEFA",
+        "EV-E6AEC48F"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator was seen between 10.10.3.101 and 10.10.5.31 over OSPF, and endpoint events on ws-fin-101 were recorded under a.mehta.",
+      "evidence_ids": [
+        "EV-504A50EC",
+        "EV-52BD16F6",
+        "EV-F141DEDE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "10.10.5.31",
+    "app-prod-01",
+    "web-prod-02",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Containment default for this category; the host shows command-and-control indicators.",
+      "evidence_ids": [
+        "EV-978553FA"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.211",
+      "rationale": "Containment default for this category; block the external destination of the session.",
+      "evidence_ids": [
+        "EV-978553FA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-978553FAD3A6",
+      "rationale": "Hand over to a Tier-2 analyst to confirm the command-and-control activity and review a.mehta.",
+      "evidence_ids": [
+        "EV-978553FA",
+        "EV-F141DEDE"
+      ]
+    }
+  ]
+}

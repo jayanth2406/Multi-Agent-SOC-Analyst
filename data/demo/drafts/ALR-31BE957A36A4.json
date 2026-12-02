@@ -1,0 +1,58 @@
+{
+  "executive_summary": "Triage marked a small port scan from internal host 10.10.9.10 against ws-eng-201 (10.10.4.201) on tcp/5903 as a true positive. The same host has other external contacts in the window that look like login attempts, a backdoor-like session, and an 8.9 KB upload to 198.51.100.121. The scan alone is weak, but the wider pattern on ws-eng-201 needs Tier-2 review. Block the upload destination and escalate.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low; raised one level because ws-eng-201 has several external login-service and backdoor-like contacts plus an outbound upload.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Triage categorised the trigger as a true positive reconnaissance event: 10.10.9.10 probed ws-eng-201 on tcp/5903 with 2 packets.",
+      "evidence_ids": [
+        "EV-31BE957A"
+      ]
+    },
+    {
+      "text": "ws-eng-201 received repeated ftp connection attempts from 198.51.100.59, rapid authentication traffic from 203.0.113.118, and a backdoor-like session from 198.51.100.107.",
+      "evidence_ids": [
+        "EV-22C766EF",
+        "EV-B9E990C6",
+        "EV-B99992AE"
+      ]
+    },
+    {
+      "text": "ws-eng-201 uploaded 8928 bytes to 198.51.100.121 in a 0.154-second session.",
+      "evidence_ids": [
+        "EV-7F58F5AA"
+      ]
+    },
+    {
+      "text": "203.0.113.101 sent 182 probe packets to ws-eng-201 over tcp.",
+      "evidence_ids": [
+        "EV-30B95255"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "10.10.9.10"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.121",
+      "rationale": "Block the destination of the 8.9 KB upload until Tier-2 confirms it is benign.",
+      "evidence_ids": [
+        "EV-7F58F5AA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-31BE957A36A4",
+      "rationale": "Hand over to Tier-2 to check ws-eng-201 for compromise and review the upload.",
+      "evidence_ids": [
+        "EV-31BE957A",
+        "EV-7F58F5AA"
+      ]
+    }
+  ]
+}

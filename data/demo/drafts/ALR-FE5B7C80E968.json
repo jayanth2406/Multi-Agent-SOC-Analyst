@@ -1,0 +1,43 @@
+{
+  "executive_summary": "10.10.1.50 sent a two-packet probe to port 3920 at 10.10.2.40 (backup-01), which triage categorised as authorised activity at 0.95 confidence. The same internal source probed many internal hosts in the surrounding half hour, which is consistent with an authorised scan. No external source is involved in this alert. Close as benign, and ask the owning team to confirm that 10.10.1.50 is an authorised scanner.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with BTP at confidence 0.95. All activity is internal.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Port scan trigger: 10.10.1.50 probed port 3920 at 10.10.2.40 with two packets.",
+      "evidence_ids": [
+        "EV-FE5B7C80"
+      ]
+    },
+    {
+      "text": "The same source probed backup-01, web-prod-02 and vpn-01 between 01:00 and 01:08 UTC.",
+      "evidence_ids": [
+        "EV-D77F10AB",
+        "EV-8652B296",
+        "EV-61F5099F"
+      ]
+    },
+    {
+      "text": "Recon activity also logged against db-prod-01 from 10.10.1.50 (udp/111).",
+      "evidence_ids": [
+        "EV-0AE110AA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.1.50",
+    "10.10.2.40"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-FE5B7C80E968",
+      "rationale": "Triage BTP; internal-only probing consistent with an authorised scan; no external indicator.",
+      "evidence_ids": [
+        "EV-FE5B7C80"
+      ]
+    }
+  ]
+}

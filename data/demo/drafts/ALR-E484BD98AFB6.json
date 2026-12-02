@@ -1,0 +1,54 @@
+{
+  "executive_summary": "mail-01 (10.10.2.30) received attack traffic from internal address 10.10.4.202 over dns on 2026-11-06, and in the same window many external IPs probed mail-01 and ws-eng-202 with recon, ftp login bursts and rate spikes. Triage rated this a low-severity true positive exploitation attempt. Confidence is moderate because the dossier shows many scans and little confirmed success. Escalate to Tier 2 to check whether ws-eng-202 (10.10.4.202) is a pivot point, and to review the external sources.",
+  "severity": "Medium",
+  "severity_justification": "The alert is Low, but the internal source 10.10.4.202 also sent attack-signature traffic to web-prod-01 and probed other hosts. That is one level above Low.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Attack traffic toward mail-01 (10.10.2.30) from internal 10.10.4.202 over dns: 114 bytes in, 0 bytes back.",
+      "evidence_ids": [
+        "EV-E484BD98"
+      ]
+    },
+    {
+      "text": "10.10.4.202 sent 360 bytes to web-prod-01 over an unknown service matching an attack signature, and scanned 10.10.2.11 on port 179.",
+      "evidence_ids": [
+        "EV-9FC661C6",
+        "EV-418BA61E"
+      ]
+    },
+    {
+      "text": "External sources probed mail-01: 203.0.113.159 (IDS recon pattern against mail-01), 203.0.113.165 (suspicious dns request), 203.0.113.194 (24 ftp packets in about 10 seconds).",
+      "evidence_ids": [
+        "EV-E41E0F74",
+        "EV-3F3A0764",
+        "EV-1646B919"
+      ]
+    },
+    {
+      "text": "203.0.113.4 exceeded the port 16948 rate threshold on mail-01 with 90 packets, and 10.10.9.10 sent 2018 bytes of payload that inspection flagged.",
+      "evidence_ids": [
+        "EV-68AB1D73",
+        "EV-60096766"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "ws-eng-202",
+    "10.10.4.202",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E484BD98AFB6",
+      "rationale": "Hand over to Tier 2 to check whether ws-eng-202 (10.10.4.202) is a pivot point, and to review the external sources.",
+      "evidence_ids": [
+        "EV-E484BD98",
+        "EV-9FC661C6"
+      ]
+    }
+  ]
+}

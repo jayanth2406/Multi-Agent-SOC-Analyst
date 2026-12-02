@@ -1,0 +1,56 @@
+{
+  "executive_summary": "Port scans hit siem-01 (10.10.1.30) from 198.51.100.35 and 203.0.113.252, and internal host 10.10.4.201 sent a 46-packet burst to siem-01 in six milliseconds. The pattern is reconnaissance against a Critical-tier monitoring host. Confidence is high that this is scanning. Block both external sources and escalate to Tier 2 to check 10.10.4.201.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Medium and the Critical-tier SIEM host is being probed from two external sources plus an internal source, so Medium is kept.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Trigger: port 6565 probe against siem-01 from 198.51.100.35.",
+      "evidence_ids": [
+        "EV-7F0CB2A9"
+      ]
+    },
+    {
+      "text": "Second port scan against siem-01 from 203.0.113.252 on port 1084.",
+      "evidence_ids": [
+        "EV-0BDEB11D"
+      ]
+    },
+    {
+      "text": "Internal host 10.10.4.201 sent 46 packets to siem-01 on port 5190 in 0.006 seconds.",
+      "evidence_ids": [
+        "EV-BFD04A86"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "siem-01",
+    "10.10.1.30"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.35",
+      "rationale": "External source of the port 6565 scan against siem-01.",
+      "evidence_ids": [
+        "EV-7F0CB2A9"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.252",
+      "rationale": "External source of the port 1084 scan against siem-01.",
+      "evidence_ids": [
+        "EV-0BDEB11D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7F0CB2A9272F",
+      "rationale": "Hand over to Tier 2 to check the 46-packet burst from internal host 10.10.4.201.",
+      "evidence_ids": [
+        "EV-BFD04A86"
+      ]
+    }
+  ]
+}

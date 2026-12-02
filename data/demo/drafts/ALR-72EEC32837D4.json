@@ -1,0 +1,60 @@
+{
+  "executive_summary": "ws-fin-102 exchanged 7 packets with external IP 198.51.100.4 on tcp/8080, and triage confirmed a true positive for command and control or exfiltration (C6, confidence 1.0). Endpoint activity shows sshd and systemd events running under s.iyer, and the host had a threat-pattern match with 198.51.100.99 that returned 10 KB. The host is probably compromised. Isolate ws-fin-102, block 198.51.100.4, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with confirmed true-positive disposition. C2-style outbound traffic plus endpoint activity under a user account supports High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-fin-102 exchanged 7 packets with 198.51.100.4 on tcp/8080, mostly outbound, which matches the C6 command-and-control pattern.",
+      "evidence_ids": [
+        "EV-72EEC328"
+      ]
+    },
+    {
+      "text": "A threat-pattern match between 198.51.100.99 and ws-fin-102 over http returned 10168 bytes earlier the same day.",
+      "evidence_ids": [
+        "EV-A4C6B158"
+      ]
+    },
+    {
+      "text": "Endpoint activity shows sshd running as s.iyer on ws-fin-102, and an egress anomaly from 10.10.3.102 to 198.51.100.151.",
+      "evidence_ids": [
+        "EV-C4978849",
+        "EV-F0A02CA5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "s.iyer",
+    "198.51.100.4"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Confirmed C2-style outbound traffic with endpoint activity under a user account on the same host.",
+      "evidence_ids": [
+        "EV-72EEC328",
+        "EV-C4978849"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.4",
+      "rationale": "External IP in the C6 command-and-control pattern.",
+      "evidence_ids": [
+        "EV-72EEC328"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-72EEC32837D4",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-72EEC328"
+      ]
+    }
+  ]
+}

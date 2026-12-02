@@ -1,0 +1,14 @@
+{"executive_summary": "Two bad-password events for dc-01 came from 10.10.4.202 within one minute, which triage classed as a user error with a benign true positive verdict at 0.8 confidence. The wider history shows other failed kerberos logons and a lockout from other sources, but those are not tied to this trigger. Close this alert as benign and keep the lockout and remote-access items for their own review.",
+"severity": "Informational",
+"severity_justification": "Left at Informational because triage classed the alert as a benign true positive and the trigger is two bad-password events with no malicious indicator.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Two bad-password events for dc-01 came from 10.10.4.202 within 1 minute.", "evidence_ids": ["EV-75233F5F"]},
+{"text": "Triage classed the alert as B2 user error, benign true positive, with confidence 0.8.", "evidence_ids": ["EV-75233F5F"]},
+{"text": "n.khan signed in to db-prod-01 from 198.51.100.193 via kerberos after prior failures.", "evidence_ids": ["EV-07A039AA"]},
+{"text": "svc_backup was locked out over kerberos after 29 failed attempts from 198.51.100.22.", "evidence_ids": ["EV-B9449441"]}
+],
+"affected_assets": ["dc-01", "n.khan"],
+"actions": [
+{"action": "close_benign", "target": "ALR-75233F5FDA25", "rationale": "Two bad-password events within a minute fit a user typing error, and triage has already marked the alert benign; the lockout and remote-access items come from other sources and are not part of this trigger.", "evidence_ids": ["EV-75233F5F"]}
+]}

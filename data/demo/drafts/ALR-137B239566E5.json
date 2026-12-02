@@ -1,0 +1,53 @@
+{
+  "executive_summary": "On 2026-11-05 web-prod-02 was under heavy HTTP load from 203.0.113.195 with nine packets over 1.3 seconds, which is the trigger. The same host was also hit by exploitation attempts from 10.10.3.101 and 10.10.5.31, a malware signature from 203.0.113.99, and a credential-guessing pattern on FTP. Triage classed the trigger as a true positive at 1.0 confidence. Block 203.0.113.195 and escalate to Tier-2 to check the exploitation attempts against web-prod-02.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Medium; the flood is small but web-prod-02 also shows exploitation and malware signatures, so Medium stands.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "203.0.113.195 sent nine HTTP packets to web-prod-02 over 1.3 seconds, which is the trigger.",
+      "evidence_ids": [
+        "EV-137B2395"
+      ]
+    },
+    {
+      "text": "IDS signatures show exploitation attempts against web-prod-02 from 10.10.3.101 with 111 packets and from 10.10.5.31 with 21 packets.",
+      "evidence_ids": [
+        "EV-0D55EF3C",
+        "EV-50292FCC"
+      ]
+    },
+    {
+      "text": "A malware signature from 203.0.113.99 and a credential-guessing pattern on FTP also targeted web-prod-02.",
+      "evidence_ids": [
+        "EV-1E34F4AA",
+        "EV-B7ACE797"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "203.0.113.195"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.195",
+      "rationale": "Containment default for this category; it is the trigger source with no public reputation.",
+      "evidence_ids": [
+        "EV-137B2395"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-137B239566E5",
+      "rationale": "Exploitation and malware signatures on web-prod-02 need a Tier-2 review of the host.",
+      "evidence_ids": [
+        "EV-137B2395",
+        "EV-0D55EF3C",
+        "EV-1E34F4AA"
+      ]
+    }
+  ]
+}

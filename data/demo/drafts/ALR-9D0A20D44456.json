@@ -1,0 +1,18 @@
+{"executive_summary": "Rapid ssh logins from 203.0.113.55 targeted dc-01 (10.10.1.10), the domain controller, and the same server recorded lockouts of svc_backup from 198.51.100.22 and k.rao from internal host 10.10.3.104. Several internal hosts also produced kerberos failures against dc-01 in the same window. Confidence is high that this is a credential attack against a critical asset, although the internal failures may be stale saved credentials. Block both external sources, reset the svc_backup credentials, and escalate to Tier 2 for the domain controller review.",
+"severity": "High",
+"severity_justification": "Raised from Medium because the target is the domain controller and the failures include service-account lockouts from an external source.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Rapid ssh logins from 203.0.113.55 hit dc-01 on 2026-11-06 at 06:17 UTC, with two packets seen at the time of the alert.", "evidence_ids": ["EV-9D0A20D4"]},
+{"text": "svc_backup was locked out after 29 failed kerberos attempts from external address 198.51.100.22.", "evidence_ids": ["EV-B9449441"]},
+{"text": "k.rao was locked out on dc-01 after six failures from internal host 10.10.3.104.", "evidence_ids": ["EV-A6569008"]},
+{"text": "10.10.3.102 produced three rejected kerberos logons at dc-01 within one minute.", "evidence_ids": ["EV-D368D4A7"]},
+{"text": "A login failure burst on dc-01 came from 10.10.3.104 with three failures in two minutes.", "evidence_ids": ["EV-75C7DA79"]}
+],
+"affected_assets": ["dc-01", "backup-01", "k.rao", "svc_backup"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.55", "rationale": "External source of the ssh brute-force against the domain controller; reputation is unknown but the attempts are direct.", "evidence_ids": ["EV-9D0A20D4"]},
+{"action": "block_ip", "target": "198.51.100.22", "rationale": "External source of the 29-attempt kerberos lockout of svc_backup.", "evidence_ids": ["EV-B9449441"]},
+{"action": "reset_credentials", "target": "svc_backup", "rationale": "The service account was locked out from an external source, so its credentials are reset and the service is checked for dependencies.", "evidence_ids": ["EV-B9449441"]},
+{"action": "escalate_tier2", "target": "ALR-9D0A20D44456", "rationale": "Tier 2 should review dc-01 security logs for successful logons after the lockouts and check the internal kerberos failures from 10.10.3.104 and 10.10.3.102.", "evidence_ids": ["EV-9D0A20D4", "EV-A6569008"]}
+]}

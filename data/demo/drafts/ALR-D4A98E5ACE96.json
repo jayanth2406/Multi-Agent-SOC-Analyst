@@ -1,0 +1,50 @@
+{
+  "executive_summary": "Triage classed the SSL traffic from internal 10.10.3.102 to app-prod-01 (10.10.2.20) as a benign true positive. The alert was investigated because of the asset tier and repeat source safeguards, and 936 bytes in and 5,101 bytes back look ordinary on their own. The wider history for app-prod-01 is not clean, though. It includes a suspicious execution by svc_deploy under sshd and an exploit signature from 10.10.4.201, which triage did not address. Escalate at low severity to confirm the svc_deploy event before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. The svc_deploy execution and the exploit signature on the same asset are unexplained in the dossier, so one level higher is justified.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "Triage classed this alert as BTP. It was investigated only because of the asset tier and repeat source safeguards.",
+      "evidence_ids": [
+        "EV-D4A98E5A"
+      ]
+    },
+    {
+      "text": "Suspicious execution on app-prod-01 by sshd under svc_deploy, via a socket call.",
+      "evidence_ids": [
+        "EV-D86F02DD"
+      ]
+    },
+    {
+      "text": "Exploit signature matched on tcp/ssl from 10.10.4.201 to app-prod-01 for 0.75 seconds.",
+      "evidence_ids": [
+        "EV-BFCCAB2B"
+      ]
+    },
+    {
+      "text": "A session to app-prod-01 from 198.51.100.15 fits a worm or backdoor profile, with 1302 bytes transferred.",
+      "evidence_ids": [
+        "EV-BB267D9A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D4A98E5ACE96",
+      "rationale": "Tier-2 to review the svc_deploy execution and the worm-profile session before this alert is closed.",
+      "evidence_ids": [
+        "EV-D4A98E5A",
+        "EV-D86F02DD",
+        "EV-BFCCAB2B",
+        "EV-BB267D9A"
+      ]
+    }
+  ]
+}

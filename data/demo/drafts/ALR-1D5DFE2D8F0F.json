@@ -1,0 +1,58 @@
+{
+  "executive_summary": "it.support opened an RDP session to ws-fin-101 from the internal address 10.10.4.201 with no failed tries first. The same account then reached ws-mkt-301, ws-hr-104 and ws-fin-102 over RDP within about 2 hours, and there were Kerberos failures and a lockout on dc-01 from the same source. Triage marked this as authorised activity by an IT support account, and no external malicious indicator was found, so the alert can be closed as benign while the lateral pattern is noted for review.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational and dispositioned it benign (BTP, confidence 0.95). The high-tier asset and repeat-source safeguards only caused the investigation.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is a new RDP session by it.support on ws-fin-101 from 10.10.4.201 with 0 failed tries first.",
+      "evidence_ids": [
+        "EV-1D5DFE2D",
+        "EV-A96E0129"
+      ]
+    },
+    {
+      "text": "it.support reached several hosts over RDP and SMB within hours (ws-hr-104, ws-mkt-301, ws-fin-102), which is a broad footprint for one support account.",
+      "evidence_ids": [
+        "EV-D6AEE73C",
+        "EV-50149C11",
+        "EV-33C71902",
+        "EV-0E7FB235"
+      ]
+    },
+    {
+      "text": "The same source 10.10.4.201 produced Kerberos failures on dc-01 and the lockout of j.thomas, which is not explained by the trigger alone.",
+      "evidence_ids": [
+        "EV-EFFCCA18",
+        "EV-21B920B3",
+        "EV-41A5E9D9"
+      ]
+    },
+    {
+      "text": "No external IP is tied to this session. The only external reputation hit is the domain-style indicator it.support (VirusTotal suspicious), which does not match a remote peer.",
+      "evidence_ids": [
+        "EV-608C2C36"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "ws-fin-102",
+    "ws-hr-104",
+    "ws-mkt-301",
+    "dc-01",
+    "10.10.4.201",
+    "it.support",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-1D5DFE2D8F0F",
+      "rationale": "Triage dispositioned this as authorised support activity and no corroborating malicious evidence was found. Close, but note the cross-host pattern and the dc-01 failures for the next review cycle.",
+      "evidence_ids": [
+        "EV-1D5DFE2D"
+      ]
+    }
+  ]
+}

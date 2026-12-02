@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Possible exploit or web attack on test-vm-01 from external address 203.0.113.254 was recorded at 2026-11-14 06:19:36 UTC: Exploit signature matched on tcp/http. 203.0.113.254 talking to test-vm-01 for 5.565 seconds. Triage rated it Low on a Low asset with disposition TP at confidence 1.00, and 15 related events in the same entity history were correlated. Recommended response: block 203.0.113.254 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.254 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 15 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-14 06:19:36 UTC: Exploit signature matched on tcp/http. 203.0.113.254 talking to test-vm-01 for 5.565 seconds.",
+   "evidence_ids": [
+    "EV-B6538D6D"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-14 02:17:52 UTC: Port sweep suspected: 10.10.9.20 touched web-prod-01 port 1334 with 2 packets (0 bytes).",
+   "evidence_ids": [
+    "EV-9C52D24F"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-14 02:39:37 UTC: Possible beaconing or data transfer: internal 10.10.9.20 (test-vm-01) -> external 198.51.100.45, 6 p",
+   "evidence_ids": [
+    "EV-27F43FB4"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-14 02:58:58 UTC: 10.10.9.20 is flooding 10.10.2.11 with 9 packets over 0.225s.",
+   "evidence_ids": [
+    "EV-909E00C5"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 15 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B6538D6D"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "test-vm-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B6538D6DB7AA",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-B6538D6D"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.254",
+   "rationale": "External source 203.0.113.254 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-B6538D6D"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "executive_summary": "Port scan detected alert ALR-6410BD5DAE14 concerns dev-lab-01: Enumeration attempt? 10.10.4.202 kept knocking on port 6881 at 10.10.9.10 for 17.863 seconds. Triage rated it Informational severity with disposition FP (C1 Reconnaissance), and 31 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: close as benign after confirming the dossier shows no corroborating malicious evidence.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity Informational with disposition FP; asset tier Low; safeguards ['repeat_source']. Set to Informational because no corroborating malicious evidence was found, so severity is stepped down one level.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Port scan detected trigger: Enumeration attempt? 10.10.4.202 kept knocking on port 6881 at 10.10.9.10 for 17.863 seconds. Triage category C1 (Reconnaissance) with disposition FP.",
+      "evidence_ids": [
+        "EV-6410BD5D"
+      ]
+    },
+    {
+      "text": "31 related events were found in the same entities' history (network). Closest matches: EV-4185E70E Many short connections from 10.10.4.202 to vpn-01; port 11111 targeted, 2 packets total; EV-999FF31C Login-service flood toward 10.10.4.202 (ws-eng-202) from 198.51.100.188: 43 packets over 0.148s on f.",
+      "evidence_ids": [
+        "EV-4185E70E",
+        "EV-999FF31C"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts dev-lab-01; internal IPs 10.10.4.202, 10.10.9.10.",
+      "evidence_ids": [
+        "EV-6410BD5D"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1046 Network Service Discovery by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-6410BD5D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "10.10.4.202",
+    "10.10.9.10"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-6410BD5DAE14",
+      "rationale": "Triage marked this as FP for C1 (Reconnaissance); the dossier lists no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-6410BD5D"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "executive_summary": "Outbound traffic from app-prod-01 (10.10.2.20) to external 203.0.113.138 on port 8080 is a confirmed command-and-control indicator, rated Critical. The same server shows a backdoor or worm-style session from 203.0.113.164, a login-service flood from 203.0.113.16, and outbound connections to 203.0.113.193 on the same port. Isolate app-prod-01 now, block 203.0.113.138, and escalate to Tier 2 immediately.",
+  "severity": "Critical",
+  "severity_justification": "Triage confirmed a true positive at full confidence with a Critical rating. The backdoor-style traffic and outbound connections on the production app server justify Critical with immediate containment.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "app-prod-01 exchanged two packets with 203.0.113.138 on tcp/8080, mostly outbound.",
+      "evidence_ids": [
+        "EV-7025B909"
+      ]
+    },
+    {
+      "text": "Traffic resembling a backdoor or worm reached app-prod-01 from 203.0.113.164, with 1684 bytes.",
+      "evidence_ids": [
+        "EV-8CD66235"
+      ]
+    },
+    {
+      "text": "app-prod-01 reached out to 203.0.113.193 over port 8080, with 18 bytes downloaded.",
+      "evidence_ids": [
+        "EV-E27818EE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "203.0.113.138"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Containment default for this category. The production app server shows command-and-control traffic and backdoor-style sessions.",
+      "evidence_ids": [
+        "EV-7025B909"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.138",
+      "rationale": "Containment default for this category. The external address is the confirmed command-and-control destination.",
+      "evidence_ids": [
+        "EV-7025B909"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7025B909C755",
+      "rationale": "Hand over to a Tier 2 analyst with this report for immediate handling, since this is a Critical command-and-control case.",
+      "evidence_ids": [
+        "EV-7025B909",
+        "EV-8CD66235"
+      ]
+    }
+  ]
+}

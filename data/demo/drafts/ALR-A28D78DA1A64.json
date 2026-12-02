@@ -1,0 +1,51 @@
+{
+  "executive_summary": "dc-01 (10.10.1.10) received sustained TCP traffic from 198.51.100.221 at about 54,000 packets per second, a denial-of-service pattern that triage rates as a true positive at 0.94 confidence. Other events against dc-01 show multiple flooding and probing sources, including 203.0.113.79, 203.0.113.144 and 198.51.100.75. Block 198.51.100.221 at the edge and escalate, but do not isolate the domain controller without Tier-2 review.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with a TP disposition, and dc-01 has a Critical asset tier; the flood is a volumetric availability risk rather than confirmed compromise, so the rating stays at High.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "198.51.100.221 sent sustained TCP traffic at about 54,054 packets per second toward dc-01, the trigger for the C7 denial-of-service alert.",
+      "evidence_ids": [
+        "EV-A28D78DA"
+      ]
+    },
+    {
+      "text": "Other flood and probe sources hit dc-01, including 203.0.113.136, 203.0.113.79 and 203.0.113.144, so the attack is not limited to one address.",
+      "evidence_ids": [
+        "EV-10F577C8",
+        "EV-20E61344"
+      ]
+    },
+    {
+      "text": "A brute-force signature on ssh was also logged against dc-01 later in the same history.",
+      "evidence_ids": [
+        "EV-DEC79759"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.1.10",
+    "198.51.100.221"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.221",
+      "rationale": "External source of the volumetric flood; block at the edge.",
+      "evidence_ids": [
+        "EV-A28D78DA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A28D78DA1A64",
+      "rationale": "Hand over to a Tier-2 analyst; the domain controller is Critical tier, so it should not be isolated without review.",
+      "evidence_ids": [
+        "EV-A28D78DA",
+        "EV-10F577C8"
+      ]
+    }
+  ]
+}

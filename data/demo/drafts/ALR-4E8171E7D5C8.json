@@ -1,0 +1,58 @@
+{
+  "executive_summary": "web-prod-02 (10.10.2.11) was under heavy HTTP load from 203.0.113.40 (4 packets over 9.5 s), which triage classed as a true positive denial-of-service attempt at full confidence. The host also received traffic from at least eight other external sources that day, including a 43.6-second exploit signature from 203.0.113.243 and rate-threshold traffic from 203.0.113.161, so blocking one address will not end the activity. Block 203.0.113.40 and hand the wider sources to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Kept at Medium as triage set: a high-tier web server under sustained load from several sources.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Heavy HTTP load on web-prod-02 from 203.0.113.40 (4 packets, 9.52 s), classed as C7 denial of service.",
+      "evidence_ids": [
+        "EV-4E8171E7"
+      ]
+    },
+    {
+      "text": "Several external sources are involved: 203.0.113.243 held an exploit signature on tcp/http for 43.6 s, 203.0.113.111 sent traffic at the rate threshold, and 203.0.113.161 sent 134 packets.",
+      "evidence_ids": [
+        "EV-C41549A0",
+        "EV-B3EA6104",
+        "EV-E6F4A17A"
+      ]
+    },
+    {
+      "text": "198.51.100.229 matched a malware traffic pattern on tcp to 10.10.2.11, and 198.51.100.213 sent 4,728 bytes over port 62816.",
+      "evidence_ids": [
+        "EV-14725199",
+        "EV-A3CDCAF5"
+      ]
+    },
+    {
+      "text": "Internal host 10.10.4.202 probed port 179 on 10.10.2.11 earlier that day, which may be related.",
+      "evidence_ids": [
+        "EV-418BA61E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "203.0.113.40 (external)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.40",
+      "rationale": "External source of the sustained HTTP load.",
+      "evidence_ids": [
+        "EV-4E8171E7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-4E8171E7D5C8",
+      "rationale": "Multiple external sources; Tier 2 to review beyond the single blocked address.",
+      "evidence_ids": [
+        "EV-4E8171E7",
+        "EV-C41549A0"
+      ]
+    }
+  ]
+}

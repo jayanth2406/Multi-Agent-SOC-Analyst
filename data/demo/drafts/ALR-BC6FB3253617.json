@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-BC6FB3253617 reports that external communication flagged: web-prod-02 talked to 198.51.100.28 for 83.823s, 11607 bytes uploaded against web-prod-02 from external address 198.51.100.28, timed 2026-11-05 14:09:53 UTC. Triage rated it Informational on a High asset with disposition FP at confidence 1.00, and 16 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as FP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-05 14:09:53 UTC: External communication flagged: web-prod-02 talked to 198.51.100.28 for 83.823s, 11607 bytes uploaded.",
+   "evidence_ids": [
+    "EV-BC6FB325"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 09:01:09 UTC: Attack traffic suspected toward 10.10.2.11: source 10.10.4.201, service ssl, 611 bytes in, 155 bytes",
+   "evidence_ids": [
+    "EV-4EAF5CFE"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 09:48:20 UTC: Load spike on web-prod-01 port 6881: 198.51.100.28 drove 1451.2 packets per second.",
+   "evidence_ids": [
+    "EV-FFEFB1F8"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 09:55:52 UTC: Request from 10.10.5.31 to ssl on web-prod-02 looked like an injection or overflow attempt (5141 byt",
+   "evidence_ids": [
+    "EV-7CE0A98F"
+   ]
+  },
+  {
+   "text": "Triage set disposition FP at confidence 1.00; 16 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BC6FB325"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-BC6FB3253617",
+   "rationale": "Close per the FP triage verdict on web-prod-02; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-BC6FB325"
+   ]
+  }
+ ]
+}

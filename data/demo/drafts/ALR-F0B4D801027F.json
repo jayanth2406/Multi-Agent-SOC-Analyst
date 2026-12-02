@@ -1,0 +1,74 @@
+{
+  "executive_summary": "ws-fin-102 exchanged 111 packets with 198.51.100.196 on tcp/8080, mostly outbound, which matches a command-and-control or exfiltration pattern. Triage rated it a true positive at 0.999 confidence, and the host shows shell activity (sh and uname) started by s.iyer plus a malware-pattern flow to 10.10.9.10. The recommended response is to isolate ws-fin-102, block 198.51.100.196, reset s.iyer's credentials, and hand the case to Tier-2 to scope other contacts. Containment is warranted now, but the full extent of the compromise is not yet confirmed.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High at confidence 0.999, with malware-pattern traffic and interactive shell activity on a finance workstation.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "111 packets exchanged with 198.51.100.196 on tcp/8080, mostly outbound, from ws-fin-102.",
+      "evidence_ids": [
+        "EV-F0B4D801"
+      ]
+    },
+    {
+      "text": "Malware traffic pattern from 10.10.3.102 to 10.10.9.10 over tcp.",
+      "evidence_ids": [
+        "EV-4A098EDF"
+      ]
+    },
+    {
+      "text": "Process sh started by s.iyer on ws-fin-102, followed by uname activity under the same account.",
+      "evidence_ids": [
+        "EV-39685DA3",
+        "EV-BEBC38F8"
+      ]
+    },
+    {
+      "text": "Earlier probing of ws-fin-102 from 198.51.100.174 on port 3551 (2 packets).",
+      "evidence_ids": [
+        "EV-1B472905"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102",
+    "s.iyer",
+    "198.51.100.196"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Contain a finance workstation with C2-pattern traffic and interactive shell activity.",
+      "evidence_ids": [
+        "EV-F0B4D801"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.196",
+      "rationale": "Cut the observed tcp/8080 channel to the external peer.",
+      "evidence_ids": [
+        "EV-F0B4D801"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "s.iyer",
+      "rationale": "The account ran shell commands on the affected host; reset to limit reuse.",
+      "evidence_ids": [
+        "EV-39685DA3"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-F0B4D801027F",
+      "rationale": "Hand to Tier-2 to scope other hosts that talked to 198.51.100.196 and 10.10.9.10.",
+      "evidence_ids": [
+        "EV-F0B4D801",
+        "EV-4A098EDF"
+      ]
+    }
+  ]
+}

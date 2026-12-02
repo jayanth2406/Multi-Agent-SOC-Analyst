@@ -1,0 +1,33 @@
+{
+  "executive_summary": "Exploit signature from 203.0.113.43 on udp/dns to app-prod-01 (10.10.2.20) lasted 0.001 seconds, and triage marked it a false positive at full confidence. The related history shows a DoS-rate source against app-prod-01 and lab.tester endpoint hits on the same host. Close the alert as benign and keep the lab.tester activity on record.",
+  "severity": "Informational",
+  "severity_justification": "Triage marked it FP at full confidence, and the alert itself shows only a sub-second match.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "A 0.001 s exploit signature match from 203.0.113.43 to app-prod-01 on udp/dns, triaged as a false positive.",
+      "evidence_ids": [
+        "EV-360B3635"
+      ]
+    },
+    {
+      "text": "lab.tester produced behaviour rule hits on app-prod-01 on 2026-11-12.",
+      "evidence_ids": [
+        "EV-F5A1EA3C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-360B36357838",
+      "rationale": "Triage marked this FP at full confidence, and the match lasted 0.001 s.",
+      "evidence_ids": [
+        "EV-360B3635"
+      ]
+    }
+  ]
+}

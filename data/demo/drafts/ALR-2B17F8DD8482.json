@@ -1,0 +1,17 @@
+{"executive_summary": "ws-mkt-301 (10.10.5.31) made an outbound connection to 203.0.113.62 on 2026-11-04 and uploaded 6 bytes, flagged as external communication. The same host shows a malicious-software indicator on the wire with 198.51.100.202 (138 packets), an 11601-byte upload to 203.0.113.253, malware-like traffic with 10.10.4.202, and an rm run by user r.das that triggered unlinkat. Confidence is high that the workstation is compromised. Isolate ws-mkt-301, block both external destinations, and escalate.",
+"severity": "High",
+"severity_justification": "Kept at High, matching triage, because the host shows malicious-software indicators, an external upload and file deletion under the user account.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "ws-mkt-301 talked to 203.0.113.62 for 0.0 seconds and uploaded 6 bytes, flagged as external communication.", "evidence_ids": ["EV-2B17F8DD"]},
+{"text": "ws-mkt-301 sent 11601 bytes to external 203.0.113.253 over tcp/58532.", "evidence_ids": ["EV-3667EADD"]},
+{"text": "A malicious-software indicator was seen on the wire between 198.51.100.202 and 10.10.5.31, 138 packets over tcp.", "evidence_ids": ["EV-BEF100F9"]},
+{"text": "r.das on ws-mkt-301 ran rm, which triggered unlinkat at 06:02 UTC on 2026-11-04.", "evidence_ids": ["EV-A941A631"]}
+],
+"affected_assets": ["ws-mkt-301", "r.das"],
+"actions": [
+{"action": "isolate_host", "target": "ws-mkt-301", "rationale": "The host has a malicious-software indicator, an external upload and file deletion. Isolate it to stop further traffic.", "evidence_ids": ["EV-2B17F8DD", "EV-BEF100F9"]},
+{"action": "block_ip", "target": "203.0.113.62", "rationale": "External destination of the flagged communication from ws-mkt-301.", "evidence_ids": ["EV-2B17F8DD"]},
+{"action": "block_ip", "target": "203.0.113.253", "rationale": "External destination of the 11601-byte upload from ws-mkt-301.", "evidence_ids": ["EV-3667EADD"]},
+{"action": "escalate_tier2", "target": "ALR-2B17F8DD8482", "rationale": "The rm activity under r.das needs a Tier 2 check of what was deleted and whether the account was used.", "evidence_ids": ["EV-A941A631", "EV-BEF100F9"]}
+]}

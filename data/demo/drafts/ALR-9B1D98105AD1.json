@@ -1,0 +1,16 @@
+{"executive_summary": "Watch on 203.0.113.59 showed rapid ssh logins against mail-01 (10.10.2.30), and the same server shows lockouts of k.rao, svc_backup and s.iyer from several external addresses, including 203.0.113.84 and 203.0.113.85, with a malformed smtp input run from 203.0.113.94. Triage classed the alert as a false positive based on the single source, but the wider pattern is a credential attack on the mail server. Confidence is moderate because the lockouts could also be users mistyping passwords. Block 203.0.113.84 and escalate so Tier 2 can review the mail-01 authentication logs.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because several accounts were locked out from external sources on the mail server, which the single-source false-positive label does not cover.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Rapid ssh logins from 203.0.113.59 hit mail-01 with 71 packets seen at the time of the alert, on 2026-11-13 at 18:43 UTC.", "evidence_ids": ["EV-9B1D9810"]},
+{"text": "svc_backup was locked out after 18 failed kerberos attempts from 203.0.113.84.", "evidence_ids": ["EV-AACE8AA6"]},
+{"text": "k.rao was locked out on mail-01 from source 203.0.113.84.", "evidence_ids": ["EV-F3158476"]},
+{"text": "s.iyer was locked out on mail-01 after 16 tries from 203.0.113.85.", "evidence_ids": ["EV-8168076F"]},
+{"text": "A malformed or hostile smtp input of 90 packets reached mail-01 from sender 203.0.113.94.", "evidence_ids": ["EV-9737A471"]}
+],
+"affected_assets": ["mail-01", "svc_backup", "k.rao", "s.iyer"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.84", "rationale": "External source behind the svc_backup and k.rao lockouts on mail-01; reputation is unknown but the failure count is high.", "evidence_ids": ["EV-AACE8AA6", "EV-F3158476"]},
+{"action": "escalate_tier2", "target": "ALR-9B1D98105AD1", "rationale": "Tier 2 should review mail-01 authentication logs for the lockouts and confirm whether the smtp input from 203.0.113.94 reached a mailbox service.", "evidence_ids": ["EV-9B1D9810", "EV-9737A471"]}
+]}

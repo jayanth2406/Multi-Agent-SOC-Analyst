@@ -1,0 +1,50 @@
+{
+  "executive_summary": "A dns attack pattern was flagged against app-prod-01 (10.10.2.20) from internal host 10.10.3.101, with 114 bytes in and none back. Within the same day, lab.tester ran a mkdir on app-prod-01, and 10.10.3.101 sent an exploit-like payload to mail-01 and probes to vpn-01. The source is internal, so no block is proposed, and the TP call holds. Escalate to Tier 2 to check whether lab.tester's session and the activity from 10.10.3.101 were authorised.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Low. Medium because one internal source touched several production and access hosts in the same day, which is more than a single failed exploit.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Attack traffic from 10.10.3.101 toward app-prod-01 on dns, 114 bytes in and 0 back (triage category C4, TP).",
+      "evidence_ids": [
+        "EV-266BD712"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 10.10.3.101 to mail-01 (10.10.2.30) on dns, 114 bytes sent, 0 returned.",
+      "evidence_ids": [
+        "EV-AC177FF2"
+      ]
+    },
+    {
+      "text": "Suspicious execution on app-prod-01: a close and a mkdir by lab.tester earlier the same day.",
+      "evidence_ids": [
+        "EV-4EA742FC"
+      ]
+    },
+    {
+      "text": "10.10.3.101 sent two probe packets to vpn-01 over tcp, service port 49400.",
+      "evidence_ids": [
+        "EV-2B961392"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "mail-01",
+    "vpn-01",
+    "10.10.3.101",
+    "lab.tester"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-266BD71223A8",
+      "rationale": "Tier 2 to confirm whether lab.tester's session and 10.10.3.101's probes were authorised.",
+      "evidence_ids": [
+        "EV-266BD712",
+        "EV-4EA742FC"
+      ]
+    }
+  ]
+}

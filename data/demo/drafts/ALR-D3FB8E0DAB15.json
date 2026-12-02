@@ -1,0 +1,56 @@
+{
+  "executive_summary": "An EDR alert shows j.thomas running lscpu with fstat on app-prod-01, which triage classed as a true positive at full confidence with High severity. The 19 related endpoint and network events include password guessing against app-prod-01, unexpected systemd activity tied to j.thomas and svc_deploy, and outbound contacts to external 198.51.100.215 and 198.51.100.183. Isolate app-prod-01 and escalate to Tier 2 while the account j.thomas is reviewed.",
+  "severity": "High",
+  "severity_justification": "Matches triage High: true positive at confidence 1.0 with malicious-execution indicators and outbound contact on a High-tier host.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C5 malware and malicious execution, true positive at confidence 1.0, on a High asset tier.",
+      "evidence_ids": [
+        "EV-D3FB8E0D"
+      ]
+    },
+    {
+      "text": "app-prod-01 reached out to external 198.51.100.215 on port 8080 and talked to 198.51.100.183, uploading 206 bytes.",
+      "evidence_ids": [
+        "EV-5E22B9D6",
+        "EV-968C9EE6"
+      ]
+    },
+    {
+      "text": "Possible password guessing against app-prod-01 ssh came from external 198.51.100.116.",
+      "evidence_ids": [
+        "EV-BCBC13F6"
+      ]
+    },
+    {
+      "text": "Unexpected endpoint activity linked to j.thomas and svc_deploy included systemd runs on app-prod-01.",
+      "evidence_ids": [
+        "EV-AEFDAD09",
+        "EV-6A13E40A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Contain the host with malicious execution and outbound contact.",
+      "evidence_ids": [
+        "EV-D3FB8E0D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D3FB8E0DAB15",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D3FB8E0D"
+      ]
+    }
+  ]
+}

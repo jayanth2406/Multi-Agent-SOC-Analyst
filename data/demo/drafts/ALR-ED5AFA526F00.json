@@ -1,0 +1,44 @@
+{
+  "executive_summary": "backup-01 (10.10.2.40) sent repeated outbound transfers of roughly 9 to 20 KB to 203.0.113.50 over ssl and ftp-data during the early hours of 2026-11-11. Triage marked this as authorised backup activity (BTP) at 0.95 confidence, and the dossier shows no malicious indicator. The destination has no public reputation, so the owner should confirm it is the approved backup target. Close as benign once that confirmation is received.",
+  "severity": "Informational",
+  "severity_justification": "Triage marked this as authorised backup with 0.95 confidence, and the history shows transfers to one destination only.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "backup-01 made repeated outbound sessions to 203.0.113.50 between 02:36Z and 03:17Z on 2026-11-11, each sending roughly 9 to 20 KB.",
+      "evidence_ids": [
+        "EV-6334958E",
+        "EV-836E582C",
+        "EV-77627A2B",
+        "EV-7C7D6227"
+      ]
+    },
+    {
+      "text": "The trigger was 33 packets, mostly outbound, on tcp/138, and the longest session lasted 7.0 s with 9388 bytes uploaded.",
+      "evidence_ids": [
+        "EV-ED5AFA52",
+        "EV-F6AEF7CF"
+      ]
+    },
+    {
+      "text": "203.0.113.50 has no public reputation, so the benign call depends on the owner confirming it as the backup target.",
+      "evidence_ids": [
+        "EV-F6AEF7CF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01 (10.10.2.40)",
+    "203.0.113.50 (external destination)"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-ED5AFA526F00",
+      "rationale": "Triage marked this as authorised backup and no malicious indicator was found. Close once the owner confirms 203.0.113.50 is the approved target.",
+      "evidence_ids": [
+        "EV-ED5AFA52"
+      ]
+    }
+  ]
+}

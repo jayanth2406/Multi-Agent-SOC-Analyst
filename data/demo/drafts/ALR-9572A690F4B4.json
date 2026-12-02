@@ -1,0 +1,65 @@
+{
+ "executive_summary": "dc-01 (10.10.1.10) was under heavy HTTP load from 198.51.100.11 for about 100 seconds, and triage confirmed a denial-of-service attempt. The domain controller also shows abnormal volume on port 11030 from 198.51.100.99 and high packet rates from 198.51.100.244. Internal host 10.10.1.50 has been scanning dc-01 too. Confidence in the DoS finding is high. Block the external sources and escalate to Tier 2 to review 10.10.1.50.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High on a Critical-tier domain controller; the sustained external flooding supports High.",
+ "confidence": 0.85,
+ "key_findings": [
+  {
+   "text": "Trigger: HTTP service on dc-01 under heavy load from 198.51.100.11, 11 packets over 99.5 seconds.",
+   "evidence_ids": [
+    "EV-9572A690"
+   ]
+  },
+  {
+   "text": "Abnormal volume of 3824 pkt/s on port 11030 at dc-01, with top talker 198.51.100.99.",
+   "evidence_ids": [
+    "EV-DCAE2A86"
+   ]
+  },
+  {
+   "text": "High packet rate on http toward dc-01 from 198.51.100.244.",
+   "evidence_ids": [
+    "EV-77EB4FC4"
+   ]
+  },
+  {
+   "text": "Internal host 10.10.1.50 repeatedly scanned and probed dc-01 on several ports.",
+   "evidence_ids": [
+    "EV-9E4C5AF5",
+    "EV-BC4FBFA1",
+    "EV-8035660D",
+    "EV-5B42F2C9"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "198.51.100.11",
+   "rationale": "Containment default for this category; the external source of the DoS trigger.",
+   "evidence_ids": [
+    "EV-9572A690"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.99",
+   "rationale": "Top talker in the abnormal volume event against dc-01.",
+   "evidence_ids": [
+    "EV-DCAE2A86"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-9572A690F4B4",
+   "rationale": "Hand over to a Tier-2 analyst to review internal host 10.10.1.50 and the remaining external sources.",
+   "evidence_ids": [
+    "EV-9572A690",
+    "EV-9E4C5AF5"
+   ]
+  }
+ ]
+}

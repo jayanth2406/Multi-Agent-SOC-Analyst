@@ -1,0 +1,74 @@
+{
+  "executive_summary": "ws-eng-201 (10.10.4.201) is talking to several external addresses in a malware-like pattern. The trigger was a suspected malicious session from 198.51.100.197 over an unknown service, and a backdoor-like session from 198.51.100.33 sent about 10 KB to the same host. We are fairly confident the workstation is compromised. Isolate the host, block both external sources, and escalate to Tier 2 for host forensics.",
+  "severity": "High",
+  "severity_justification": "Triage rated this High with a true-positive disposition. The host has repeated malware-like and backdoor-like sessions, so High fits.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "The trigger was a suspected malicious session from 198.51.100.197 to ws-eng-201 with 104 bytes sent over an unknown service.",
+      "evidence_ids": [
+        "EV-EC671C82"
+      ]
+    },
+    {
+      "text": "A traffic pattern resembling a backdoor or worm reached ws-eng-201 from 198.51.100.33 with 10880 bytes.",
+      "evidence_ids": [
+        "EV-C6FAC89D"
+      ]
+    },
+    {
+      "text": "198.51.100.197 also sent an attack-signature payload to dev-lab-01 over udp/dns.",
+      "evidence_ids": [
+        "EV-D1695A35"
+      ]
+    },
+    {
+      "text": "Repeated ssh connection attempts from 203.0.113.210 to ws-eng-201 totalled 53 packets in about 10 minutes.",
+      "evidence_ids": [
+        "EV-78770538"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "dev-lab-01",
+    "j.thomas account"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-201",
+      "rationale": "The host has repeated malware-like and backdoor-like sessions.",
+      "evidence_ids": [
+        "EV-EC671C82",
+        "EV-C6FAC89D"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.197",
+      "rationale": "Source of the trigger malicious session. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-EC671C82"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.33",
+      "rationale": "Source of the backdoor-like session to ws-eng-201.",
+      "evidence_ids": [
+        "EV-C6FAC89D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EC671C82AB3C",
+      "rationale": "Tier 2 should perform forensics on ws-eng-201 and check the j.thomas session at 01:13 UTC.",
+      "evidence_ids": [
+        "EV-EC671C82",
+        "EV-49A35B98"
+      ]
+    }
+  ]
+}

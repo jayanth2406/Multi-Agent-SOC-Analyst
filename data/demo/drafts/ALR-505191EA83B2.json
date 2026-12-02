@@ -1,0 +1,51 @@
+{
+  "executive_summary": "An availability alert on web-prod-01 (10.10.2.10) from internal 10.10.9.11 at 666,667 packets per second was triaged as authorised activity (BTP, 0.95 confidence). The same window shows about 27 network events, including a 7,296 packet-per-second flood from external 203.0.113.224, a 1,451 packet-per-second burst from 198.51.100.28 and flood traffic against dev-lab-02 from 198.51.100.100. A flood of that size from an internal host is not routine, so Tier 2 should confirm the load test and its owner before closing.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because the internal flood rate is extreme and unexplained.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Sustained TCP from internal 10.10.9.11 toward web-prod-01 at about 666,667 packets per second, the trigger.",
+      "evidence_ids": [
+        "EV-505191EA"
+      ]
+    },
+    {
+      "text": "External flood from 203.0.113.224 at 7,296 packets per second toward 10.10.2.10, and 198.51.100.28 at 1,451 packets per second on port 6881.",
+      "evidence_ids": [
+        "EV-1615332A",
+        "EV-FFEFB1F8"
+      ]
+    },
+    {
+      "text": "Flood-like traffic against dev-lab-02 (10.10.9.11) from 198.51.100.100 at 410 packets per second, and from 198.51.100.10 (5 packets).",
+      "evidence_ids": [
+        "EV-9AD194D7",
+        "EV-87A52C4D"
+      ]
+    },
+    {
+      "text": "10.10.4.201 sent an SSL attack signature toward 10.10.2.10 (687 bytes in, 2,436 bytes out).",
+      "evidence_ids": [
+        "EV-0236DF8D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)",
+    "dev-lab-02 (10.10.9.11)",
+    "203.0.113.224 (external)",
+    "198.51.100.28 (external)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-505191EA83B2",
+      "rationale": "Extreme internal flood rate is unexplained; Tier 2 to confirm the load test before closing.",
+      "evidence_ids": [
+        "EV-505191EA",
+        "EV-1615332A"
+      ]
+    }
+  ]
+}

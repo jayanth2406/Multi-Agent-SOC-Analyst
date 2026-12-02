@@ -1,0 +1,14 @@
+{"executive_summary": "Four failed logons against dc-01 from internal host 10.10.3.101 hit account a.mehta, and the same host had other remote logons and failures over the following days. Triage classed this as a benign user error, and the correlated events show no confirmed malicious activity tied to it. Confidence is moderate because a single unexplained beacon-like flow to an external address is recorded but not confirmed. Close the alert as benign and keep the beacon indicator on the watch list for the next review.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational because triage dismissed the alert and no correlated event confirms compromise.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Four authentication errors hit dc-01 from 10.10.3.101 and included account a.mehta, which triage classed as a user error.", "evidence_ids": ["EV-996C210A"]},
+{"text": "A remote logon by a.mehta to web-prod-02 came from 10.10.3.101 over smb and reached four hosts in 10 minutes.", "evidence_ids": ["EV-1C454B3E"]},
+{"text": "A kerberos login failure burst on dc-01 came from 10.10.3.101, with two failures in two minutes.", "evidence_ids": ["EV-F488ED92"]},
+{"text": "Network flow from ws-fin-101 (10.10.3.101) to external address 203.0.113.133 was labelled a possible beacon, which is not confirmed.", "evidence_ids": ["EV-68FBABF2"]}
+],
+"affected_assets": ["dc-01", "web-prod-02", "ws-fin-101", "a.mehta"],
+"actions": [
+{"action": "close_benign", "target": "ALR-996C210A8BF0", "rationale": "Triage dismissed this as a user error (confidence 0.8) and the failures against dc-01 are short bursts without a confirmed follow-on compromise; the beacon-like flow to 203.0.113.133 stays on watch.", "evidence_ids": ["EV-996C210A"]}
+]}

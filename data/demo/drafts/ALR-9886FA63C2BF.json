@@ -1,0 +1,49 @@
+{
+  "executive_summary": "The trigger is a sustained tcp flow from 203.0.113.163 to web-prod-02 at about 2,269 packets per second, which triage rated FP at full confidence. The same host saw a 4,574 packets-per-second DoS-like burst from 198.51.100.166, ssh password guessing from 198.51.100.90, and a 4,392-byte backdoor-like transfer from 203.0.113.163. Closing the trigger as benign is defensible, but the surrounding activity is not benign, so escalate at Low for a Tier-2 availability and exploitation check.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. Raised one level because of concurrent DoS and password-guessing activity on web-prod-02.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The trigger is a sustained tcp flow from 203.0.113.163 toward 10.10.2.11 at 2,268.7 packets per second.",
+      "evidence_ids": [
+        "EV-9886FA63"
+      ]
+    },
+    {
+      "text": "A DoS-like burst at 4,573.9 packets per second targeted web-prod-02 from 198.51.100.166.",
+      "evidence_ids": [
+        "EV-957E39A5"
+      ]
+    },
+    {
+      "text": "Possible password guessing against web-prod-02 over ssh came from 198.51.100.90.",
+      "evidence_ids": [
+        "EV-3332EFDD"
+      ]
+    },
+    {
+      "text": "Traffic resembling a backdoor or worm, 4,392 bytes, came from 203.0.113.163 toward web-prod-02 earlier the same day.",
+      "evidence_ids": [
+        "EV-12B38D43"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "203.0.113.163",
+    "198.51.100.166",
+    "198.51.100.90"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-9886FA63C2BF",
+      "rationale": "FP call is reasonable for the trigger alone, but the concurrent DoS and guessing activity needs a Tier-2 check.",
+      "evidence_ids": [
+        "EV-9886FA63",
+        "EV-957E39A5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{"executive_summary": "dev-lab-01 (10.10.9.10) made an outbound session of about one second to external address 198.51.100.134 with no bytes uploaded, and ftp brute-force traffic from ws-eng-201 (10.10.4.201) targeted the same lab host. The lab host also shows malware-like traffic with web-prod-02 and an attack attempt from 10.10.5.31 on smb. Confidence is moderate because the external session is brief and the lab account activity could be routine testing. Block 198.51.100.134 and have Tier 2 review dev-lab-01 for the source of the session.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because the lab host shows an external session together with brute-force and malware-like traffic from several internal sources.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Attack traffic from 10.10.5.31 toward 10.10.9.10 was recorded on port 445 with 1494 bytes in and 752 bytes back, on 2026-11-08 at 00:31 UTC.", "evidence_ids": ["EV-9BED9D11"]},
+{"text": "dev-lab-01 talked to external address 198.51.100.134 for 1.001 seconds with no bytes uploaded.", "evidence_ids": ["EV-C1C9A33E"]},
+{"text": "A brute-force signature on tcp/ftp came from 10.10.4.201 against dev-lab-01.", "evidence_ids": ["EV-F2F55980"]},
+{"text": "10.10.9.10 was seen hammering ssh on 10.10.4.201 with 53 packets and 2008 bytes sent.", "evidence_ids": ["EV-63B6C29B"]}
+],
+"affected_assets": ["dev-lab-01", "web-prod-02", "ws-eng-201", "lab.tester"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.134", "rationale": "External destination of the one-second session from dev-lab-01; blocking it is the least disruptive containment for a lab host.", "evidence_ids": ["EV-C1C9A33E"]},
+{"action": "escalate_tier2", "target": "ALR-9BED9D119213", "rationale": "Tier 2 should check dev-lab-01 for the process behind the external session and confirm whether the ftp brute-force from ws-eng-201 was authorised testing.", "evidence_ids": ["EV-9BED9D11", "EV-F2F55980"]}
+]}

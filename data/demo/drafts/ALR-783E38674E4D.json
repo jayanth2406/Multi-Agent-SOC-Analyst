@@ -1,0 +1,17 @@
+{"executive_summary": "External address 198.51.100.203 sent attack-like traffic to db-prod-01 (10.10.1.20) on port 179, with 534 bytes in and 268 bytes back. The database host is also the target of an exploit signature from 198.51.100.82, a brute-force signature on ssh from 198.51.100.193 and repeated authentication attempts from 198.51.100.6, so it is under several concurrent attacks. Block the sources and escalate to Tier 2, because a Critical-tier database is involved.",
+"severity": "High",
+"severity_justification": "Moved up one level from triage Medium because db-prod-01 is a Critical-tier asset and at least four external sources were targeting it at the same time.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Attack traffic was suspected toward db-prod-01 from 198.51.100.203 on port 179, with 534 bytes in and 268 bytes back.", "evidence_ids": ["EV-783E3867"]},
+{"text": "Exploit signature matched on tcp/port 5190, with 198.51.100.82 talking to db-prod-01.", "evidence_ids": ["EV-F75BA3AF"]},
+{"text": "A brute-force signature on tcp/ssh came from source 198.51.100.193 toward db-prod-01.", "evidence_ids": ["EV-5AF45B66"]},
+{"text": "Too many authentication exchanges came from 198.51.100.6 to db-prod-01 over ftp, with 14 bytes out.", "evidence_ids": ["EV-8CFDAA94"]},
+{"text": "Attack traffic was also suspected toward 10.10.1.20 over http from source 203.0.113.232.", "evidence_ids": ["EV-CDEF696F"]}
+],
+"affected_assets": ["db-prod-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.203", "rationale": "External source of the attack traffic on port 179 toward the database; blocking it cuts that path.", "evidence_ids": ["EV-783E3867"]},
+{"action": "block_ip", "target": "198.51.100.193", "rationale": "External source of the ssh brute-force signature against db-prod-01; blocking it stops the guessing from this address.", "evidence_ids": ["EV-5AF45B66"]},
+{"action": "escalate_tier2", "target": "ALR-783E38674E4D", "rationale": "Tier 2 should check db-prod-01 authentication and service logs for any success from the sources listed, since the database is Critical-tier and is being hit from several external addresses.", "evidence_ids": ["EV-783E3867", "EV-F75BA3AF", "EV-5AF45B66"]}
+]}

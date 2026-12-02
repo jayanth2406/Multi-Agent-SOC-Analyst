@@ -1,0 +1,57 @@
+{
+  "executive_summary": "Four failed logons against dc-01 came from internal host 10.10.4.201, including account j.thomas, and triage rated the trigger a benign true positive. The wider history is noisy: many external sources made kerberos and rdp login attempts against dc-01, including a 54-attempt kerberos burst from 203.0.113.70 and a lockout of r.das from 198.51.100.3. Those external attempts are not tied to the trigger but are unresolved, so the alert is escalated at Low rather than closed. Tier-2 should confirm whether the external bursts are a password-spray campaign against the domain controller.",
+  "severity": "Low",
+  "severity_justification": "Triage is Informational with BTP at confidence 0.8. Raised one step to Low because of unresolved external failed-logon bursts against a Critical domain controller in the same history.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Four failed logons against dc-01 from 10.10.4.201, including account j.thomas.",
+      "evidence_ids": [
+        "EV-FC97711D"
+      ]
+    },
+    {
+      "text": "Kerberos logon failures against dc-01 reached 54 attempts over 18 minutes from external host 203.0.113.70.",
+      "evidence_ids": [
+        "EV-E18265CD"
+      ]
+    },
+    {
+      "text": "30 failed sign-ins against dc-01 from external 203.0.113.215 across three accounts.",
+      "evidence_ids": [
+        "EV-D1C3FFEB"
+      ]
+    },
+    {
+      "text": "Account r.das was locked out on dc-01 after 13 failures from external 198.51.100.3.",
+      "evidence_ids": [
+        "EV-C22EC118"
+      ]
+    },
+    {
+      "text": "An smb session for it.support was opened on dc-01 from 10.10.3.101.",
+      "evidence_ids": [
+        "EV-C06F7911"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "j.thomas",
+    "r.das",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FC97711D9334",
+      "rationale": "Confirm whether the external kerberos and rdp bursts against dc-01 are a spray campaign before closing the trigger as benign.",
+      "evidence_ids": [
+        "EV-FC97711D",
+        "EV-E18265CD",
+        "EV-D1C3FFEB",
+        "EV-C22EC118"
+      ]
+    }
+  ]
+}

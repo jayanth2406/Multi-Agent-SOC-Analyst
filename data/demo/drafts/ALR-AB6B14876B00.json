@@ -1,0 +1,58 @@
+{
+ "executive_summary": "adm.rahul logged on to web-prod-02 over rdp from 10.10.4.202. Within about 40 minutes, the same two admin accounts, adm.rahul and adm.priya, logged on to web-prod-01, dc-01, app-prod-01 and ws-fin-102 from 10.10.4.201 and 10.10.4.202. adm.rahul was also locked out earlier after 23 bad passwords from 198.51.100.153. Triage rated this benign, but the spread across a domain controller and several servers on privileged accounts is not a safe close. Escalate to Tier 2 at Low severity.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational and BTP with confidence 0.95. Raised one level to Low because the privileged-account spread across multiple critical hosts needs review.",
+ "confidence": 0.5,
+ "key_findings": [
+  {
+   "text": "adm.rahul logged on to web-prod-02 over rdp from 10.10.4.202, triggering the alert (EV-AB6B1487).",
+   "evidence_ids": [
+    "EV-AB6B1487"
+   ]
+  },
+  {
+   "text": "adm.rahul reached dc-01 over rdp from 10.10.4.201 and 10.10.4.202 (EV-B7A60A96, EV-AE2E8A26) and reached 1 host including dc-01 within 28 minutes (EV-70AB3C2B).",
+   "evidence_ids": [
+    "EV-B7A60A96",
+    "EV-AE2E8A26",
+    "EV-70AB3C2B"
+   ]
+  },
+  {
+   "text": "adm.priya logged on to web-prod-02, dc-01, web-prod-01 and app-prod-01 over rdp from the same two addresses (EV-82153867, EV-9B5822BB, EV-2786DCA3, EV-0D8228A0).",
+   "evidence_ids": [
+    "EV-82153867",
+    "EV-9B5822BB",
+    "EV-2786DCA3",
+    "EV-0D8228A0"
+   ]
+  },
+  {
+   "text": "adm.rahul was locked out after 23 bad passwords within 4 minutes from 198.51.100.153 (EV-F7DE446A) before these logons.",
+   "evidence_ids": [
+    "EV-F7DE446A"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "adm.rahul",
+  "adm.priya",
+  "web-prod-02",
+  "web-prod-01",
+  "dc-01",
+  "app-prod-01",
+  "ws-fin-102"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AB6B14876B00",
+   "rationale": "Privileged accounts spread across domain and server hosts in one window. Tier 2 should confirm the admin activity before closing.",
+   "evidence_ids": [
+    "EV-AB6B1487",
+    "EV-70AB3C2B",
+    "EV-F7DE446A"
+   ]
+  }
+ ]
+}

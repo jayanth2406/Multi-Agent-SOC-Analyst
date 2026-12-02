@@ -1,0 +1,58 @@
+{
+  "executive_summary": "Workstation ws-eng-202 exchanged 94 packets with 203.0.113.113 on smtp, mostly outbound, and triage called it a false positive. The history shows the workstation sending injection-class and attack-class traffic to app-prod-01, web-prod-02 and 10.10.2.20, and an 11,613-byte upload to 203.0.113.149. Escalate to Tier-2 at Low, since the outbound pattern needs an analyst check before closure.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because ws-eng-202 shows outbound attack-class traffic and large uploads.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The trigger is 94 packets, mostly outbound, between ws-eng-202 and 203.0.113.113 on tcp/smtp (triage FP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0BCB4579"
+      ]
+    },
+    {
+      "text": "ws-eng-202 talked to 203.0.113.149 for 74 seconds and uploaded 11,613 bytes.",
+      "evidence_ids": [
+        "EV-1F121C57"
+      ]
+    },
+    {
+      "text": "Attack traffic from 10.10.4.202 was seen toward 10.10.2.20 over ssl.",
+      "evidence_ids": [
+        "EV-C8637EE0"
+      ]
+    },
+    {
+      "text": "A request from 10.10.4.202 to web-prod-02 over ssl looked like an injection or overflow attempt.",
+      "evidence_ids": [
+        "EV-FC11D57F"
+      ]
+    },
+    {
+      "text": "Login traffic from 203.0.113.99 hit 10.10.4.202 with 2 packets of rapid authentication.",
+      "evidence_ids": [
+        "EV-CE0BFCB3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.202",
+    "web-prod-02",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0BCB4579D945",
+      "rationale": "Triage FP does not explain the upload and the outbound attack-class traffic from this workstation; analyst review needed.",
+      "evidence_ids": [
+        "EV-0BCB4579",
+        "EV-1F121C57",
+        "EV-C8637EE0",
+        "EV-FC11D57F",
+        "EV-CE0BFCB3"
+      ]
+    }
+  ]
+}

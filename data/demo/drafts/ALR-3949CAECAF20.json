@@ -1,0 +1,64 @@
+{
+  "executive_summary": "ws-fin-101 (10.10.3.101) exchanged 2 packets with external 203.0.113.107 on tcp/52716, mostly outbound, classed as command and control or exfiltration and a true positive at full confidence. The related history adds an unknown-service exchange with 198.51.100.150 and an exploit-like http payload from 10.10.3.101 to test-vm-01. Isolate ws-fin-101, block both external addresses, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage rates it High, and the host also shows an unknown-service exchange and an exploit-like payload.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Command-and-control or exfiltration pattern: 2 packets from ws-fin-101 to 203.0.113.107 on tcp/52716, mostly outbound (T1071).",
+      "evidence_ids": [
+        "EV-3949CAEC"
+      ]
+    },
+    {
+      "text": "Threat pattern match: 2 packets between 198.51.100.150 and ws-fin-101 on an unknown service, 0 bytes returned.",
+      "evidence_ids": [
+        "EV-CED516D6"
+      ]
+    },
+    {
+      "text": "An exploit-like payload left 10.10.3.101 for test-vm-01 on http, 1338 bytes sent, 7262 returned.",
+      "evidence_ids": [
+        "EV-AC40CA9A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101 (10.10.3.101)",
+    "test-vm-01 (10.10.9.20)"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Isolate the host to stop the outbound channel while it is investigated.",
+      "evidence_ids": [
+        "EV-3949CAEC"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.107",
+      "rationale": "Block the external C2 or exfiltration destination.",
+      "evidence_ids": [
+        "EV-3949CAEC"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.150",
+      "rationale": "Block the external address in the threat pattern match with ws-fin-101.",
+      "evidence_ids": [
+        "EV-CED516D6"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-3949CAECAF20",
+      "rationale": "Hand over to Tier 2 with the exfiltration pattern and the exploit-like payload to test-vm-01.",
+      "evidence_ids": [
+        "EV-3949CAEC"
+      ]
+    }
+  ]
+}

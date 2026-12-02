@@ -1,0 +1,61 @@
+{
+  "executive_summary": "A behaviour rule fired on dev-lab-01 for a tr process started by lab.tester, and the same host saw several external sessions that look like exploit, worm or remote-access malware traffic. The strongest signals are a worm or backdoor-profile session from 198.51.100.183 that moved about 18 KB, an exploit-like payload from 203.0.113.228 on port 445, and a remote-access malware session with peer 203.0.113.34. Isolate dev-lab-01 now and escalate to Tier 2 to check for persistence and for other hosts contacted by the same addresses.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium with a TP disposition. The host received several external exploit and malware-pattern sessions, plus a remote-access malware session, so the severity goes one level up to High.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "A behaviour rule hit tr run by lab.tester on dev-lab-01; this is the trigger.",
+      "evidence_ids": [
+        "EV-2330CF12"
+      ]
+    },
+    {
+      "text": "A session from 198.51.100.183 fits a worm or backdoor profile and transferred 18,058 bytes.",
+      "evidence_ids": [
+        "EV-8B743E06"
+      ]
+    },
+    {
+      "text": "An exploit-like payload from 203.0.113.228 sent 2,028 bytes to dev-lab-01 on port 445.",
+      "evidence_ids": [
+        "EV-47DF7AEE"
+      ]
+    },
+    {
+      "text": "dev-lab-01 was involved in a session that looks like remote-access malware, with peer 203.0.113.34.",
+      "evidence_ids": [
+        "EV-F6FE1797"
+      ]
+    },
+    {
+      "text": "203.0.113.62 sent 528 bytes to dev-lab-01 over udp port 7775, matching an attack signature.",
+      "evidence_ids": [
+        "EV-628B501C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "dev-lab-01",
+      "rationale": "Containment default for this category; the host shows remote-access and worm-pattern traffic.",
+      "evidence_ids": [
+        "EV-2330CF12",
+        "EV-F6FE1797"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2330CF124EF0",
+      "rationale": "Check dev-lab-01 for persistence and review the lab.tester process activity.",
+      "evidence_ids": [
+        "EV-2330CF12",
+        "EV-8B743E06"
+      ]
+    }
+  ]
+}

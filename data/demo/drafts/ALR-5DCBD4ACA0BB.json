@@ -1,0 +1,15 @@
+{"executive_summary": "A 12-byte ssl attack-traffic record from 10.10.4.201 toward web-prod-02 was dismissed by triage as BTP at 1.0. The same source also shows a possible beaconing flow to external 198.51.100.244, an 11601-byte outbound session to 203.0.113.135, and 56 ssh packets from 10.10.9.10 against web-prod-02 within the same window. Those flows go beyond a user-error pattern, so Tier-2 should review ws-eng-201 and block 198.51.100.244.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the source host shows possible beaconing and a large outbound transfer alongside the trigger.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Attack traffic toward web-prod-02 (10.10.2.11) from 10.10.4.201 over ssl, 12 bytes in and 0 bytes back (trigger alert).", "evidence_ids": ["EV-5DCBD4AC"]},
+{"text": "Possible beaconing from internal 10.10.4.201 (ws-eng-201) to external 198.51.100.244.", "evidence_ids": ["EV-C4AA2E99"]},
+{"text": "Outbound session from 10.10.4.201 to external 203.0.113.135: 11601 bytes out, 20 bytes in, 0.621 seconds.", "evidence_ids": ["EV-E3F52297"]},
+{"text": "Repeated ssh connection attempts from 10.10.9.10 to web-prod-02: 56 packets in about 12 seconds.", "evidence_ids": ["EV-26C95852"]}
+],
+"affected_assets": ["web-prod-02", "ws-eng-201", "lab.tester"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-5DCBD4ACA0BB", "rationale": "Tier-2 to review ws-eng-201 for the beacon and the 11601-byte outbound session before the BTP label is accepted.", "evidence_ids": ["EV-5DCBD4AC"]},
+{"action": "block_ip", "target": "198.51.100.244", "rationale": "External beacon destination seen from 10.10.4.201; block pending review.", "evidence_ids": ["EV-C4AA2E99"]}
+]}

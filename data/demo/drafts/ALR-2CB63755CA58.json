@@ -1,0 +1,16 @@
+{"executive_summary": "mail-01 (10.10.2.30) received sustained tcp traffic from external address 198.51.100.42 at 0.1 packets per second at 06:08 UTC on 2026-11-06, flagged as a denial-of-service risk. The mail server's history that day has repeated probes and connection bursts from many external sources, including a traffic volume anomaly of 17.5 packets per second from 198.51.100.66 and a 2854-byte payload from 203.0.113.172 that matched an attack signature. Confidence is moderate because the flood is low-rate and reputation for 198.51.100.42 is unknown. Block the two external sources and escalate.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium, matching triage, because the trigger rate is low, but the mail server is High tier and was reached by many external sources.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Sustained tcp traffic from 198.51.100.42 toward 10.10.2.30 at 0.1 packets per second at 06:08 UTC on 2026-11-06.", "evidence_ids": ["EV-2CB63755"]},
+{"text": "Traffic volume anomaly against mail-01: 17.5 packets per second from 198.51.100.66 on tcp/http.", "evidence_ids": ["EV-2A1690CA"]},
+{"text": "203.0.113.172 sent 2854 bytes to mail-01 over tcp/port 47386 matching an attack signature.", "evidence_ids": ["EV-70FC6843"]},
+{"text": "Repeated connection attempts from 203.0.113.194 to ftp on mail-01: 24 packets in 9.8 seconds.", "evidence_ids": ["EV-1646B919"]}
+],
+"affected_assets": ["mail-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.42", "rationale": "External source of the low-rate flood toward mail-01.", "evidence_ids": ["EV-2CB63755"]},
+{"action": "block_ip", "target": "203.0.113.172", "rationale": "Source of the 2854-byte attack-signature payload to mail-01.", "evidence_ids": ["EV-70FC6843"]},
+{"action": "escalate_tier2", "target": "ALR-2CB63755CA58", "rationale": "The mail server saw several external sources in one day, including an attack-signature payload, so Tier 2 should review the mail service before reopening it to wider traffic.", "evidence_ids": ["EV-70FC6843", "EV-2CB63755"]}
+]}

@@ -1,0 +1,57 @@
+{
+  "executive_summary": "Triage marked n.khan's lockout on dc-01 as a benign true positive at 0.8 confidence, but the same domain controller shows about 50 related auth and network events in the window. These include lockouts for r.das, s.iyer and it.support, and 54 kerberos failures from 203.0.113.70. Because dc-01 is a Critical asset, Tier-2 should confirm these failures are expected before closing. Keep severity low pending that review.",
+  "severity": "Low",
+  "severity_justification": "Triage marked it benign with confidence 0.8. Low, not Informational, because dc-01 is Critical and several accounts show lockouts from different sources.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "10.10.4.202 caused a lockout of n.khan on dc-01 after six tries.",
+      "evidence_ids": [
+        "EV-92B69B4A"
+      ]
+    },
+    {
+      "text": "n.khan was locked out over kerberos after five failed attempts from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-A0074AE9"
+      ]
+    },
+    {
+      "text": "kerberos logins to dc-01 failed 54 times in 18 minutes from 203.0.113.70.",
+      "evidence_ids": [
+        "EV-E18265CD"
+      ]
+    },
+    {
+      "text": "r.das was locked out on dc-01 after 13 failures from 198.51.100.3, and s.iyer was locked out after five failures from 10.10.3.102.",
+      "evidence_ids": [
+        "EV-C22EC118",
+        "EV-C5C96383"
+      ]
+    },
+    {
+      "text": "The it.support directory was locked after 25 bad passwords from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-07639971"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "n.khan",
+    "r.das",
+    "s.iyer",
+    "it.support"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-92B69B4AC4EA",
+      "rationale": "Triage says benign, but dc-01 shows several lockouts from different sources. Tier-2 should confirm before closing.",
+      "evidence_ids": [
+        "EV-92B69B4A",
+        "EV-E18265CD"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "executive_summary": "Alert ALR-A76D08803877 is a true positive: ws-hr-104 made an outbound session to 198.51.100.54 on port 4204, and k.rao then ran a sshd-driven dup2 and a systemd behaviour rule on the same host. The host also shows scanning toward internal hosts and password guessing against web-prod-01. The host should be isolated, the external address blocked, and Tier-2 should review k.rao's session.",
+  "severity": "High",
+  "severity_justification": "Triage rates it High. Outbound traffic from ws-hr-104 combined with process activity by k.rao and scanning of internal hosts supports High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Two-packet, mostly outbound session from ws-hr-104 to 198.51.100.54 on tcp/4204, the alert trigger.",
+      "evidence_ids": [
+        "EV-A76D0880"
+      ]
+    },
+    {
+      "text": "k.rao triggered dup2 through sshd and a systemd behaviour rule on ws-hr-104.",
+      "evidence_ids": [
+        "EV-991B3746",
+        "EV-D746D281"
+      ]
+    },
+    {
+      "text": "Outbound transfer of about 11.6 KB from ws-hr-104 to 203.0.113.72 on port 47742.",
+      "evidence_ids": [
+        "EV-CC1C352A"
+      ]
+    },
+    {
+      "text": "ws-hr-104 (10.10.3.104) scanned 10.10.3.102 and sent a web attack indicator toward app-prod-01.",
+      "evidence_ids": [
+        "EV-3F89FF89",
+        "EV-B2095A39"
+      ]
+    },
+    {
+      "text": "Password guessing against web-prod-01 FTP from 10.10.3.104.",
+      "evidence_ids": [
+        "EV-EA9D2EDE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104 (10.10.3.104)",
+    "app-prod-01 (10.10.2.20)",
+    "web-prod-01 (10.10.2.10)"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-hr-104",
+      "rationale": "Containment default for this category; the host shows outbound C2-style traffic and k.rao process activity.",
+      "evidence_ids": [
+        "EV-A76D0880",
+        "EV-991B3746"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.54",
+      "rationale": "Block the external address the host contacted in the alert trigger.",
+      "evidence_ids": [
+        "EV-A76D0880"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A76D08803877",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A76D0880"
+      ]
+    }
+  ]
+}

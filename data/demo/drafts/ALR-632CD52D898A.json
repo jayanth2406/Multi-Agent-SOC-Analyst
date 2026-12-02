@@ -1,0 +1,63 @@
+{
+  "executive_summary": "Suspicious outbound communication alert ALR-632CD52D898A concerns ws-fin-102: Check ws-fin-102: it exchanged 2 packets with 203.0.113.193 (tcp/port 52177), mostly outbound. Triage rated it High severity with disposition TP (C6 Command and control, exfiltration), and 8 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: isolate host ws-fin-102; block ip 203.0.113.193.",
+  "severity": "High",
+  "severity_justification": "Triage severity High with disposition TP; asset tier Standard; safeguards []. Set to High because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Suspicious outbound communication trigger: Check ws-fin-102: it exchanged 2 packets with 203.0.113.193 (tcp/port 52177), mostly outbound. Triage category C6 (Command and control, exfiltration) with disposition TP.",
+      "evidence_ids": [
+        "EV-632CD52D"
+      ]
+    },
+    {
+      "text": "8 related events were found in the same entities' history (endpoint, network). Closest matches: EV-46C6EFAE Probe traffic hit ws-fin-102 from 198.51.100.182 - 2 packets, tcp/port 3851, 6 bytes answered; EV-418D20AB 10.10.3.102 sent 2 probe packets to web-prod-02 over tcp, service port 1067.",
+      "evidence_ids": [
+        "EV-46C6EFAE",
+        "EV-418D20AB"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts ws-fin-102; internal IPs 10.10.3.102; external IPs 203.0.113.193.",
+      "evidence_ids": [
+        "EV-632CD52D"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1071 Application Layer Protocol by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-632CD52D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "10.10.3.102"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-632CD52D"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.193",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-632CD52D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-632CD52D898A",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-632CD52D"
+      ]
+    }
+  ]
+}

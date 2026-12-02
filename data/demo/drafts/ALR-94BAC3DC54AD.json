@@ -1,0 +1,54 @@
+{
+ "executive_summary": "Triage marked a service-discovery alert from internal 10.10.1.50 against test-vm-01 as benign true positive (authorised activity). The same source probed about ten other internal hosts within roughly 15 minutes, and test-vm-01 shows possible beaconing to 198.51.100.192. The dossier does not confirm an authorised test window, so authorisation is unverified. Escalate to Tier 2 with low severity to confirm the scanning was approved.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational; the broad internal probing from one host justifies Low until authorisation is confirmed.",
+ "confidence": 0.6,
+ "key_findings": [
+  {
+   "text": "Trigger: possible service discovery from 10.10.1.50 to test-vm-01 (10.10.9.20) on tcp port 3918, 2 packets.",
+   "evidence_ids": [
+    "EV-94BAC3DC"
+   ]
+  },
+  {
+   "text": "10.10.1.50 probed many internal hosts in about 15 minutes, including app-prod-01, db-prod-01, dev-lab-01, web-prod-01, backup-01, dev-lab-02 and mail-01.",
+   "evidence_ids": [
+    "EV-8EEF33D2",
+    "EV-EE085157",
+    "EV-05683EC2",
+    "EV-E8929404",
+    "EV-2DE96BFE",
+    "EV-2F43F623",
+    "EV-450C7214"
+   ]
+  },
+  {
+   "text": "test-vm-01 shows a possible beaconing or data-transfer pattern to external 198.51.100.192, 6 packets.",
+   "evidence_ids": [
+    "EV-5A9BB70D"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "test-vm-01",
+  "app-prod-01",
+  "db-prod-01",
+  "dev-lab-01",
+  "dev-lab-02",
+  "mail-01",
+  "web-prod-01",
+  "backup-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-94BAC3DC54AD",
+   "rationale": "Confirm with the owner that the scan from 10.10.1.50 was authorised, and review the beaconing from test-vm-01.",
+   "evidence_ids": [
+    "EV-94BAC3DC",
+    "EV-8EEF33D2",
+    "EV-5A9BB70D"
+   ]
+  }
+ ]
+}

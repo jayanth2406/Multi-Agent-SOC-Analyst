@@ -1,0 +1,47 @@
+{
+  "executive_summary": "An exploit signature fired on tcp/http from external address 198.51.100.77 against web-prod-02 for under half a second. The wider history for web-prod-02 is busy: several other sources were flagged for IDS exploit hits, 203.0.113.227 flooded the host, and a 75-second session with 198.51.100.246 uploaded about 11.6 KB. This looks more like an active probe campaign than authorised activity, so escalate it at low severity rather than closing it as benign.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational with a BTP disposition, but several separate IDS hits and a long outbound transfer on the same host justify a Low severity and a Tier 2 check.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on tcp/http from 198.51.100.77 against web-prod-02; this is the trigger.",
+      "evidence_ids": [
+        "EV-22F4B0E0"
+      ]
+    },
+    {
+      "text": "The IDS flagged possible exploitation of web-prod-02 by 198.51.100.123 (18 packets) and by 10.10.3.102 (9 packets).",
+      "evidence_ids": [
+        "EV-18B0C680",
+        "EV-DCA253BA"
+      ]
+    },
+    {
+      "text": "203.0.113.227 flooded web-prod-02 with 16 packets in 0.178 seconds.",
+      "evidence_ids": [
+        "EV-3F2B9A35"
+      ]
+    },
+    {
+      "text": "web-prod-02 talked to 198.51.100.246 for 75.6 seconds and uploaded 11,607 bytes.",
+      "evidence_ids": [
+        "EV-E57AA952"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-22F4B0E08A15",
+      "rationale": "Check the 75-second upload to 198.51.100.246 and the IDS exploit hits on web-prod-02 before closing.",
+      "evidence_ids": [
+        "EV-22F4B0E0",
+        "EV-E57AA952"
+      ]
+    }
+  ]
+}

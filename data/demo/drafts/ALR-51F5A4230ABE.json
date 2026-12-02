@@ -1,0 +1,73 @@
+{
+  "executive_summary": "A new smb remote session for k.rao opened on web-prod-02 from 10.10.9.20 after 8 failed tries, and triage rated it a true positive. Related endpoint events on ws-hr-104 show unexpected process activity under k.rao (openat by bash, systemd started by k.rao, sshd close), which points to possible account misuse. Reset k.rao's credentials, disable the account, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage rated High, the host is High tier, and the account shows abnormal endpoint activity, so High is kept.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "New remote session for k.rao on web-prod-02 over smb from 10.10.9.20 after 8 failed tries; this is the trigger.",
+      "evidence_ids": [
+        "EV-51F5A423"
+      ]
+    },
+    {
+      "text": "Unexpected openat by bash on ws-hr-104 under account k.rao.",
+      "evidence_ids": [
+        "EV-7EFB8AA1"
+      ]
+    },
+    {
+      "text": "Process systemd started by k.rao on ws-hr-104 with getdents64 activity.",
+      "evidence_ids": [
+        "EV-C8C9A311"
+      ]
+    },
+    {
+      "text": "An sshd close event on ws-hr-104 looked out of place for k.rao.",
+      "evidence_ids": [
+        "EV-E2B7F34E"
+      ]
+    },
+    {
+      "text": "Other auth failures in the same window (10.10.3.104 against dc-01, and a failure burst on app-prod-01 from 203.0.113.194) are not yet linked to k.rao.",
+      "evidence_ids": [
+        "EV-89D89971",
+        "EV-30A9A61E",
+        "EV-5DCF7011"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "ws-hr-104",
+    "k.rao (account)"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "k.rao",
+      "rationale": "Unexpected remote session and abnormal endpoint activity on the account.",
+      "evidence_ids": [
+        "EV-51F5A423"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "k.rao",
+      "rationale": "Disable until the remote session and endpoint activity are reviewed.",
+      "evidence_ids": [
+        "EV-51F5A423",
+        "EV-7EFB8AA1"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-51F5A4230ABE",
+      "rationale": "Hand over with the endpoint activity on ws-hr-104 for review.",
+      "evidence_ids": [
+        "EV-51F5A423",
+        "EV-C8C9A311"
+      ]
+    }
+  ]
+}

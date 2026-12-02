@@ -1,0 +1,14 @@
+{"executive_summary": "dc-01 logged two failed authentications from internal host 10.10.4.201 at 16:06 UTC on 2026-11-06, with account j.thomas among them. Triage rated it as a user error with confidence 0.8 and kept it because dc-01 is a Critical asset and the source repeats. The same account was locked out after six failures from the same internal host earlier that morning, which fits a user repeatedly mistyping a password. No external address is involved, so the alert is closed as benign.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because the trigger involves internal addresses only and the lockouts fit a user error pattern.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Authentication errors piling up on dc-01: 2 failures from 10.10.4.201, with account j.thomas among them, at 16:06 UTC on 2026-11-06.", "evidence_ids": ["EV-3116069D"]},
+{"text": "j.thomas was locked out over kerberos after six failed attempts from 10.10.4.201.", "evidence_ids": ["EV-76B4A730"]},
+{"text": "Account j.thomas hit the lockout threshold via kerberos, with attempts from 10.10.4.201.", "evidence_ids": ["EV-9A28AC97"]},
+{"text": "Successful remote sign-in: it.support at ws-fin-102 from 10.10.4.201, with no earlier failures.", "evidence_ids": ["EV-91650348"]}
+],
+"affected_assets": ["dc-01", "j.thomas"],
+"actions": [
+{"action": "close_benign", "target": "ALR-3116069DC988", "rationale": "Triage dismissed the alert as BTP at confidence 0.8. All events are internal, the lockouts match a user error pattern, and no external address appears in the trigger.", "evidence_ids": ["EV-3116069D", "EV-76B4A730"]}
+]}

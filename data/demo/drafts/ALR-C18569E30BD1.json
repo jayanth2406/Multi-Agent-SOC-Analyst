@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-C18569E30BD1 reports that check web-prod-02: it exchanged 17 packets with 203.0.113.64 (tcp/port 63236), mostly outbound against web-prod-02 from external address 203.0.113.64, timed 2026-11-03 06:55:51 UTC. Triage rated it Informational on a High asset with disposition FP at confidence 1.00, and 17 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as FP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-03 06:55:51 UTC: Check web-prod-02: it exchanged 17 packets with 203.0.113.64 (tcp/port 63236), mostly outbound.",
+   "evidence_ids": [
+    "EV-C18569E3"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-03 01:05:33 UTC: Watch 198.51.100.15: rapid-fire ftp logins against web-prod-02, 3 packets so far.",
+   "evidence_ids": [
+    "EV-31A8CB92"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-03 01:20:09 UTC: Scanning behaviour from 10.10.1.50 toward 10.10.2.11; 2 packets observed against port 2381.",
+   "evidence_ids": [
+    "EV-BCC5C179"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-03 01:25:44 UTC: Availability risk for 10.10.2.11: sustained tcp traffic from 10.10.4.201 at 0.5 pkt/s.",
+   "evidence_ids": [
+    "EV-349A0716"
+   ]
+  },
+  {
+   "text": "Triage set disposition FP at confidence 1.00; 17 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C18569E3"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-C18569E30BD1",
+   "rationale": "Close per the FP triage verdict on web-prod-02; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-C18569E3"
+   ]
+  }
+ ]
+}

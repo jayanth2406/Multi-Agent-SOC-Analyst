@@ -1,0 +1,54 @@
+{
+ "executive_summary": "a.mehta was locked out on dc-01 after 6 bad passwords from internal 10.10.3.101. The same domain controller saw failures from several internal hosts and a lockout of svc_backup after 29 attempts from external 198.51.100.22. Triage rated it benign, but the sustained failures on a Critical-tier domain controller are not a safe close. Escalate to Tier 2 at Low severity.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational and BTP with confidence 0.8. Raised one level to Low because of the multi-source failures on a Critical-tier domain controller.",
+ "confidence": 0.6,
+ "key_findings": [
+  {
+   "text": "Directory locked a.mehta after 6 bad passwords within 8 minutes from 10.10.3.101 (EV-AB8B219C).",
+   "evidence_ids": [
+    "EV-AB8B219C"
+   ]
+  },
+  {
+   "text": "svc_backup was locked out over kerberos after 29 failed attempts from external 198.51.100.22 (EV-B9449441).",
+   "evidence_ids": [
+    "EV-B9449441"
+   ]
+  },
+  {
+   "text": "10.10.3.101 produced 3 rejected kerberos logons at dc-01 (EV-F131AE88) and made a known-bad traffic shape on ws-hr-104 on port 80 (EV-A651BB39).",
+   "evidence_ids": [
+    "EV-F131AE88",
+    "EV-A651BB39"
+   ]
+  },
+  {
+   "text": "10.10.3.104 caused a lockout of k.rao (EV-A7349421) and 10.10.3.102 produced 3 rejected kerberos logons (EV-D368D4A7).",
+   "evidence_ids": [
+    "EV-A7349421",
+    "EV-D368D4A7"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "a.mehta",
+  "svc_backup",
+  "k.rao",
+  "ws-hr-104",
+  "10.10.3.101"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AB8B219CE489",
+   "rationale": "Sustained auth failures on a Critical-tier domain controller need Tier-2 review of the internal sources.",
+   "evidence_ids": [
+    "EV-AB8B219C",
+    "EV-B9449441",
+    "EV-F131AE88"
+   ]
+  }
+ ]
+}

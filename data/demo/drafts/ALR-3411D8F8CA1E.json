@@ -1,0 +1,64 @@
+{
+  "executive_summary": "web-prod-01 (10.10.2.10) received an exploit signature on udp/dns from 203.0.113.117, rated a Low true positive. Several other external sources sent attack-signature or malformed traffic to the same server in the same period, including 203.0.113.45 with an exploit-like payload, 203.0.113.136 and 203.0.113.246 on dns, and 203.0.113.163 with password guessing on ftp. This is a sustained campaign against a public-facing web server. Block the matched sources and escalate to Tier-2.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low on a High-tier asset; raised to Medium because several external sources hit web-prod-01 with attack signatures and password guessing in the same window.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "203.0.113.117 matched an exploit signature on udp/dns against web-prod-01.",
+      "evidence_ids": [
+        "EV-3411D8F8"
+      ]
+    },
+    {
+      "text": "203.0.113.45 sent an exploit-like payload of 2,542 bytes to web-prod-01 on port 55226.",
+      "evidence_ids": [
+        "EV-F8EA75EC"
+      ]
+    },
+    {
+      "text": "203.0.113.136 and 203.0.113.246 sent attack-signature traffic to web-prod-01 over dns.",
+      "evidence_ids": [
+        "EV-4BDE134E",
+        "EV-2422293B"
+      ]
+    },
+    {
+      "text": "203.0.113.163 made repeated password-guessing attempts against web-prod-01 over ftp.",
+      "evidence_ids": [
+        "EV-35B46E15"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.117",
+      "rationale": "Block the source of the matched exploit signature.",
+      "evidence_ids": [
+        "EV-3411D8F8"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.163",
+      "rationale": "Block the password-guessing source.",
+      "evidence_ids": [
+        "EV-35B46E15"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-3411D8F8CA1E",
+      "rationale": "Hand over to Tier-2 to review the wider campaign against web-prod-01.",
+      "evidence_ids": [
+        "EV-3411D8F8",
+        "EV-F8EA75EC"
+      ]
+    }
+  ]
+}

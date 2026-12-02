@@ -1,0 +1,78 @@
+{
+  "executive_summary": "A DNS attack attempt from 10.10.3.101 (ws-fin-101) to mail-01 (10.10.2.30) was marked a true positive. ws-fin-101 is also tied to exploit signatures against web-prod-01, web-prod-02 and test-vm-01, plus a web attack on web-prod-01 with a response size of 264,857. Raise to Medium, isolate ws-fin-101 and block the external source 198.51.100.153 while Tier-2 reviews.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. Exploit activity from the same internal host toward several servers justifies one level higher.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Attack traffic toward mail-01 (10.10.2.30) from 10.10.3.101 on dns: 114 bytes in, 0 bytes back.",
+      "evidence_ids": [
+        "EV-D6FA6ABB"
+      ]
+    },
+    {
+      "text": "Web attack indicator on web-prod-01 from 10.10.3.101 on port 80, with a response size of 264,857.",
+      "evidence_ids": [
+        "EV-84E3EAC6"
+      ]
+    },
+    {
+      "text": "Exploit signatures from 10.10.3.101 to web-prod-02 (tcp/http) and to test-vm-01 (tcp/port 8300, 1.3 seconds).",
+      "evidence_ids": [
+        "EV-C053E499",
+        "EV-D12455A9"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 198.51.100.153 to mail-01 on dns, 114 bytes sent.",
+      "evidence_ids": [
+        "EV-375AC7CA"
+      ]
+    },
+    {
+      "text": "Rapid-fire ftp logins from 10.10.3.101 against web-prod-02, 3 packets so far.",
+      "evidence_ids": [
+        "EV-23C24DB2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30",
+    "ws-fin-101",
+    "10.10.3.101",
+    "web-prod-01",
+    "web-prod-02",
+    "test-vm-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Source of exploit signatures against several servers. Isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-84E3EAC6",
+        "EV-C053E499"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.153",
+      "rationale": "External source of the exploit-like payload to mail-01.",
+      "evidence_ids": [
+        "EV-375AC7CA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D6FA6ABB1F27",
+      "rationale": "Tier-2 to review the large response on web-prod-01 and the exploit attempts against the other servers.",
+      "evidence_ids": [
+        "EV-D6FA6ABB",
+        "EV-84E3EAC6",
+        "EV-D12455A9",
+        "EV-23C24DB2"
+      ]
+    }
+  ]
+}

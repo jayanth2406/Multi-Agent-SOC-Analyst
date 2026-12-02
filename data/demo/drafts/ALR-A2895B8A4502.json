@@ -1,0 +1,61 @@
+{
+  "executive_summary": "ws-eng-202 exchanged two packets with external host 198.51.100.108 on port 52259, mostly outbound, and triage rates this as command-and-control at full confidence. Related events show brute-force attempts against ws-eng-202 from 203.0.113.211, 203.0.113.88 and 198.51.100.6, credential guessing for user n.khan, and a malicious-software indicator involving 198.51.100.254. Isolate ws-eng-202, block 198.51.100.108 and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with a TP disposition, and multiple brute-force and malware signals point at the same host.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-eng-202 exchanged packets with 198.51.100.108 on tcp/52259, mostly outbound, which matches the C6 trigger.",
+      "evidence_ids": [
+        "EV-A2895B8A"
+      ]
+    },
+    {
+      "text": "Brute-force signatures against ws-eng-202 came from 203.0.113.211, 203.0.113.88 and 198.51.100.6 over ssh and ftp.",
+      "evidence_ids": [
+        "EV-D19FFD46",
+        "EV-3E78E630",
+        "EV-3AFFD665"
+      ]
+    },
+    {
+      "text": "Endpoint activity on ws-eng-202 is tied to user n.khan, and a malicious-software indicator on the wire involves 198.51.100.254 and 10.10.4.202.",
+      "evidence_ids": [
+        "EV-0D909BD1",
+        "EV-A2895B8A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.202",
+    "n.khan"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "Containment default for C6 with a TP disposition; the host shows outbound and brute-force activity.",
+      "evidence_ids": [
+        "EV-A2895B8A",
+        "EV-0D909BD1"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.108",
+      "rationale": "External destination of the C6 session; block at the edge.",
+      "evidence_ids": [
+        "EV-A2895B8A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A2895B8A4502",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A2895B8A"
+      ]
+    }
+  ]
+}

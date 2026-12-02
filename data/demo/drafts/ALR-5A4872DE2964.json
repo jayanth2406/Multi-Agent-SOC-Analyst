@@ -1,0 +1,15 @@
+{"executive_summary": "dc-01 recorded authentication errors from 10.10.4.202 including account n.khan, and a burst of 27 rdp failures from 10.10.3.104 against dc-01 within 13 minutes. Triage rated the alert BTP at 0.8 as user error, but the burst is larger than a typo pattern and n.khan was locked out after six bad passwords. Tier-2 should review the dc-01 failure sources before this is closed, since the dossier shows no confirmed success.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because a 27-attempt failure burst against a Critical domain controller is more than a user-error pattern.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Authentication errors on dc-01: 2 from 10.10.4.202 including account n.khan (trigger alert).", "evidence_ids": ["EV-5A4872DE"]},
+{"text": "Repeated rdp authentication failures from 10.10.3.104 against dc-01: 27 in 13 minutes.", "evidence_ids": ["EV-B28FC252"]},
+{"text": "Directory lock on n.khan after 6 bad passwords within 7 minutes from 10.10.4.202.", "evidence_ids": ["EV-12256AD0"]},
+{"text": "n.khan hit the kerberos lockout threshold, with attempts from 10.10.4.202.", "evidence_ids": ["EV-F10C24B1"]},
+{"text": "Failed sign-ins from 10.10.3.104: 4 attempts against dc-01 across one account.", "evidence_ids": ["EV-9629E1F0"]}
+],
+"affected_assets": ["dc-01", "n.khan"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-5A4872DE2964", "rationale": "Tier-2 to confirm whether the 10.10.3.104 rdp burst and the n.khan lockout share a cause before the alert is closed.", "evidence_ids": ["EV-5A4872DE"]}
+]}

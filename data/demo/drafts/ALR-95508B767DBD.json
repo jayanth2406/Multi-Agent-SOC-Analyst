@@ -1,0 +1,80 @@
+{
+ "executive_summary": "k.rao had 10 failed RDP tries and then a new remote session on app-prod-01 from external 198.51.100.205. Other sources sprayed RDP logons against app-prod-01 (198.51.100.36 and 203.0.113.229), and k.rao was locked out and logged on from internal hosts as well. Confidence that the account is compromised is high. Reset and disable k.rao, block the external sources, and escalate to Tier 2.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High; a successful remote session after many failures on a High-tier server with several active sources supports High.",
+ "confidence": 0.85,
+ "key_findings": [
+  {
+   "text": "New RDP session for k.rao on app-prod-01 from 198.51.100.205, after 10 failed tries.",
+   "evidence_ids": [
+    "EV-95508B76"
+   ]
+  },
+  {
+   "text": "198.51.100.36 produced 45 rejected RDP logons at app-prod-01 in 4 minutes.",
+   "evidence_ids": [
+    "EV-E32A3206"
+   ]
+  },
+  {
+   "text": "46 failed RDP sign-ins from 203.0.113.229 against app-prod-01 in 8 minutes.",
+   "evidence_ids": [
+    "EV-B7EEFB81"
+   ]
+  },
+  {
+   "text": "k.rao logged on via smb from internal 10.10.3.102 after 10 failures, and was locked out from 10.10.3.104.",
+   "evidence_ids": [
+    "EV-F55CAFA0",
+    "EV-867E6BA9"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01",
+  "dc-01"
+ ],
+ "actions": [
+  {
+   "action": "reset_credentials",
+   "target": "k.rao",
+   "rationale": "Containment default for this category: the account shows a remote session after repeated failures.",
+   "evidence_ids": [
+    "EV-95508B76"
+   ]
+  },
+  {
+   "action": "disable_user",
+   "target": "k.rao",
+   "rationale": "Containment default for this category until the account use is confirmed.",
+   "evidence_ids": [
+    "EV-95508B76"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.205",
+   "rationale": "External source of the successful remote session; block it at the perimeter.",
+   "evidence_ids": [
+    "EV-95508B76"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.36",
+   "rationale": "External source of 45 rejected RDP logons against app-prod-01.",
+   "evidence_ids": [
+    "EV-E32A3206"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-95508B767DBD",
+   "rationale": "Hand over to a Tier-2 analyst to confirm how the session was obtained and check the other accounts.",
+   "evidence_ids": [
+    "EV-95508B76",
+    "EV-E32A3206"
+   ]
+  }
+ ]
+}

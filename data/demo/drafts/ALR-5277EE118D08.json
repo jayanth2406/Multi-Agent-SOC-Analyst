@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Triage called the app-prod-01 exploit signature from 198.51.100.123 an FP. The same host has a heavier set of external events in the window, including a possible DoS from 198.51.100.91 at 1562.5 packets per second and malware-like traffic from 203.0.113.250. Escalate to Tier 2 to check app-prod-01 before the alert is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and marked it FP, but the heavier external events on app-prod-01 justify Low.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on tcp/http from 198.51.100.123 to app-prod-01 for 0.024 seconds; this is the trigger.",
+      "evidence_ids": [
+        "EV-5277EE11"
+      ]
+    },
+    {
+      "text": "Possible DoS against app-prod-01 from 198.51.100.91 at 1562.5 packets per second.",
+      "evidence_ids": [
+        "EV-C060A37E"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 203.0.113.250 and app-prod-01 on port 47262, 6 packets.",
+      "evidence_ids": [
+        "EV-8B2C8C09"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator on the wire from 198.51.100.102 with 16 tcp packets to app-prod-01.",
+      "evidence_ids": [
+        "EV-0E7224A4"
+      ]
+    },
+    {
+      "text": "svc_deploy ran date on app-prod-01 under an EDR alert, and lab.tester had an sftp-server behaviour hit on the same host.",
+      "evidence_ids": [
+        "EV-0F920B16",
+        "EV-F5A1EA3C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)",
+    "svc_deploy (service account)",
+    "lab.tester (account)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-5277EE118D08",
+      "rationale": "Review the EDR and external events on app-prod-01 before closing the FP.",
+      "evidence_ids": [
+        "EV-5277EE11",
+        "EV-0F920B16"
+      ]
+    }
+  ]
+}

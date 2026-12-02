@@ -1,0 +1,79 @@
+{
+  "executive_summary": "The account it.support was locked out on mail-01 after 24 tries from external IP 198.51.100.113 on 2026-11-13. The same account was then used for successful RDP and remote sign-ins from internal address 10.10.4.201 on several hosts, and other accounts were also locked out or brute-forced in the same window. Triage rated this a true positive at low severity with full confidence. Block 198.51.100.113, reset the it.support credentials, and escalate to Tier 2, because the successful internal logons suggest the account may already be compromised.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Low, but successful remote logons for the same account from 10.10.4.201 after the lockout raise the risk one level. Medium is the cap for one step up.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "it.support was locked out on mail-01 after 24 failed tries from 198.51.100.113. Triage classed this as C2 credential attack, true positive.",
+      "evidence_ids": [
+        "EV-E3FBB149",
+        "EV-4A27DD0B"
+      ]
+    },
+    {
+      "text": "Successful sign-ins for it.support came from internal 10.10.4.201: an RDP logon on ws-fin-102 and a remote sign-in on ws-eng-202 with no earlier failures.",
+      "evidence_ids": [
+        "EV-51FD041C",
+        "EV-60779171"
+      ]
+    },
+    {
+      "text": "Brute-force on mail-01 over rdp from 198.51.100.211 (25 failed logins across 5 accounts) shows a wider attack on the same host.",
+      "evidence_ids": [
+        "EV-DB03B2E5"
+      ]
+    },
+    {
+      "text": "svc_sql was locked out (kerberos) after 11 failed attempts from 203.0.113.66, and svc_backup was used for ssh access to mail-01 from 10.10.5.31 after prior failures.",
+      "evidence_ids": [
+        "EV-321EFF90",
+        "EV-5C682D12"
+      ]
+    },
+    {
+      "text": "Threat intel rated the account name it.support as suspicious on virustotal; the IP has no public reputation.",
+      "evidence_ids": [
+        "EV-E3FBB149"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "it.support",
+    "198.51.100.113",
+    "10.10.4.201",
+    "ws-fin-102",
+    "ws-eng-202",
+    "svc_sql",
+    "svc_backup"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.113",
+      "rationale": "Block the external source of the 24 failed logons against it.support.",
+      "evidence_ids": [
+        "EV-E3FBB149"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "it.support",
+      "rationale": "Reset the account because successful internal logons followed the external lockout.",
+      "evidence_ids": [
+        "EV-51FD041C",
+        "EV-60779171"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E3FBB149BE1B",
+      "rationale": "Hand over to Tier 2 to check the internal RDP sessions from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-E3FBB149",
+        "EV-51FD041C"
+      ]
+    }
+  ]
+}

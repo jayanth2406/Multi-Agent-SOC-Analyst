@@ -1,0 +1,57 @@
+{
+  "executive_summary": "Triage classed the s.iyer lockout from 10.10.3.102 on dc-01 as a benign true positive. The same origin also shows malware-like traffic between 198.51.100.131 and ws-fin-102 (10.10.3.102) and an attack-like request to 10.10.2.20, which triage did not weigh. Escalate to Tier 2 to review ws-fin-102 before the lockout is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP, but malware-like traffic on the same origin host justifies Low.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "s.iyer locked out on dc-01 after 6 bad passwords from 10.10.3.102; this is the trigger.",
+      "evidence_ids": [
+        "EV-524DED89",
+        "EV-C2E0C4A1"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 198.51.100.131 and ws-fin-102 (10.10.3.102) on an unknown service, 8 packets.",
+      "evidence_ids": [
+        "EV-79784D21"
+      ]
+    },
+    {
+      "text": "Attack traffic suspected from 10.10.3.102 toward 10.10.2.20 (ssl, 936 bytes in, 5101 bytes back).",
+      "evidence_ids": [
+        "EV-D4A98E5A"
+      ]
+    },
+    {
+      "text": "Kerberos logons at dc-01 kept failing from 10.10.4.202 and 10.10.4.201 in the same period.",
+      "evidence_ids": [
+        "EV-AE23AC15",
+        "EV-BB154661"
+      ]
+    },
+    {
+      "text": "Account k.rao was locked out on dc-01 after 5 to 6 failures from 10.10.3.104 in the same window.",
+      "evidence_ids": [
+        "EV-D5F13AB8",
+        "EV-A6569008"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "ws-fin-102 (10.10.3.102)",
+    "s.iyer (account)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-524DED8975A3",
+      "rationale": "Review the malware-like traffic on ws-fin-102 and the repeated lockouts before closing.",
+      "evidence_ids": [
+        "EV-524DED89",
+        "EV-79784D21"
+      ]
+    }
+  ]
+}

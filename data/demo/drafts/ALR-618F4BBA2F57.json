@@ -1,0 +1,17 @@
+{"executive_summary": "ws-fin-102 talked to external 198.51.100.163 for 0.082 seconds and uploaded 208 bytes, and triage rated it a true positive at High. The same host sent 206 bytes to 198.51.100.97 and reached 198.51.100.45 over port 8080, and an IDS hit shows 10.10.3.102 exploiting web-prod-02 over ssl with 51 packets. Tier-2 should isolate ws-fin-102, block the two external destinations, and review web-prod-02 for the exploit attempt.",
+"severity": "High",
+"severity_justification": "Kept at High as triage set: a finance workstation shows outbound command-and-control style flows plus an exploitation attempt against a web server.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "External communication from ws-fin-102 to 198.51.100.163 for 0.082 seconds with 208 bytes uploaded (trigger alert).", "evidence_ids": ["EV-618F4BBA"]},
+{"text": "ws-fin-102 sent 206 bytes to external 198.51.100.97 over tcp/8080.", "evidence_ids": ["EV-71764266"]},
+{"text": "ws-fin-102 reached external 198.51.100.45 over port 8080 with 206 bytes uploaded.", "evidence_ids": ["EV-27E09C1D"]},
+{"text": "IDS signature hit: possible exploitation of web-prod-02 over ssl by 10.10.3.102, 51 packets.", "evidence_ids": ["EV-068AD037"]}
+],
+"affected_assets": ["ws-fin-102", "web-prod-02"],
+"actions": [
+{"action": "isolate_host", "target": "ws-fin-102", "rationale": "Repeated outbound command-and-control style flows from a finance workstation; isolate until the host is reviewed.", "evidence_ids": ["EV-618F4BBA"]},
+{"action": "block_ip", "target": "198.51.100.163", "rationale": "External destination of the trigger upload from ws-fin-102.", "evidence_ids": ["EV-618F4BBA"]},
+{"action": "block_ip", "target": "198.51.100.97", "rationale": "External port-8080 destination seen from ws-fin-102.", "evidence_ids": ["EV-71764266"]},
+{"action": "escalate_tier2", "target": "ALR-618F4BBA2F57", "rationale": "Tier-2 to review ws-fin-102 and the exploit attempt against web-prod-02 from the same address.", "evidence_ids": ["EV-618F4BBA"]}
+]}

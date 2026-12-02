@@ -1,0 +1,60 @@
+{
+  "executive_summary": "Triage marked this FP and it was only investigated because of the asset tier, but the history for web-prod-02 contains several malicious-looking events. A session on tcp/4444 from 198.51.100.101, backdoor-like traffic from 203.0.113.56 and a malware indicator tied to 198.51.100.202 and 10.10.5.31 do not fit a clean FP. Escalate to Tier 2 to review web-prod-02 before the alert is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and marked it FP, but corroborating backdoor-like and malicious-session events on web-prod-02 justify one step up to Low.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "The trigger is a heavy-load event on service port 32311 from 198.51.100.202, 36 packets in 0.005 seconds, which is weak on its own.",
+      "evidence_ids": [
+        "EV-50FE8EAD"
+      ]
+    },
+    {
+      "text": "Suspected malicious session to web-prod-02 over tcp/4444 from 198.51.100.101, 620 bytes sent.",
+      "evidence_ids": [
+        "EV-270178F8"
+      ]
+    },
+    {
+      "text": "Traffic resembling a backdoor or worm reached web-prod-02 from 203.0.113.56, 13142 bytes.",
+      "evidence_ids": [
+        "EV-31FB6D3F"
+      ]
+    },
+    {
+      "text": "Malware indicator on the wire involving 198.51.100.202 and 10.10.5.31 over tcp, 138 packets.",
+      "evidence_ids": [
+        "EV-BEF100F9"
+      ]
+    },
+    {
+      "text": "web-prod-02 had an outbound session to 198.51.100.96 and a large or periodic outbound flow to 203.0.113.179 (7 packets).",
+      "evidence_ids": [
+        "EV-D580CE79",
+        "EV-0CD568FC"
+      ]
+    },
+    {
+      "text": "Login-service flood toward 10.10.2.11 from 198.51.100.169, 24 packets over 8.4 seconds.",
+      "evidence_ids": [
+        "EV-4D3F3B6F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-50FE8EADAF86",
+      "rationale": "The FP call rests on weak evidence; the backdoor-like and outbound events on web-prod-02 need a Tier-2 review before closing.",
+      "evidence_ids": [
+        "EV-50FE8EAD",
+        "EV-270178F8",
+        "EV-31FB6D3F"
+      ]
+    }
+  ]
+}

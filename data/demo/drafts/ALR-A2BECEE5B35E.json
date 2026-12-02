@@ -1,0 +1,51 @@
+{
+  "executive_summary": "Attack traffic was suspected toward web-prod-02 (10.10.2.11) from external host 198.51.100.11 over a DNS-service signature, with 114 bytes in and none back. Triage rates it as a true positive at full confidence with Low severity. Related events include a zero-byte session from ws-fin-101 to the same address and a whoami run by svc_deploy on web-prod-02, so block 198.51.100.11 and escalate to Tier 2.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low and the attack drew no response bytes; the asset tier is High, but the rating is held at Low to match triage.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "198.51.100.11 sent 114 bytes to web-prod-02 on a DNS-service signature and received no response, matching the C4 exploitation trigger.",
+      "evidence_ids": [
+        "EV-A2BECEE5"
+      ]
+    },
+    {
+      "text": "A whoami ran on web-prod-02 as svc_deploy, a service account, which adds a host-level signal close to the time of the attack attempt.",
+      "evidence_ids": [
+        "EV-06AF44C3"
+      ]
+    },
+    {
+      "text": "Related traffic includes a zero-byte session from ws-fin-101 to the same external address, so the address is seen in more than one place.",
+      "evidence_ids": [
+        "EV-0D55EF3C",
+        "EV-10B848B3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.11",
+      "rationale": "External attacker address; block at the edge.",
+      "evidence_ids": [
+        "EV-A2BECEE5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A2BECEE5B35E",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A2BECEE5",
+        "EV-06AF44C3"
+      ]
+    }
+  ]
+}

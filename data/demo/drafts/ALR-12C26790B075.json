@@ -1,0 +1,46 @@
+{
+  "executive_summary": "On 2026-11-06 the it.support account made a long run of RDP and remote sign-ins from 10.10.4.201 to ws-fin-102, ws-eng-202, ws-mkt-301, ws-hr-104 and ws-fin-101 over about seven hours. The same source also produced Kerberos failure bursts against dc-01 and lockouts of j.thomas. Triage classed the trigger as authorised (BTP) at 0.95 confidence, but the scale of sessions across finance, HR and engineering hosts is worth a Tier-2 check. Close this alert as benign and open a separate review of the it.support session pattern.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational as authorised; the support-account activity is broad but no malware or exfiltration is recorded.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "it.support logged on remotely to ws-fin-102 and five other workstations from 10.10.4.201 during the day.",
+      "evidence_ids": [
+        "EV-12C26790",
+        "EV-91650348",
+        "EV-5C0C43D8",
+        "EV-8BEBAB76",
+        "EV-CC9958D5"
+      ]
+    },
+    {
+      "text": "The same source produced Kerberos failure bursts against dc-01 and lockouts of j.thomas earlier the same day.",
+      "evidence_ids": [
+        "EV-DA8E6EE0",
+        "EV-76B4A730",
+        "EV-9A28AC97"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "ws-fin-101",
+    "ws-eng-202",
+    "ws-mkt-301",
+    "ws-hr-104",
+    "dc-01",
+    "10.10.4.201",
+    "it.support"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-12C26790B075",
+      "rationale": "Triage dismissed this as BTP; the sessions fit the support role and no malicious evidence is recorded.",
+      "evidence_ids": [
+        "EV-12C26790"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "executive_summary": "ws-eng-202 sent 8682 bytes over HTTP to 198.51.100.135 and was flagged for malicious-software traffic with 198.51.100.33 (16 packets). A separate session from 10.10.9.10 on TCP 4444 and sshd activity under n.khan on the same host support a likely compromise. Confidence is high that the host is compromised. Isolate ws-eng-202, block the external peer, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High, and the host has malware-pattern traffic, a suspected command channel and user-level shell activity, so High is kept.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: 8682 bytes sent over TCP/HTTP between ws-eng-202 and external 198.51.100.135.",
+      "evidence_ids": [
+        "EV-7C2D65A1"
+      ]
+    },
+    {
+      "text": "Suspected malicious session from 10.10.9.10 to ws-eng-202 on TCP port 4444.",
+      "evidence_ids": [
+        "EV-7F4D1E35"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator on the wire between 198.51.100.33 and 10.10.4.202, 16 packets over TCP.",
+      "evidence_ids": [
+        "EV-310A645E"
+      ]
+    },
+    {
+      "text": "ws-eng-202 reported sshd file activity under n.khan on 2026-11-06 at 02:15.",
+      "evidence_ids": [
+        "EV-8CAA1575"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "n.khan",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "Host shows malware-pattern traffic and a suspected command channel; isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-7C2D65A1"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.135",
+      "rationale": "External peer of the 8682-byte malicious session; block at the perimeter.",
+      "evidence_ids": [
+        "EV-7C2D65A1"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7C2D65A1BC48",
+      "rationale": "Hand over to Tier 2 to check the n.khan sshd activity and the other peers.",
+      "evidence_ids": [
+        "EV-8CAA1575"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "executive_summary": "The alert is a single behaviour rule hit for systemd run by svc_deploy on test-vm-01, which is weak on its own and was dismissed by triage. The same host has several unreviewed external contacts in the same window, including an exploit-like payload from 203.0.113.110 and 7 outbound packets to 203.0.113.72. Escalate to Tier 2 to review those contacts before the alert is closed as benign.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and marked it FP, but the unreviewed external contacts on test-vm-01 justify Low.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "Behaviour rule hit: systemd by svc_deploy on test-vm-01 (stat on a user unit path); this is the trigger.",
+      "evidence_ids": [
+        "EV-5171EBA9"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 203.0.113.110 to test-vm-01 on port 21064, 24172 bytes sent.",
+      "evidence_ids": [
+        "EV-CAEA9711"
+      ]
+    },
+    {
+      "text": "Outbound flow from test-vm-01 to external host 203.0.113.72, 7 packets.",
+      "evidence_ids": [
+        "EV-9DADC8D0"
+      ]
+    },
+    {
+      "text": "Malformed input reached test-vm-01 over http from 203.0.113.87, 12 packets.",
+      "evidence_ids": [
+        "EV-6D3FC416"
+      ]
+    },
+    {
+      "text": "Exploit signature matched on tcp/1723 from 198.51.100.180 to test-vm-01 for 0.939 seconds.",
+      "evidence_ids": [
+        "EV-F55F34C9"
+      ]
+    },
+    {
+      "text": "A similar svc_deploy behaviour hit (ls on app-prod-01) occurred in the same window, so the activity is not limited to this host.",
+      "evidence_ids": [
+        "EV-732D9F15"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01 (10.10.9.20)",
+    "app-prod-01",
+    "svc_deploy (service account)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-5171EBA9339E",
+      "rationale": "Check the external contacts from test-vm-01 and the svc_deploy activity on app-prod-01 before closing.",
+      "evidence_ids": [
+        "EV-5171EBA9",
+        "EV-CAEA9711",
+        "EV-732D9F15"
+      ]
+    }
+  ]
+}

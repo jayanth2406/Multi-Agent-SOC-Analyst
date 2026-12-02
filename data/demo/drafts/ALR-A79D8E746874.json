@@ -1,0 +1,56 @@
+{
+  "executive_summary": "Alert ALR-A79D8E746874 is a true positive: web-prod-01 showed heavy HTTP load from 198.51.100.86 over about 42 seconds. Several other external addresses produced the same pattern against web-prod-01 and mail-01 in the same days. The source should be blocked and Tier-2 should check whether the wider pattern is a coordinated flood.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Medium on a High-tier asset. The repeated load pattern from multiple sources is consistent with Medium, not higher, because the impact in the dossier is availability only.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "HTTP service on web-prod-01 was under heavy load from 198.51.100.86, two packets over about 42 seconds, the alert trigger.",
+      "evidence_ids": [
+        "EV-A79D8E74"
+      ]
+    },
+    {
+      "text": "Same pattern from 203.0.113.51 and 203.0.113.93 against web-prod-01 in the preceding hours.",
+      "evidence_ids": [
+        "EV-E112A83B",
+        "EV-C151F90A"
+      ]
+    },
+    {
+      "text": "Flood-like traffic from 198.51.100.170, 11 packets against 10.10.2.10 over about 85 seconds.",
+      "evidence_ids": [
+        "EV-32D39DF2"
+      ]
+    },
+    {
+      "text": "198.51.100.86 also probed mail-01 (10.10.2.30).",
+      "evidence_ids": [
+        "EV-54E2418E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)",
+    "mail-01 (10.10.2.30)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.86",
+      "rationale": "Block the source of the heavy-load session in the alert trigger.",
+      "evidence_ids": [
+        "EV-A79D8E74"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A79D8E746874",
+      "rationale": "Hand over to a Tier-2 analyst to check whether the wider load pattern is a coordinated flood.",
+      "evidence_ids": [
+        "EV-A79D8E74",
+        "EV-32D39DF2"
+      ]
+    }
+  ]
+}

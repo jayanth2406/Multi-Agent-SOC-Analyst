@@ -1,0 +1,46 @@
+{
+  "executive_summary": "Alert ALR-A7919332D75F is a benign true positive: 10.10.1.50 probed a number of internal hosts on several ports. Triage classes this as authorised activity with 0.95 confidence, and all of the traffic is internal, which fits an authorised scanner. Close the alert, and confirm that 10.10.1.50 belongs to an authorised scanning system.",
+  "severity": "Informational",
+  "severity_justification": "Triage rates it Informational. All of the activity is internal probing with no external source, and triage classifies it as authorised.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "The trigger is a short probe from 10.10.1.50 to 10.10.2.50 on port 9877, which triage treats as authorised activity.",
+      "evidence_ids": [
+        "EV-A7919332"
+      ]
+    },
+    {
+      "text": "The same source probed many internal hosts (vpn-01, backup-01, db-prod-01, mail-01, test-vm-01, web-prod-01) with two-packet probes, consistent with a scanner.",
+      "evidence_ids": [
+        "EV-24479BB4",
+        "EV-D77F10AB",
+        "EV-61F5099F",
+        "EV-4A01FAFE"
+      ]
+    },
+    {
+      "text": "The IDS flagged a reconnaissance pattern from 10.10.1.50 against web-prod-01.",
+      "evidence_ids": [
+        "EV-52D0CC18"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "10.10.1.50",
+    "vpn-01",
+    "web-prod-01 (10.10.2.10)",
+    "db-prod-01 (10.10.1.20)"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A7919332D75F",
+      "rationale": "Triage classes this as authorised activity; close it once the scanner's ownership is confirmed.",
+      "evidence_ids": [
+        "EV-A7919332",
+        "EV-52D0CC18"
+      ]
+    }
+  ]
+}

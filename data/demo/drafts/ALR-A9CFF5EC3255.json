@@ -1,0 +1,66 @@
+{
+ "executive_summary": "An exploit signature from 198.51.100.162 hit app-prod-01 (10.10.2.20), and the host shows a wider pattern of external traffic. The pattern includes beaconing to 198.51.100.98, a malicious-software indicator from 198.51.100.205, and a flood at 4638 pps from 203.0.113.229. svc_deploy also has endpoint activity on the host. Block the exploit source and escalate, since the beaconing and flood activity make Low severity too low.",
+ "severity": "Medium",
+ "severity_justification": "Triage rated it Low and TP with confidence 1.0. Raised one level to Medium because of the beaconing, the malware indicator and the svc_deploy endpoint activity on the same host.",
+ "confidence": 0.75,
+ "key_findings": [
+  {
+   "text": "An exploit signature matched on udp/dns from external 198.51.100.162 toward app-prod-01 (EV-A9CFF5EC). Triage marked it a true positive.",
+   "evidence_ids": [
+    "EV-A9CFF5EC"
+   ]
+  },
+  {
+   "text": "app-prod-01 beacons to external 198.51.100.98 (EV-BB7E98B2), and external 203.0.113.196 held a 78-second session with 11607 bytes uploaded (EV-8B56C857).",
+   "evidence_ids": [
+    "EV-BB7E98B2",
+    "EV-8B56C857"
+   ]
+  },
+  {
+   "text": "A malicious-software indicator links 198.51.100.205 and app-prod-01 over 670 tcp packets (EV-96861DC2), and malware-like traffic was seen from 198.51.100.159 (EV-F0DF4E6C).",
+   "evidence_ids": [
+    "EV-96861DC2",
+    "EV-F0DF4E6C"
+   ]
+  },
+  {
+   "text": "svc_deploy has endpoint events on app-prod-01: an sd-executor flag (EV-6020232A) and a uname fstat (EV-E7273B61).",
+   "evidence_ids": [
+    "EV-6020232A",
+    "EV-E7273B61"
+   ]
+  },
+  {
+   "text": "A flood of 4638.8 pps from 203.0.113.229 hit app-prod-01 (EV-F26E8CDA).",
+   "evidence_ids": [
+    "EV-F26E8CDA"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01",
+  "10.10.2.20",
+  "svc_deploy"
+ ],
+ "actions": [
+  {
+   "action": "block_ip",
+   "target": "198.51.100.162",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-A9CFF5EC"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-A9CFF5EC3255",
+   "rationale": "Hand over to a Tier-2 analyst with this report. Beaconing and svc_deploy activity on the host need review.",
+   "evidence_ids": [
+    "EV-A9CFF5EC",
+    "EV-BB7E98B2",
+    "EV-E7273B61"
+   ]
+  }
+ ]
+}

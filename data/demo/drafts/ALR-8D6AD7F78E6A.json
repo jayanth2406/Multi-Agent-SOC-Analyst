@@ -1,0 +1,42 @@
+{
+  "executive_summary": "Service http on app-prod-01 was under heavy load from external 203.0.113.184, with 12 packets over about 98 seconds. The host's history also contains attack-style traffic from other external addresses, none confirmed malicious. This is a short denial-of-service pattern on a High-tier host. Block the source and escalate for Tier-2 review of the wider history.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium and the traffic is brief. The asset tier is High, so Medium is kept.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: 12 packets from 203.0.113.184 held the http service on app-prod-01 under load for 98 seconds.",
+      "evidence_ids": [
+        "EV-8D6AD7F7"
+      ]
+    },
+    {
+      "text": "Attack-style traffic from other external sources also reached app-prod-01 in the same history.",
+      "evidence_ids": [
+        "EV-92175AEA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.184",
+      "rationale": "Block the source of the denial-of-service pattern.",
+      "evidence_ids": [
+        "EV-8D6AD7F7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8D6AD7F78E6A",
+      "rationale": "Hand over to Tier-2 for review of the wider history on app-prod-01.",
+      "evidence_ids": [
+        "EV-8D6AD7F7"
+      ]
+    }
+  ]
+}

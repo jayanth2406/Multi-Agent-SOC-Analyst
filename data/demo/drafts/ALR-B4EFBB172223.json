@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-B4EFBB172223 reports that service http on web-prod-02 under heavy load from 10.10.9.11; 9 packets, 0.145s against web-prod-02, timed 2026-11-05 15:00:50 UTC. Triage rated it Informational on a High asset with disposition BTP at confidence 0.95, and 28 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.95,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-05 15:00:50 UTC: Service http on web-prod-02 under heavy load from 10.10.9.11; 9 packets, 0.145s.",
+   "evidence_ids": [
+    "EV-B4EFBB17"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 09:01:09 UTC: Attack traffic suspected toward 10.10.2.11: source 10.10.4.201, service ssl, 611 bytes in, 155 bytes",
+   "evidence_ids": [
+    "EV-4EAF5CFE"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 09:19:04 UTC: Recon activity logged for 10.10.9.11. Origin 203.0.113.4, protocol tcp, 0.758s of probing.",
+   "evidence_ids": [
+    "EV-3644E183"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-05 09:23:49 UTC: Possible DoS: target 10.10.9.11 (dev-lab-02), source 203.0.113.29, rate 0.2 packets per second.",
+   "evidence_ids": [
+    "EV-6DEF82AC"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.95; 28 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B4EFBB17"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B4EFBB172223",
+   "rationale": "Close per the BTP triage verdict on web-prod-02; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B4EFBB17"
+   ]
+  }
+ ]
+}

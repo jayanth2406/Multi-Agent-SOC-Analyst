@@ -1,0 +1,15 @@
+{"executive_summary": "A two-packet ssh login-service flood against web-prod-02 came from external 203.0.113.140, and triage marked it FP at 0.931. Within the same history, possible password guessing against web-prod-02 ssh came from external 198.51.100.247, and web-prod-02 exchanged traffic with 198.51.100.250 and a worm-profile session from 198.51.100.48. Those ssh attempts are more than the FP label covers, so Tier-2 should review web-prod-02 and block 198.51.100.247.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because repeated ssh password guessing and a worm-profile session reached the same web server.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Login-service flood toward web-prod-02 from external 203.0.113.140: 2 packets over 0.0 seconds on ssh (trigger alert).", "evidence_ids": ["EV-604C6CE8"]},
+{"text": "Possible password guessing against web-prod-02 ssh from external 198.51.100.247.", "evidence_ids": ["EV-A930EC95"]},
+{"text": "Suspicious dns request pattern against 10.10.2.11 from external 203.0.113.140.", "evidence_ids": ["EV-7730B165"]},
+{"text": "Session to web-prod-02 from 198.51.100.48 fits a worm or backdoor profile, 1540 bytes transferred.", "evidence_ids": ["EV-B66B1062"]}
+],
+"affected_assets": ["web-prod-02"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.247", "rationale": "External ssh password-guessing source against web-prod-02; block pending review.", "evidence_ids": ["EV-A930EC95"]},
+{"action": "escalate_tier2", "target": "ALR-604C6CE81757", "rationale": "Tier-2 to check web-prod-02 ssh logs for a success from the guessing sources and to review the worm-profile session.", "evidence_ids": ["EV-604C6CE8"]}
+]}

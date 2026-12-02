@@ -1,0 +1,85 @@
+{
+ "executive_summary": "a.mehta opened a remote ssh session on web-prod-01 from 10.10.5.31 after 3 failed tries. The account then shows a suspicious close event on ws-fin-101 and an ssh session from 10.10.5.31 to ws-fin-101 by it.support. Triage rated this a true positive at Critical with confidence 1.0. Reset and disable a.mehta, block the external ssh source at 203.0.113.84 and escalate to Tier 2 now.",
+ "severity": "Critical",
+ "severity_justification": "Triage rated it Critical and TP with confidence 1.0. A valid account is moving between hosts with failed-login bursts across the estate, which matches account compromise and lateral movement.",
+ "confidence": 0.85,
+ "key_findings": [
+  {
+   "text": "New remote session for a.mehta on web-prod-01 over ssh from 10.10.5.31 after 3 failed tries (EV-ABDF3245). Triage marked it a true positive.",
+   "evidence_ids": [
+    "EV-ABDF3245"
+   ]
+  },
+  {
+   "text": "a.mehta ran a suspicious close event on ws-fin-101 (EV-C67507BC) and a tsm process on the same host (EV-5EC17C1D).",
+   "evidence_ids": [
+    "EV-C67507BC",
+    "EV-5EC17C1D"
+   ]
+  },
+  {
+   "text": "a.mehta was locked out on mail-01 after 16 failures from internal 10.10.9.20 (EV-2131C1DE).",
+   "evidence_ids": [
+    "EV-2131C1DE"
+   ]
+  },
+  {
+   "text": "10.10.5.31 also made a remote logon by s.iyer to mail-01 that reached 6 hosts within 59 minutes (EV-D8DE2664), and an it.support session to ws-fin-101 (EV-9FEB262C).",
+   "evidence_ids": [
+    "EV-D8DE2664",
+    "EV-9FEB262C"
+   ]
+  },
+  {
+   "text": "External 203.0.113.84 made 57 failed ssh attempts against dc-01 in 6 minutes (EV-10181598), and a kerberos burst from 203.0.113.77 hit mail-01 with 54 failures (EV-60914331).",
+   "evidence_ids": [
+    "EV-10181598",
+    "EV-60914331"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "a.mehta",
+  "web-prod-01",
+  "ws-fin-101",
+  "mail-01",
+  "dc-01",
+  "it.support",
+  "s.iyer"
+ ],
+ "actions": [
+  {
+   "action": "reset_credentials",
+   "target": "a.mehta",
+   "rationale": "Containment default for this category. The account is being used from several hosts.",
+   "evidence_ids": [
+    "EV-ABDF3245"
+   ]
+  },
+  {
+   "action": "disable_user",
+   "target": "a.mehta",
+   "rationale": "Containment default for this category.",
+   "evidence_ids": [
+    "EV-ABDF3245"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.84",
+   "rationale": "External ssh brute force against dc-01.",
+   "evidence_ids": [
+    "EV-10181598"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-ABDF32457767",
+   "rationale": "Hand over to a Tier-2 analyst with this report.",
+   "evidence_ids": [
+    "EV-ABDF3245",
+    "EV-D8DE2664"
+   ]
+  }
+ ]
+}

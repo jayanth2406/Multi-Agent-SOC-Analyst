@@ -1,0 +1,56 @@
+{
+  "executive_summary": "The trigger is three bad-password events against dc-01 from 10.10.3.101, which triage marked benign. The surrounding history is busier than the trigger suggests, with repeated kerberos rejections from 10.10.3.101 and 10.10.4.202 on dc-01, a credential-guessing pattern over ssh from 10.10.9.10, and a large external flood toward dc-01 from 203.0.113.182. Nothing here proves compromise, but the domain controller exposure justifies a Tier-2 look before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as benign. Severity is one level up because the domain controller shows a flood and several sources in the same window.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Three bad-password events against dc-01 from 10.10.3.101 within one minute.",
+      "evidence_ids": [
+        "EV-83808EFC"
+      ]
+    },
+    {
+      "text": "10.10.3.101 produced three rejected kerberos logons at dc-01 within three minutes.",
+      "evidence_ids": [
+        "EV-7B2566B9"
+      ]
+    },
+    {
+      "text": "Possible DoS against dc-01 from 203.0.113.182 at about 26,700 packets per second.",
+      "evidence_ids": [
+        "EV-51720B54"
+      ]
+    },
+    {
+      "text": "Credential-guessing pattern over ssh to dc-01 from 10.10.9.10.",
+      "evidence_ids": [
+        "EV-555BCEAE"
+      ]
+    },
+    {
+      "text": "Repeated kerberos failures on dc-01 from 10.10.4.202 and 10.10.3.102 in the same period.",
+      "evidence_ids": [
+        "EV-17D8017A",
+        "EV-EFB61AE0"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.3.101",
+    "10.10.4.202",
+    "10.10.9.10"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-83808EFCC7F0",
+      "rationale": "Triage said benign, but the domain controller shows a flood and several sources. Confirm before closing.",
+      "evidence_ids": [
+        "EV-83808EFC",
+        "EV-51720B54"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "executive_summary": "An attack-like dns flow from 10.10.4.202 hit test-vm-01 (10.10.9.20) and was triaged as a true positive at Low severity. The source, ws-eng-202, has beaconing to 198.51.100.22, an ssh login flood and a long-lived session to 198.51.100.131. The host is a low-tier VM, but the source workstation's activity needs review. Escalate to Tier 2.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Low and TP with confidence 1.0. The asset tier is Low and the trigger is a 114-byte dns probe with no response bytes, so the severity stays at Low.",
+ "confidence": 0.7,
+ "key_findings": [
+  {
+   "text": "An attack-like dns flow from 10.10.4.202 toward test-vm-01 (10.10.9.20), 114 bytes in and 0 bytes back (EV-AAA9D949).",
+   "evidence_ids": [
+    "EV-AAA9D949"
+   ]
+  },
+  {
+   "text": "10.10.4.202 (ws-eng-202) beaconed to external 198.51.100.22 (EV-C8F74249) and held a long-lived session to 198.51.100.131 (EV-ACF1B5C0).",
+   "evidence_ids": [
+    "EV-C8F74249",
+    "EV-ACF1B5C0"
+   ]
+  },
+  {
+   "text": "An ssh login flood from 198.51.100.234 hit 10.10.4.202 (EV-FFD078F2).",
+   "evidence_ids": [
+    "EV-FFD078F2"
+   ]
+  },
+  {
+   "text": "A web attack indicator from 198.51.100.144 hit test-vm-01 (EV-CB7AE484), and test-vm-01 sent 6 bytes to 198.51.100.90 (EV-F13986DC).",
+   "evidence_ids": [
+    "EV-CB7AE484",
+    "EV-F13986DC"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "test-vm-01",
+  "10.10.9.20",
+  "ws-eng-202",
+  "10.10.4.202"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AAA9D94943F9",
+   "rationale": "Hand over to a Tier-2 analyst with this report. The source workstation's beaconing needs review.",
+   "evidence_ids": [
+    "EV-AAA9D949",
+    "EV-C8F74249"
+   ]
+  }
+ ]
+}

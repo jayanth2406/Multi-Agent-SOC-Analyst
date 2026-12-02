@@ -1,0 +1,14 @@
+{"executive_summary": "An rdp session by it.support from 10.10.4.201 reached ws-mkt-301 and other workstations, with successful sign-ins and some failed logons against dc-01 from the same source. Triage classed this as authorised support activity, and the failures against dc-01 are short and do not form a confirmed attack chain. Confidence is moderate because the account is flagged as suspicious by one domain lookup, which is a weak signal. Close the alert as benign and keep the dc-01 failures on watch for a follow-up review.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational because triage dismissed the alert and no correlated event confirms misuse of the account.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "it.support opened an rdp session to ws-mkt-301 from 10.10.4.201, one host within 32 minutes, on 2026-11-10 at 16:44 UTC.", "evidence_ids": ["EV-9A1BAD54"]},
+{"text": "A successful remote sign-in by it.support at ws-fin-102 came from 10.10.4.201 with no earlier failures.", "evidence_ids": ["EV-6E094205"]},
+{"text": "Four bad-password events hit dc-01 from 10.10.4.201 within two minutes.", "evidence_ids": ["EV-4E1EBE04"]},
+{"text": "j.thomas could not log in to dc-01 after five failed kerberos attempts from 10.10.4.201.", "evidence_ids": ["EV-F5A0AF5C"]}
+],
+"affected_assets": ["ws-mkt-301", "ws-fin-102", "dc-01", "it.support", "j.thomas"],
+"actions": [
+{"action": "close_benign", "target": "ALR-9A1BAD545F09", "rationale": "Triage dismissed this as authorised activity (confidence 0.95); the sign-ins are from a known internal address and the dc-01 failures are not linked to a confirmed compromise, so they stay on watch.", "evidence_ids": ["EV-9A1BAD54"]}
+]}

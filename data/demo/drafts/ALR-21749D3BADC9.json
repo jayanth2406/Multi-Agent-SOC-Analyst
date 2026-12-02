@@ -1,0 +1,71 @@
+{
+  "executive_summary": "web-prod-02 made a 1-second external session with 198.51.100.250 and no bytes uploaded, which triage rated a true-positive Critical command-and-control candidate. The host is also under sustained HTTP flooding from internal address 10.10.9.11, with more than 12 heavy-load events in about an hour, and a heavy-load event from 198.51.100.42. Isolate web-prod-02, block 198.51.100.250 and escalate.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated Critical with a high-tier asset and a true-positive disposition. Sustained floods from an internal source and an external session on a production web host support keeping Critical.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "web-prod-02 talked to 198.51.100.250 for 1.06 seconds with no bytes uploaded, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-21749D3B"
+      ]
+    },
+    {
+      "text": "10.10.9.11 has repeatedly flooded web-prod-02 over HTTP and SSL, with many heavy-load events and a 15-packet flood in about 85 seconds.",
+      "evidence_ids": [
+        "EV-A94D1BC6",
+        "EV-2A45919A",
+        "EV-C4AFEF76",
+        "EV-9BEA67D2"
+      ]
+    },
+    {
+      "text": "A heavy-load HTTP event from external 198.51.100.42 (10 packets over 97.8 seconds) hit web-prod-02.",
+      "evidence_ids": [
+        "EV-9422436A"
+      ]
+    },
+    {
+      "text": "A payload-inspection event flagged traffic from 198.51.100.63 to 10.10.2.11 over UDP.",
+      "evidence_ids": [
+        "EV-E2789023"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "10.10.9.11",
+    "198.51.100.250",
+    "198.51.100.42",
+    "198.51.100.63"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "web-prod-02",
+      "rationale": "Containment default for this category. Production web host with an external session and sustained internal flooding.",
+      "evidence_ids": [
+        "EV-21749D3B",
+        "EV-A94D1BC6"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.250",
+      "rationale": "External session with no public reputation. Block at the edge.",
+      "evidence_ids": [
+        "EV-21749D3B"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-21749D3BADC9",
+      "rationale": "Hand over to Tier 2 to check web-prod-02 for compromise and to trace the flooding from 10.10.9.11.",
+      "evidence_ids": [
+        "EV-21749D3B",
+        "EV-C4AFEF76"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{"executive_summary": "A new rdp session for account a.mehta opened on mail-01 from external address 203.0.113.234 after one failed try. The mail server had 51 bad-password events from 203.0.113.141 and 39 rejected imap logons from 198.51.100.253 in the same period, and a.mehta's workstation ws-fin-101 showed an unexpected file open. This looks like account compromise with a successful remote logon, so reset the a.mehta password, block the rdp source, and escalate to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at triage High because a remote logon succeeded from an external address for an account with suspicious endpoint activity on a High-tier server.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "New remote session for a.mehta on mail-01 via rdp from 203.0.113.234, after 1 failed try.", "evidence_ids": ["EV-790D20B2"]},
+{"text": "51 bad-password events for mail-01 came from 203.0.113.141 within 4 minutes.", "evidence_ids": ["EV-82187AD4"]},
+{"text": "198.51.100.253 produced 39 rejected imap logons at mail-01 in 27 minutes.", "evidence_ids": ["EV-C614C18B"]},
+{"text": "An unexpected file-open event by cat was logged on ws-fin-101 under account a.mehta.", "evidence_ids": ["EV-E748790B"]},
+{"text": "Remote access for account svc_sql came from 10.10.3.102 to mail-01 over kerberos.", "evidence_ids": ["EV-A924386E"]}
+],
+"affected_assets": ["mail-01", "ws-fin-101", "a.mehta", "svc_sql"],
+"actions": [
+{"action": "reset_credentials", "target": "a.mehta", "rationale": "A remote rdp logon succeeded after a failed try, and the account shows suspicious endpoint activity; the password should be rotated before the session is reviewed.", "evidence_ids": ["EV-790D20B2", "EV-E748790B"]},
+{"action": "block_ip", "target": "203.0.113.234", "rationale": "External source of the rdp session; blocking it cuts further remote access from this address.", "evidence_ids": ["EV-790D20B2"]},
+{"action": "escalate_tier2", "target": "ALR-790D20B21363", "rationale": "Tier 2 should review the rdp session on mail-01, the svc_sql kerberos access from 10.10.3.102, and the ws-fin-101 activity before deciding on disabling a.mehta.", "evidence_ids": ["EV-790D20B2", "EV-A924386E", "EV-82187AD4"]}
+]}

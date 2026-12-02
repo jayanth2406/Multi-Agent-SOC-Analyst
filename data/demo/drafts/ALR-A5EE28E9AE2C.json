@@ -1,0 +1,42 @@
+{
+  "executive_summary": "Internal host 10.10.1.50 probed port 111 on app-prod-01 (10.10.2.20) for 0.656 seconds, a port-scan pattern. Triage classed this as authorised activity (BTP, confidence 0.95) with the asset_tier and repeat_source safeguards applied, and both endpoints are internal. Close it as benign, while noting that 10.10.1.50 also appears in the earlier scan alert ALR-A50A903B8F5B.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with a BTP disposition, and both endpoints are internal with no external indicator.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "10.10.1.50 probed port 111 on app-prod-01 (10.10.2.20) for 0.656 seconds, the trigger for the B1 port-scan alert.",
+      "evidence_ids": [
+        "EV-A5EE28E9"
+      ]
+    },
+    {
+      "text": "Triage applied the asset_tier and repeat_source safeguards and dismissed the activity as authorised.",
+      "evidence_ids": [
+        "EV-0402E4E2"
+      ]
+    },
+    {
+      "text": "Both endpoints are internal and the correlated history shows no external indicator tied to this scan.",
+      "evidence_ids": [
+        "EV-05683EC2",
+        "EV-1B415A7D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "10.10.1.50"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A5EE28E9AE2C",
+      "rationale": "Triage dismissed this as authorised internal activity with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A5EE28E9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "executive_summary": "Triage marked four bad-password events for dc-01 from internal 10.10.3.102 as user error at confidence 0.8. The dossier shows 44 related auth and network events in the window, including lockouts of several accounts and 37 bad-password events from external 203.0.113.95 against dc-01. The volume against the domain controller is too high to close on the triage verdict, so raise it to Low and escalate for Tier-2 review.",
+  "severity": "Low",
+  "severity_justification": "Raised one level above triage Informational because the domain controller shows 44 related auth and network events.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Triage classed it as B2 user error, BTP at confidence 0.8, with asset_tier and repeat_source safeguards.",
+      "evidence_ids": [
+        "EV-D1A3869C"
+      ]
+    },
+    {
+      "text": "a.mehta was locked out following 5 failed attempts from internal 10.10.3.101.",
+      "evidence_ids": [
+        "EV-098F1977"
+      ]
+    },
+    {
+      "text": "A login failure burst on dc-01 came from external 203.0.113.192 (39 failures across 7 accounts), and password guessing came from 198.51.100.29.",
+      "evidence_ids": [
+        "EV-FC5DA50B",
+        "EV-9419A22D"
+      ]
+    },
+    {
+      "text": "The account adm.rahul appears in 37 bad-password events from external 203.0.113.95.",
+      "evidence_ids": [
+        "EV-9087B544"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.3.102",
+    "s.iyer"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D1A3869C4225",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D1A3869C"
+      ]
+    }
+  ]
+}

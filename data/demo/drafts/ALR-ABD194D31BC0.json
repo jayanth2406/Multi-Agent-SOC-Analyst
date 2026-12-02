@@ -1,0 +1,66 @@
+{
+ "executive_summary": "lab.tester ran grep on dev-lab-01 and the trigger reads only locale files, so it is weak on its own. Around it, svc_deploy ran a sh process exit on dev-lab-01, dev-lab-01 received a malformed-input flow with 44 packets from 198.51.100.114, and it sent outbound traffic to 203.0.113.133. Triage rated it a true positive at Medium. Isolate dev-lab-01 and escalate to Tier 2 to decide whether the host is compromised.",
+ "severity": "Medium",
+ "severity_justification": "Triage rated it Medium and TP with confidence 0.932. The trigger is weak, but the combination of svc_deploy process activity, external malformed input and outbound flow on the same dev host supports Medium.",
+ "confidence": 0.55,
+ "key_findings": [
+  {
+   "text": "lab.tester ran grep on dev-lab-01 and opened locale files (EV-ABD194D3). The trigger alone looks like normal tooling.",
+   "evidence_ids": [
+    "EV-ABD194D3"
+   ]
+  },
+  {
+   "text": "svc_deploy has an unexpected sched_process_exit by sh on dev-lab-01 (EV-5A4EFF08).",
+   "evidence_ids": [
+    "EV-5A4EFF08"
+   ]
+  },
+  {
+   "text": "Malformed input reached dev-lab-01 from 198.51.100.114 over 44 packets (EV-C0941FEB), and 198.51.100.146 sent an attack-signature udp/dns flow (EV-2917AD56).",
+   "evidence_ids": [
+    "EV-C0941FEB",
+    "EV-2917AD56"
+   ]
+  },
+  {
+   "text": "dev-lab-01 sent a large or periodic outbound flow to external 203.0.113.133 (EV-36E4517B).",
+   "evidence_ids": [
+    "EV-36E4517B"
+   ]
+  },
+  {
+   "text": "sshd on dev-lab-01 was flagged under j.thomas (EV-81AD2FAE), and repeated ssh logins came from 10.10.4.202 (EV-D90472FE).",
+   "evidence_ids": [
+    "EV-81AD2FAE",
+    "EV-D90472FE"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dev-lab-01",
+  "lab.tester",
+  "svc_deploy",
+  "j.thomas"
+ ],
+ "actions": [
+  {
+   "action": "isolate_host",
+   "target": "dev-lab-01",
+   "rationale": "Containment default for this category. The host has svc_deploy process activity and outbound traffic.",
+   "evidence_ids": [
+    "EV-ABD194D3",
+    "EV-5A4EFF08",
+    "EV-36E4517B"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-ABD194D31BC0",
+   "rationale": "Hand over to a Tier-2 analyst with this report.",
+   "evidence_ids": [
+    "EV-ABD194D3"
+   ]
+  }
+ ]
+}

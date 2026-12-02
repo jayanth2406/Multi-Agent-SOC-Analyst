@@ -1,0 +1,57 @@
+{
+  "executive_summary": "Traffic from 10.10.5.31 to dev-lab-01 (10.10.9.10) matched an attack signature on dns. The lab host also has a credential-guessing pattern over ssh from 203.0.113.185, an unexpected systemd openat under svc_deploy, and an outbound session to 198.51.100.148. We are moderately confident the lab host is being probed and possibly used by an attacker. Block the credential-guessing source and escalate to Tier 2 to check the svc_deploy activity.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated this Low. Credential guessing and unexpected service-account activity on the same lab host raise it one level to Medium.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "10.10.5.31 sent a dns request to dev-lab-01 that matched an attack signature, with 114 bytes in and none back.",
+      "evidence_ids": [
+        "EV-E9F15707"
+      ]
+    },
+    {
+      "text": "A credential-guessing pattern on ssh from 203.0.113.185 opened session after session to dev-lab-01.",
+      "evidence_ids": [
+        "EV-BDE1DD8C"
+      ]
+    },
+    {
+      "text": "An unexpected openat by systemd on dev-lab-01 was attributed to the svc_deploy account.",
+      "evidence_ids": [
+        "EV-57CC3EF8"
+      ]
+    },
+    {
+      "text": "dev-lab-01 talked to 198.51.100.148 for 0.077s and uploaded 207 bytes.",
+      "evidence_ids": [
+        "EV-A2025374"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "10.10.9.10",
+    "10.10.5.31",
+    "svc_deploy account"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.185",
+      "rationale": "Source of the credential-guessing pattern on dev-lab-01. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-BDE1DD8C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E9F15707A140",
+      "rationale": "Tier 2 should check the svc_deploy openat on dev-lab-01 and whether the ssh guessing succeeded.",
+      "evidence_ids": [
+        "EV-57CC3EF8",
+        "EV-E9F15707"
+      ]
+    }
+  ]
+}

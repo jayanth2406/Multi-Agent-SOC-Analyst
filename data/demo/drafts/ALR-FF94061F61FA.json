@@ -1,0 +1,38 @@
+{
+  "executive_summary": "Triage classed a two-packet probe from 10.10.1.50 to port 50500 on mail-01 (10.10.2.30) as authorised activity at 0.95 confidence. The same internal source touched several other internal hosts between 01:00 and 01:17 UTC, which is consistent with an authorised scan. There is no external source for this trigger. Close as benign, and ask the owning team to confirm that 10.10.1.50 is an authorised scanner.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with BTP at confidence 0.95. All activity is internal.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Probe from 10.10.1.50 to port 50500 at 10.10.2.30 (mail-01) in under a second.",
+      "evidence_ids": [
+        "EV-FF94061F"
+      ]
+    },
+    {
+      "text": "The same source probed web-prod-02, backup-01, vpn-01 and web-prod-01 between 01:00 and 01:17 UTC.",
+      "evidence_ids": [
+        "EV-8652B296",
+        "EV-D77F10AB",
+        "EV-61F5099F",
+        "EV-7DEE5E3D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.1.50",
+    "10.10.2.30"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-FF94061F61FA",
+      "rationale": "Triage BTP; internal-only probing consistent with an authorised scan; no external indicator.",
+      "evidence_ids": [
+        "EV-FF94061F"
+      ]
+    }
+  ]
+}

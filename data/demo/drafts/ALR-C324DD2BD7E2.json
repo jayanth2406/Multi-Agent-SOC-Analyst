@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Alert ALR-C324DD2BD7E2 reports that enumeration attempt? 10.10.1.50 kept knocking on port 458 at 10.10.2.30 for 0.0 seconds against mail-01, timed 2026-11-03 03:23:42 UTC. Triage rated it Informational on a High asset with disposition BTP at confidence 0.95, and 29 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.95,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-03 03:23:42 UTC: Enumeration attempt? 10.10.1.50 kept knocking on port 458 at 10.10.2.30 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-C324DD2B"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 22:37:31 UTC: Exploit-like payload from 203.0.113.95 to mail-01 (10.10.2.30) on port 179: 534 bytes sent, 268 retu",
+   "evidence_ids": [
+    "EV-D4F5DEEE"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 23:17:05 UTC: Possible password guessing against mail-01 ssh from 203.0.113.83.",
+   "evidence_ids": [
+    "EV-51712CF4"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 23:33:33 UTC: Repeated connection attempts from 198.51.100.65 to ftp on mail-01 (10.10.2.30): 24 packets in 8.938s",
+   "evidence_ids": [
+    "EV-A0837979"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.95; 29 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C324DD2B"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "mail-01"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-C324DD2BD7E2",
+   "rationale": "Close per the BTP triage verdict on mail-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-C324DD2B"
+   ]
+  }
+ ]
+}

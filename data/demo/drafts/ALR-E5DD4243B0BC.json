@@ -1,0 +1,79 @@
+{
+  "executive_summary": "A port scan from external IP 198.51.100.180 hit port 1151 on ws-fin-101 (10.10.3.101) on 2026-11-06. Triage rated it a low-severity true positive reconnaissance event. The same workstation shows a remote-access malware session with 203.0.113.233, an exploit attempt on app-prod-01, backdoor-like traffic toward web-prod-02, and an 11.6 KB upload to 203.0.113.122. Triage did not weigh these. Isolate ws-fin-101, block the external IPs, and escalate to Tier 2 as a possible data-theft case.",
+  "severity": "High",
+  "severity_justification": "The scan alone is Low, but the same workstation shows a remote-access malware session and an upload of about 11.6 KB to an external host. That is one level above Low.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "198.51.100.180 scanned port 1151 on ws-fin-101 for 0.0 seconds. Triage classed this as C1 reconnaissance, true positive.",
+      "evidence_ids": [
+        "EV-E5DD4243"
+      ]
+    },
+    {
+      "text": "ws-fin-101 was in a session that looks like remote-access malware with peer 203.0.113.233.",
+      "evidence_ids": [
+        "EV-996BF891"
+      ]
+    },
+    {
+      "text": "ws-fin-101 uploaded 11607 bytes to 203.0.113.122 in 0.248 seconds, and sent 210 bytes to 198.51.100.117.",
+      "evidence_ids": [
+        "EV-E8DD6CF6",
+        "EV-9C66AA03"
+      ]
+    },
+    {
+      "text": "10.10.3.101 sent an exploit-like request to app-prod-01 over http (16 packets) and backdoor-like traffic of 7804 bytes to web-prod-02.",
+      "evidence_ids": [
+        "EV-9002CC68",
+        "EV-040CE1B5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "198.51.100.180",
+    "203.0.113.233",
+    "203.0.113.122",
+    "app-prod-01",
+    "web-prod-02"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Contain the workstation in a remote-access malware session with an external peer.",
+      "evidence_ids": [
+        "EV-996BF891",
+        "EV-E8DD6CF6"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.180",
+      "rationale": "Block the external scanner.",
+      "evidence_ids": [
+        "EV-E5DD4243"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.233",
+      "rationale": "Block the remote-access malware peer.",
+      "evidence_ids": [
+        "EV-996BF891"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E5DD4243B0BC",
+      "rationale": "Hand over to Tier 2 as a possible data-theft case, with the upload to 203.0.113.122.",
+      "evidence_ids": [
+        "EV-E5DD4243",
+        "EV-E8DD6CF6"
+      ]
+    }
+  ]
+}

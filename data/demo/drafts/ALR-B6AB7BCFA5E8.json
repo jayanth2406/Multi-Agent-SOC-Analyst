@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Suspicious outbound communication on web-prod-02 from external address 198.51.100.40 was recorded at 2026-11-11 03:12:26 UTC: Check web-prod-02: it exchanged 2 packets with 198.51.100.40 (tcp/port 52323), mostly outbound. Triage rated it Critical on a High asset with disposition TP at confidence 1.00, and 15 related events in the same entity history were correlated. Recommended response: block 198.51.100.40 at the perimeter; hand off to Tier 2 with this report. External reputation for 198.51.100.40 is unknown because the threat feeds returned no verdict.",
+ "severity": "Critical",
+ "severity_justification": "Kept at triage severity Critical: a TP verdict with 15 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-11 03:12:26 UTC: Check web-prod-02: it exchanged 2 packets with 198.51.100.40 (tcp/port 52323), mostly outbound.",
+   "evidence_ids": [
+    "EV-B6AB7BCF"
+   ]
+  },
+  {
+   "text": "Related endpoint event at 2026-11-10 22:58:26 UTC: j.thomas on web-prod-02 triggered openat through who. Details: [{'name': 'dirfd', 'type': 'int', 'va",
+   "evidence_ids": [
+    "EV-CEEBD8D5"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 00:44:54 UTC: Unusual outbound traffic from web-prod-02 to 203.0.113.213 on port 8080.",
+   "evidence_ids": [
+    "EV-4D403935"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 00:51:52 UTC: Malware-like traffic between 10.10.9.20 and web-prod-02 (10.10.2.11) on port 1099: 16 packets.",
+   "evidence_ids": [
+    "EV-F313912E"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 15 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B6AB7BCF"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B6AB7BCFA5E8",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-B6AB7BCF"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.40",
+   "rationale": "External source 198.51.100.40 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-B6AB7BCF"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "executive_summary": "198.51.100.15 made 36 failed logins against dc-01 for lab.tester and svc_sql, and triage rated it a true positive on a Critical-tier domain controller. Other external sources hit dc-01 and app-prod-01 in the same period, including 38 failed ssh logins from 198.51.100.217. Block 198.51.100.15 and 198.51.100.217, and escalate to Tier 2 to check for any successful logon.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium; a Critical-tier domain controller with several external sources hitting it justifies High.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "36 failed logins on dc-01 from 198.51.100.15 for lab.tester and svc_sql; this is the trigger.",
+      "evidence_ids": [
+        "EV-537A1ADF"
+      ]
+    },
+    {
+      "text": "38 failed ssh logins against dc-01 from 198.51.100.217 in 26 minutes.",
+      "evidence_ids": [
+        "EV-DB330BA8"
+      ]
+    },
+    {
+      "text": "6 accounts failed to log in 56 times to app-prod-01 from 198.51.100.204.",
+      "evidence_ids": [
+        "EV-53E7F178"
+      ]
+    },
+    {
+      "text": "n.khan was locked out on dc-01 after 13 tries from 198.51.100.163.",
+      "evidence_ids": [
+        "EV-B31D91B1"
+      ]
+    },
+    {
+      "text": "Logon anomaly for lab.tester: an ssh session to mail-01 from internal host 10.10.3.101 across 3 hosts in 30 minutes.",
+      "evidence_ids": [
+        "EV-AD7AEE71"
+      ]
+    },
+    {
+      "text": "svc_backup had an ssh session to dc-01 from internal host 10.10.9.10.",
+      "evidence_ids": [
+        "EV-101E91E9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "app-prod-01",
+    "mail-01",
+    "lab.tester (account)",
+    "svc_sql (account)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.15",
+      "rationale": "Contain the external source of the credential attack on dc-01.",
+      "evidence_ids": [
+        "EV-537A1ADF"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.217",
+      "rationale": "Contain the external source of the 38 ssh failures against dc-01.",
+      "evidence_ids": [
+        "EV-DB330BA8"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-537A1ADF7CD6",
+      "rationale": "Check for successful logons on lab.tester and svc_sql and review the lab.tester ssh sessions.",
+      "evidence_ids": [
+        "EV-537A1ADF",
+        "EV-AD7AEE71"
+      ]
+    }
+  ]
+}

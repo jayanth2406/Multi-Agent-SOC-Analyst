@@ -1,0 +1,67 @@
+{
+  "executive_summary": "On 2026-11-07 ws-hr-104 uploaded 207 bytes to 203.0.113.241 in a 0.15-second session, and the same host also shows a beaconing-like flow to 203.0.113.178, a malicious-software indicator shared with 10.10.4.202, and a suspicious execution by k.rao. Triage classed it as a true positive at 1.0 confidence with High severity. Isolate ws-hr-104, block 203.0.113.241, and escalate to Tier-2 to check for command-and-control and data exfiltration from the HR workstation.",
+  "severity": "High",
+  "severity_justification": "Triage rated it High; the outbound uploads, beaconing-like flow and suspicious execution on ws-hr-104 support keeping it at High.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "ws-hr-104 uploaded 207 bytes to 203.0.113.241 in a 0.15-second session, which is the trigger.",
+      "evidence_ids": [
+        "EV-1BA8E179"
+      ]
+    },
+    {
+      "text": "A possible beaconing or data-transfer flow from ws-hr-104 to 203.0.113.178 has seven packets in the window.",
+      "evidence_ids": [
+        "EV-5023D354"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator on the wire links ws-hr-104 with 10.10.4.202 and 106 TCP packets.",
+      "evidence_ids": [
+        "EV-53A8F0FD"
+      ]
+    },
+    {
+      "text": "A suspicious execution on ws-hr-104 by k.rao used openat through stat, which fits the same host activity.",
+      "evidence_ids": [
+        "EV-E2239AD4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "k.rao",
+    "203.0.113.241",
+    "203.0.113.178"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-hr-104",
+      "rationale": "Outbound uploads and beaconing-like flows from the HR workstation need containment while the host is checked.",
+      "evidence_ids": [
+        "EV-1BA8E179",
+        "EV-5023D354"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.241",
+      "rationale": "Containment default for this category; it is the destination of the upload.",
+      "evidence_ids": [
+        "EV-1BA8E179"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1BA8E1799045",
+      "rationale": "Possible C2 and exfiltration on an HR workstation needs a Tier-2 investigation.",
+      "evidence_ids": [
+        "EV-1BA8E179",
+        "EV-53A8F0FD",
+        "EV-E2239AD4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "executive_summary": "test-vm-01 (10.10.9.20) sent 206 bytes to external address 203.0.113.200 in 0.1 seconds, which triage classed as command and control or exfiltration (true positive, full confidence). The same host shows outbound periodic traffic to 198.51.100.97, unexpected sshd system calls under lab.tester and svc_deploy, and inbound scanning and exploit traffic from several hosts. Isolate test-vm-01, block the external address, and escalate to Tier 2 now.",
+  "severity": "High",
+  "severity_justification": "Kept at High as triage set: the host sent data to an external address, shows exploit activity, and has unexplained system calls under two accounts.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "test-vm-01 (10.10.9.20) sent 206 bytes to external 203.0.113.200 in 0.1 s, classed as C6 command and control or exfiltration (T1071).",
+      "evidence_ids": [
+        "EV-40DEBC6B"
+      ]
+    },
+    {
+      "text": "A large or periodic outbound flow from test-vm-01 to external 198.51.100.97 (2 packets) follows the same pattern.",
+      "evidence_ids": [
+        "EV-774B3654"
+      ]
+    },
+    {
+      "text": "Behaviour rule hits on test-vm-01: an sshd getdents64 under lab.tester and an sshd security_file_open by svc_deploy.",
+      "evidence_ids": [
+        "EV-52413B4D",
+        "EV-58F1A52B"
+      ]
+    },
+    {
+      "text": "Inbound scanning and exploit traffic reached test-vm-01 from 203.0.113.14 (15 packets) and from 10.10.3.101 (1.3 s exploit signature).",
+      "evidence_ids": [
+        "EV-5C437842",
+        "EV-D12455A9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01 (10.10.9.20)",
+    "203.0.113.200 (external)",
+    "lab.tester",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "test-vm-01",
+      "rationale": "Outbound transfer to an external address plus behaviour-rule hits; containment default for this category.",
+      "evidence_ids": [
+        "EV-40DEBC6B",
+        "EV-52413B4D"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.200",
+      "rationale": "External destination of the 206-byte upload.",
+      "evidence_ids": [
+        "EV-40DEBC6B"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-40DEBC6BDF9C",
+      "rationale": "Hand over the host timeline and the svc_deploy behaviour hits to Tier 2.",
+      "evidence_ids": [
+        "EV-40DEBC6B",
+        "EV-58F1A52B"
+      ]
+    }
+  ]
+}

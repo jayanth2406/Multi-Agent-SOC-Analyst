@@ -1,0 +1,90 @@
+{
+  "executive_summary": "app-prod-01 (10.10.2.20) made an external connection to 203.0.113.175 for 0.07 seconds and uploaded 206 bytes. Triage rated it a true positive at full confidence and Critical. The host also shows malware-like traffic with 10.10.9.20, a malware signature from 10.10.3.104, a suspected malicious session from 198.51.100.216, and suspicious svc_deploy execution. Isolate app-prod-01 now, block 203.0.113.175 and 198.51.100.216, rotate svc_deploy's credentials after containment and escalate immediately.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated Critical. Malware signatures and a suspicious svc_deploy execution on a high-tier production host confirm the rating.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "External communication from app-prod-01 to 203.0.113.175: 0.071 seconds, 206 bytes uploaded.",
+      "evidence_ids": [
+        "EV-D76D89D5"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 10.10.9.20 and app-prod-01 on http, 16 packets.",
+      "evidence_ids": [
+        "EV-9C261AEB"
+      ]
+    },
+    {
+      "text": "Malware signature from 10.10.3.104 to app-prod-01 (10.10.2.20) on an unknown service.",
+      "evidence_ids": [
+        "EV-382CEA1F"
+      ]
+    },
+    {
+      "text": "Suspected malicious session to app-prod-01 from 198.51.100.216, 2,050 bytes over udp/3533.",
+      "evidence_ids": [
+        "EV-3B597525"
+      ]
+    },
+    {
+      "text": "Suspicious execution on app-prod-01: access call by systemd under svc_deploy.",
+      "evidence_ids": [
+        "EV-6D36EB38"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "svc_deploy",
+    "10.10.9.20",
+    "10.10.3.104"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Upload to an external host plus malware signatures on a production server. Isolate now.",
+      "evidence_ids": [
+        "EV-D76D89D5",
+        "EV-9C261AEB"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.175",
+      "rationale": "Destination of the flagged upload, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D76D89D5"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.216",
+      "rationale": "Source of the suspected malicious session to the host.",
+      "evidence_ids": [
+        "EV-3B597525"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "svc_deploy",
+      "rationale": "Service account ran a suspicious execution on the host. Rotate after containment, coordinating with the service owners so deployments are not broken.",
+      "evidence_ids": [
+        "EV-6D36EB38"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D76D89D5EA6F",
+      "rationale": "Immediate Tier-2 review of the malware signatures and the svc_deploy execution.",
+      "evidence_ids": [
+        "EV-D76D89D5",
+        "EV-382CEA1F",
+        "EV-6D36EB38"
+      ]
+    }
+  ]
+}

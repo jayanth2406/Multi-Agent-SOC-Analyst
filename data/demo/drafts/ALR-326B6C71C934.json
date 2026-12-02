@@ -1,0 +1,78 @@
+{
+  "executive_summary": "ws-hr-104 (10.10.3.104) exchanged 6 packets with 198.51.100.138 on tcp/8080, mostly outbound, and triage rated it a high-severity true positive. The host also sent a malware-signature flow to 10.10.9.20, sent large outbound flows to 198.51.100.179 and 198.51.100.16, and produced a flood of about 666,667 packets per second at dc-01. This points to a compromised host that is sending data out and disrupting services. Isolate ws-hr-104, block its external peers, and escalate.",
+  "severity": "High",
+  "severity_justification": "Matches triage High; the host shows malware, outbound flows, and a DoS-like flood against dc-01.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "ws-hr-104 exchanged 6 packets with 198.51.100.138 on tcp/8080, mostly outbound.",
+      "evidence_ids": [
+        "EV-326B6C71"
+      ]
+    },
+    {
+      "text": "A malware signature fired on traffic from 10.10.3.104 to 10.10.9.20 (test-vm-01) over http.",
+      "evidence_ids": [
+        "EV-54DACA26"
+      ]
+    },
+    {
+      "text": "10.10.3.104 sent a DoS-like flood at dc-01 (10.10.1.10) at about 666,667 packets per second.",
+      "evidence_ids": [
+        "EV-5DB83183"
+      ]
+    },
+    {
+      "text": "Large or periodic outbound flows went from ws-hr-104 to 198.51.100.179 and 198.51.100.16.",
+      "evidence_ids": [
+        "EV-8D2068F2",
+        "EV-8712CAD3"
+      ]
+    },
+    {
+      "text": "A k.rao session on ws-hr-104 ran unlinkat through rm, a file-deletion action to review.",
+      "evidence_ids": [
+        "EV-53E01F51"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "dc-01",
+    "test-vm-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-hr-104",
+      "rationale": "Contain the host: outbound command-and-control-style traffic and a DoS-like flood.",
+      "evidence_ids": [
+        "EV-326B6C71"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.138",
+      "rationale": "Block the command-and-control peer.",
+      "evidence_ids": [
+        "EV-326B6C71"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.179",
+      "rationale": "Block the external host receiving large outbound flows.",
+      "evidence_ids": [
+        "EV-8D2068F2"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-326B6C71C934",
+      "rationale": "Hand over to Tier-2 with this report.",
+      "evidence_ids": [
+        "EV-326B6C71"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "executive_summary": "dev-lab-02 saw a port sweep from internal host 10.10.1.50 toward 10.10.9.11, which triage dismissed as authorised activity (BTP). The history shows 10.10.1.50 probing several other internal hosts within about 20 minutes, including app-prod-01, db-prod-01, dev-lab-01 and web-prod-01. Internal scanning of this breadth is not a benign pattern, so Tier 2 should confirm with the owner of 10.10.1.50 before closing. Severity stays Low because the dossier shows no exploit.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational, so Low is the highest step allowed. The internal scan is the reason for escalating rather than closing.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: 2 packets from 10.10.1.50 to dev-lab-02 on tcp/port 1022, rated BTP at 0.95 confidence because of repeat_source.",
+      "evidence_ids": [
+        "EV-EEAFCBDC"
+      ]
+    },
+    {
+      "text": "Between 01:00Z and 01:20Z on 2026-11-03, 10.10.1.50 probed app-prod-01, db-prod-01, dev-lab-01 and web-prod-01.",
+      "evidence_ids": [
+        "EV-8EEF33D2",
+        "EV-EE085157",
+        "EV-05683EC2",
+        "EV-0402E4E2"
+      ]
+    },
+    {
+      "text": "10.10.1.50 also probed backup-01 and mail-01, each with 2 packets.",
+      "evidence_ids": [
+        "EV-2DE96BFE",
+        "EV-450C7214"
+      ]
+    },
+    {
+      "text": "External 198.51.100.84 drove abnormal volume against dev-lab-02 on port 55019, and 198.51.100.14 probed the same host earlier.",
+      "evidence_ids": [
+        "EV-C01B7CEA",
+        "EV-2B034125"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "10.10.1.50 (internal scanner)",
+    "dev-lab-02 (10.10.9.11)",
+    "db-prod-01 (10.10.1.20)",
+    "app-prod-01 (10.10.2.20)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EEAFCBDCE7C6",
+      "rationale": "Tier 2 should confirm with the owner of 10.10.1.50 whether this internal scan is authorised.",
+      "evidence_ids": [
+        "EV-EEAFCBDC",
+        "EV-8EEF33D2"
+      ]
+    }
+  ]
+}

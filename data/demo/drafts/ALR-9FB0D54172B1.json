@@ -1,0 +1,18 @@
+{"executive_summary": "ws-mkt-301 (10.10.5.31) talked to external address 198.51.100.89 for one second with no upload, and in the same day it sent 11601 bytes to 203.0.113.36 and 14512 bytes over ssh to 198.51.100.56. A backdoor-like flow from 198.51.100.156 carried 11418 bytes to the same workstation, and the endpoint agent flagged cat and sh activity under the r.das account. Confidence is high that the workstation is compromised and sending data out. Isolate ws-mkt-301, block the two outbound destinations, and escalate to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at High as triaged: a workstation has repeated outbound transfers to several external hosts and a backdoor-like inbound flow.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "ws-mkt-301 talked to external address 198.51.100.89 for 1.0 second with no bytes uploaded, on 2026-11-05 at 22:42 UTC.", "evidence_ids": ["EV-9FB0D541"]},
+{"text": "ws-mkt-301 sent 11601 bytes to external address 203.0.113.36 on port 50049.", "evidence_ids": ["EV-0EADE255"]},
+{"text": "Outbound ssh from ws-mkt-301 to 198.51.100.56 carried 14512 bytes out.", "evidence_ids": ["EV-00596136"]},
+{"text": "Traffic resembling a backdoor or worm arrived at ws-mkt-301 from 198.51.100.156, 11418 bytes.", "evidence_ids": ["EV-7ADEC199"]},
+{"text": "The endpoint agent flagged sh (security_file_open) on ws-mkt-301 under the r.das account.", "evidence_ids": ["EV-8A0B70BC"]}
+],
+"affected_assets": ["ws-mkt-301", "r.das"],
+"actions": [
+{"action": "isolate_host", "target": "ws-mkt-301", "rationale": "The workstation shows a backdoor-like inbound flow and several large outbound transfers, so it is isolated to stop the data movement.", "evidence_ids": ["EV-9FB0D541", "EV-0EADE255", "EV-7ADEC199"]},
+{"action": "block_ip", "target": "198.51.100.89", "rationale": "External destination of the outbound session that triggered the alert; reputation is unknown.", "evidence_ids": ["EV-9FB0D541"]},
+{"action": "block_ip", "target": "203.0.113.36", "rationale": "External destination of the 11601-byte outbound transfer from ws-mkt-301.", "evidence_ids": ["EV-0EADE255"]},
+{"action": "escalate_tier2", "target": "ALR-9FB0D54172B1", "rationale": "Tier 2 should image ws-mkt-301, check what was sent to 203.0.113.36 and 198.51.100.56, and review the r.das shell activity.", "evidence_ids": ["EV-9FB0D541", "EV-8A0B70BC", "EV-00596136"]}
+]}

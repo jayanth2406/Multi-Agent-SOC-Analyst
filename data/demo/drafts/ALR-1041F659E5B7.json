@@ -1,0 +1,84 @@
+{
+  "executive_summary": "web-prod-01 (10.10.2.10) is under credential attack from several external sources at once: 203.0.113.131 on ftp with 24 packets, 198.51.100.88 with 28 failed ssh logins over 11 minutes, 203.0.113.18 with 32 rejected kerberos logons, and 203.0.113.127 with 55 rejected ssh logons. Triage rated it a true positive at 1.0 with Low severity because of the asset tier, but the number of sources and volume justify Medium. Block all four sources and escalate to confirm that no login succeeded.",
+  "severity": "Medium",
+  "severity_justification": "Raised from Low to Medium because four external sources are attacking the same host at once.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Brute-force on ftp against web-prod-01 from 203.0.113.131, 24 packets so far (triage TP).",
+      "evidence_ids": [
+        "EV-1041F659"
+      ]
+    },
+    {
+      "text": "ssh logins to web-prod-01 from 198.51.100.88 kept failing (28 times over 11 minutes).",
+      "evidence_ids": [
+        "EV-9663E2A9"
+      ]
+    },
+    {
+      "text": "203.0.113.18 produced 32 rejected kerberos logons and 203.0.113.127 produced 55 rejected ssh logons on web-prod-01.",
+      "evidence_ids": [
+        "EV-09541C3E",
+        "EV-E52F4949"
+      ]
+    },
+    {
+      "text": "Internal 10.10.9.11 made repeated high-rate http requests to web-prod-01 (about 17 packets per second); not blocked, but needs a review.",
+      "evidence_ids": [
+        "EV-3717FFD1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "203.0.113.131",
+    "198.51.100.88",
+    "203.0.113.18",
+    "203.0.113.127"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.131",
+      "rationale": "External source of the ftp brute force.",
+      "evidence_ids": [
+        "EV-1041F659"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.88",
+      "rationale": "External source of the failed ssh logins.",
+      "evidence_ids": [
+        "EV-9663E2A9"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.18",
+      "rationale": "External source of rejected kerberos logons.",
+      "evidence_ids": [
+        "EV-09541C3E"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.127",
+      "rationale": "External source of rejected ssh logons.",
+      "evidence_ids": [
+        "EV-E52F4949"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-1041F659E5B7",
+      "rationale": "Tier 2 should confirm that no login succeeded and review internal source 10.10.9.11.",
+      "evidence_ids": [
+        "EV-1041F659",
+        "EV-E52F4949"
+      ]
+    }
+  ]
+}

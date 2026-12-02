@@ -1,0 +1,16 @@
+{"executive_summary": "External address 203.0.113.220 is making rapid ftp login attempts against mail-01 (10.10.2.30), with 2 packets seen so far and 9 packets on http in one rate alert. Mail-01 also shows an account lockout of n.khan after 18 tries from 198.51.100.150 and a kerberos lockout of lab.tester after 20 failures, which suggests a wider password attack on the mail server. Block the source address, reset the password for n.khan, and have Tier 2 review the lockouts.",
+"severity": "Medium",
+"severity_justification": "Moved up one level from triage Low because the same host has two account lockouts from other sources alongside this brute-force attempt.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Rapid-fire ftp logins came from 203.0.113.220 against mail-01, with 2 packets so far.", "evidence_ids": ["EV-77312A03"]},
+{"text": "Rate threshold exceeded on http at mail-01 from 203.0.113.220, with 9 packets and 375 bytes.", "evidence_ids": ["EV-DC79F134"]},
+{"text": "198.51.100.150 caused a lockout of n.khan on mail-01 after 18 tries.", "evidence_ids": ["EV-1E37B73F"]},
+{"text": "Account lockout for lab.tester on mail-01 over kerberos followed 20 failures in 2 minutes.", "evidence_ids": ["EV-3CBAD1BC"]}
+],
+"affected_assets": ["mail-01", "n.khan", "lab.tester"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.220", "rationale": "External source of the ftp brute-force attempts against mail-01; blocking it stops further guessing from this address.", "evidence_ids": ["EV-77312A03"]},
+{"action": "reset_credentials", "target": "n.khan", "rationale": "The account was locked out after 18 attempts from an external source, so the password should be reset before the next attempt.", "evidence_ids": ["EV-1E37B73F"]},
+{"action": "escalate_tier2", "target": "ALR-77312A03AA49", "rationale": "Tier 2 should review the lab.tester lockout and check whether any of the guessed accounts logged in successfully.", "evidence_ids": ["EV-3CBAD1BC", "EV-77312A03"]}
+]}

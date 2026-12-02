@@ -1,0 +1,77 @@
+{
+  "executive_summary": "ws-fin-101 (10.10.3.101) made a one-second outbound session to 198.51.100.173 with no data uploaded, which triage flagged as command-and-control. The same host shows malware-pattern traffic with 198.51.100.76 on port 1099 and repeated outbound contact with several other external IPs over about seven hours. A process named env was also started by a.mehta on the endpoint. Isolate the workstation, block the trigger IP, and hand the case to Tier 2 for the process review.",
+  "severity": "High",
+  "severity_justification": "Triage rated this High with a TP disposition at 1.0 confidence, and the history shows repeated malware-pattern external sessions from a finance workstation.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Trigger: ws-fin-101 held a 1.0 s session with 198.51.100.173 and sent 0 bytes, which triage mapped to C2 (MITRE T1071).",
+      "evidence_ids": [
+        "EV-EC758300"
+      ]
+    },
+    {
+      "text": "Malware-pattern traffic between 198.51.100.76 and ws-fin-101 on port 1099 (16 packets), plus a malware-pattern match from 198.51.100.91 to 10.10.3.101.",
+      "evidence_ids": [
+        "EV-B836FAFB",
+        "EV-93261815"
+      ]
+    },
+    {
+      "text": "Repeated outbound contact from ws-fin-101 to external IPs: 198.51.100.106 on port 4179, 198.51.100.40 on port 2959, 203.0.113.126, and 198.51.100.179 (11607 bytes out).",
+      "evidence_ids": [
+        "EV-F509958F",
+        "EV-5E48CBD0",
+        "EV-289BDED3",
+        "EV-D41270BB"
+      ]
+    },
+    {
+      "text": "Endpoint event: a process named env was started by a.mehta on ws-fin-101 on 2026-11-04 at 00:27Z.",
+      "evidence_ids": [
+        "EV-95A3E2BA"
+      ]
+    },
+    {
+      "text": "Reconnaissance from 203.0.113.123 targeted ws-fin-101, and the host sent traffic toward web-prod-01 and web-prod-02.",
+      "evidence_ids": [
+        "EV-2CABC671",
+        "EV-03737D4D",
+        "EV-45FEF050"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101 (10.10.3.101)",
+    "web-prod-01 (10.10.2.10)",
+    "web-prod-02 (10.10.2.11)"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Contain the host while the C2 pattern is reviewed.",
+      "evidence_ids": [
+        "EV-EC758300",
+        "EV-B836FAFB"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.173",
+      "rationale": "Block the trigger destination. Reputation is unknown because no feed returned a result.",
+      "evidence_ids": [
+        "EV-EC758300"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EC758300D343",
+      "rationale": "Tier 2 should review the endpoint process history and the other external destinations.",
+      "evidence_ids": [
+        "EV-95A3E2BA",
+        "EV-EC758300"
+      ]
+    }
+  ]
+}

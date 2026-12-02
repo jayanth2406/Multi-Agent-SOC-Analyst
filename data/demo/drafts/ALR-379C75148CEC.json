@@ -1,0 +1,34 @@
+{
+  "executive_summary": "A watch alert for rapid ssh logins from 198.51.100.89 against dc-01 (10.10.1.10), 2 packets so far, classed as a credential attack and marked a false positive at full confidence. dc-01 is a Critical asset and the alert fired on asset tier alone. The related history has 30 auth events, including a 34-failure kerberos burst from 198.51.100.230, which is a separate alert. Close this one as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage marked it FP at full confidence and the alert itself shows only 2 packets.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Two packets of ssh logins from 198.51.100.89 to dc-01, marked FP at full confidence.",
+      "evidence_ids": [
+        "EV-379C7514"
+      ]
+    },
+    {
+      "text": "A kerberos burst of 34 failed logins to dc-01 came from 198.51.100.230 across 5 accounts on 2026-11-11, a separate alert.",
+      "evidence_ids": [
+        "EV-0720098E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "198.51.100.89"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-379C75148CEC",
+      "rationale": "Triage marked this FP at full confidence; the alert itself shows only 2 packets.",
+      "evidence_ids": [
+        "EV-379C7514"
+      ]
+    }
+  ]
+}

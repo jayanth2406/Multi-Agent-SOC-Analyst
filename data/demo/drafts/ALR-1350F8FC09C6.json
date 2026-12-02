@@ -1,0 +1,41 @@
+{
+  "executive_summary": "The directory locked n.khan out of dc-01 on 2026-11-10 after five bad passwords within five minutes, with the origin at 10.10.4.202. The same morning saw Kerberos failure bursts and lockouts of k.rao, s.iyer and r.das from several internal sources. Triage classed the alert as authorised (BTP) at 0.8 confidence, and no successful malicious logon is recorded. Close as benign, but check whether the spread of lockouts across accounts points to a password spray.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational; the failures are user-error shaped and no compromise is recorded.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "n.khan was locked out on dc-01 after five failures from 10.10.4.202 over Kerberos.",
+      "evidence_ids": [
+        "EV-1350F8FC",
+        "EV-56BFAFAA"
+      ]
+    },
+    {
+      "text": "Lockouts of k.rao, s.iyer and r.das came from 10.10.3.104, 10.10.3.102 and 10.10.5.31 the same morning, which may be a spray pattern.",
+      "evidence_ids": [
+        "EV-9318AAFE",
+        "EV-062FB998",
+        "EV-04FD78BC"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "10.10.4.202",
+    "n.khan",
+    "k.rao",
+    "s.iyer",
+    "r.das"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-1350F8FC09C6",
+      "rationale": "Triage dismissed this as BTP; no successful malicious logon is recorded for the affected accounts.",
+      "evidence_ids": [
+        "EV-1350F8FC"
+      ]
+    }
+  ]
+}

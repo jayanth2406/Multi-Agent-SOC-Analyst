@@ -1,0 +1,54 @@
+{
+  "executive_summary": "dc-01 is under a credential attack: 56 failed logons came from 10.10.9.10 with r.das among the targeted accounts. Admin account adm.rahul was locked out after 12 bad passwords from external 198.51.100.127, and n.khan and j.thomas also saw lockouts from internal sources. Triage rated this TP Medium, but the domain controller is a Critical-tier asset with admin lockouts, so raise it to High and escalate to Tier-2 to confirm no account was compromised.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium and disposition TP. Raised one level because dc-01 is a Critical-tier domain controller with admin lockouts and no confirmed scope.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "dc-01 logged 56 authentication failures from 10.10.9.10, with r.das among the affected accounts, which is the trigger.",
+      "evidence_ids": [
+        "EV-982AAC29",
+        "EV-BFFC55B0"
+      ]
+    },
+    {
+      "text": "Directory lockout of adm.rahul after 12 bad passwords within 4 minutes came from external 198.51.100.127.",
+      "evidence_ids": [
+        "EV-D3827420"
+      ]
+    },
+    {
+      "text": "n.khan was locked out on dc-01 after 5 Kerberos failures from 10.10.4.202, and j.thomas after 5 bad passwords from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-7E814DF7",
+        "EV-31EB2F35"
+      ]
+    },
+    {
+      "text": "Authentication failures against dc-01 from 10.10.3.104 were logged in the same window, including a k.rao failure and two failed attempts on one account.",
+      "evidence_ids": [
+        "EV-1EF33738",
+        "EV-AF2E1EFA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "adm.rahul",
+    "n.khan",
+    "j.thomas",
+    "r.das",
+    "10.10.9.10"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-982AAC29C9EC",
+      "rationale": "Hand over to a Tier-2 analyst to confirm no account was compromised and review lockout policy on dc-01.",
+      "evidence_ids": [
+        "EV-982AAC29",
+        "EV-D3827420"
+      ]
+    }
+  ]
+}

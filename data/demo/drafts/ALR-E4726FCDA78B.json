@@ -1,0 +1,72 @@
+{
+  "executive_summary": "A port scan from external IP 198.51.100.168 hit port 1027 on ws-eng-201 (10.10.4.201) on 2026-11-11. Triage rated it a low-severity true positive reconnaissance event. The same internal host also sent exploit-like traffic, a malware-signature match, large outbound data and recon toward several internal servers in the same day, so the scan is probably not the main risk. Block 198.51.100.168 and escalate to Tier 2 to check ws-eng-201 first.",
+  "severity": "Medium",
+  "severity_justification": "The scan alone is Low, but ws-eng-201 shows many exploit and malware indicators in both directions that triage did not weigh. That is one level above Low.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "198.51.100.168 scanned port 1027 on ws-eng-201 (10.10.4.201) for 0.0 seconds. Triage classed this as C1 reconnaissance, true positive.",
+      "evidence_ids": [
+        "EV-E4726FCD"
+      ]
+    },
+    {
+      "text": "ws-eng-201 sent 48246 bytes to test-vm-01 over tcp/smtp, matching an attack signature, and a malware signature was matched from 203.0.113.164 to 10.10.4.201.",
+      "evidence_ids": [
+        "EV-80B1A2BD",
+        "EV-F6A3EDA4"
+      ]
+    },
+    {
+      "text": "10.10.4.201 talked to dev-lab-01 with an exploit signature and sent a suspicious request to 10.10.2.11 over ssl.",
+      "evidence_ids": [
+        "EV-21C9A1C6",
+        "EV-C7FB27D5"
+      ]
+    },
+    {
+      "text": "Recon from 10.10.4.201 toward 10.10.1.20 and ws-eng-202, a port sweep touching dc-01, and a long ftp login session to dev-lab-02 (9.051s) were also logged.",
+      "evidence_ids": [
+        "EV-E8082390",
+        "EV-C9C7D524",
+        "EV-CC072893",
+        "EV-75AB5F09"
+      ]
+    },
+    {
+      "text": "No public reputation is available for 198.51.100.168 (privacy guard: no public reputation).",
+      "evidence_ids": [
+        "EV-E4726FCD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "198.51.100.168",
+    "test-vm-01",
+    "dev-lab-01",
+    "dev-lab-02",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.168",
+      "rationale": "Block the external scanner.",
+      "evidence_ids": [
+        "EV-E4726FCD"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E4726FCDA78B",
+      "rationale": "Hand over to Tier 2 to check ws-eng-201 for compromise, given the exploit and malware indicators on the host.",
+      "evidence_ids": [
+        "EV-E4726FCD",
+        "EV-80B1A2BD",
+        "EV-F6A3EDA4"
+      ]
+    }
+  ]
+}

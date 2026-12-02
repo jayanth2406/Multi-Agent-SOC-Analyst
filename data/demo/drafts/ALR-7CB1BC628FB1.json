@@ -1,0 +1,72 @@
+{
+  "executive_summary": "mail-01 took a 52-packet SSH login flood from 203.0.113.228, and the wider history shows at least three other sources doing brute force or DoS-like traffic against it. The most notable items are 51 bad-password events from 203.0.113.141, 39 rejected IMAP logons from 198.51.100.253 and sustained load from internal source 10.10.9.20. Confidence is high that this is a real brute-force campaign. Block the external sources and escalate to Tier 2 to check the internal load sources.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low, but there are several brute-force and DoS sources against a High-tier mail host, so Medium is one level higher.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: 52 packets in 12 seconds from 203.0.113.228 against mail-01 over SSH.",
+      "evidence_ids": [
+        "EV-7CB1BC62"
+      ]
+    },
+    {
+      "text": "51 bad-password events for mail-01 from 203.0.113.141 within four minutes.",
+      "evidence_ids": [
+        "EV-82187AD4"
+      ]
+    },
+    {
+      "text": "198.51.100.253 produced 39 rejected IMAP logons at mail-01 in 27 minutes.",
+      "evidence_ids": [
+        "EV-C614C18B"
+      ]
+    },
+    {
+      "text": "Possible DoS against mail-01 from internal source 10.10.9.20 at about 2024 packets per second.",
+      "evidence_ids": [
+        "EV-3BFB89FB"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "svc_sql",
+    "adm.priya"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.228",
+      "rationale": "Source of the SSH login flood against mail-01.",
+      "evidence_ids": [
+        "EV-7CB1BC62"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.141",
+      "rationale": "Source of 51 bad-password events against mail-01.",
+      "evidence_ids": [
+        "EV-82187AD4"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.253",
+      "rationale": "Source of 39 rejected IMAP logons against mail-01.",
+      "evidence_ids": [
+        "EV-C614C18B"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7CB1BC628FB1",
+      "rationale": "Hand over to Tier 2 to check the internal load sources and the svc_sql remote access.",
+      "evidence_ids": [
+        "EV-3BFB89FB",
+        "EV-A924386E"
+      ]
+    }
+  ]
+}

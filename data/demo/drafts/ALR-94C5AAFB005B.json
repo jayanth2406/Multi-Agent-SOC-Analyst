@@ -1,0 +1,70 @@
+{
+ "executive_summary": "ws-eng-202 (10.10.4.202) talked to external 198.51.100.89 and triage confirmed command-and-control or exfiltration. The host also shows a suspected malicious session from 198.51.100.69, possible beaconing to 203.0.113.127 and 198.51.100.22, and a malware indicator with internal host 10.10.3.104. Confidence in compromise is high. Isolate ws-eng-202, block 198.51.100.89, and escalate to Tier 2.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High; several beaconing and malicious-session indicators on one workstation support High.",
+ "confidence": 0.85,
+ "key_findings": [
+  {
+   "text": "Trigger: ws-eng-202 contacted 198.51.100.89 for 0.0 seconds and uploaded 6 bytes.",
+   "evidence_ids": [
+    "EV-94C5AAFB"
+   ]
+  },
+  {
+   "text": "Suspected malicious session to ws-eng-202 from 198.51.100.69, 1684 bytes over tcp/http.",
+   "evidence_ids": [
+    "EV-116D88D5"
+   ]
+  },
+  {
+   "text": "Possible beaconing from 10.10.4.202 to external 203.0.113.127 and 198.51.100.22.",
+   "evidence_ids": [
+    "EV-5E7AA66C",
+    "EV-C8F74249"
+   ]
+  },
+  {
+   "text": "Malicious-software indicator on the wire between 10.10.3.104 and 10.10.4.202, 106 packets.",
+   "evidence_ids": [
+    "EV-53A8F0FD"
+   ]
+  },
+  {
+   "text": "An sshd process ran on ws-eng-202 as n.khan.",
+   "evidence_ids": [
+    "EV-1E43D188"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-eng-202"
+ ],
+ "actions": [
+  {
+   "action": "isolate_host",
+   "target": "ws-eng-202",
+   "rationale": "Containment default for this category; the host shows beaconing and a malicious session.",
+   "evidence_ids": [
+    "EV-94C5AAFB",
+    "EV-5E7AA66C"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.89",
+   "rationale": "External destination of the C2 trigger; block it at the perimeter.",
+   "evidence_ids": [
+    "EV-94C5AAFB"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-94C5AAFB005B",
+   "rationale": "Hand over to a Tier-2 analyst to identify the malware and check n.khan activity on ws-eng-202.",
+   "evidence_ids": [
+    "EV-94C5AAFB",
+    "EV-116D88D5"
+   ]
+  }
+ ]
+}

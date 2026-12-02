@@ -1,0 +1,51 @@
+{
+ "executive_summary": "Possible exploit or web attack on web-prod-02 was recorded at 2026-11-13 13:41:11 UTC: Exploit signature matched on tcp/ssl. 10.10.3.101 talking to web-prod-02 for 8.999 seconds. Triage rated it Informational on a High asset with disposition BTP at confidence 1.00, and 28 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-13 13:41:11 UTC: Exploit signature matched on tcp/ssl. 10.10.3.101 talking to web-prod-02 for 8.999 seconds.",
+   "evidence_ids": [
+    "EV-BA34DE4C"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 07:52:04 UTC: 10.10.5.31 is flooding 10.10.2.11 with 12 packets over 97.58s.",
+   "evidence_ids": [
+    "EV-29DAC086"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 08:01:53 UTC: Check web-prod-02: it exchanged 16 packets with 198.51.100.206 (tcp/port 55515), mostly outbound.",
+   "evidence_ids": [
+    "EV-86F2D314"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-13 08:04:31 UTC: Rate threshold exceeded on http at web-prod-02: 203.0.113.3, 2 packets, 12 bytes.",
+   "evidence_ids": [
+    "EV-8B89A2DF"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 1.00; 28 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BA34DE4C"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-BA34DE4C504B",
+   "rationale": "Close per the BTP triage verdict on web-prod-02; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-BA34DE4C"
+   ]
+  }
+ ]
+}

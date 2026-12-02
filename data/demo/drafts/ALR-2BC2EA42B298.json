@@ -1,0 +1,16 @@
+{"executive_summary": "Rapid ssh login attempts from external address 198.51.100.122 hit mail-01 (10.10.2.30) at 06:52 UTC on 2026-11-14, with two packets so far. The mail server's history for the previous day includes a brute-force signature on ssh from 203.0.113.38, password guessing on ftp from 198.51.100.17, and a guessing attempt on ssh from internal host 10.10.9.20. Confidence is moderate because the trigger volume is small and reputation for 198.51.100.122 is unknown. Block the two external sources and have Tier 2 review the internal source.",
+"severity": "Low",
+"severity_justification": "Kept at Low, matching triage, because the trigger shows only two packets, although several brute-force signatures appear on the same host.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Rapid-fire ssh logins from 198.51.100.122 against mail-01, 2 packets so far, at 06:52 UTC on 2026-11-14.", "evidence_ids": ["EV-2BC2EA42"]},
+{"text": "A brute-force signature on tcp/ssh from 203.0.113.38 toward mail-01 was recorded at 11:57 UTC on 2026-11-13.", "evidence_ids": ["EV-503C5C21"]},
+{"text": "Possible password guessing against mail-01 over ftp from 198.51.100.17.", "evidence_ids": ["EV-F2D8D797"]},
+{"text": "Possible password guessing against mail-01 over ssh from internal host 10.10.9.20.", "evidence_ids": ["EV-1FA4CFCE"]}
+],
+"affected_assets": ["mail-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.122", "rationale": "External source of the rapid ssh logins toward mail-01.", "evidence_ids": ["EV-2BC2EA42"]},
+{"action": "block_ip", "target": "203.0.113.38", "rationale": "Source of the brute-force signature on ssh toward mail-01.", "evidence_ids": ["EV-503C5C21"]},
+{"action": "escalate_tier2", "target": "ALR-2BC2EA42B298", "rationale": "The guessing attempt from internal host 10.10.9.20 needs a Tier 2 check of that host before the mail server is considered clear.", "evidence_ids": ["EV-1FA4CFCE", "EV-2BC2EA42"]}
+]}

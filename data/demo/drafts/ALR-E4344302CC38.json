@@ -1,0 +1,78 @@
+{
+  "executive_summary": "app-prod-01 exchanged six packets with 198.51.100.68 on tcp/8080, mostly outbound, on 2026-11-03. The same host was probed from internal address 10.10.1.50 many times in the same hours, and svc_deploy ran a shell command on the host in the endpoint telemetry. Triage rated this a Critical true positive with full confidence. Isolate app-prod-01, block 198.51.100.68, reset the svc_deploy credentials, and escalate to Tier 2 for host forensics.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated it Critical on a high-tier asset. Outbound contact, a shell run by a service account and repeated internal probing support Critical.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "app-prod-01 exchanged six packets with 198.51.100.68 on tcp/8080, mostly outbound. Triage classed this as C6 command and control or exfiltration, true positive.",
+      "evidence_ids": [
+        "EV-E4344302"
+      ]
+    },
+    {
+      "text": "The EDR logged svc_deploy running sh (close) on app-prod-01 at 02:37 UTC, which is unusual for a deploy service account.",
+      "evidence_ids": [
+        "EV-5361C042"
+      ]
+    },
+    {
+      "text": "Internal host 10.10.1.50 probed app-prod-01 repeatedly (service discovery on several ports, enumeration on port 111, and recon) over several hours.",
+      "evidence_ids": [
+        "EV-8EEF33D2",
+        "EV-D6A66F57",
+        "EV-A5EE28E9",
+        "EV-7A827704"
+      ]
+    },
+    {
+      "text": "198.51.100.120 sent a traffic pattern matching malware over ospf to app-prod-01, and app-prod-01 had a large periodic outbound flow to 198.51.100.88.",
+      "evidence_ids": [
+        "EV-BC043761",
+        "EV-550FE3EF"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "198.51.100.68",
+    "10.10.1.50",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Contain the host with outbound C2-like contact and a shell run by a service account.",
+      "evidence_ids": [
+        "EV-E4344302"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.68",
+      "rationale": "Block the outbound destination.",
+      "evidence_ids": [
+        "EV-E4344302"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "svc_deploy",
+      "rationale": "The service account ran a shell on the production host; reset its credentials pending review.",
+      "evidence_ids": [
+        "EV-5361C042"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E4344302CC38",
+      "rationale": "Hand over to Tier 2 for forensics on app-prod-01 and the internal host 10.10.1.50.",
+      "evidence_ids": [
+        "EV-E4344302",
+        "EV-5361C042"
+      ]
+    }
+  ]
+}

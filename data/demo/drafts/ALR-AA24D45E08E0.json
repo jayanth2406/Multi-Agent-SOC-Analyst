@@ -1,0 +1,54 @@
+{
+ "executive_summary": "10.10.1.50 probed port 7402 on web-prod-02 and, within minutes, ran a horizontal recon sweep across db-prod-01, dev-lab-01, web-prod-01, backup-01, dev-lab-02 and app-prod-01. Triage rated it benign, but the sweep is a clear internal reconnaissance pattern. Escalate to Tier 2 at Low severity to investigate 10.10.1.50.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational and BTP with confidence 0.95. Raised one level to Low because the same internal source probed at least six hosts.",
+ "confidence": 0.7,
+ "key_findings": [
+  {
+   "text": "10.10.1.50 probed port 7402 on 10.10.2.11 (web-prod-02) and the alert was rated benign by triage (EV-AA24D45E).",
+   "evidence_ids": [
+    "EV-AA24D45E"
+   ]
+  },
+  {
+   "text": "Within about 15 minutes 10.10.1.50 probed db-prod-01 (EV-EE085157), dev-lab-01 (EV-05683EC2), web-prod-01 (EV-E8929404), backup-01 (EV-2DE96BFE) and dev-lab-02 (EV-27F3658E, EV-2F43F623).",
+   "evidence_ids": [
+    "EV-EE085157",
+    "EV-05683EC2",
+    "EV-E8929404",
+    "EV-2DE96BFE",
+    "EV-27F3658E",
+    "EV-2F43F623"
+   ]
+  },
+  {
+   "text": "The IDS logged a reconnaissance pattern from 10.10.1.50 against app-prod-01 (EV-8EEF33D2) and recon of 10.10.2.20 (EV-C9401B04).",
+   "evidence_ids": [
+    "EV-8EEF33D2",
+    "EV-C9401B04"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02",
+  "app-prod-01",
+  "db-prod-01",
+  "dev-lab-01",
+  "dev-lab-02",
+  "web-prod-01",
+  "backup-01",
+  "10.10.1.50"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AA24D45E08E0",
+   "rationale": "Internal horizontal recon across six hosts is not benign. Tier 2 should check 10.10.1.50 directly.",
+   "evidence_ids": [
+    "EV-AA24D45E",
+    "EV-8EEF33D2",
+    "EV-EE085157"
+   ]
+  }
+ ]
+}

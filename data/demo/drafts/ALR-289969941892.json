@@ -1,0 +1,34 @@
+{
+  "executive_summary": "An exploit signature was matched on tcp/42532 from 198.51.100.147 to db-prod-01 (10.10.1.20), lasting 0.005 seconds. Triage marked it a false positive, and the alert was investigated only because of the asset-tier safeguard. The other two events for db-prod-01 are a single probe from 198.51.100.28 and a two-packet login-service burst from 203.0.113.164, which are not linked to this flow. Close as benign and record it as a false positive.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational and the disposition is false positive. The single short signature match has no corroboration.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Exploit signature on tcp/42532 from 198.51.100.147 to db-prod-01, 0.005 seconds (triage marked FP).",
+      "evidence_ids": [
+        "EV-28996994"
+      ]
+    },
+    {
+      "text": "A separate two-packet login-service burst from 203.0.113.164 hit 10.10.1.20 later that day. It is not linked to this alert.",
+      "evidence_ids": [
+        "EV-E4D7FAB4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "10.10.1.20"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-289969941892",
+      "rationale": "Triage dismissed this alert as FP and no malicious corroboration was found.",
+      "evidence_ids": [
+        "EV-28996994"
+      ]
+    }
+  ]
+}

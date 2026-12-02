@@ -1,0 +1,50 @@
+{
+  "executive_summary": "A brute-force sequence of rapid SSH logins was seen against web-prod-01 from external address 198.51.100.182, with 54 packets so far. Triage confirmed it as a true positive at full confidence. Other password-guessing and exploit-like traffic reached the same host, so the source should be blocked and the host reviewed.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low and the activity is a confirmed credential attack against a high-tier host, so it stays Low.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Rapid-fire SSH logins from 198.51.100.182 hit web-prod-01 with 54 packets.",
+      "evidence_ids": [
+        "EV-80056BD0"
+      ]
+    },
+    {
+      "text": "Password guessing against web-prod-01 SSH came from 198.51.100.21, and another exploit-like payload came from 198.51.100.160.",
+      "evidence_ids": [
+        "EV-46007A0E",
+        "EV-C34B740A"
+      ]
+    },
+    {
+      "text": "Several flood and injection-style events hit web-prod-01 in the same window.",
+      "evidence_ids": [
+        "EV-6F46DC8A",
+        "EV-8CB1455D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.182",
+      "rationale": "Block the external source of the SSH brute-force attempt.",
+      "evidence_ids": [
+        "EV-80056BD0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "web-prod-01",
+      "rationale": "Review SSH authentication on web-prod-01 and check for successful logins from the same sources.",
+      "evidence_ids": [
+        "EV-46007A0E",
+        "EV-80056BD0"
+      ]
+    }
+  ]
+}

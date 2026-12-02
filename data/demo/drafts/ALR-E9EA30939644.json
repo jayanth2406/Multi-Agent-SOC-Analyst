@@ -1,0 +1,76 @@
+{
+  "executive_summary": "An awk process ran under n.khan on ws-eng-202 and opened system files, which matches a behaviour rule. The host then had repeated login bursts, password guessing over ssh, and sessions with several external addresses, including a suspected malicious session from 198.51.100.69. We are fairly confident the host or the n.khan account is compromised. Isolate the workstation, reset n.khan credentials, block the malicious source, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage rated this High with a true-positive disposition. The behaviour rule fired on a user workstation alongside login bursts, password guessing and a malicious-looking session, so High fits.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "awk ran under n.khan on ws-eng-202 and opened /etc/locale.alias through security_file_open, which triggered the behaviour rule.",
+      "evidence_ids": [
+        "EV-E9EA3093"
+      ]
+    },
+    {
+      "text": "ws-eng-202 was hit by password guessing over ssh from 198.51.100.83 and login bursts from 198.51.100.47 and 203.0.113.71.",
+      "evidence_ids": [
+        "EV-DB162CA9",
+        "EV-820C08C3",
+        "EV-401B06A8"
+      ]
+    },
+    {
+      "text": "A suspected malicious session with 198.51.100.69 sent 1684 bytes over tcp/http to the host.",
+      "evidence_ids": [
+        "EV-116D88D5"
+      ]
+    },
+    {
+      "text": "A probe of 81 packets from 203.0.113.160 over ssh targeted ws-eng-202.",
+      "evidence_ids": [
+        "EV-658C722B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.202",
+    "n.khan account"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "The host has a behaviour rule hit, password guessing and a malicious-looking session.",
+      "evidence_ids": [
+        "EV-E9EA3093",
+        "EV-116D88D5"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "n.khan",
+      "rationale": "The behaviour rule ran under this account and the host was under password guessing.",
+      "evidence_ids": [
+        "EV-E9EA3093",
+        "EV-DB162CA9"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.69",
+      "rationale": "Source of the suspected malicious session with the host.",
+      "evidence_ids": [
+        "EV-116D88D5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E9EA30939644",
+      "rationale": "Tier 2 should review the awk activity and confirm whether the login bursts succeeded.",
+      "evidence_ids": [
+        "EV-E9EA3093",
+        "EV-820C08C3"
+      ]
+    }
+  ]
+}

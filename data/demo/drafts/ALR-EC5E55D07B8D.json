@@ -1,0 +1,68 @@
+{
+  "executive_summary": "app-prod-01 (10.10.2.20) was under heavy http load from internal address 10.10.4.202, which is the ws-eng-202 workstation. The same host also sent an exploit-like payload to web-prod-01, an exploit signature hit app-prod-01 over ssl, and it was the target of an ssh brute-force attempt from 203.0.113.153. We are moderately confident the workstation is compromised and is being used against internal servers. Isolate the workstation, block the brute-force source, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage rated this Medium. An internal workstation sending floods, exploit traffic and ssh activity against production servers raises it one level to High.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Service http on app-prod-01 was under heavy load from 10.10.4.202 with 12 packets over about 86 seconds in the trigger window.",
+      "evidence_ids": [
+        "EV-EC5E55D0"
+      ]
+    },
+    {
+      "text": "An exploit-like payload from 10.10.4.202 reached web-prod-01 on http.",
+      "evidence_ids": [
+        "EV-1ABE66FF"
+      ]
+    },
+    {
+      "text": "An IDS signature matched a possible exploitation of app-prod-01 over ssl from 10.10.4.202 with 26 packets.",
+      "evidence_ids": [
+        "EV-53FA4B0C"
+      ]
+    },
+    {
+      "text": "An ssh brute-force signature from 203.0.113.153 targeted ws-eng-202, and malware-like traffic from 203.0.113.236 reached the same host.",
+      "evidence_ids": [
+        "EV-4F61F788",
+        "EV-96C8AA3E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.202",
+    "app-prod-01",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "The workstation is the internal source of the flood and exploit traffic against production hosts.",
+      "evidence_ids": [
+        "EV-EC5E55D0",
+        "EV-1ABE66FF",
+        "EV-53FA4B0C"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.153",
+      "rationale": "Source of the ssh brute-force signature against ws-eng-202. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-4F61F788"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EC5E55D07B8D",
+      "rationale": "Tier 2 should review the ws-eng-202 workstation for compromise and check app-prod-01 and web-prod-01 for damage.",
+      "evidence_ids": [
+        "EV-EC5E55D0",
+        "EV-53FA4B0C"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "executive_summary": "The trigger is a single 0.0 second probe from 10.10.1.50 to 10.10.1.20 on port 13783, which triage dismissed as BTP at 0.95 confidence. The wider history shows 23 related network events over about three hours, mostly two-packet probes from 10.10.1.50 against many internal hosts, plus a password-guessing attempt against db-prod-01 from 198.51.100.177. That pattern is not clearly authorised activity, so keep the alert open at Low severity for a Tier-2 check of 10.10.1.50 rather than closing it.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational. Raised one level because the sustained internal sweep and external guessing against db-prod-01 are not explained by the BTP label.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The trigger alone is a 0.0 second probe on port 13783, and triage's BTP call relied on the asset_tier and repeat_source safeguards rather than on corroborating evidence.",
+      "evidence_ids": [
+        "EV-96EA9954"
+      ]
+    },
+    {
+      "text": "10.10.1.50 sent two-packet probes to many internal hosts within about 90 minutes, including web-prod-02, backup-01, vpn-01, web-prod-01, test-vm-01 and mail-01.",
+      "evidence_ids": [
+        "EV-24479BB4",
+        "EV-8652B296",
+        "EV-D77F10AB",
+        "EV-FF3A0980",
+        "EV-6115C723",
+        "EV-9E4B4B19"
+      ]
+    },
+    {
+      "text": "A possible password-guessing attempt against db-prod-01 over ftp from external 198.51.100.177 was logged about two hours before the probing began, and repeated ssh logins from 198.51.100.80 hit db-prod-01 earlier still.",
+      "evidence_ids": [
+        "EV-D38CE79C",
+        "EV-4EC8D789"
+      ]
+    },
+    {
+      "text": "A network reconnaissance pattern from 10.10.1.50 toward 10.10.2.10 was logged, plus a possible service discovery against db-prod-01 on udp/111 from 10.10.1.50.",
+      "evidence_ids": [
+        "EV-52D0CC18",
+        "EV-0AE110AA"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "web-prod-01",
+    "web-prod-02",
+    "backup-01",
+    "vpn-01",
+    "test-vm-01",
+    "mail-01",
+    "10.10.1.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-96EA99542081",
+      "rationale": "Triage BTP label does not explain the sustained internal sweep from 10.10.1.50; a Tier-2 check is needed before closing.",
+      "evidence_ids": [
+        "EV-96EA9954",
+        "EV-24479BB4"
+      ]
+    }
+  ]
+}

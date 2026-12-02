@@ -1,0 +1,53 @@
+{
+  "executive_summary": "An external IP, 198.51.100.178, probed port 1077 on ws-hr-104 (10.10.3.104), and triage confirmed a true positive at Low severity. The same host had exploit signatures and exploit-like payloads toward web-prod-01 and a recon pattern against siem-01, all from internal 10.10.3.104. The internal exploit activity is more serious than the probe, so raise severity to Medium and escalate to Tier 2 to check ws-hr-104 for compromise.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low, but the trigger probe is part of a wider pattern: internal exploit signatures and payloads from ws-hr-104 toward web-prod-01 and recon against siem-01. One level up is justified.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "198.51.100.178 probed port 1077 at 10.10.3.104 (ws-hr-104), which matches the C1 reconnaissance category.",
+      "evidence_ids": [
+        "EV-71A635D6"
+      ]
+    },
+    {
+      "text": "10.10.3.104 sent exploit-like payload and matched an exploit signature toward web-prod-01 (10.10.2.10) over ssl, on the same day.",
+      "evidence_ids": [
+        "EV-53BC4BD6",
+        "EV-C3711C75"
+      ]
+    },
+    {
+      "text": "A network IDS recon pattern shows 10.10.3.104 probing siem-01 (10.10.1.30) on port 111.",
+      "evidence_ids": [
+        "EV-67EE2ADD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "10.10.3.104",
+    "web-prod-01",
+    "siem-01",
+    "198.51.100.178"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.178",
+      "rationale": "External IP that probed ws-hr-104 on a non-standard port.",
+      "evidence_ids": [
+        "EV-71A635D6"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-71A635D6EB7A",
+      "rationale": "Internal exploit activity from ws-hr-104 needs a host review before the alert is closed.",
+      "evidence_ids": [
+        "EV-71A635D6",
+        "EV-C3711C75"
+      ]
+    }
+  ]
+}

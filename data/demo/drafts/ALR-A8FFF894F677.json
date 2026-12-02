@@ -1,0 +1,71 @@
+{
+  "executive_summary": "Alert ALR-A8FFF894F677 is a true positive and Critical: the account it.support made SMB sessions to dc-01 from 10.10.3.102 across four hosts in under an hour. The same window has 50 failed RDP logons to dc-01 from 10.10.4.201 across five accounts, and several lockouts and a disabled account. Disable and reset it.support now, and escalate to Tier-2 immediately, given the domain-controller involvement.",
+  "severity": "Critical",
+  "severity_justification": "Triage rates it Critical on a Critical-tier domain controller with lateral movement across four hosts and widespread failed logons. Critical holds.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Logon anomaly for it.support: SMB session to dc-01 from 10.10.3.102 across four hosts within 55 minutes, the alert trigger.",
+      "evidence_ids": [
+        "EV-A8FFF894"
+      ]
+    },
+    {
+      "text": "50 failed RDP logons to dc-01 from 10.10.4.201 across five accounts.",
+      "evidence_ids": [
+        "EV-1655EE08"
+      ]
+    },
+    {
+      "text": "Lockouts for r.das and j.thomas and a.mehta against dc-01, and n.khan disabled after five wrong passwords.",
+      "evidence_ids": [
+        "EV-B65992C7",
+        "EV-621B9EA9",
+        "EV-27AA4555",
+        "EV-F0B2314E"
+      ]
+    },
+    {
+      "text": "ws-fin-102 accepted an RDP logon in the same window.",
+      "evidence_ids": [
+        "EV-5B115DA5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "ws-fin-102",
+    "it.support",
+    "n.khan",
+    "r.das",
+    "j.thomas",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "it.support",
+      "rationale": "Reset the it.support password; the account made SMB sessions across four hosts.",
+      "evidence_ids": [
+        "EV-A8FFF894"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "it.support",
+      "rationale": "Disable it.support until the compromise is ruled out.",
+      "evidence_ids": [
+        "EV-A8FFF894"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A8FFF894F677",
+      "rationale": "Hand over to a Tier-2 analyst immediately; this is a Critical domain-controller account compromise.",
+      "evidence_ids": [
+        "EV-A8FFF894",
+        "EV-1655EE08"
+      ]
+    }
+  ]
+}

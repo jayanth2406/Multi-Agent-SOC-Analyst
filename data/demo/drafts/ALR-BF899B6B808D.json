@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Possible exploit or web attack on db-prod-01 from external address 203.0.113.88 was recorded at 2026-11-02 19:03:22 UTC: Exploit signature matched on udp/dns. 203.0.113.88 talking to db-prod-01 for 0.0 seconds. Triage rated it Medium on a Critical asset with disposition TP at confidence 1.00, and 3 related events in the same entity history were correlated. Recommended response: block 203.0.113.88 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.88 is unknown because the threat feeds returned no verdict.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 3 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-02 19:03:22 UTC: Exploit signature matched on udp/dns. 203.0.113.88 talking to db-prod-01 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-BF899B6B"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 16:37:27 UTC: Malformed or hostile input reached db-prod-01 dns; sender 203.0.113.141, 2 packets.",
+   "evidence_ids": [
+    "EV-534024DE"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 17:21:47 UTC: 203.0.113.42 sent 78 bytes to db-prod-01 over udp/port 520 matching an attack signature.",
+   "evidence_ids": [
+    "EV-56D9A833"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 17:39:52 UTC: Web or service attack indicator on app-prod-01. Client 203.0.113.88, service dns, response 0 bytes.",
+   "evidence_ids": [
+    "EV-86A966C7"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 3 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BF899B6B"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "db-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BF899B6B808D",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-BF899B6B"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.88",
+   "rationale": "External source 203.0.113.88 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-BF899B6B"
+   ]
+  }
+ ]
+}

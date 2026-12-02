@@ -1,0 +1,49 @@
+{
+  "executive_summary": "10.10.3.104 sent 1,154 bytes of attack traffic over ftp to web-prod-02 (10.10.2.11) and received 1,662 bytes back. In the same window, internal hosts 10.10.4.201 and 10.10.9.11 sent exploit-signature traffic to web-prod-02, and web-prod-02 shows a possible beacon to 198.51.100.173. Triage rated it a true positive with 0.992 confidence at Low severity, but these internal sources justify Medium. Tier-2 should check whether those hosts are compromised and whether web-prod-02 is calling out.",
+  "severity": "Medium",
+  "severity_justification": "Raised one level from Low. Several internal hosts show exploit or credential-guessing behaviour toward this High-tier asset, and web-prod-02 has a possible beacon to an external address.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "10.10.3.104 sent 1,154 bytes of attack traffic over ftp to web-prod-02 and received 1,662 bytes back.",
+      "evidence_ids": [
+        "EV-91593E1D"
+      ]
+    },
+    {
+      "text": "10.10.4.201 talked to web-prod-02 over tcp/http for 7.6 seconds with an exploit signature match.",
+      "evidence_ids": [
+        "EV-77E4EE1D"
+      ]
+    },
+    {
+      "text": "10.10.3.104 opened ftp session after session to db-prod-01, which looks like credential guessing.",
+      "evidence_ids": [
+        "EV-8466775E"
+      ]
+    },
+    {
+      "text": "web-prod-02 shows a possible beaconing or data transfer flow to external 198.51.100.173.",
+      "evidence_ids": [
+        "EV-81CFA03E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "db-prod-01",
+    "10.10.3.104",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-91593E1D5F57",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Check the internal sources and the possible beacon from web-prod-02.",
+      "evidence_ids": [
+        "EV-91593E1D",
+        "EV-81CFA03E"
+      ]
+    }
+  ]
+}

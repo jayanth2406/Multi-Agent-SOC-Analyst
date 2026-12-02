@@ -1,0 +1,51 @@
+{
+  "executive_summary": "External IP 203.0.113.25 probed port 21571 on test-vm-01 (10.10.9.20), and triage confirmed a true positive at Low severity. The same host shows an IDS-flagged exploitation attempt from 198.51.100.78, outbound flows to several external hosts, and a session that looks like remote-access malware with 10.10.4.202. The malware-like session is more serious than the probe. Raise severity to Medium, block 203.0.113.25, and escalate to Tier 2.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low and the asset tier is Low, but the host has a remote-access-malware-like session and an exploitation attempt. One level up is justified.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "203.0.113.25 probed port 21571 on 10.10.9.20 (test-vm-01), which matches the C1 reconnaissance category.",
+      "evidence_ids": [
+        "EV-7BC761B6"
+      ]
+    },
+    {
+      "text": "test-vm-01 was involved in a session that looks like remote-access malware with peer 10.10.4.202.",
+      "evidence_ids": [
+        "EV-23121B6E"
+      ]
+    },
+    {
+      "text": "An IDS signature hit shows possible exploitation of test-vm-01 by 198.51.100.78 on a non-standard port.",
+      "evidence_ids": [
+        "EV-364DBE71"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "10.10.9.20",
+    "203.0.113.25",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.25",
+      "rationale": "External source of the port probe against test-vm-01.",
+      "evidence_ids": [
+        "EV-7BC761B6"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7BC761B64B36",
+      "rationale": "Remote-access-malware-like session on test-vm-01 needs a Tier-2 review.",
+      "evidence_ids": [
+        "EV-23121B6E",
+        "EV-364DBE71"
+      ]
+    }
+  ]
+}

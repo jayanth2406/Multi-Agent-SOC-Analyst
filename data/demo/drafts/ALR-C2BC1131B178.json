@@ -1,0 +1,59 @@
+{
+ "executive_summary": "On 2026-11-12 12:12:38 UTC, availability risk for 10.10.2.11: sustained tcp traffic from 203.0.113.128 at 28.8 pkt/s on web-prod-02 from external address 203.0.113.128. Triage rated it Medium on a High asset with disposition TP at confidence 1.00, and 14 related events in the same entity history were correlated. Recommended response: block 203.0.113.128 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.128 is unknown because the threat feeds returned no verdict.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 14 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-12 12:12:38 UTC: Availability risk for 10.10.2.11: sustained tcp traffic from 203.0.113.128 at 28.8 pkt/s.",
+   "evidence_ids": [
+    "EV-C2BC1131"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 07:30:54 UTC: Request from 198.51.100.9 to port 520 on web-prod-02 looked like an injection or overflow attempt (1",
+   "evidence_ids": [
+    "EV-920F057D"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 07:38:40 UTC: Credential-guessing pattern on ssh: 10.10.5.31 opened session after session to web-prod-02.",
+   "evidence_ids": [
+    "EV-1EBCA707"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 07:39:08 UTC: 203.0.113.233 is flooding 10.10.2.11 with 13 packets over 85.677s.",
+   "evidence_ids": [
+    "EV-B5A01991"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 14 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C2BC1131"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-C2BC1131B178",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-C2BC1131"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.128",
+   "rationale": "External source 203.0.113.128 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-C2BC1131"
+   ]
+  }
+ ]
+}

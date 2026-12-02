@@ -1,0 +1,52 @@
+{
+ "executive_summary": "On 2026-11-04 21:16:59 UTC, behaviour rule hit: systemd-udevd by svc_deploy on ws-eng-201, openat, [{'name': 'dirfd', 'type': 'int', 'value': -100}, {'name': 'pathname', 'type': 'const char*', 'value': '/'}, {'name': 'f on ws-eng-201. Triage rated it Informational on a High asset with disposition BTP at confidence 0.95, and 31 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.95,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-04 21:16:59 UTC: Behaviour rule hit: systemd-udevd by svc_deploy on ws-eng-201, openat, [{'name': 'dirfd', 'type': 'int', 'value': -100}, {'name': 'pathname', 'type': 'const char*', 'value': '/'}, {'name': 'f.",
+   "evidence_ids": [
+    "EV-B83E25B9"
+   ]
+  },
+  {
+   "text": "Related endpoint event at 2026-11-04 16:09:11 UTC: Behaviour rule hit: systemd by j.thomas on ws-eng-201, stat, [{'name': 'pathname', 'type': 'const ch",
+   "evidence_ids": [
+    "EV-AD78D56E"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-04 17:13:46 UTC: Credential-guessing pattern on ftp: 203.0.113.230 opened session after session to ws-eng-201.",
+   "evidence_ids": [
+    "EV-9B3DC157"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-04 17:43:50 UTC: Login-service flood toward 10.10.4.201 (ws-eng-201) from 10.10.9.11: 85 packets over 1.271s on ssh.",
+   "evidence_ids": [
+    "EV-A8D22CB9"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.95; 31 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B83E25B9"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-eng-201",
+  "svc_deploy"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B83E25B9875F",
+   "rationale": "Close per the BTP triage verdict on ws-eng-201; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B83E25B9"
+   ]
+  }
+ ]
+}

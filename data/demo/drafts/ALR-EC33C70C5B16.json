@@ -1,0 +1,43 @@
+{
+  "executive_summary": "ws-fin-101 exchanged eight packets with 198.51.100.6 on tcp/61320. Triage marked this as a false positive, and the correlated events are short sessions and routine a.mehta sshd and grep activity with no confirmed malicious indicator. One correlated event shows 10.10.4.201 sending 7 KB to ws-fin-101 on port 143, but that is a separate alert and is not tied to this session. Close this alert as benign and keep the 10.10.4.201 event under review.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated this Informational as a false positive. Nothing in the dossier confirms a malicious process or account behind the session.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "The trigger was eight packets between ws-fin-101 and 198.51.100.6 on tcp/61320, mostly outbound.",
+      "evidence_ids": [
+        "EV-EC33C70C"
+      ]
+    },
+    {
+      "text": "a.mehta ran routine sshd and grep activity on ws-fin-101 during the window, with no confirmed malicious process.",
+      "evidence_ids": [
+        "EV-46BD189D",
+        "EV-6B2996E7"
+      ]
+    },
+    {
+      "text": "10.10.4.201 sent 7816 bytes to ws-fin-101 on port 143, which is a separate suspected malicious session to review.",
+      "evidence_ids": [
+        "EV-2ED07892"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "a.mehta account"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-EC33C70C5B16",
+      "rationale": "Triage marked this a false positive. The trigger is short and the correlated endpoint activity is routine.",
+      "evidence_ids": [
+        "EV-EC33C70C",
+        "EV-46BD189D"
+      ]
+    }
+  ]
+}

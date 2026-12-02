@@ -1,0 +1,59 @@
+{
+ "executive_summary": "On 2026-11-10 12:13:41 UTC, watch 198.51.100.128: rapid-fire ssh logins against mail-01, 2 packets so far on mail-01 from external address 198.51.100.128. Triage rated it Low on a High asset with disposition TP at confidence 1.00, and 30 related events in the same entity history were correlated. Recommended response: block 198.51.100.128 at the perimeter; hand off to Tier 2 with this report. External reputation for 198.51.100.128 is unknown because the threat feeds returned no verdict.",
+ "severity": "Low",
+ "severity_justification": "Kept at triage severity Low: a TP verdict with 30 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-10 12:13:41 UTC: Watch 198.51.100.128: rapid-fire ssh logins against mail-01, 2 packets so far.",
+   "evidence_ids": [
+    "EV-BF84D746"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-09 13:03:03 UTC: Exploit signature matched on udp/dns. 203.0.113.56 talking to mail-01 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-E2BE9B77"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-09 14:41:10 UTC: IDS signature hit: possible exploitation of mail-01 (10.10.2.30) port 179 by 203.0.113.211; 16 packe",
+   "evidence_ids": [
+    "EV-96A5265E"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-09 15:16:30 UTC: Probe traffic hit mail-01 from 198.51.100.246 - 2 packets, tcp/port 515, 6 bytes answered.",
+   "evidence_ids": [
+    "EV-8B9D6549"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 30 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BF84D746"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "mail-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BF84D746FDA2",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-BF84D746"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "198.51.100.128",
+   "rationale": "External source 198.51.100.128 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-BF84D746"
+   ]
+  }
+ ]
+}

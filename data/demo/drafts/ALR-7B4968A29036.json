@@ -1,0 +1,62 @@
+{
+  "executive_summary": "Sustained tcp traffic from 10.10.3.101 (ws-fin-101) hit app-prod-01 (10.10.2.20), and triage confirmed a true positive for denial of service (C7, confidence 1.0). The same host shows beaconing to 198.51.100.218, malware-like traffic with 203.0.113.40, and a suspected malicious session on ws-hr-104 from the same source. This looks like a compromised workstation. Raise severity to High, isolate ws-fin-101, block 198.51.100.218, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is Medium, but the same workstation shows beaconing, malware-like traffic and a denial-of-service pattern against a High-tier server. One level up is justified.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Sustained tcp traffic from 10.10.3.101 hit app-prod-01 (10.10.2.20), which matches the C7 denial-of-service category.",
+      "evidence_ids": [
+        "EV-7B4968A2"
+      ]
+    },
+    {
+      "text": "Possible beaconing or data transfer from 10.10.3.101 (ws-fin-101) to external 198.51.100.218 was flagged.",
+      "evidence_ids": [
+        "EV-7FB03B7D"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 203.0.113.40 and ws-fin-101 on an unknown service, with 66 packets, and a suspected malicious session from 10.10.3.101 sending 11424 bytes.",
+      "evidence_ids": [
+        "EV-709F484B",
+        "EV-B91FC6D7"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "app-prod-01",
+    "10.10.2.20",
+    "198.51.100.218"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Beaconing and malware-like traffic from this workstation to external hosts, plus a DoS pattern against app-prod-01.",
+      "evidence_ids": [
+        "EV-7FB03B7D",
+        "EV-709F484B"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.218",
+      "rationale": "External destination of the flagged beaconing or data transfer.",
+      "evidence_ids": [
+        "EV-7FB03B7D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7B4968A29036",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-7B4968A2",
+        "EV-B91FC6D7"
+      ]
+    }
+  ]
+}

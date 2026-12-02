@@ -1,0 +1,68 @@
+{
+  "executive_summary": "ws-fin-101 exchanged two packets with 203.0.113.191 on tcp/51636, mostly outbound, and this fits a sequence of remote-access and malware signals on the host. These include a session linked to remote-access malware from 198.51.100.72, a malicious-software indicator with 203.0.113.243 over 16 packets, an outbound session to 203.0.113.254 on port 8080, and EDR alerts for a.mehta. Isolate ws-fin-101, block 203.0.113.191, and escalate to Tier-2 to review a.mehta's activity on the host.",
+  "severity": "High",
+  "severity_justification": "Triage rated High and disposition TP. Remote-access malware and command-and-control indicators on a Standard-tier workstation.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-fin-101 exchanged 2 packets with external 203.0.113.191 on tcp/51636, mostly outbound, which is the trigger.",
+      "evidence_ids": [
+        "EV-97E83782"
+      ]
+    },
+    {
+      "text": "ws-fin-101 was involved in a session that looks like remote-access malware with peer 198.51.100.72.",
+      "evidence_ids": [
+        "EV-ADD69EB7"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator was seen between 203.0.113.243 and 10.10.3.101 over tcp (16 packets), and the host sent 207 bytes to 203.0.113.254 on port 8080.",
+      "evidence_ids": [
+        "EV-6A912327",
+        "EV-E6853127"
+      ]
+    },
+    {
+      "text": "EDR alerts on ws-fin-101 covered a.mehta running systemd and rm-driven file access, and ws-mkt-301 later reached out to 203.0.113.191 on port 8080.",
+      "evidence_ids": [
+        "EV-32765912",
+        "EV-262B8F48",
+        "EV-53573D02"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "ws-mkt-301",
+    "10.10.3.101",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Containment default for this category; the host shows remote-access malware and command-and-control indicators.",
+      "evidence_ids": [
+        "EV-97E83782"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.191",
+      "rationale": "Containment default for this category; block the external destination of the session.",
+      "evidence_ids": [
+        "EV-97E83782"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-97E83782EF41",
+      "rationale": "Hand over to a Tier-2 analyst to review a.mehta's activity and the overlap with ws-mkt-301.",
+      "evidence_ids": [
+        "EV-97E83782",
+        "EV-53573D02"
+      ]
+    }
+  ]
+}

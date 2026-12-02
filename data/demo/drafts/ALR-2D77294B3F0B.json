@@ -1,0 +1,13 @@
+{"executive_summary": "Attack traffic from external address 203.0.113.128 toward web-prod-01 (10.10.2.10) was recorded on port 5060 at 22:12 UTC on 2026-11-05, with 2390 bytes in and 2778 bytes back. Triage marked it as a false positive with confidence 0.538, and that low confidence is why it was reviewed. Nothing in the trigger or the surrounding events ties 203.0.113.128 to a confirmed attack, so the alert is closed as benign.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because the triage verdict is false positive and no related event confirms the source.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Attack traffic from 203.0.113.128 toward 10.10.2.10 on port 5060, 2390 bytes in and 2778 bytes back, at 22:12 UTC on 2026-11-05.", "evidence_ids": ["EV-2D77294B"]},
+{"text": "Exploit-like payload from 198.51.100.201 to web-prod-01 on port 1094, 868 bytes sent. This is a different source.", "evidence_ids": ["EV-4DD268C7"]},
+{"text": "Load spike on web-prod-01 port 57490 from 203.0.113.139 at 6886.2 packets per second. This is also a different source.", "evidence_ids": ["EV-8BB4920D"]}
+],
+"affected_assets": ["web-prod-01"],
+"actions": [
+{"action": "close_benign", "target": "ALR-2D77294B3F0B", "rationale": "Triage dismissed the alert as FP at confidence 0.538. The related events come from other sources, so nothing ties this exchange to an attack.", "evidence_ids": ["EV-2D77294B"]}
+]}

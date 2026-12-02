@@ -1,0 +1,53 @@
+{
+  "executive_summary": "Rapid ftp logins against web-prod-02 came from 10.10.3.101, an internal host that also hit the Kerberos lockout threshold for a.mehta and produced failures against dc-01. Other activity tied to the same network includes a malware traffic pattern from 198.51.100.91 and a malicious-software indicator involving 198.51.100.35 and web-prod-02. Triage rated this TP, so escalate to Tier 2 to check whether 10.10.3.101 is compromised before closing.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low with a TP disposition, but the same internal source is linked to a lockout, domain failures and malware-pattern traffic, so one level up to Medium is justified.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "A watch on 10.10.3.101 shows rapid ftp logins against web-prod-02; this is the trigger.",
+      "evidence_ids": [
+        "EV-23C24DB2"
+      ]
+    },
+    {
+      "text": "a.mehta hit the Kerberos lockout threshold, with attempts coming from 10.10.3.101.",
+      "evidence_ids": [
+        "EV-1C6908A7"
+      ]
+    },
+    {
+      "text": "Kerberos login failures against dc-01 came from 10.10.3.101.",
+      "evidence_ids": [
+        "EV-F5CC5648"
+      ]
+    },
+    {
+      "text": "198.51.100.91 matched a malware traffic pattern over tcp toward 10.10.3.101.",
+      "evidence_ids": [
+        "EV-93261815"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator linked 198.51.100.35 and 10.10.2.11 (web-prod-02) across 18 packets.",
+      "evidence_ids": [
+        "EV-8FCE87E7"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-23C24DB2ADF6",
+      "rationale": "Check whether 10.10.3.101 is compromised, given the lockout, the domain failures and the malware-pattern traffic.",
+      "evidence_ids": [
+        "EV-23C24DB2",
+        "EV-93261815"
+      ]
+    }
+  ]
+}

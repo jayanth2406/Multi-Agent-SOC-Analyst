@@ -1,0 +1,59 @@
+{
+ "executive_summary": "Brute force against a network service on db-prod-01 from external address 203.0.113.165 was recorded at 2026-11-13 21:19:08 UTC: Watch 203.0.113.165: rapid-fire ssh logins against db-prod-01, 2 packets so far. Triage rated it Medium on a Critical asset with disposition TP at confidence 0.99, and 15 related events in the same entity history were correlated. Recommended response: block 203.0.113.165 at the perimeter; hand off to Tier 2 with this report. External reputation for 203.0.113.165 is unknown because the threat feeds returned no verdict.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 15 correlated events supports that rating.",
+ "confidence": 0.99,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-13 21:19:08 UTC: Watch 203.0.113.165: rapid-fire ssh logins against db-prod-01, 2 packets so far.",
+   "evidence_ids": [
+    "EV-BBB3D518"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 22:51:10 UTC: IDS signature hit: possible exploitation of db-prod-01 (10.10.1.20) http by 203.0.113.57; 20 packets",
+   "evidence_ids": [
+    "EV-BD5574A7"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 23:18:01 UTC: Enumeration attempt? 198.51.100.229 kept knocking on port 8002 at 10.10.1.20 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-98F0C9F4"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 23:35:54 UTC: Exploit-like payload from 10.10.4.202 to db-prod-01 (10.10.1.20) on http: 12 bytes sent, 0 returned.",
+   "evidence_ids": [
+    "EV-DD710A07"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 0.99; 15 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BBB3D518"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "db-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BBB3D518A8F9",
+   "rationale": "Tier 2 should validate the related events and confirm scope before containment is widened.",
+   "evidence_ids": [
+    "EV-BBB3D518"
+   ]
+  },
+  {
+   "action": "block_ip",
+   "target": "203.0.113.165",
+   "rationale": "External source 203.0.113.165 is behind the trigger; blocking it at the perimeter is the least disruptive containment step.",
+   "evidence_ids": [
+    "EV-BBB3D518"
+   ]
+  }
+ ]
+}

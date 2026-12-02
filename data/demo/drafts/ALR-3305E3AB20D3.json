@@ -1,0 +1,79 @@
+{
+  "executive_summary": "A behaviour rule on test-vm-01 (10.10.9.20) fired for lab.tester's security file-open event, and triage rated it a Medium true positive. The same host shows periodic outbound flows to several external addresses, a malware-signature flow from 198.51.100.48, and a shell run by j.thomas. The pattern is consistent with beaconing or data transfer from a lab VM. Isolate test-vm-01, block the external destinations, and escalate to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium on a Low-tier asset; raised to High because the host shows repeated beaconing-like outbound flows and a malware signature.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "A behaviour rule fired for lab.tester's security file-open event on test-vm-01.",
+      "evidence_ids": [
+        "EV-3305E3AB"
+      ]
+    },
+    {
+      "text": "test-vm-01 made possible beaconing or data-transfer flows to 203.0.113.23 and 198.51.100.53.",
+      "evidence_ids": [
+        "EV-960891D7",
+        "EV-57C6F466"
+      ]
+    },
+    {
+      "text": "test-vm-01 sent 11,613 bytes outbound to 203.0.113.102.",
+      "evidence_ids": [
+        "EV-4F9456C9"
+      ]
+    },
+    {
+      "text": "A malware signature matched traffic from 198.51.100.48 to test-vm-01 over ftp.",
+      "evidence_ids": [
+        "EV-C8699202"
+      ]
+    },
+    {
+      "text": "A sh process ran on test-vm-01 as j.thomas.",
+      "evidence_ids": [
+        "EV-A0D5C59A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "lab.tester",
+    "j.thomas"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "test-vm-01",
+      "rationale": "Contain the lab VM while the beaconing-like outbound flows are checked.",
+      "evidence_ids": [
+        "EV-3305E3AB",
+        "EV-960891D7"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.23",
+      "rationale": "Block a destination of the possible beaconing traffic.",
+      "evidence_ids": [
+        "EV-960891D7"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.102",
+      "rationale": "Block the destination of the 11.6 KB outbound transfer.",
+      "evidence_ids": [
+        "EV-4F9456C9"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-3305E3AB20D3",
+      "rationale": "Hand over to Tier-2 with this report.",
+      "evidence_ids": [
+        "EV-3305E3AB"
+      ]
+    }
+  ]
+}

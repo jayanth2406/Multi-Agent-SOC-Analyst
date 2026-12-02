@@ -1,0 +1,45 @@
+{
+  "executive_summary": "External address 203.0.113.75 knocked on port 5001 at 10.10.2.50 (vpn-01) for under a second. Triage rated this a true positive at Low severity with 1.0 confidence. The dossier has one related event, a recon of 10.10.2.50 from internal 10.10.4.201. Block the external source and escalate for a routine review of vpn-01 access logs; no further containment is indicated.",
+  "severity": "Low",
+  "severity_justification": "Kept at Low, matching triage: a single short scan with one related event and no follow-on attack.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Enumeration attempt: 203.0.113.75 knocked on port 5001 at 10.10.2.50 for 0.0 seconds.",
+      "evidence_ids": [
+        "EV-0F0B3A32"
+      ]
+    },
+    {
+      "text": "Recon activity logged for 10.10.2.50 from internal 10.10.4.201 about 12 minutes later.",
+      "evidence_ids": [
+        "EV-E1B7D325"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "10.10.2.50",
+    "203.0.113.75",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.75",
+      "rationale": "External source of the port scan against vpn-01.",
+      "evidence_ids": [
+        "EV-0F0B3A32"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0F0B3A326EED",
+      "rationale": "Routine review of vpn-01 access logs with this report.",
+      "evidence_ids": [
+        "EV-0F0B3A32",
+        "EV-E1B7D325"
+      ]
+    }
+  ]
+}

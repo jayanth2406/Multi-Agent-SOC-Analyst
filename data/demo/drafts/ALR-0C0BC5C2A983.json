@@ -1,0 +1,58 @@
+{
+  "executive_summary": "An HTTP attack-like request from 198.51.100.245 hit web-prod-02 (10.10.2.11), and triage called it a false positive. The same host shows a 37 KB upload to 198.51.100.199 on port 25, malware-like traffic from internal 10.10.3.101, and a socket execution by user j.thomas. Escalate to Tier-2 at Low because the outbound transfer is not explained by the trigger.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because web-prod-02 shows an outbound transfer and a suspicious execution in the same history.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The trigger is attack traffic toward 10.10.2.11 from 198.51.100.245, with 405 bytes in and 288 bytes back (triage FP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0C0BC5C2"
+      ]
+    },
+    {
+      "text": "web-prod-02 uploaded 37,288 bytes to 198.51.100.199 on port 25.",
+      "evidence_ids": [
+        "EV-FAC86955"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 10.10.3.101 and web-prod-02 on http ran 16 packets.",
+      "evidence_ids": [
+        "EV-E3670727"
+      ]
+    },
+    {
+      "text": "An endpoint event shows a suspicious socket execution on web-prod-02 by sshd for user j.thomas.",
+      "evidence_ids": [
+        "EV-3BCDBC32"
+      ]
+    },
+    {
+      "text": "10.10.1.50 scanned 10.10.2.11 on port 2381 in the same history.",
+      "evidence_ids": [
+        "EV-BCC5C179"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "198.51.100.245",
+    "198.51.100.199"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0C0BC5C2A983",
+      "rationale": "The outbound upload and the socket execution on web-prod-02 need an analyst check before closure.",
+      "evidence_ids": [
+        "EV-0C0BC5C2",
+        "EV-FAC86955",
+        "EV-E3670727",
+        "EV-3BCDBC32",
+        "EV-BCC5C179"
+      ]
+    }
+  ]
+}

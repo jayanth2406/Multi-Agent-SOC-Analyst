@@ -1,0 +1,18 @@
+{"executive_summary": "Workstation ws-eng-201 (10.10.4.201) exchanged 6 packets with external address 203.0.113.188 on tcp/8080, mostly outbound, and endpoint events tie an unexpected openat and an endpoint flag to user j.thomas. A session on the same workstation resembles remote-access malware with peer 203.0.113.9, so this looks like an active compromise under the j.thomas account. Isolate ws-eng-201, block 203.0.113.188, reset the password for j.thomas, and escalate to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at triage High because the workstation shows outbound command-style traffic, a remote-access session and endpoint activity under one user account.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "ws-eng-201 exchanged 6 packets with 203.0.113.188 on tcp/8080, mostly outbound.", "evidence_ids": ["EV-75E58677"]},
+{"text": "ws-eng-201 was involved in a session that resembles remote-access malware with peer 203.0.113.9.", "evidence_ids": ["EV-88F0B901"]},
+{"text": "The endpoint agent flagged an event on ws-eng-201 for user j.thomas.", "evidence_ids": ["EV-64215429"]},
+{"text": "Credential-guessing traffic on ftp from 203.0.113.188 opened session after session to app-prod-01.", "evidence_ids": ["EV-CFAA7DA2"]},
+{"text": "A known-bad traffic shape was seen at ws-eng-201 with peer 198.51.100.134 on an unknown service for 32.203 seconds.", "evidence_ids": ["EV-6ABA93CD"]}
+],
+"affected_assets": ["ws-eng-201", "app-prod-01", "j.thomas"],
+"actions": [
+{"action": "isolate_host", "target": "ws-eng-201", "rationale": "The host is in contact with an external command-style peer and a remote-access session; isolation stops the channel while it is imaged.", "evidence_ids": ["EV-75E58677", "EV-88F0B901"]},
+{"action": "block_ip", "target": "203.0.113.188", "rationale": "The external peer of the tcp/8080 exchange; blocking it cuts the observed channel and blocks the guessing against app-prod-01.", "evidence_ids": ["EV-75E58677", "EV-CFAA7DA2"]},
+{"action": "reset_credentials", "target": "j.thomas", "rationale": "Endpoint activity ran under this account and a remote-access session is present, so its credential should be rotated.", "evidence_ids": ["EV-64215429", "EV-88F0B901"]},
+{"action": "escalate_tier2", "target": "ALR-75E5867702F0", "rationale": "Tier 2 should examine the remote-access session with 203.0.113.9 and check app-prod-01 for any login from the 203.0.113.188 guessing.", "evidence_ids": ["EV-88F0B901", "EV-CFAA7DA2"]}
+]}

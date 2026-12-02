@@ -1,0 +1,50 @@
+{
+  "executive_summary": "A login-service flood from external 198.51.100.186 hit dc-01 with 83 packets over ssh, and triage marked it a false positive at full confidence. The domain controller history shows repeated probes and password-guessing attempts from several external addresses, plus lockouts for k.rao and adm.priya. External credential pressure on a Critical domain controller is not explained by the false-positive verdict, so the alert is escalated at Low for Tier-2 review rather than closed. Escalation is precautionary and no containment is proposed yet.",
+  "severity": "Low",
+  "severity_justification": "Triage is Informational with FP confidence 1.0. Raised to Low because the dc-01 history shows external credential guessing and lockouts on a Critical asset.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "83 packets over 1.5 seconds on ssh from external 198.51.100.186 toward dc-01.",
+      "evidence_ids": [
+        "EV-FEA102FF"
+      ]
+    },
+    {
+      "text": "Possible password guessing against dc-01 ftp from 198.51.100.166.",
+      "evidence_ids": [
+        "EV-EAD24F88"
+      ]
+    },
+    {
+      "text": "Lockout of adm.priya on dc-01 from source 203.0.113.213.",
+      "evidence_ids": [
+        "EV-C4CB1BCC"
+      ]
+    },
+    {
+      "text": "Lockout of k.rao on dc-01 with source 10.10.3.104.",
+      "evidence_ids": [
+        "EV-09BA7A90"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "198.51.100.186",
+    "adm.priya",
+    "k.rao"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FEA102FF59A9",
+      "rationale": "Review the external credential-guessing pattern against dc-01 before closing the FP verdict.",
+      "evidence_ids": [
+        "EV-FEA102FF",
+        "EV-EAD24F88",
+        "EV-C4CB1BCC"
+      ]
+    }
+  ]
+}

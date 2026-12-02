@@ -1,0 +1,17 @@
+{"executive_summary": "An exploit signature matched udp/dns traffic from external address 203.0.113.130 to test-vm-01 (10.10.9.20). The test VM also sent 11595 bytes to external address 198.51.100.104 on tcp port 56694, and a shell ran under the j.thomas account on the same host the day before. Confidence is moderate because the exploit match lasted zero seconds, but the outbound volume from a test VM is not expected. Block both external addresses and have Tier 2 review the j.thomas shell activity on test-vm-01.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because the test VM sent a sizeable outbound transfer to an external host in addition to the exploit match, which the low asset tier does not explain.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "An exploit signature matched udp/dns traffic between 203.0.113.130 and test-vm-01 for 0.0 seconds on 2026-11-06 at 02:00 UTC.", "evidence_ids": ["EV-9AA9DFE1"]},
+{"text": "Attack traffic from 203.0.113.227 toward 10.10.9.20 sent 3614 bytes in on a high port.", "evidence_ids": ["EV-8100F51A"]},
+{"text": "test-vm-01 sent 11595 bytes to external address 198.51.100.104 over tcp port 56694.", "evidence_ids": ["EV-5FEFB1E8"]},
+{"text": "A shell (sh) ran on test-vm-01 as j.thomas using openat.", "evidence_ids": ["EV-A0D5C59A"]},
+{"text": "Possible beaconing ran from test-vm-01 to external address 198.51.100.53.", "evidence_ids": ["EV-57C6F466"]}
+],
+"affected_assets": ["test-vm-01", "mail-01", "j.thomas"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.130", "rationale": "External source of the exploit match on test-vm-01; reputation is unknown.", "evidence_ids": ["EV-9AA9DFE1"]},
+{"action": "block_ip", "target": "198.51.100.104", "rationale": "External destination of the 11595-byte transfer from the test VM; blocking it stops the transfer without taking the host off the network.", "evidence_ids": ["EV-5FEFB1E8"]},
+{"action": "escalate_tier2", "target": "ALR-9AA9DFE1DBFA", "rationale": "Tier 2 should review the j.thomas shell on test-vm-01 and confirm whether the outbound transfer and possible beaconing are linked.", "evidence_ids": ["EV-A0D5C59A", "EV-57C6F466"]}
+]}

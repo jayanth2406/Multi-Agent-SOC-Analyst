@@ -1,0 +1,51 @@
+{
+  "executive_summary": "A port 1084 knock from external address 203.0.113.252 reached siem-01 (10.10.1.30), and triage rated it a true positive at Medium. The same host also saw port 6565 knocks from 198.51.100.35 and 46 probe packets from internal 10.10.4.201. Block 203.0.113.252 and hand the case to Tier-2 with this report.",
+  "severity": "Medium",
+  "severity_justification": "Kept at the triage severity of Medium; the trigger is reconnaissance against the SIEM host with two other scanners in the same history.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger is an external knock on port 1084 at siem-01 (10.10.1.30), classed as reconnaissance (triage TP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0BDEB11D"
+      ]
+    },
+    {
+      "text": "An earlier knock on port 6565 at 10.10.1.30 came from 198.51.100.35.",
+      "evidence_ids": [
+        "EV-7F0CB2A9"
+      ]
+    },
+    {
+      "text": "10.10.4.201 sent 46 packets to siem-01 on port 5190 in 0.006 seconds.",
+      "evidence_ids": [
+        "EV-BFD04A86"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "siem-01",
+    "10.10.1.30",
+    "203.0.113.252"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.252",
+      "rationale": "Containment default for reconnaissance; the source is external.",
+      "evidence_ids": [
+        "EV-0BDEB11D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0BDEB11DA915",
+      "rationale": "Hand over to a Tier-2 analyst with this report; check the internal 10.10.4.201 probe.",
+      "evidence_ids": [
+        "EV-0BDEB11D",
+        "EV-7F0CB2A9",
+        "EV-BFD04A86"
+      ]
+    }
+  ]
+}

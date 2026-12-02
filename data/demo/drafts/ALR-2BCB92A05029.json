@@ -1,0 +1,13 @@
+{"executive_summary": "An exploit signature matched on tcp/ssl from internal host 10.10.3.102 toward web-prod-02 (10.10.2.11) for 0.386 seconds at 10:55 UTC on 2026-11-10. Triage dismissed it as benign with confidence 1.0 and kept it only because of the High asset tier and a repeat source. The trigger carries no external address, and the separate events from 10.10.3.102 in the history are recorded on their own alerts. The alert is closed as benign.",
+"severity": "Informational",
+"severity_justification": "Kept at Informational, matching triage, because the trigger is a sub-second internal exchange with no external address.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Exploit signature matched on tcp/ssl from 10.10.3.102 toward web-prod-02 for 0.386 seconds at 10:55 UTC on 2026-11-10.", "evidence_ids": ["EV-2BCB92A0"]},
+{"text": "Payload inspection flagged traffic to 10.10.2.10 from 10.10.3.102, tcp, 711 bytes in.", "evidence_ids": ["EV-8FA9F7A8"]},
+{"text": "Malformed or hostile input reached test-vm-01 on port 179 from 10.10.3.102, 46 packets.", "evidence_ids": ["EV-881DF196"]}
+],
+"affected_assets": ["web-prod-02"],
+"actions": [
+{"action": "close_benign", "target": "ALR-2BCB92A05029", "rationale": "Triage dismissed the alert as BTP at confidence 1.0. The trigger is a sub-second internal exchange with no external source, and no event in the history is tied to this exchange.", "evidence_ids": ["EV-2BCB92A0"]}
+]}

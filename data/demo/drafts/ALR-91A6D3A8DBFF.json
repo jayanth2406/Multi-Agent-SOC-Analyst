@@ -1,0 +1,73 @@
+{
+  "executive_summary": "203.0.113.52 locked out r.das on mail-01 after 10 tries. In the same window, other external sources hit mail-01 and web-prod-01, and 198.51.100.118 locked out svc_deploy on mail-01 with 10 tries. Triage rated it a true positive at Low severity, but the spread across hosts and accounts looks like a coordinated password attack on a High-tier mail server. Block the two most active external sources, reset svc_deploy after its lockout, and escalate to Tier-2.",
+  "severity": "Medium",
+  "severity_justification": "Raised one level from Low. The attack spans several hosts and accounts, and it targets a High-tier mail server.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "203.0.113.52 caused a lockout of r.das on mail-01 after 10 tries.",
+      "evidence_ids": [
+        "EV-91A6D3A8"
+      ]
+    },
+    {
+      "text": "198.51.100.118 caused a lockout of svc_deploy on mail-01 after 10 tries.",
+      "evidence_ids": [
+        "EV-6561660B"
+      ]
+    },
+    {
+      "text": "kerberos logins to web-prod-01 failed 56 times in five minutes from 203.0.113.117.",
+      "evidence_ids": [
+        "EV-8FBFD15B"
+      ]
+    },
+    {
+      "text": "Four accounts failed to log in to app-prod-01 32 times from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-A4DEDA32"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "web-prod-01",
+    "app-prod-01",
+    "r.das",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.52",
+      "rationale": "Source of the lockout on r.das.",
+      "evidence_ids": [
+        "EV-91A6D3A8"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.118",
+      "rationale": "Source of the lockout on svc_deploy.",
+      "evidence_ids": [
+        "EV-6561660B"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "svc_deploy",
+      "rationale": "Service account locked out on mail-01.",
+      "evidence_ids": [
+        "EV-6561660B"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-91A6D3A8DBFF",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-91A6D3A8"
+      ]
+    }
+  ]
+}

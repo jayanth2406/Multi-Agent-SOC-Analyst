@@ -1,0 +1,47 @@
+{
+  "executive_summary": "web-prod-01 (10.10.2.10) saw an exploit-signature match from 198.51.100.187 on tcp/33764 lasting 0.02 s, which triage marked as a false positive at 1.0 confidence. The same host saw many other attack-like events on 2026-11-14, including 98 packets of malformed input from 198.51.100.219 and a 19-packet flood from 198.51.100.4 over 100 s. Those are not explained by the trigger, so escalate at Low for Tier 2 to confirm before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage marked FP at 1.0. The volume of other attack-like events on the same host means Tier 2 should confirm rather than close.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: exploit signature on tcp/33764 from 198.51.100.187 to web-prod-01, rated FP at 1.0 confidence, asset tier High.",
+      "evidence_ids": [
+        "EV-F0847D1E"
+      ]
+    },
+    {
+      "text": "Malformed input reached web-prod-01 on port 53124 from 198.51.100.219 (98 packets).",
+      "evidence_ids": [
+        "EV-FC31C724"
+      ]
+    },
+    {
+      "text": "198.51.100.4 flooded 10.10.2.10 with 19 packets over 100 s.",
+      "evidence_ids": [
+        "EV-7C46E39D"
+      ]
+    },
+    {
+      "text": "Exploit or injection matches came from 203.0.113.42 on http and from 198.51.100.119 over ftp.",
+      "evidence_ids": [
+        "EV-10FF31FF",
+        "EV-CA525151"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-F0847D1EB5EE",
+      "rationale": "Tier 2 should confirm the other attack-like sources against web-prod-01 before closing.",
+      "evidence_ids": [
+        "EV-F0847D1E",
+        "EV-FC31C724"
+      ]
+    }
+  ]
+}

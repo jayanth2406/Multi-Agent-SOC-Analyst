@@ -1,0 +1,18 @@
+{"executive_summary": "app-prod-01 (High asset tier) took 32 bad-password attempts from external address 203.0.113.106 within 7 minutes on 2026-11-07, spread across several accounts. The wider history shows the same kind of attack against dc-01, mail-01 and app-prod-01 from many external sources, and one success: ws-mkt-301 accepted an smb logon from 198.51.100.248 for k.rao on 2026-11-06. Confidence is high that this is an active password attack and that k.rao's account may be exposed. Reset k.rao's credentials, block both sources, and escalate.",
+"severity": "Medium",
+"severity_justification": "Raised one level from Low because one external source logged on successfully as k.rao and the attack spans several accounts on High and Critical hosts.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Auth monitor recorded 32 bad-password events for app-prod-01 from 203.0.113.106 within 7 minutes, at 19:23 UTC on 2026-11-07.", "evidence_ids": ["EV-2E98A719"]},
+{"text": "ws-mkt-301 accepted an smb logon from 198.51.100.248 for k.rao at 22:07 UTC on 2026-11-06.", "evidence_ids": ["EV-5FE31FD2"]},
+{"text": "15 failed logins to app-prod-01 over rdp from 198.51.100.160 across four accounts.", "evidence_ids": ["EV-9BC4F00B"]},
+{"text": "17 failed sign-ins from 198.51.100.84 against dc-01 across six accounts.", "evidence_ids": ["EV-3BE4F7FA"]},
+{"text": "51 bad-password events for mail-01 from 203.0.113.141 within 4 minutes.", "evidence_ids": ["EV-82187AD4"]}
+],
+"affected_assets": ["app-prod-01", "ws-mkt-301", "k.rao", "dc-01", "mail-01"],
+"actions": [
+{"action": "reset_credentials", "target": "k.rao", "rationale": "An external source logged on to ws-mkt-301 as k.rao, so the password must change and the recent sessions must be reviewed.", "evidence_ids": ["EV-5FE31FD2"]},
+{"action": "block_ip", "target": "203.0.113.106", "rationale": "External source of the 32-attempt password run against app-prod-01.", "evidence_ids": ["EV-2E98A719"]},
+{"action": "block_ip", "target": "198.51.100.248", "rationale": "External source of the successful smb logon for k.rao.", "evidence_ids": ["EV-5FE31FD2"]},
+{"action": "escalate_tier2", "target": "ALR-2E98A7191428", "rationale": "A successful logon from an external address needs a Tier 2 check of ws-mkt-301 and of what k.rao accessed.", "evidence_ids": ["EV-5FE31FD2", "EV-9BC4F00B"]}
+]}

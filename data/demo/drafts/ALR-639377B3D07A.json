@@ -1,0 +1,41 @@
+{
+  "executive_summary": "Suspicious outbound communication alert ALR-639377B3D07A concerns backup-01: External communication flagged: backup-01 talked to 203.0.113.50 for 13.717s, 48016 bytes uploaded. Triage rated it Informational severity with disposition BTP (B1 Authorised activity), and 8 related events in the same entity history were reviewed. Confidence is high: triage reported 0.95 confidence, and no external reputation data was available to confirm the assessment. Recommended action: close as benign after confirming the dossier shows no corroborating malicious evidence.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity Informational with disposition BTP; asset tier High; safeguards ['asset_tier']. Set to Informational because no corroborating malicious evidence was found, so severity is stepped down one level.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Suspicious outbound communication trigger: External communication flagged: backup-01 talked to 203.0.113.50 for 13.717s, 48016 bytes uploaded. Triage category B1 (Authorised activity) with disposition BTP.",
+      "evidence_ids": [
+        "EV-639377B3"
+      ]
+    },
+    {
+      "text": "8 related events were found in the same entities' history (network). Closest matches: EV-6429C975 backup-01 (10.10.2.40) sent 8066 bytes to external 203.0.113.50 over tcp/port 445; EV-6B66DA02 Check backup-01: it exchanged 674 packets with 203.0.113.50 (tcp/port 6881), mostly outbound.",
+      "evidence_ids": [
+        "EV-6429C975",
+        "EV-6B66DA02"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts backup-01; internal IPs 10.10.2.40; external IPs 203.0.113.50.",
+      "evidence_ids": [
+        "EV-639377B3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.2.40"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-639377B3D07A",
+      "rationale": "Triage marked this as BTP for B1 (Authorised activity); the dossier lists no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-639377B3"
+      ]
+    }
+  ]
+}

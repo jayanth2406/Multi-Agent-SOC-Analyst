@@ -1,0 +1,62 @@
+{
+  "executive_summary": "EDR recorded svc_deploy running a shell (sh) on app-prod-01, and triage rated it a true positive at 0.997 confidence. In the hours around the shell event, app-prod-01 saw reconnaissance from internal host 10.10.1.50, a malware-like pattern from 198.51.100.120 and external contacts. Isolate app-prod-01 and escalate to Tier 2 to check for follow-on activity.",
+  "severity": "High",
+  "severity_justification": "Triage rated High with 0.997 confidence on a High-tier host; High is kept because the dossier does not confirm lateral movement.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "EDR alert: svc_deploy ran sh on app-prod-01 (close event); this is the trigger.",
+      "evidence_ids": [
+        "EV-5361C042"
+      ]
+    },
+    {
+      "text": "Malware-like traffic pattern from 198.51.100.120 to app-prod-01 over ospf.",
+      "evidence_ids": [
+        "EV-BC043761"
+      ]
+    },
+    {
+      "text": "Internal host 10.10.1.50 probed app-prod-01 on tcp (ports 5922 and 33354) in the same hours.",
+      "evidence_ids": [
+        "EV-7A827704",
+        "EV-319FB0AE"
+      ]
+    },
+    {
+      "text": "Large outbound flow from app-prod-01 to 198.51.100.183, 122 packets.",
+      "evidence_ids": [
+        "EV-8DB307C9"
+      ]
+    },
+    {
+      "text": "Possible password guessing against app-prod-01 over ftp from 203.0.113.169.",
+      "evidence_ids": [
+        "EV-FD9F2A2F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01 (10.10.2.20)",
+    "svc_deploy (service account)"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Shell run by a service account alongside malware-like traffic on the host; isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-5361C042",
+        "EV-BC043761"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-5361C042F950",
+      "rationale": "Hand over the shell event and the outbound traffic for follow-on investigation.",
+      "evidence_ids": [
+        "EV-5361C042"
+      ]
+    }
+  ]
+}

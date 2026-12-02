@@ -1,0 +1,43 @@
+{
+  "executive_summary": "An exploit signature matched traffic from 10.10.3.102 to web-prod-01 for about 116 seconds. Triage marked this a false positive, but the same internal host, ws-fin-102, is the source of other alerts in this window, including password guessing against ws-eng-202. Closing this one on its own would hide that pattern. Escalate at a low severity so Tier 2 can review the source host alongside the related alerts.",
+  "severity": "Low",
+  "severity_justification": "Triage rated this Informational as a false positive. The same source host is tied to other true-positive alerts, so the level is raised one step to Low for Tier 2 review.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "An exploit signature matched tcp/http traffic from 10.10.3.102 to web-prod-01 for 115.98 seconds.",
+      "evidence_ids": [
+        "EV-EBDCCE48"
+      ]
+    },
+    {
+      "text": "10.10.3.102 made password-guessing attempts against ws-eng-202 over ssh.",
+      "evidence_ids": [
+        "EV-60377EB2"
+      ]
+    },
+    {
+      "text": "10.10.3.102 scanned 10.10.5.31 with 2 packets on port 20222.",
+      "evidence_ids": [
+        "EV-F3BFC03C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.3.102",
+    "ws-eng-202",
+    "10.10.2.10"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EBDCCE488AE5",
+      "rationale": "Triage marked this a false positive, but the same source host has related alerts. Tier 2 should review it together with ALR-E93DEB28A662 before closing.",
+      "evidence_ids": [
+        "EV-EBDCCE48",
+        "EV-60377EB2"
+      ]
+    }
+  ]
+}

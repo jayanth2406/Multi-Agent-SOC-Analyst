@@ -1,0 +1,15 @@
+{"executive_summary": "Repeated bad-password events hit dc-01 (10.10.1.10) from internal hosts 10.10.5.31, 10.10.4.202, 10.10.4.201 and 10.10.3.101 over about two hours, and external address 203.0.113.37 caused 40 kerberos failures across four accounts. A separate flood of about 1282 packets per second toward dc-01 came from 198.51.100.174. Triage classed the alert as a benign user error, but the external failure count and the flood against the domain controller go beyond a typo pattern. Confidence is moderate because the internal sources may be stale saved credentials. Block 203.0.113.37 and have Tier 2 review dc-01 for successful logons.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the domain controller had 40 failures from an external source and a high-rate flood in the same window.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Auth monitor logged four bad-password events for dc-01 from 10.10.5.31 within two minutes on 2026-11-09 at 15:10 UTC.", "evidence_ids": ["EV-9FEDC0CE"]},
+{"text": "A login failure burst on dc-01 came from external address 203.0.113.37 with 40 kerberos failures across four accounts in ten minutes.", "evidence_ids": ["EV-5C86515B"]},
+{"text": "Failed sign-ins from 10.10.4.202 totalled 32 attempts against dc-01 across five accounts.", "evidence_ids": ["EV-AC390EBA"]},
+{"text": "About 1282 packets per second of possible DoS traffic hit dc-01 from 198.51.100.174.", "evidence_ids": ["EV-79F84552"]}
+],
+"affected_assets": ["dc-01"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.37", "rationale": "External source of the 40 kerberos failures against the domain controller; reputation is unknown and the failures are not explained by an internal user.", "evidence_ids": ["EV-5C86515B"]},
+{"action": "escalate_tier2", "target": "ALR-9FEDC0CEA01E", "rationale": "Tier 2 should review dc-01 for any successful logon after the failures and confirm whether the internal sources are stale credentials.", "evidence_ids": ["EV-9FEDC0CE", "EV-AC390EBA"]}
+]}

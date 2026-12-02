@@ -1,0 +1,68 @@
+{
+  "executive_summary": "Sustained TCP traffic from internal host 10.10.4.202 (ws-eng-202) toward 10.10.9.11 (dev-lab-02) at 0.1 packets per second was marked a true positive at full confidence. ws-eng-202 also appears in a password-guessing attempt, a malware-indicator session, a service scan and a suspicious DNS request in the same period. The pattern points to an internal host that may be compromised or misused. Escalate to Tier-2 and isolate ws-eng-202 while the host is reviewed.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. ws-eng-202 is linked to several attack-pattern events and a malware indicator, so one level higher is justified.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Sustained TCP traffic from 10.10.4.202 toward 10.10.9.11 (dev-lab-02) at 0.1 packets per second, flagged as a denial-of-service risk.",
+      "evidence_ids": [
+        "EV-D43B68EA"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator on the wire involves 198.51.100.18 and 10.10.4.202, 16 packets over tcp.",
+      "evidence_ids": [
+        "EV-35C08A0D"
+      ]
+    },
+    {
+      "text": "Possible password guessing against ws-eng-202 over ftp from 10.10.3.104, and credential guessing over ssh from 203.0.113.208.",
+      "evidence_ids": [
+        "EV-007A8447",
+        "EV-A06D35B7"
+      ]
+    },
+    {
+      "text": "ws-eng-202 scanned mail-01 (10.10.2.30) on tcp/255 and sent a suspicious DNS request to 10.10.1.20.",
+      "evidence_ids": [
+        "EV-9E0452BD",
+        "EV-9C9ECEBD"
+      ]
+    },
+    {
+      "text": "A brute-force signature on tcp/ftp had dev-lab-02 (10.10.9.11) as source against db-prod-01 (10.10.1.20) for 9 seconds.",
+      "evidence_ids": [
+        "EV-CF9B25D9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.202",
+    "dev-lab-02",
+    "10.10.9.11",
+    "db-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "Malware indicator and scanning from this host. Isolate pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-35C08A0D",
+        "EV-9E0452BD"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D43B68EA6946",
+      "rationale": "Tier-2 to review ws-eng-202 and dev-lab-02 together, including the brute-force signature toward db-prod-01.",
+      "evidence_ids": [
+        "EV-D43B68EA",
+        "EV-35C08A0D",
+        "EV-CF9B25D9"
+      ]
+    }
+  ]
+}

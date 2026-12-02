@@ -1,0 +1,15 @@
+{"executive_summary": "dev-lab-02 (10.10.9.11) was under heavy http load from external address 198.51.100.107, 14 packets over 84 seconds, on 2026-11-15. The same lab host had several other flood-like sources that day, and it sent about 19 KB to ws-hr-104 in a pattern that resembles a backdoor or worm. Confidence is moderate because the trigger itself is small and no reputation was returned for 198.51.100.107. Block the source and escalate because of the backdoor-like traffic toward a human-resources workstation.",
+"severity": "Low",
+"severity_justification": "Kept at Low, matching triage, because the flood volume is small for a lab host, although the backdoor-like traffic is noted for Tier 2.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Service http on dev-lab-02 was under heavy load from 198.51.100.107, 14 packets over 84.237 seconds, at 11:30 UTC on 2026-11-15.", "evidence_ids": ["EV-2AD95EFF"]},
+{"text": "Flood-like traffic: 9 packets from 198.51.100.111 hit 10.10.9.11 within 0.68 seconds.", "evidence_ids": ["EV-386E2303"]},
+{"text": "Traffic resembling a backdoor or worm went from 10.10.9.11 toward ws-hr-104, 19040 bytes.", "evidence_ids": ["EV-A7E6BC79"]},
+{"text": "High packet rate toward dev-lab-02 from 203.0.113.86 at 1831.5 packets per second on http.", "evidence_ids": ["EV-F9D8CF69"]}
+],
+"affected_assets": ["dev-lab-02", "ws-hr-104"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.107", "rationale": "External source of the flood toward dev-lab-02. The block is low cost for a lab host.", "evidence_ids": ["EV-2AD95EFF"]},
+{"action": "escalate_tier2", "target": "ALR-2AD95EFFF3B7", "rationale": "The backdoor-like transfer from dev-lab-02 to ws-hr-104 needs a Tier 2 check of ws-hr-104 before anything else is done.", "evidence_ids": ["EV-A7E6BC79", "EV-2AD95EFF"]}
+]}

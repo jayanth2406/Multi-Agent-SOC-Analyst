@@ -1,0 +1,17 @@
+{"executive_summary": "An exploit signature matched ftp traffic from external address 203.0.113.13 to dev-lab-01 (10.10.9.10) for about 4.5 seconds. The lab host also took a brute-force attempt from 203.0.113.201, a login flood from 198.51.100.205, and sent an exploit-like payload of 976 bytes to app-prod-01 that drew 3328 bytes back. Confidence is moderate because some of the lab activity may be authorised testing, but the payload to the production application server is not expected. Block the two external sources and have Tier 2 check whether dev-lab-01 reached app-prod-01 deliberately.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because the lab host sent an exploit-like payload to a production application server, which the low asset tier does not account for.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "An exploit signature matched ftp traffic from 203.0.113.13 to dev-lab-01 for 4.504 seconds on 2026-11-09 at 10:57 UTC.", "evidence_ids": ["EV-9D106E84"]},
+{"text": "A brute-force signature on tcp/ftp came from 203.0.113.201 against dev-lab-01.", "evidence_ids": ["EV-3FAFF168"]},
+{"text": "An exploit-like payload of 976 bytes was sent from 10.10.9.10 to app-prod-01 on port 110 and drew 3328 bytes back.", "evidence_ids": ["EV-F9C29F01"]},
+{"text": "A login-service flood of 55 packets over 0.16 seconds on ftp came from 198.51.100.205 toward dev-lab-01.", "evidence_ids": ["EV-09BB5192"]},
+{"text": "lab.tester ran execve through bash on dev-lab-01 earlier that morning.", "evidence_ids": ["EV-1B1D2E15"]}
+],
+"affected_assets": ["dev-lab-01", "app-prod-01", "lab.tester"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.13", "rationale": "External source of the ftp exploit signature on dev-lab-01; reputation is unknown.", "evidence_ids": ["EV-9D106E84"]},
+{"action": "block_ip", "target": "203.0.113.201", "rationale": "External source of the ftp brute-force against the lab host.", "evidence_ids": ["EV-3FAFF168"]},
+{"action": "escalate_tier2", "target": "ALR-9D106E8488CC", "rationale": "Tier 2 should confirm whether the payload from dev-lab-01 to app-prod-01 was authorised and review the lab.tester bash activity.", "evidence_ids": ["EV-F9C29F01", "EV-1B1D2E15"]}
+]}

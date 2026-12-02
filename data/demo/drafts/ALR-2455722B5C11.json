@@ -1,0 +1,53 @@
+{
+  "executive_summary": "A login-service flood from internal 10.10.5.31 hit web-prod-02 on ftp, which triage rated a Low TP. The same source made repeated exploit-style requests against web-prod-01 and web-prod-02, and r.das was locked out over Kerberos after six failures from that address. Escalate to Tier 2 to check whether the source host is compromised, because an internal host is the origin of several attack-pattern hits.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low with a TP disposition, but an internal source is linked to exploit-style hits on two web servers and an account lockout, so one level up to Medium is justified.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "A login-service flood on ftp from 10.10.5.31 toward web-prod-02; this is the trigger.",
+      "evidence_ids": [
+        "EV-2455722B"
+      ]
+    },
+    {
+      "text": "The IDS flagged possible exploitation of web-prod-01 by 10.10.5.31 across 38 packets.",
+      "evidence_ids": [
+        "EV-DA36C47F"
+      ]
+    },
+    {
+      "text": "r.das was locked out on Kerberos after six failures from 10.10.5.31.",
+      "evidence_ids": [
+        "EV-7D8545F6"
+      ]
+    },
+    {
+      "text": "203.0.113.72 matched a malware traffic pattern toward web-prod-02.",
+      "evidence_ids": [
+        "EV-B2784771"
+      ]
+    },
+    {
+      "text": "Traffic resembling a backdoor or worm reached web-prod-02 from 10.10.3.101, 7,804 bytes.",
+      "evidence_ids": [
+        "EV-040CE1B5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "web-prod-02"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2455722B5C11",
+      "rationale": "Check the source host 10.10.5.31 for compromise and confirm the r.das lockout was not a successful intrusion.",
+      "evidence_ids": [
+        "EV-2455722B",
+        "EV-DA36C47F"
+      ]
+    }
+  ]
+}

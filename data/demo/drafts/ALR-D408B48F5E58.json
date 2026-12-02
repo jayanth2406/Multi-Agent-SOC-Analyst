@@ -1,0 +1,58 @@
+{
+  "executive_summary": "An exploit signature matched on tcp/ftp from external IP 203.0.113.58 to test-vm-01 (10.10.9.20) for about 1.1 seconds. Triage rates it a true positive at full confidence, so this is a real exploit attempt, but the dossier does not show whether it succeeded. The same host also shows possible beaconing and unusual outbound sessions earlier that day. Block 203.0.113.58 now and have Tier-2 check whether test-vm-01 made any successful outbound connections.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. Medium is justified because the same host shows beaconing and unusual outbound sessions in the same window, which raises the chance that the exploit attempt was followed by something more.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on tcp/ftp from 203.0.113.58 to test-vm-01 (10.10.9.20) for 1.104 seconds.",
+      "evidence_ids": [
+        "EV-D408B48F"
+      ]
+    },
+    {
+      "text": "test-vm-01 showed possible beaconing from 10.10.9.20 to 198.51.100.116 at 09:48Z and unusual outbound traffic to 198.51.100.154 on port 8080 at 14:27Z.",
+      "evidence_ids": [
+        "EV-5458FD0B",
+        "EV-C50AFB16"
+      ]
+    },
+    {
+      "text": "An internal session from 10.10.9.20 to 198.51.100.32 stayed open for 99.72 seconds.",
+      "evidence_ids": [
+        "EV-63C66131"
+      ]
+    },
+    {
+      "text": "lab.tester ran cat on test-vm-01 earlier that morning, flagged as a security file open event.",
+      "evidence_ids": [
+        "EV-20EA22AD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01",
+    "10.10.9.20"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.58",
+      "rationale": "Blocks the external source of the exploit attempt, matching the triage containment default.",
+      "evidence_ids": [
+        "EV-D408B48F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D408B48F5E58",
+      "rationale": "Tier-2 to confirm whether the exploit succeeded and whether test-vm-01 contacted 198.51.100.116, 198.51.100.154 or 198.51.100.32.",
+      "evidence_ids": [
+        "EV-D408B48F",
+        "EV-5458FD0B",
+        "EV-C50AFB16",
+        "EV-63C66131"
+      ]
+    }
+  ]
+}

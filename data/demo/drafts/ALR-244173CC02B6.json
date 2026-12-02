@@ -1,0 +1,52 @@
+{
+  "executive_summary": "A single smtp enumeration probe from 203.0.113.214 hit dc-01 for 0.023 seconds, which triage dismissed as a false positive. The same domain controller saw rapid ssh logins from 203.0.113.230 (53 packets), ftp hits from 198.51.100.137 (24 packets), and a flood from 10.10.4.202 in the same period. Escalate at low severity so Tier 2 can confirm these are background noise before the alert is closed.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational with an FP disposition, but several other sources hit dc-01 in the same window and the asset is Critical, so a Low severity and a human check are warranted.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "An enumeration probe from 203.0.113.214 on smtp toward dc-01 for 0.023 seconds; this is the trigger.",
+      "evidence_ids": [
+        "EV-244173CC"
+      ]
+    },
+    {
+      "text": "Rapid ssh logins from 203.0.113.230 toward dc-01: 53 packets.",
+      "evidence_ids": [
+        "EV-1ABBE694"
+      ]
+    },
+    {
+      "text": "198.51.100.137 hammered ftp on dc-01 with 24 packets.",
+      "evidence_ids": [
+        "EV-5DD7A4DE"
+      ]
+    },
+    {
+      "text": "10.10.4.202 flooded dc-01 with 2 packets over 0.0 seconds.",
+      "evidence_ids": [
+        "EV-46708E00"
+      ]
+    },
+    {
+      "text": "A high packet rate toward dc-01 on http came from 198.51.100.229.",
+      "evidence_ids": [
+        "EV-C6DAB000"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-244173CC02B6",
+      "rationale": "Confirm the ssh and ftp traffic against dc-01 did not produce a successful logon.",
+      "evidence_ids": [
+        "EV-244173CC",
+        "EV-1ABBE694"
+      ]
+    }
+  ]
+}

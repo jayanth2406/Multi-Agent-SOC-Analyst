@@ -1,0 +1,72 @@
+{
+  "executive_summary": "Alert ALR-A647115CA0CC shows test-vm-01 talking to external address 203.0.113.119 with a small upload, in a window that also has an exploit-like payload, a malware indicator and a DoS burst from 10.10.9.20 at mail-01. The host has a rule hit on an svc_deploy process and unusual file removal by lab.tester. This is treated as a true positive, so the host should be isolated and the external address blocked while Tier-2 reviews it.",
+  "severity": "High",
+  "severity_justification": "Triage rates it High. The multiple command-and-control style flows and the attack-signature payloads on the same host support High, even though test-vm-01 is a low-tier lab asset.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "test-vm-01 talked to 203.0.113.119 and uploaded 6 bytes, the alert trigger.",
+      "evidence_ids": [
+        "EV-A647115C"
+      ]
+    },
+    {
+      "text": "Malicious-software indicator and a 964-byte attack-signature payload involving 10.10.9.20.",
+      "evidence_ids": [
+        "EV-A0B31DF7",
+        "EV-7E02B983"
+      ]
+    },
+    {
+      "text": "Behaviour rule hit for svc_deploy on test-vm-01 (systemd, lstat), and an out-of-place rm by lab.tester.",
+      "evidence_ids": [
+        "EV-409C74A0",
+        "EV-B4BC05C1"
+      ]
+    },
+    {
+      "text": "Exploit-like request against test-vm-01 from 198.51.100.36 and a 2024 packets-per-second DoS from 10.10.9.20 against mail-01.",
+      "evidence_ids": [
+        "EV-A571897F",
+        "EV-3BFB89FB"
+      ]
+    },
+    {
+      "text": "Outbound session from test-vm-01 to 198.51.100.232 with 6 bytes up and 6 bytes down.",
+      "evidence_ids": [
+        "EV-E71A4A7E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "test-vm-01 (10.10.9.20)",
+    "mail-01 (10.10.2.30)"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "test-vm-01",
+      "rationale": "Containment default for this category, and svc_deploy and lab.tester activity on the host is unexplained.",
+      "evidence_ids": [
+        "EV-A647115C",
+        "EV-409C74A0"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.119",
+      "rationale": "Block the external address that test-vm-01 contacted.",
+      "evidence_ids": [
+        "EV-A647115C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A647115CA0CC",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A647115C"
+      ]
+    }
+  ]
+}

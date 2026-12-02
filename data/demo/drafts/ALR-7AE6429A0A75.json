@@ -1,0 +1,16 @@
+{"executive_summary": "Internal host 10.10.5.31 made a two-packet service discovery attempt against ws-eng-202 (10.10.4.202) on tcp/9081. Ws-eng-202 shows two possible beaconing flows to external hosts, a login-service flood from 198.51.100.188 with 43 packets, and many short connections to vpn-01, so the host is more than a scan target. Triage rated this Low, but the beaconing raises it to Medium. Block the flood source and escalate to Tier 2 to review ws-eng-202 for command-and-control.",
+"severity": "Medium",
+"severity_justification": "Moved up one level from triage Low because ws-eng-202 shows two possible beaconing flows alongside the internal scan.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "Possible service discovery against ws-eng-202 came from 10.10.5.31 on tcp/port 9081, with 2 packets.", "evidence_ids": ["EV-7AE6429A"]},
+{"text": "Possible beaconing or data transfer was flagged from internal 10.10.4.202 (ws-eng-202) to an external host.", "evidence_ids": ["EV-E8C51534"]},
+{"text": "A second beaconing or data-transfer flag was raised for ws-eng-202 toward an external host.", "evidence_ids": ["EV-9B705647"]},
+{"text": "A login-service flood toward ws-eng-202 came from 198.51.100.188, with 43 packets.", "evidence_ids": ["EV-999FF31C"]},
+{"text": "Many short connections from 10.10.4.202 to vpn-01 targeted port 11111, with 2 packets total.", "evidence_ids": ["EV-4185E70E"]}
+],
+"affected_assets": ["ws-eng-202", "vpn-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.188", "rationale": "External source of the login-service flood against ws-eng-202; blocking it stops that flood.", "evidence_ids": ["EV-999FF31C"]},
+{"action": "escalate_tier2", "target": "ALR-7AE6429A0A75", "rationale": "Tier 2 should review the two beaconing flows from ws-eng-202 and the connections to vpn-01 on port 11111 before deciding on isolation.", "evidence_ids": ["EV-E8C51534", "EV-9B705647", "EV-4185E70E"]}
+]}

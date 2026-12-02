@@ -1,0 +1,19 @@
+{"executive_summary": "ws-fin-102 (10.10.3.102) talked to external address 203.0.113.128 for about one second with no upload, and the same workstation shows a remote-access malware-like session with 203.0.113.106, a backdoor-like inbound flow from 198.51.100.45, and an outbound session to 198.51.100.169. An unexpected passwd command ran under the s.iyer account on the same host. Confidence is high that the workstation is compromised, with command-and-control and possible credential tampering. Isolate ws-fin-102, block the external peers, reset the s.iyer credentials, and escalate to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at High as triaged: a finance workstation shows remote-access malware sessions, a backdoor-like flow and a passwd command under a user account.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "ws-fin-102 talked to external address 203.0.113.128 for 1.009 seconds with no bytes uploaded, on 2026-11-15 at 23:28 UTC.", "evidence_ids": ["EV-A08D2B5A"]},
+{"text": "ws-fin-102 was part of a session that looks like remote-access malware with peer 203.0.113.106.", "evidence_ids": ["EV-A5BBEC7B"]},
+{"text": "Traffic resembling a backdoor or worm reached ws-fin-102 from 198.51.100.45, 922 bytes.", "evidence_ids": ["EV-469F0118"]},
+{"text": "An unexpected passwd command ran on ws-fin-102 under the s.iyer account.", "evidence_ids": ["EV-6EF919AC"]},
+{"text": "Outbound port 51759 from ws-fin-102 sent 6 bytes to external address 198.51.100.169.", "evidence_ids": ["EV-CC8CA770"]}
+],
+"affected_assets": ["ws-fin-102", "s.iyer"],
+"actions": [
+{"action": "isolate_host", "target": "ws-fin-102", "rationale": "The workstation shows remote-access malware and backdoor-like traffic plus a credential-related command, so it is isolated to stop the control channel.", "evidence_ids": ["EV-A08D2B5A", "EV-A5BBEC7B", "EV-6EF919AC"]},
+{"action": "block_ip", "target": "203.0.113.128", "rationale": "External destination of the outbound session from ws-fin-102; reputation is unknown.", "evidence_ids": ["EV-A08D2B5A"]},
+{"action": "block_ip", "target": "203.0.113.106", "rationale": "Peer of the remote-access malware-like session on ws-fin-102.", "evidence_ids": ["EV-A5BBEC7B"]},
+{"action": "reset_credentials", "target": "s.iyer", "rationale": "A passwd command ran under s.iyer on the compromised workstation, so the credentials are reset.", "evidence_ids": ["EV-6EF919AC"]},
+{"action": "escalate_tier2", "target": "ALR-A08D2B5A3B3B", "rationale": "Tier 2 should image ws-fin-102, review the passwd activity and check the 198.51.100.169 outbound session.", "evidence_ids": ["EV-A08D2B5A", "EV-6EF919AC"]}
+]}

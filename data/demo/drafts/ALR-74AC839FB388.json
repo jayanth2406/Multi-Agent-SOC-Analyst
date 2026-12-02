@@ -1,0 +1,14 @@
+{"executive_summary": "An http attack-traffic event was seen from external address 198.51.100.86 toward web-prod-02 (10.10.2.11), with 439 bytes in and 796 bytes back. Triage dismissed the alert as a false positive with full confidence, and the trigger exchange on its own carries no malicious payload indicator. Close it as benign and keep the other events on web-prod-02 under their own alerts.",
+"severity": "Informational",
+"severity_justification": "Left at Informational because triage dismissed the alert as a false positive and the trigger exchange has no confirmed malicious payload.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "Attack traffic was suspected toward 10.10.2.11 from 198.51.100.86 over http, with 439 bytes in and 796 bytes back.", "evidence_ids": ["EV-74AC839F"]},
+{"text": "Triage verdict for this alert is FP with confidence 1.0, and the safeguard that pulled it in was asset_tier.", "evidence_ids": ["EV-74AC839F"]},
+{"text": "Reputation of 198.51.100.86 is unknown; neither threat feed returned a result.", "evidence_ids": ["EV-74AC839F"]},
+{"text": "A malware signature match put 198.51.100.174 in contact with web-prod-02 over http for 1.006 seconds.", "evidence_ids": ["EV-A2E0A243"]}
+],
+"affected_assets": ["web-prod-02"],
+"actions": [
+{"action": "close_benign", "target": "ALR-74AC839FB388", "rationale": "The triage verdict is FP and the trigger exchange has no confirmed payload; the other web-prod-02 events are separate indicators and are not attributed to this alert.", "evidence_ids": ["EV-74AC839F"]}
+]}

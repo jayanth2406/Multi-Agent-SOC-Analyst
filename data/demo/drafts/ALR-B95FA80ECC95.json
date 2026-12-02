@@ -1,0 +1,52 @@
+{
+ "executive_summary": "Alert ALR-B95FA80ECC95 reports that directory locked n.khan after 5 bad passwords within 5 minutes; origin 10.10.4.202 against dc-01, timed 2026-11-02 16:15:42 UTC. Triage rated it Informational on a Critical asset with disposition BTP at confidence 0.80, and 44 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-02 16:15:42 UTC: Directory locked n.khan after 5 bad passwords within 5 minutes; origin 10.10.4.202.",
+   "evidence_ids": [
+    "EV-B95FA80E"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-02 10:50:16 UTC: Auth monitor: 4 bad-password events for dc-01 from 10.10.3.102 within 3 minutes.",
+   "evidence_ids": [
+    "EV-F9D9011B"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-02 11:06:58 UTC: r.das can no longer log in to dc-01: 5 failed kerberos attempts from 10.10.5.31.",
+   "evidence_ids": [
+    "EV-B3BBF2F2"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-02 11:13:21 UTC: svc_deploy reached 1 host(s) including dc-01 within 32 minutes (ssh).",
+   "evidence_ids": [
+    "EV-5D3FCD1C"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.80; 44 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B95FA80E"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "n.khan"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B95FA80ECC95",
+   "rationale": "Close per the BTP triage verdict on dc-01; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B95FA80E"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "executive_summary": "On 2026-11-11 09:05:09 UTC, enumeration attempt? 10.10.3.104 kept knocking on port 6112 at 10.10.1.30 for 0.0 seconds on siem-01. Triage rated it Medium on a Critical asset with disposition TP at confidence 1.00, and 13 related events in the same entity history were correlated. Recommended response: keep the host under watch while Tier 2 confirms scope; hand off to Tier 2 with this report.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 13 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-11 09:05:09 UTC: Enumeration attempt? 10.10.3.104 kept knocking on port 6112 at 10.10.1.30 for 0.0 seconds.",
+   "evidence_ids": [
+    "EV-B2BD5C89"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 05:37:47 UTC: Recon activity logged for 10.10.3.104. Origin 10.10.5.31, protocol tcp, 0.001s of probing.",
+   "evidence_ids": [
+    "EV-4AF28C32"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 09:28:40 UTC: Scanning behaviour from 10.10.9.10 toward 10.10.3.104; 2 packets observed against port 2525.",
+   "evidence_ids": [
+    "EV-21747FA0"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-11 09:57:31 UTC: Egress anomaly: internal 10.10.3.104 kept a tcp session with 203.0.113.213 open for 0.0s.",
+   "evidence_ids": [
+    "EV-99C927AB"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 13 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B2BD5C89"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "siem-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-B2BD5C894B85",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-B2BD5C89"
+   ]
+  }
+ ]
+}

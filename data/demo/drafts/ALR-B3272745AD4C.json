@@ -1,0 +1,51 @@
+{
+ "executive_summary": "On 2026-11-12 14:26:57 UTC, availability risk for 10.10.2.11: sustained tcp traffic from 10.10.9.11 at 0.1 pkt/s on web-prod-02. Triage rated it Informational on a High asset with disposition BTP at confidence 0.95, and 24 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.95,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-12 14:26:57 UTC: Availability risk for 10.10.2.11: sustained tcp traffic from 10.10.9.11 at 0.1 pkt/s.",
+   "evidence_ids": [
+    "EV-B3272745"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 08:59:49 UTC: Flood-like traffic: 12 packets from 203.0.113.140 hit 10.10.9.11 within 85.686 seconds.",
+   "evidence_ids": [
+    "EV-752F7528"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 09:12:43 UTC: Load spike on mail-01 http: 10.10.9.11 drove 0.2 packets per second.",
+   "evidence_ids": [
+    "EV-B55563F9"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 11:14:40 UTC: High packet rate toward web-prod-02 (10.10.2.11) from 10.10.3.101: 0.1 packets/s on http.",
+   "evidence_ids": [
+    "EV-3F5A4D61"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.95; 24 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-B3272745"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-02"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-B3272745AD4C",
+   "rationale": "Close per the BTP triage verdict on web-prod-02; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-B3272745"
+   ]
+  }
+ ]
+}

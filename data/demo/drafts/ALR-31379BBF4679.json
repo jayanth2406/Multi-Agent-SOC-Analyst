@@ -1,0 +1,36 @@
+{
+  "executive_summary": "An http flow from internal host 10.10.9.11 to web-prod-01 (10.10.2.10) was flagged as an attack, with 12 bytes in and none back. Triage marked it a false positive, and the alert was investigated only because of the asset-tier safeguard. The same host range shows other activity, including 50 ssh packets from 10.10.9.11 to 10.10.9.10, which is not linked to this flow. Close this alert as a false positive and handle the ssh activity separately.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational and the disposition is false positive. The 12-byte flow has no corroborating malicious evidence.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "http flow from 10.10.9.11 to web-prod-01, 12 bytes in and 0 back. Triage marked it FP.",
+      "evidence_ids": [
+        "EV-31379BBF"
+      ]
+    },
+    {
+      "text": "10.10.9.11 sent 50 packets of ssh traffic (2008 bytes) to 10.10.9.10. This is not linked to this alert.",
+      "evidence_ids": [
+        "EV-187C4B50"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "10.10.9.11",
+    "10.10.9.10"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-31379BBF4679",
+      "rationale": "Triage dismissed this alert as FP and no malicious corroboration was found.",
+      "evidence_ids": [
+        "EV-31379BBF"
+      ]
+    }
+  ]
+}

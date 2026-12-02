@@ -1,0 +1,35 @@
+{
+  "executive_summary": "Account lockout on dc-01 (10.10.1.10) for s.iyer, caused by 10.10.3.102 after six tries, flagged as user error and dismissed as benign at 0.8 confidence. dc-01 is a Critical asset and the alert fired on asset tier and repeat source. The related history has 45 auth and network events, including a 22-failure burst from external 203.0.113.194 against app-prod-01, which is a separate alert. Close this alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage dismissed it as BTP at 0.8, and the lockout is a single account with six tries.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Lockout of s.iyer on dc-01 after six tries from internal 10.10.3.102 (T1110 pattern, triaged as user error).",
+      "evidence_ids": [
+        "EV-39E20487"
+      ]
+    },
+    {
+      "text": "A login failure burst on app-prod-01 from 203.0.113.194 (22 failures) on 2026-11-06 is a separate alert.",
+      "evidence_ids": [
+        "EV-5DCF7011"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "10.10.3.102",
+    "s.iyer"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-39E204879E93",
+      "rationale": "Triage dismissed this as BTP at 0.8; the lockout is one account and no corroborating malicious evidence was found.",
+      "evidence_ids": [
+        "EV-39E20487"
+      ]
+    }
+  ]
+}

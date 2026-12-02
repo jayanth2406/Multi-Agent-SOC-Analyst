@@ -1,0 +1,50 @@
+{
+  "executive_summary": "A heavy-load event on port 24142 at web-prod-01 from internal host 10.10.9.20 was triaged as a false positive. The history shows a denial-of-service flood of about 8,000 packets per second against web-prod-01 from external 203.0.113.147 and an exploit-like payload from 203.0.113.210. Escalate to Tier-2 at Low, since the external flood on the same host needs an analyst check.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because the same host took an external denial-of-service flood in the same window.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "The trigger is 82 packets to web-prod-01 port 24142 from internal 10.10.9.20 in 0.015s (triage FP, confidence 1.0).",
+      "evidence_ids": [
+        "EV-0C953EA1"
+      ]
+    },
+    {
+      "text": "A possible DoS against 10.10.2.10 came from external 203.0.113.147 at 8,071.6 packets per second.",
+      "evidence_ids": [
+        "EV-32F67488"
+      ]
+    },
+    {
+      "text": "An exploit-like payload from 203.0.113.210 reached web-prod-01 on an unknown service, 180 bytes.",
+      "evidence_ids": [
+        "EV-D6E389E0"
+      ]
+    },
+    {
+      "text": "A possible DoS on mail-01 came from 10.10.9.20 at about 2,024 packets per second.",
+      "evidence_ids": [
+        "EV-3BFB89FB"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "10.10.9.20"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-0C953EA128F6",
+      "rationale": "External flood and exploit payload on web-prod-01 need Tier-2 review before closure.",
+      "evidence_ids": [
+        "EV-0C953EA1",
+        "EV-32F67488",
+        "EV-D6E389E0",
+        "EV-3BFB89FB"
+      ]
+    }
+  ]
+}

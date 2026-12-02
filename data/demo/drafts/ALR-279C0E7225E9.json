@@ -1,0 +1,72 @@
+{
+  "executive_summary": "lab.tester opened a new remote kerberos session on app-prod-01 from 10.10.3.101 after nine failed tries. In the same period the account ran commands on dev-lab-01 and app-prod-01 and had an sshd flag on test-vm-01, while s.iyer and svc_backup show remote logons and failures from the same source. Valid-account use across several hosts from one internal address matches lateral movement, so the TP call holds at Critical. Disable lab.tester, reset its credentials, and escalate to rebuild the session history and check the s.iyer logon.",
+  "severity": "Critical",
+  "severity_justification": "Matches triage Critical. A valid account used across several hosts from one internal source, with failed logons by other accounts from the same source, is an active compromise pattern.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "New remote kerberos session for lab.tester on app-prod-01 from 10.10.3.101 after nine failed tries (triage category C3, TP).",
+      "evidence_ids": [
+        "EV-279C0E72"
+      ]
+    },
+    {
+      "text": "lab.tester ran execve through bash on dev-lab-01 and a close through uname on app-prod-01.",
+      "evidence_ids": [
+        "EV-1B1D2E15",
+        "EV-CB85B678"
+      ]
+    },
+    {
+      "text": "Endpoint agent flagged sshd on test-vm-01 for lab.tester.",
+      "evidence_ids": [
+        "EV-2AE95DAB"
+      ]
+    },
+    {
+      "text": "Successful remote sign-in for s.iyer on app-prod-01 from 10.10.3.101 after 11 failures, and svc_backup had 16 failed kerberos attempts from the same source.",
+      "evidence_ids": [
+        "EV-6D065A9E",
+        "EV-969C60B6"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "dev-lab-01",
+    "test-vm-01",
+    "mail-01",
+    "lab.tester",
+    "s.iyer",
+    "svc_backup",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "disable_user",
+      "target": "lab.tester",
+      "rationale": "The account is in the remote session and in the execve and close events on several hosts.",
+      "evidence_ids": [
+        "EV-279C0E72",
+        "EV-CB85B678"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "lab.tester",
+      "rationale": "Credentials may be known to the source. Reset with the disable.",
+      "evidence_ids": [
+        "EV-279C0E72"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-279C0E7225E9",
+      "rationale": "Tier 2 to rebuild the session history and check the s.iyer logon from 10.10.3.101.",
+      "evidence_ids": [
+        "EV-279C0E72",
+        "EV-6D065A9E"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "executive_summary": "Triage marked the web-prod-01 alert as FP because the attack attempt from 203.0.113.10 got 0 bytes back. The surrounding history is noisier, with malformed input reaching web-prod-01 over ssl from 10.10.4.202 (40 packets) and 10.10.4.201 (31 packets), plus an abnormal volume spike of 666666.7 pkt/s from 198.51.100.203. Escalate to Tier 2 to review the host before the FP is accepted.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational and marked it FP, but the malformed-input and volume events on web-prod-01 raise it to Low.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "The trigger is a 12-byte attack attempt on http from 203.0.113.10 that got no response, so it is weak on its own.",
+      "evidence_ids": [
+        "EV-51506923"
+      ]
+    },
+    {
+      "text": "Malformed input reached web-prod-01 over ssl from 10.10.4.202 (40 packets) and from 10.10.4.201 (31 packets).",
+      "evidence_ids": [
+        "EV-E7E833E5",
+        "EV-EC1C058C"
+      ]
+    },
+    {
+      "text": "Abnormal volume on web-prod-01 from 198.51.100.203 at 666666.7 pkt/s on http.",
+      "evidence_ids": [
+        "EV-8EF52535"
+      ]
+    },
+    {
+      "text": "Exploit signature matched on http from 10.10.3.101 to web-prod-01 for 6.45 seconds.",
+      "evidence_ids": [
+        "EV-D3006DBE"
+      ]
+    },
+    {
+      "text": "A short flood from 198.51.100.143 (4 packets over 0.001 seconds) and a tcp/61728 volume spike from 203.0.113.172 hit the same host.",
+      "evidence_ids": [
+        "EV-4C22E2BA",
+        "EV-F3BF23A4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-515069236E6C",
+      "rationale": "Review the malformed-input and volume events on web-prod-01 before accepting the FP.",
+      "evidence_ids": [
+        "EV-51506923",
+        "EV-E7E833E5"
+      ]
+    }
+  ]
+}

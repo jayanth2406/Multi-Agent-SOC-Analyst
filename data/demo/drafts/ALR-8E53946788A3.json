@@ -1,0 +1,36 @@
+{
+  "executive_summary": "The trigger is an exploit-signature match on http, with 10.10.5.31 talking to app-prod-01 for about 117 seconds. The same history shows 10.10.5.31 sending a login-service flood toward app-prod-01 and other exploit-style traffic inside the network. Triage marked it benign, but one internal source hitting several hosts with exploit signatures needs a Tier-2 check before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP. Severity is one level up because one internal source sends exploit-signature traffic to multiple hosts.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Trigger: exploit signature on tcp/http from 10.10.5.31 to app-prod-01 for about 117 seconds.",
+      "evidence_ids": [
+        "EV-8E539467"
+      ]
+    },
+    {
+      "text": "Login-service flood toward app-prod-01 from 10.10.5.31, 3 packets.",
+      "evidence_ids": [
+        "EV-CEA7AE23"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.5.31",
+    "10.10.2.20"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8E53946788A3",
+      "rationale": "Triage said benign, but the internal source hits several hosts with exploit signatures. Confirm before closing.",
+      "evidence_ids": [
+        "EV-8E539467",
+        "EV-CEA7AE23"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "executive_summary": "The service account svc_backup logged on over RDP to web-prod-01 from 10.10.4.202, after activity across at least five hosts in 28 minutes. This is a lateral-movement pattern using a non-interactive account. Remote logons by adm.rahul and r.das from 10.10.3.104 and 10.10.5.31, plus heavy failed-logon activity against web-prod-01 and dc-01, mean the scope is wide. Reset and disable svc_backup until its use is explained, and escalate to Tier-2.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated Critical and disposition TP. Service-account logon with lateral movement across several hosts, including a domain controller.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "svc_backup logged on over RDP to web-prod-01 from 10.10.4.202, after reaching 5 hosts within 28 minutes, which is the trigger.",
+      "evidence_ids": [
+        "EV-A149B58F"
+      ]
+    },
+    {
+      "text": "svc_backup remote access from 10.10.5.31 to mail-01 over ssh came after 3 prior failures.",
+      "evidence_ids": [
+        "EV-5C682D12"
+      ]
+    },
+    {
+      "text": "RDP logins to web-prod-01 failed 40 times from external 203.0.113.60 over 18 minutes, and svc_backup took 21 bad passwords on dc-01 from 203.0.113.1.",
+      "evidence_ids": [
+        "EV-C5C76E09",
+        "EV-FF85C3F3"
+      ]
+    },
+    {
+      "text": "Remote logons by adm.rahul from 10.10.3.104 and by r.das from 10.10.5.31 reached web-prod-01 the previous day, and svc_sql opened an ssh session on ws-fin-102 from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-258AE39E",
+        "EV-5C1EE76F",
+        "EV-E4ECE0CB"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "svc_backup",
+    "web-prod-01",
+    "mail-01",
+    "dc-01",
+    "ws-fin-102",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "svc_backup",
+      "rationale": "Containment default for this category; the service account is used for lateral movement.",
+      "evidence_ids": [
+        "EV-A149B58F"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "svc_backup",
+      "rationale": "Containment default for this category; block logons until the account's use is explained.",
+      "evidence_ids": [
+        "EV-A149B58F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A149B58FB140",
+      "rationale": "Hand over to a Tier-2 analyst with this report; scope is wide across servers and a domain controller.",
+      "evidence_ids": [
+        "EV-A149B58F",
+        "EV-5C1EE76F"
+      ]
+    }
+  ]
+}

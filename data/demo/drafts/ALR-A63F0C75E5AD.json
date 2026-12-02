@@ -1,0 +1,63 @@
+{
+  "executive_summary": "Alert ALR-A63F0C75E5AD reports a sustained denial-of-service pattern against web-prod-02 (10.10.2.11) and dev-lab-02 (10.10.9.11) from several external sources. The same window also shows SSH credential-guessing against web-prod-02 and outbound flows that look like beaconing. Confidence is high that this is a real availability attack, and the host should go to Tier-2 with the top flood source blocked.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Medium on a High asset tier. The flood rates and the SSH guessing against a production web host support staying at Medium; the beaconing signal is not confirmed enough to raise it.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Flood from 203.0.113.220 against web-prod-02 at about 4908 packets per second, the highest rate in the window.",
+      "evidence_ids": [
+        "EV-2D251996"
+      ]
+    },
+    {
+      "text": "Second flood source 203.0.113.145 hit 10.10.2.11 with 5 packets over 7.3 s.",
+      "evidence_ids": [
+        "EV-13907131"
+      ]
+    },
+    {
+      "text": "Dev-lab-02 (10.10.9.11) also received a DoS-style flow from 203.0.113.142 and abnormal HTTP volume from 203.0.113.82.",
+      "evidence_ids": [
+        "EV-37FF0275",
+        "EV-59AD05E1"
+      ]
+    },
+    {
+      "text": "Credential guessing over SSH against web-prod-02 from 203.0.113.105 and 203.0.113.227.",
+      "evidence_ids": [
+        "EV-2483B059",
+        "EV-85DC8458"
+      ]
+    },
+    {
+      "text": "Periodic outbound traffic from web-prod-02 to 198.51.100.18 and 203.0.113.120 that may indicate beaconing or data transfer.",
+      "evidence_ids": [
+        "EV-EB9EBF9F",
+        "EV-BB02C568"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "dev-lab-02 (10.10.9.11)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A63F0C75E5AD",
+      "rationale": "Hand over to a Tier-2 analyst with this report; the flood and SSH guessing need host-level review.",
+      "evidence_ids": [
+        "EV-A63F0C75"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.220",
+      "rationale": "Block the highest-rate flood source (about 4908 packets per second).",
+      "evidence_ids": [
+        "EV-2D251996"
+      ]
+    }
+  ]
+}

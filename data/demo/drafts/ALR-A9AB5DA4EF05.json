@@ -1,0 +1,62 @@
+{
+ "executive_summary": "j.thomas ran uname on app-prod-01 and the host has heavy external attack traffic in the same window. The account also shows unexpected endpoint activity on ws-eng-201 and web-prod-02. Triage rated this a true positive, and the pattern supports that. Isolate app-prod-01 and escalate to Tier 2 to confirm the account activity.",
+ "severity": "High",
+ "severity_justification": "Triage rated it High with a TP at confidence 1.0. The host sits in a High asset tier and has exploit, credential guessing and backdoor-pattern traffic in the same window.",
+ "confidence": 0.8,
+ "key_findings": [
+  {
+   "text": "j.thomas triggered a uname behaviour rule on app-prod-01, and triage marked it a true positive with confidence 1.0.",
+   "evidence_ids": [
+    "EV-A9AB5DA4"
+   ]
+  },
+  {
+   "text": "app-prod-01 has exploit-signature traffic from 203.0.113.166 on tcp/1723 (EV-E12C0FE4), credential guessing on ftp from 203.0.113.188 (EV-CFAA7DA2) and a payload-inspection flag from 203.0.113.143 (EV-58EB737A).",
+   "evidence_ids": [
+    "EV-E12C0FE4",
+    "EV-CFAA7DA2",
+    "EV-58EB737A"
+   ]
+  },
+  {
+   "text": "A backdoor or worm pattern from 203.0.113.10 (EV-2D2FCB3C) and a load spike of 6157 pps from 203.0.113.193 (EV-890BBFAA) also target app-prod-01.",
+   "evidence_ids": [
+    "EV-2D2FCB3C",
+    "EV-890BBFAA"
+   ]
+  },
+  {
+   "text": "j.thomas has endpoint activity on ws-eng-201 (EV-64215429, EV-8EBF5B6B) and on web-prod-02 (EV-CEEBD8D5).",
+   "evidence_ids": [
+    "EV-64215429",
+    "EV-8EBF5B6B",
+    "EV-CEEBD8D5"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01",
+  "ws-eng-201",
+  "web-prod-02",
+  "j.thomas"
+ ],
+ "actions": [
+  {
+   "action": "isolate_host",
+   "target": "app-prod-01",
+   "rationale": "Containment default for this category. The host has active external exploit and credential traffic alongside the account activity.",
+   "evidence_ids": [
+    "EV-A9AB5DA4",
+    "EV-E12C0FE4"
+   ]
+  },
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-A9AB5DA4EF05",
+   "rationale": "Hand over to a Tier-2 analyst with this report.",
+   "evidence_ids": [
+    "EV-A9AB5DA4"
+   ]
+  }
+ ]
+}

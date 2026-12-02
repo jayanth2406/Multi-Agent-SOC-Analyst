@@ -1,0 +1,69 @@
+{
+  "executive_summary": "ws-fin-102 sent six bytes to 203.0.113.119 in a near-zero-length session, which triage rated a High-severity command-and-control TP. The workstation's history supports compromise: a malware-pattern session with 198.51.100.155 on port 10558 over 138 packets, a suspected malicious session from 198.51.100.76 carrying 2,542 bytes, and malicious-looking requests from 10.10.3.102 to web-prod-01 and web-prod-02. Isolate ws-fin-102, block 203.0.113.119, and escalate with a review of s.iyer's activity on the host.",
+  "severity": "High",
+  "severity_justification": "Triage rated High and disposition TP. Command-and-control indicators on a Standard-tier workstation with corroborating malware-pattern traffic.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-fin-102 talked to external 203.0.113.119 for 0.0 seconds with 6 bytes uploaded, which is the trigger.",
+      "evidence_ids": [
+        "EV-9869ED5D"
+      ]
+    },
+    {
+      "text": "A malware-like session between 198.51.100.155 and ws-fin-102 on port 10558 ran for 138 packets.",
+      "evidence_ids": [
+        "EV-AAEE6C35"
+      ]
+    },
+    {
+      "text": "A suspected malicious session from 198.51.100.76 sent 2,542 bytes to ws-fin-102 over tcp port 48786.",
+      "evidence_ids": [
+        "EV-E8E59E46"
+      ]
+    },
+    {
+      "text": "Malformed or hostile input from 10.10.3.102 reached web-prod-01 and web-prod-02 over ssl, and an endpoint alert recorded sshd and rm activity under s.iyer.",
+      "evidence_ids": [
+        "EV-CF142B1F",
+        "EV-59C85BB2",
+        "EV-E64CD9C2",
+        "EV-B8D4D534"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-102",
+    "web-prod-01",
+    "web-prod-02",
+    "s.iyer",
+    "10.10.3.102"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-102",
+      "rationale": "Containment default for this category; the host shows command-and-control and malware-pattern traffic.",
+      "evidence_ids": [
+        "EV-9869ED5D"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.119",
+      "rationale": "Containment default for this category; block the external destination of the trigger.",
+      "evidence_ids": [
+        "EV-9869ED5D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-9869ED5D2405",
+      "rationale": "Hand over to a Tier-2 analyst to review s.iyer's activity and the web-host exposure.",
+      "evidence_ids": [
+        "EV-9869ED5D",
+        "EV-E64CD9C2"
+      ]
+    }
+  ]
+}

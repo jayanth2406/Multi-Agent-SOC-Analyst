@@ -1,0 +1,66 @@
+{
+  "executive_summary": "An exploit signature matched UDP/DNS traffic from 10.10.4.201 to dev-lab-01. The dossier shows dev-lab-01 at 10.10.9.10 sending beacon-like traffic to 203.0.113.180, malware-like traffic with 10.10.4.202 over HTTP, and an endpoint EDR alert for lab.tester on dev-lab-01. Triage rated it a true positive at Low severity. Block the beacon destination and escalate, since the host has several malicious-looking patterns.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low. Raised one level because dev-lab-01 shows beacon-like outbound traffic, malware-like traffic and an EDR alert in the same window.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "An exploit signature matched traffic from 10.10.4.201 to dev-lab-01 over udp/dns, the trigger for this alert.",
+      "evidence_ids": [
+        "EV-21C9A1C6"
+      ]
+    },
+    {
+      "text": "dev-lab-01 (10.10.9.10) shows possible beaconing to external 203.0.113.180 (6 packets).",
+      "evidence_ids": [
+        "EV-7D2B1BEC"
+      ]
+    },
+    {
+      "text": "Malware-like traffic ran between 10.10.4.202 and dev-lab-01 over HTTP (18 packets).",
+      "evidence_ids": [
+        "EV-0269EA74"
+      ]
+    },
+    {
+      "text": "An EDR alert fired on dev-lab-01 for lab.tester running lscpu, and a malware signature hit 10.10.4.201 from 203.0.113.164.",
+      "evidence_ids": [
+        "EV-AE105DB4",
+        "EV-F6A3EDA4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "test-vm-01",
+    "ws-eng-201",
+    "ws-eng-202",
+    "ws-fin-102",
+    "10.10.4.201",
+    "10.10.4.202",
+    "10.10.9.10",
+    "lab.tester",
+    "203.0.113.180",
+    "203.0.113.164"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.180",
+      "rationale": "External beacon destination from dev-lab-01. Block until cleared.",
+      "evidence_ids": [
+        "EV-7D2B1BEC"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-21C9A1C6462C",
+      "rationale": "Hand over to Tier 2 to check dev-lab-01 for the beacon and malware-like traffic, and to review the lab.tester EDR alert.",
+      "evidence_ids": [
+        "EV-21C9A1C6",
+        "EV-7D2B1BEC",
+        "EV-AE105DB4"
+      ]
+    }
+  ]
+}

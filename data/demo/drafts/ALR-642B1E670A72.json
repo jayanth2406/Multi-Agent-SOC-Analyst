@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Possible denial of service alert ALR-642B1E670A72 concerns app-prod-01: Service http on app-prod-01 under heavy load from 203.0.113.19; 4 packets, 0.017s. Triage rated it Medium severity with disposition TP (C7 Denial of service), and 14 related events in the same entity history were reviewed. Confidence is high: triage reported 0.995 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: block ip 203.0.113.19.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity Medium with disposition TP; asset tier High; safeguards ['asset_tier']. Set to Medium because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Possible denial of service trigger: Service http on app-prod-01 under heavy load from 203.0.113.19; 4 packets, 0.017s. Triage category C7 (Denial of service) with disposition TP.",
+      "evidence_ids": [
+        "EV-642B1E67"
+      ]
+    },
+    {
+      "text": "14 related events were found in the same entities' history (network). Closest matches: EV-09D719E7 Check app-prod-01: it exchanged 16 packets with 198.51.100.243 (tcp/port 65046), mostly outbound; EV-E2240E2A Scanning behaviour from 198.51.100.143 toward 10.10.2.20; 2 packets observed against port 99.",
+      "evidence_ids": [
+        "EV-09D719E7",
+        "EV-E2240E2A"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts app-prod-01; internal IPs 10.10.2.20; external IPs 203.0.113.19.",
+      "evidence_ids": [
+        "EV-642B1E67"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1498 Network Denial of Service by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-642B1E67"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.19",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-642B1E67"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-642B1E670A72",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-642B1E67"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{"executive_summary": "ws-fin-102 exchanged 17 packets with external 198.51.100.108, mostly outbound, and triage marked it FP under the repeat_source safeguard. The same host shows an exploit-like payload toward app-prod-01, credential guessing against ws-eng-201, and sshd activity as s.iyer with capability and file-open events. Those events together are more than the FP label covers, so Tier-2 should block 198.51.100.108 and review ws-fin-102 for account misuse.",
+"severity": "Low",
+"severity_justification": "Raised from Informational by one level because the host shows an exploit-like payload and credential guessing alongside the outbound flow.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "17 packets exchanged with external 198.51.100.108 over tcp/65153, mostly outbound (trigger alert).", "evidence_ids": ["EV-5D0B09D5"]},
+{"text": "Exploit-like payload from 10.10.3.102 to app-prod-01 (10.10.2.20) over http, 1296 bytes sent.", "evidence_ids": ["EV-A71D2C20"]},
+{"text": "Credential-guessing pattern on ftp from 10.10.3.102 against ws-eng-201.", "evidence_ids": ["EV-F17515B4"]},
+{"text": "sshd ran as s.iyer on ws-fin-102 with security_file_open events.", "evidence_ids": ["EV-8835CB59"]}
+],
+"affected_assets": ["ws-fin-102", "app-prod-01", "ws-eng-201", "s.iyer"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.108", "rationale": "External peer of the 17-packet outbound session from ws-fin-102; block pending review.", "evidence_ids": ["EV-5D0B09D5"]},
+{"action": "escalate_tier2", "target": "ALR-5D0B09D554E3", "rationale": "Tier-2 to review ws-fin-102 for the exploit-like payload and to confirm the s.iyer sshd activity with the account owner.", "evidence_ids": ["EV-5D0B09D5"]}
+]}

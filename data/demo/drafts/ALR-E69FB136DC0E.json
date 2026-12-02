@@ -1,0 +1,52 @@
+{
+  "executive_summary": "http on web-prod-02 was under heavy load from internal address 10.10.9.10 on 2026-11-14, with 15 packets over about 99 seconds. Triage rated it a Medium true positive denial-of-service event on a high-tier asset. The same window shows abnormal volume to web-prod-02 from 203.0.113.34, IDS hits against dev-lab-01 and a payload to dev-lab-01 from 10.10.3.104. Escalate to Tier 2 to decide whether 10.10.9.10 is a compromised lab host or a test.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated it Medium. The DoS volume is small, but the asset is high-tier and the source is a lab host that also sent recon and probes. Medium is kept.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "http on web-prod-02 was under heavy load from 10.10.9.10: 15 packets over 98.658 seconds. Triage classed this as C7 denial of service, true positive.",
+      "evidence_ids": [
+        "EV-E69FB136"
+      ]
+    },
+    {
+      "text": "web-prod-02 received abnormal volume of 4426.6 packets per second on port 3305, with 203.0.113.34 as top talker.",
+      "evidence_ids": [
+        "EV-5784F6D7"
+      ]
+    },
+    {
+      "text": "10.10.9.10 sent 2 probe packets to ws-fin-102 over tcp (port 587), so the lab host is probing other internal hosts.",
+      "evidence_ids": [
+        "EV-E56905D6"
+      ]
+    },
+    {
+      "text": "IDS flagged exploitation of dev-lab-01 (10.10.9.10) over http by 203.0.113.49, and an exploit-like payload from 10.10.3.104 to dev-lab-01 on port 514.",
+      "evidence_ids": [
+        "EV-4D9B8114",
+        "EV-E4A1B382"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.9.10",
+    "dev-lab-01",
+    "ws-fin-102",
+    "10.10.3.104",
+    "203.0.113.34"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E69FB136DC0E",
+      "rationale": "Hand over to Tier 2 to decide whether 10.10.9.10 is a compromised lab host. The source is internal, so no IP block applies.",
+      "evidence_ids": [
+        "EV-E69FB136",
+        "EV-E56905D6"
+      ]
+    }
+  ]
+}

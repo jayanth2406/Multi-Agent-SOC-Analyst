@@ -1,0 +1,17 @@
+{"executive_summary": "app-prod-01 took 51 failed logins from internal 10.10.9.10 against adm.priya, a.mehta and svc_backup, and triage rated it a true positive. A remote logon as adm.priya reached dc-01 over kerberos from external 198.51.100.64 in the same window, so the privileged account may be in use from outside. Tier-2 should confirm whether that logon was legitimate, block 198.51.100.64, and reset adm.priya credentials.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium as triage set; the successful remote logon is noted but the dossier does not confirm it was unauthorised.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "51 failed logins against app-prod-01 from 10.10.9.10 hit adm.priya and other accounts (trigger alert).", "evidence_ids": ["EV-5B1DED06"]},
+{"text": "Remote logon as adm.priya to dc-01 from external 198.51.100.64 over kerberos, reaching 1 host within 18 minutes.", "evidence_ids": ["EV-5AE8E33A"]},
+{"text": "kerberos logins to app-prod-01 failed 48 times over 13 minutes from external 203.0.113.141.", "evidence_ids": ["EV-AFFEEBB2"]},
+{"text": "Repeated rdp authentication failures from external 203.0.113.115 against app-prod-01: 41 in 12 minutes.", "evidence_ids": ["EV-84D88577"]},
+{"text": "Possible DoS against app-prod-01 (10.10.2.20) from 10.10.3.104 at about 7795 packets per second.", "evidence_ids": ["EV-B4CD8132"]}
+],
+"affected_assets": ["app-prod-01", "dc-01", "adm.priya", "a.mehta", "svc_backup"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-5B1DED06AB20", "rationale": "Tier-2 to confirm with the adm.priya owner whether the 198.51.100.64 kerberos logon to dc-01 was expected.", "evidence_ids": ["EV-5B1DED06"]},
+{"action": "block_ip", "target": "198.51.100.64", "rationale": "External source of a successful kerberos logon as a privileged account; block pending confirmation.", "evidence_ids": ["EV-5AE8E33A"]},
+{"action": "reset_credentials", "target": "adm.priya", "rationale": "Privileged account with 51 failed attempts and a remote logon from outside; reset after the owner is contacted.", "evidence_ids": ["EV-5B1DED06"]}
+]}

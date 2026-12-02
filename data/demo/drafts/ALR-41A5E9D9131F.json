@@ -1,0 +1,53 @@
+{
+  "executive_summary": "Four bad-password events for dc-01 from 10.10.4.201 were triaged as benign user error (BTP, 0.8 confidence). The same morning dc-01 saw about 50 related auth and network events: j.thomas was locked out after five failed Kerberos attempts from 10.10.4.201 and can no longer log in, 10.10.4.202 made 32 failed sign-ins across five accounts, and 198.51.100.174 sent about 1,282 packets per second at dc-01. That is more than user error on a critical domain controller, so Tier 2 should review dc-01 and the lockouts before closing.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low, the one-level ceiling, because of the domain controller lockouts and 32 failed sign-ins across five accounts.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Four bad-password events for dc-01 from 10.10.4.201 within 2 minutes, the trigger.",
+      "evidence_ids": [
+        "EV-41A5E9D9"
+      ]
+    },
+    {
+      "text": "j.thomas was locked out after five failed Kerberos attempts from 10.10.4.201 and can no longer log in to dc-01.",
+      "evidence_ids": [
+        "EV-5EB70122",
+        "EV-659F4B51"
+      ]
+    },
+    {
+      "text": "10.10.4.202 made 32 failed sign-ins against dc-01 across five accounts, and caused 23 bad-password events on web-prod-01 within 17 minutes.",
+      "evidence_ids": [
+        "EV-AC390EBA",
+        "EV-82212F5A"
+      ]
+    },
+    {
+      "text": "198.51.100.174 sent about 1,282 packets per second at dc-01, a possible denial of service.",
+      "evidence_ids": [
+        "EV-79F84552"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "web-prod-01",
+    "j.thomas",
+    "10.10.4.201",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-41A5E9D9131F",
+      "rationale": "Domain controller lockouts and a possible DoS need Tier-2 review; not closed as user error.",
+      "evidence_ids": [
+        "EV-41A5E9D9",
+        "EV-AC390EBA",
+        "EV-79F84552"
+      ]
+    }
+  ]
+}

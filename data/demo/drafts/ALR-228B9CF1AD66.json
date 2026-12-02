@@ -1,0 +1,62 @@
+{
+  "executive_summary": "app-prod-01 received 45 bad-password events in 10 minutes from external address 203.0.113.160, a brute-force pattern against a High-tier asset. Related activity shows Kerberos failures against dc-01 from internal 10.10.4.201, a lockout of j.thomas, and an IDS hit on app-prod-01 from 10.10.4.202. This is most likely a credential attack, so block 203.0.113.160 and ask Tier 2 to check for any successful logon.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low with a TP disposition, but the asset tier is High and the attack is paired with lockouts and IDS hits, so one level up to Medium is justified.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "45 bad-password events hit app-prod-01 from 203.0.113.160 within 10 minutes; this is the trigger.",
+      "evidence_ids": [
+        "EV-228B9CF1"
+      ]
+    },
+    {
+      "text": "Kerberos failures against dc-01 from 10.10.4.201 included a burst of three failures, and j.thomas was locked out after six failures from the same source.",
+      "evidence_ids": [
+        "EV-071D8127",
+        "EV-7CD387F2"
+      ]
+    },
+    {
+      "text": "Kerberos logins to app-prod-01 failed 24 times over 17 minutes from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-D2A2BEF0"
+      ]
+    },
+    {
+      "text": "The IDS flagged possible exploitation of app-prod-01 by 10.10.4.202 across 26 packets.",
+      "evidence_ids": [
+        "EV-53FA4B0C"
+      ]
+    },
+    {
+      "text": "A high packet rate of about 4,300 packets per second toward app-prod-01 came from 203.0.113.185.",
+      "evidence_ids": [
+        "EV-F98C7560"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.160",
+      "rationale": "The source is external and the failures are repeated, so block it as the containment default for this category.",
+      "evidence_ids": [
+        "EV-228B9CF1"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-228B9CF1AD66",
+      "rationale": "Check app-prod-01 and dc-01 for any successful logon from the failing sources.",
+      "evidence_ids": [
+        "EV-228B9CF1",
+        "EV-D2A2BEF0"
+      ]
+    }
+  ]
+}

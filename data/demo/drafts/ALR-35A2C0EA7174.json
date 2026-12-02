@@ -1,0 +1,40 @@
+{
+  "executive_summary": "backup-01 (10.10.2.40) exchanged 130 packets with 203.0.113.50 over tcp/ssh, mostly outbound, and triage dismissed it as authorised activity at 0.95 confidence. The related history shows about 11.6 KB sent outbound to the same external address, including a 98 second session. The destination has no public reputation data, so confirm the destination against the backup schedule before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage says Informational, but the sustained outbound volume to an unknown external address needs one confirmation step.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "130 packets with 203.0.113.50 over tcp/ssh, mostly outbound, from backup-01 (10.10.2.40).",
+      "evidence_ids": [
+        "EV-35A2C0EA"
+      ]
+    },
+    {
+      "text": "backup-01 sent 11607 bytes out to 203.0.113.50 on port 59339 on 2026-11-09.",
+      "evidence_ids": [
+        "EV-6A24A9F0"
+      ]
+    },
+    {
+      "text": "A 98.7 second session from backup-01 uploaded 11595 bytes to 203.0.113.50.",
+      "evidence_ids": [
+        "EV-BB21FAC1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01 (10.10.2.40)",
+    "203.0.113.50"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-35A2C0EA7174",
+      "rationale": "Confirm that backup-01 transfers to 203.0.113.50 match an approved backup destination before closing.",
+      "evidence_ids": [
+        "EV-35A2C0EA"
+      ]
+    }
+  ]
+}

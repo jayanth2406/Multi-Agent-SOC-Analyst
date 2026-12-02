@@ -1,0 +1,70 @@
+{
+  "executive_summary": "Web-prod-01 (10.10.2.10) matched an exploit signature from external IP 203.0.113.85, and the same host saw a run of related attack traffic from several external and internal sources in the surrounding hours. Triage marks this as a true positive, and the IDS hits and abnormal request volume on the host support that. Block 203.0.113.85 and escalate to Tier 2 to confirm whether any exploit attempt on web-prod-01 succeeded.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low, but web-prod-01 is a High-tier web server and the exploit attempts repeat across many sources, so one level up is justified.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched from 203.0.113.85 toward web-prod-01 on udp/dns; this is the alert trigger.",
+      "evidence_ids": [
+        "EV-50FBB9F4"
+      ]
+    },
+    {
+      "text": "IDS signature hits show possible exploitation of web-prod-01 by 198.51.100.53 (http) and by 10.10.5.31 (dns).",
+      "evidence_ids": [
+        "EV-7A0D5EB4",
+        "EV-CB96E166"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 198.51.100.56 reached web-prod-01 on http: 376 bytes sent and 390 bytes returned.",
+      "evidence_ids": [
+        "EV-30522121"
+      ]
+    },
+    {
+      "text": "Injection or overflow style requests reached web-prod-01 from 203.0.113.127 (http) and from 10.10.3.102 (ssl).",
+      "evidence_ids": [
+        "EV-233E3EA9",
+        "EV-EDD329AD"
+      ]
+    },
+    {
+      "text": "Abnormal inbound volume on web-prod-01 from 198.51.100.226 and 198.51.100.188 (http), plus a high packet rate from 203.0.113.220.",
+      "evidence_ids": [
+        "EV-AD5DE1CC",
+        "EV-7448A0BA",
+        "EV-66FFEA4C"
+      ]
+    },
+    {
+      "text": "Attack traffic from internal host 10.10.4.201 toward 10.10.2.10 (ssl, 1680 bytes in) needs a source check; it is not an external block.",
+      "evidence_ids": [
+        "EV-928CDDC4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.85",
+      "rationale": "Contain the external source of the matched exploit signature.",
+      "evidence_ids": [
+        "EV-50FBB9F4"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-50FBB9F4B6BC",
+      "rationale": "Confirm whether any exploit attempt on web-prod-01 succeeded and review the internal sources.",
+      "evidence_ids": [
+        "EV-50FBB9F4",
+        "EV-928CDDC4"
+      ]
+    }
+  ]
+}

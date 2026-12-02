@@ -1,0 +1,63 @@
+{
+  "executive_summary": "The trigger is 53 failed logins against web-prod-01 from internal 10.10.3.101, including 34 ssh failures across six accounts. That address, which the dossier ties to ws-fin-101, also shows malware-like traffic with external 198.51.100.148 on an unknown service, plus outbound sessions to 198.51.100.56 and 198.51.100.175. Treat ws-fin-101 as a likely compromised source, block the external peer, and escalate for Tier-2 review.",
+  "severity": "High",
+  "severity_justification": "Triage rated Medium. Raised one level because the credential-attack source also shows malware-like outbound traffic and sits against a Critical-tier web target.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "53 failed logins against web-prod-01 from 10.10.3.101, with k.rao, adm.rahul, adm.priya and svc_sql among the accounts.",
+      "evidence_ids": [
+        "EV-858D15E4"
+      ]
+    },
+    {
+      "text": "Login failure burst on web-prod-01 from 10.10.3.101 over ssh: 34 failures across six accounts.",
+      "evidence_ids": [
+        "EV-AE4705FF"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 198.51.100.148 and ws-fin-101 (10.10.3.101) on an unknown service.",
+      "evidence_ids": [
+        "EV-B20FD7AD"
+      ]
+    },
+    {
+      "text": "Outbound contacts from ws-fin-101 to 198.51.100.56 and 198.51.100.175, including port 143.",
+      "evidence_ids": [
+        "EV-A42DAEF2",
+        "EV-BFF38F37"
+      ]
+    },
+    {
+      "text": "k.rao logged on to ws-fin-101 via ssh from 203.0.113.111 after eight failed attempts.",
+      "evidence_ids": [
+        "EV-9ADE5BEE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "ws-fin-101",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.148",
+      "rationale": "Block the external peer of the malware-like traffic from ws-fin-101.",
+      "evidence_ids": [
+        "EV-B20FD7AD"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-858D15E45CA8",
+      "rationale": "Hand over to Tier-2 for host review of ws-fin-101.",
+      "evidence_ids": [
+        "EV-858D15E4",
+        "EV-B20FD7AD"
+      ]
+    }
+  ]
+}

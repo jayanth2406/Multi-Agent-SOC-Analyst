@@ -1,0 +1,47 @@
+{
+ "executive_summary": "A short port-knock from 198.51.100.251 hit dc-01 (10.10.1.10) on port 38551 for 0.043 seconds, and triage closed it as a false positive. The domain controller also has a brute-force signature on ftp, a 1,000,000 packets-per-second traffic anomaly, and a scan from the same external IP against ws-mkt-301. Confidence that the trigger alone is benign is moderate. Escalate to Tier 2 with low severity to review dc-01.",
+ "severity": "Low",
+ "severity_justification": "The single knock is Informational, but the wider hostile activity against a domain controller justifies Low rather than Informational.",
+ "confidence": 0.55,
+ "key_findings": [
+  {
+   "text": "Trigger: 0.043 seconds of knocking on port 38551 at dc-01 from 198.51.100.251.",
+   "evidence_ids": [
+    "EV-9403CEE4"
+   ]
+  },
+  {
+   "text": "dc-01 also received a brute-force signature on ftp from 198.51.100.254.",
+   "evidence_ids": [
+    "EV-746E124D"
+   ]
+  },
+  {
+   "text": "A traffic anomaly of 1000000 pkt/s on dc-01 came from 198.51.100.73.",
+   "evidence_ids": [
+    "EV-3606181E"
+   ]
+  },
+  {
+   "text": "The same external IP 198.51.100.251 scanned ws-mkt-301 on port 1434.",
+   "evidence_ids": [
+    "EV-89A508B7"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01",
+  "ws-mkt-301"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-9403CEE45AE2",
+   "rationale": "Triage closed this as FP, but the other hostile activity against dc-01 needs a Tier-2 check.",
+   "evidence_ids": [
+    "EV-9403CEE4",
+    "EV-746E124D"
+   ]
+  }
+ ]
+}

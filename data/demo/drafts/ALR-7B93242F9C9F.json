@@ -1,0 +1,36 @@
+{
+  "executive_summary": "svc_deploy ran systemd-udevd on ws-eng-202, and triage marked the activity as authorised (B1, BTP, confidence 0.95). The dossier shows svc_deploy running similar processes on several hosts, but these match normal service activity and no external source is tied to the process. Close the alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with BTP disposition at 0.95 confidence. The activity matches authorised service behaviour on several hosts.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "svc_deploy ran systemd-udevd on ws-eng-202 with a read of a virtual dmi path, which is a routine hardware lookup.",
+      "evidence_ids": [
+        "EV-7B93242F",
+        "EV-7613059F"
+      ]
+    },
+    {
+      "text": "Similar systemd activity by svc_deploy on test-vm-01, dev-lab-01 and web-prod-02 is in the same window, which is consistent with a scheduled service job.",
+      "evidence_ids": [
+        "EV-FB3B1118",
+        "EV-C06467FD"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-7B93242F9C9F",
+      "rationale": "Triage disposition is BTP (authorised activity) at 0.95 confidence, and the process behaviour matches normal service activity.",
+      "evidence_ids": [
+        "EV-7B93242F"
+      ]
+    }
+  ]
+}

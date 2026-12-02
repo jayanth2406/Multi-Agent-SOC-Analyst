@@ -1,0 +1,61 @@
+{
+ "executive_summary": "On 2026-11-03 05:33:22 UTC, authentication errors piling up on web-prod-01: 59 from 10.10.9.10, account adm.rahul among them on web-prod-01. Triage rated it Medium on a Critical asset with disposition TP at confidence 1.00, and 61 related events in the same entity history were correlated. Recommended response: reset the password for adm.rahul; hand off to Tier 2 with this report.",
+ "severity": "Medium",
+ "severity_justification": "Kept at triage severity Medium: a TP verdict with 61 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-03 05:33:22 UTC: Authentication errors piling up on web-prod-01: 59 from 10.10.9.10, account adm.rahul among them.",
+   "evidence_ids": [
+    "EV-AC5EAF4B"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-02 06:14:39 UTC: Remote access: account adm.rahul, source 10.10.4.202, target db-prod-01, method rdp, prior failures",
+   "evidence_ids": [
+    "EV-751F6721"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 07:20:49 UTC: Exploit-like payload from 203.0.113.130 to web-prod-01 (10.10.2.10) on dns: 130 bytes sent, 162 retu",
+   "evidence_ids": [
+    "EV-A8250A06"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-02 07:30:39 UTC: Recon activity logged for 10.10.2.11. Origin 10.10.9.10, protocol tcp, 0.172s of probing.",
+   "evidence_ids": [
+    "EV-F0BCDE55"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 61 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-AC5EAF4B"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "web-prod-01",
+  "adm.rahul",
+  "s.iyer"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-AC5EAF4BD9FB",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-AC5EAF4B"
+   ]
+  },
+  {
+   "action": "reset_credentials",
+   "target": "adm.rahul",
+   "rationale": "Reset the password for adm.rahul; the trigger and correlated events show repeated failed or anomalous sign-ins on this account.",
+   "evidence_ids": [
+    "EV-AC5EAF4B"
+   ]
+  }
+ ]
+}

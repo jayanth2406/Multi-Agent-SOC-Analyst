@@ -1,0 +1,68 @@
+{
+  "executive_summary": "The trigger is a two-packet scan of backup-01 from 198.51.100.183, which on its own is low value. The stronger signal is backup-01 itself, which repeatedly opened sessions to external host 203.0.113.50 over several hours, sent about 64 KB out and pulled 548 KB on port 6881. That pattern is unexpected for a backup server. Confidence is moderate that this is unauthorised transfer. Escalate to Tier-2, block 203.0.113.50 and confirm the backup job owner.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low for the scan. Repeated outbound transfers from a high-value backup host to one external address justify one level up.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "Port scan of backup-01 (10.10.2.40) from 198.51.100.183 on tcp port 34573, 2 packets.",
+      "evidence_ids": [
+        "EV-82B9EDFC"
+      ]
+    },
+    {
+      "text": "Repeated outbound sessions from backup-01 to 203.0.113.50 over several hours, with large and periodic flows.",
+      "evidence_ids": [
+        "EV-93BC16DF",
+        "EV-FD458E46"
+      ]
+    },
+    {
+      "text": "Several outbound transfers from backup-01 to 203.0.113.50 on ports 59391, 24864, 59205 and 6881, about 64 KB sent in total, and 548 KB received on port 6881.",
+      "evidence_ids": [
+        "EV-1ADDCB5F",
+        "EV-21F716FF",
+        "EV-51AA93E1",
+        "EV-EEE35E0B"
+      ]
+    },
+    {
+      "text": "The session exchanged 248 packets with 203.0.113.50 on tcp port 143, mostly outbound.",
+      "evidence_ids": [
+        "EV-81453140"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01",
+    "10.10.2.40"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.50",
+      "rationale": "Block the external destination of the backup-01 transfers pending owner confirmation.",
+      "evidence_ids": [
+        "EV-D2E46035",
+        "EV-93BC16DF"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.183",
+      "rationale": "Baseline containment for the scanning source.",
+      "evidence_ids": [
+        "EV-82B9EDFC"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-82B9EDFC60AF",
+      "rationale": "Hand over with the outbound transfer pattern from backup-01.",
+      "evidence_ids": [
+        "EV-82B9EDFC",
+        "EV-D2E46035"
+      ]
+    }
+  ]
+}

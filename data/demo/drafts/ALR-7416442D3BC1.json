@@ -1,0 +1,16 @@
+{"executive_summary": "Host web-prod-01 (10.10.2.10) was flooded on its http service with 14 packets over about 100 seconds, with the trigger source 10.10.3.104 and an external source 198.51.100.34 at 79 packets per second recorded as a possible DoS. The internal address 10.10.3.104 also sent an attack-signature payload to test-vm-01 and ran a login-service flood against dc-01, which raises concern about that machine beyond the DoS. Block the external DoS source and escalate to Tier 2 to review 10.10.3.104 as a possibly compromised internal host.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium because the denial-of-service traffic hit a High-tier web server and the same internal source touched a domain controller.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Service http on web-prod-01 was under heavy load from 10.10.3.104, with 14 packets over 100.244 seconds.", "evidence_ids": ["EV-7416442D"]},
+{"text": "A possible DoS against 10.10.2.10 came from external 198.51.100.34 at a rate of 79.0 packets per second.", "evidence_ids": ["EV-A05E9F3E"]},
+{"text": "198.51.100.206 matched a malware traffic pattern toward 10.10.3.104 over tcp.", "evidence_ids": ["EV-D2D07B86"]},
+{"text": "A login-service flood toward dc-01 (10.10.1.10) came from 10.10.3.104: 24 packets over 9.854 seconds on ftp.", "evidence_ids": ["EV-56492D35"]},
+{"text": "10.10.3.104 sent 938 bytes to test-vm-01 over tcp/http matching an attack signature.", "evidence_ids": ["EV-588BF1AA"]}
+],
+"affected_assets": ["web-prod-01", "dc-01", "test-vm-01"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.34", "rationale": "External source of the high-rate DoS against web-prod-01; blocking it removes the flood without touching internal traffic.", "evidence_ids": ["EV-A05E9F3E"]},
+{"action": "escalate_tier2", "target": "ALR-7416442D3BC1", "rationale": "Tier 2 should review 10.10.3.104 for compromise, since it also ran a port sweep, an attack-signature transfer and a login flood against dc-01 in the same period.", "evidence_ids": ["EV-7416442D", "EV-56492D35", "EV-588BF1AA"]}
+]}

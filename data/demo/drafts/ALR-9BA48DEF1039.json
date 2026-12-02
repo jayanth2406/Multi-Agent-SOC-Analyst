@@ -1,0 +1,19 @@
+{"executive_summary": "The it.support account made smb and rdp logons to db-prod-01 and other hosts from 10.10.3.102, 10.10.4.201 and 10.10.4.202, while admin accounts adm.rahul and adm.priya also logged on from those same sources. The it.support account was locked out on dc-01 after 18 failures from external address 203.0.113.98. This looks like account misuse with lateral movement across the server tier, and confidence is high that the account needs to be reset. Reset the it.support and adm.rahul credentials, disable the it.support account, block 203.0.113.98, and escalate.",
+"severity": "Critical",
+"severity_justification": "Kept at Critical as triaged: a support account is moving laterally across database, mail and admin hosts, and admin accounts are involved.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "An smb session to db-prod-01 from 10.10.3.102 by it.support was opened on 2026-11-15 at 17:46 UTC, one host within 20 minutes.", "evidence_ids": ["EV-9BA48DEF"]},
+{"text": "it.support was locked out on dc-01 after 18 failures from external address 203.0.113.98.", "evidence_ids": ["EV-9056E658"]},
+{"text": "adm.rahul made an smb logon to ws-eng-201 from 10.10.3.102 after prior failures.", "evidence_ids": ["EV-E415CF40"]},
+{"text": "Several rdp sessions for adm.rahul and adm.priya reached db-prod-01 and app-prod-01 from 10.10.4.201 and 10.10.4.202.", "evidence_ids": ["EV-AC3D2E15", "EV-9EDD49F9"]},
+{"text": "it.support made a remote logon to mail-01 from 10.10.3.102 that reached five hosts in 26 minutes.", "evidence_ids": ["EV-47E9CD8E"]}
+],
+"affected_assets": ["db-prod-01", "mail-01", "dc-01", "it.support", "adm.rahul", "adm.priya"],
+"actions": [
+{"action": "reset_credentials", "target": "it.support", "rationale": "The support account moved across five or more hosts and was locked out from an external source, so its credentials are reset first.", "evidence_ids": ["EV-9BA48DEF", "EV-9056E658"]},
+{"action": "disable_user", "target": "it.support", "rationale": "The account is the source of the lateral movement and should stay disabled until Tier 2 confirms whether the logons were authorised.", "evidence_ids": ["EV-9BA48DEF", "EV-47E9CD8E"]},
+{"action": "reset_credentials", "target": "adm.rahul", "rationale": "adm.rahul logged on across several hosts from the same sources, so its credentials are reset as a precaution.", "evidence_ids": ["EV-E415CF40", "EV-AC3D2E15"]},
+{"action": "block_ip", "target": "203.0.113.98", "rationale": "External source of the it.support lockout on dc-01; reputation is unknown.", "evidence_ids": ["EV-9056E658"]},
+{"action": "escalate_tier2", "target": "ALR-9BA48DEF1039", "rationale": "Tier 2 should review the admin and support logons across db-prod-01, mail-01 and app-prod-01 to decide how far the access went.", "evidence_ids": ["EV-9BA48DEF", "EV-9EDD49F9"]}
+]}

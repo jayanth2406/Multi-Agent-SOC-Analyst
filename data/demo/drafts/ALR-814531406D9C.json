@@ -1,0 +1,49 @@
+{
+  "executive_summary": "backup-01 at 10.10.2.40 exchanged 248 packets with external address 203.0.113.50 over a series of sessions, with 19 KB and 14 KB uploads and a 548 KB download on port 6881. Triage marked it as authorised backup traffic with 0.95 confidence. The destination has no public reputation and port 6881 is not a usual backup port, so a Tier 2 check is needed before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational, but the large repeated uploads to an unknown host on a non-standard port justify Low and a review.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "backup-01 made repeated outbound sessions to 203.0.113.50, uploading about 19.9 KB and 14.2 KB in separate flows.",
+      "evidence_ids": [
+        "EV-D2E46035",
+        "EV-51AA93E1",
+        "EV-21F716FF"
+      ]
+    },
+    {
+      "text": "One session to 203.0.113.50 used port 6881 and downloaded 548,216 bytes.",
+      "evidence_ids": [
+        "EV-1ADDCB5F"
+      ]
+    },
+    {
+      "text": "An egress session from 10.10.2.40 stayed open to 203.0.113.50 for about 102 seconds.",
+      "evidence_ids": [
+        "EV-E62D0B21"
+      ]
+    },
+    {
+      "text": "203.0.113.50 has no public reputation data, and it received 248 packets mostly outbound on TCP/143.",
+      "evidence_ids": [
+        "EV-81453140"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "backup-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "backup-01",
+      "rationale": "Confirm whether the uploads to 203.0.113.50 are an approved backup job before closing the alert.",
+      "evidence_ids": [
+        "EV-D2E46035",
+        "EV-1ADDCB5F",
+        "EV-81453140"
+      ]
+    }
+  ]
+}

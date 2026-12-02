@@ -1,0 +1,57 @@
+{
+  "executive_summary": "An attack-signature alert on app-prod-01 (10.10.2.20) from internal host 10.10.4.202 was rated a low-severity true positive. Related activity on app-prod-01 includes a remote-access malware session with 203.0.113.62, a small outbound transfer to 203.0.113.60, and a malicious-software indicator involving 10.10.4.202 and 198.51.100.33. The alert alone is weak, but the host-level pattern suggests possible compromise. Block the remote-access peer and escalate to Tier-2.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low; raised to Medium because app-prod-01 is a high-tier asset with malware-like sessions and outbound contact.",
+  "confidence": 0.65,
+  "key_findings": [
+    {
+      "text": "The trigger is an attack-signature hit from 10.10.4.202 to app-prod-01 (10.10.2.20), 114 bytes in and none back.",
+      "evidence_ids": [
+        "EV-31EB300D",
+        "EV-E484BD98"
+      ]
+    },
+    {
+      "text": "app-prod-01 was in a session that looks like remote-access malware with peer 203.0.113.62.",
+      "evidence_ids": [
+        "EV-16EFC6ED"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator on the wire linked 10.10.4.202 with 198.51.100.33 over tcp, 16 packets.",
+      "evidence_ids": [
+        "EV-310A645E"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent 6 bytes outbound to 203.0.113.60 on a non-standard port.",
+      "evidence_ids": [
+        "EV-CF65FD5C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.62",
+      "rationale": "Block the remote-access malware peer pending Tier-2 review.",
+      "evidence_ids": [
+        "EV-16EFC6ED"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-31EB300D3E51",
+      "rationale": "Hand over to Tier-2 to check app-prod-01 for compromise and review 10.10.4.202.",
+      "evidence_ids": [
+        "EV-31EB300D",
+        "EV-16EFC6ED"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "executive_summary": "dev-lab-01 (10.10.9.10) made an outbound connection to 198.51.100.125 on 2026-11-02 that uploaded 6 bytes, which triage classed as a true positive command-and-control or exfiltration case at high severity. The same host had a 539 KB inbound session from 198.51.100.223, possible beaconing to 203.0.113.247, a login-flood from 198.51.100.124 and repeated ssh logins toward web-prod-01. Confidence is high that the host has been compromised. Isolate dev-lab-01, block the external destinations, and escalate to Tier 2.",
+  "severity": "High",
+  "severity_justification": "Triage rated it High. Outbound contact, beacon-like traffic and a large inbound transfer on the same host support High; Critical is not shown because the asset is low-tier.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "dev-lab-01 made an outbound contact with 198.51.100.125 (6 bytes uploaded). Triage classed this as C6 command and control, true positive.",
+      "evidence_ids": [
+        "EV-E67DFDD6"
+      ]
+    },
+    {
+      "text": "dev-lab-01 had an outbound session to 198.51.100.223 with 13004 bytes out and 539160 bytes in over 0.918 seconds.",
+      "evidence_ids": [
+        "EV-9C945C77"
+      ]
+    },
+    {
+      "text": "Possible beaconing from dev-lab-01 to 203.0.113.247 (6 packets), and 214 bytes sent out on port 8080 to 198.51.100.160.",
+      "evidence_ids": [
+        "EV-85A4FBE2",
+        "EV-FCAE00A4"
+      ]
+    },
+    {
+      "text": "Repeated ssh logins from dev-lab-01 against web-prod-01 (58 packets so far), and a login flood from 198.51.100.124.",
+      "evidence_ids": [
+        "EV-1D75F631",
+        "EV-45CC571F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01",
+    "10.10.9.10",
+    "198.51.100.125",
+    "198.51.100.223",
+    "203.0.113.247",
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "dev-lab-01",
+      "rationale": "Contain the host with command-and-control contact and a large inbound transfer.",
+      "evidence_ids": [
+        "EV-E67DFDD6",
+        "EV-9C945C77"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.125",
+      "rationale": "Block the outbound command-and-control destination.",
+      "evidence_ids": [
+        "EV-E67DFDD6"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.223",
+      "rationale": "Block the source of the large inbound transfer.",
+      "evidence_ids": [
+        "EV-9C945C77"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-E67DFDD6E0EE",
+      "rationale": "Hand over to Tier 2 for forensics on dev-lab-01.",
+      "evidence_ids": [
+        "EV-E67DFDD6"
+      ]
+    }
+  ]
+}

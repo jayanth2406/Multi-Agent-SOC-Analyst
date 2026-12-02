@@ -1,0 +1,17 @@
+{"executive_summary": "svc_deploy reached ws-fin-101 over kerberos from 10.10.4.201 across six hosts within seven minutes, and triage rated it a true positive at Critical. The same window shows an smb logon for svc_deploy accepted by ws-eng-202 from external 203.0.113.5, a top behaviour event by svc_deploy on app-prod-01, and remote access attempts to ws-fin-101 by n.khan and it.support after earlier failures. Tier-2 should disable and reset svc_deploy, block 203.0.113.5, and trace the six-host spread.",
+"severity": "Critical",
+"severity_justification": "Kept at Critical as triage set: a service account spread across six hosts in seven minutes, with an external smb logon in the same history.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "Logon anomaly for svc_deploy: kerberos session to ws-fin-101 from 10.10.4.201, 6 hosts within 7 minutes (trigger alert).", "evidence_ids": ["EV-615A852D"]},
+{"text": "ws-eng-202 accepted an smb logon from external 203.0.113.5 for svc_deploy.", "evidence_ids": ["EV-6B51D8DD"]},
+{"text": "Behaviour rule hit: top by svc_deploy on app-prod-01, openat.", "evidence_ids": ["EV-FFF860DC"]},
+{"text": "Remote access to ws-fin-101 by n.khan from 10.10.4.202 over kerberos after prior failures.", "evidence_ids": ["EV-A8ED1CB3"]}
+],
+"affected_assets": ["ws-fin-101", "ws-eng-202", "app-prod-01", "svc_deploy", "n.khan", "it.support"],
+"actions": [
+{"action": "disable_user", "target": "svc_deploy", "rationale": "Service account spread across six hosts in seven minutes; disable until the deploy owner confirms the activity.", "evidence_ids": ["EV-615A852D"]},
+{"action": "reset_credentials", "target": "svc_deploy", "rationale": "Credentials may be used from an internal and an external source; reset before re-enabling.", "evidence_ids": ["EV-6B51D8DD"]},
+{"action": "block_ip", "target": "203.0.113.5", "rationale": "External source of the smb logon for svc_deploy on ws-eng-202; block pending review.", "evidence_ids": ["EV-6B51D8DD"]},
+{"action": "escalate_tier2", "target": "ALR-615A852D4BD6", "rationale": "Tier-2 to trace the six-host spread and the app-prod-01 process activity.", "evidence_ids": ["EV-615A852D"]}
+]}

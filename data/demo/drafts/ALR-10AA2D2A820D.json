@@ -1,0 +1,62 @@
+{
+  "executive_summary": "Triage marked this as a benign true positive at 0.8: three bad-password events for n.khan on dc-01 from 10.10.4.202 within two minutes. The dossier shows more activity against dc-01, including an external login-service flood from 203.0.113.183 (77 packets over ssh), a probe from 198.51.100.218, and lockouts of r.das and j.thomas from internal sources. Severity is raised to Low so Tier 2 can review the dc-01 authentication pattern, and 203.0.113.183 is blocked.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because the same domain controller shows several lockouts and an external flood in the same window.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Three bad-password events for n.khan on dc-01 from 10.10.4.202 within two minutes; n.khan was later locked out after 6 failures.",
+      "evidence_ids": [
+        "EV-10AA2D2A",
+        "EV-B13AF13E"
+      ]
+    },
+    {
+      "text": "Login-service flood toward dc-01 (10.10.1.10) from 203.0.113.183: 77 packets over 1.4 s on ssh.",
+      "evidence_ids": [
+        "EV-23658117"
+      ]
+    },
+    {
+      "text": "r.das was locked out after 5 failed attempts from 10.10.5.31, and j.thomas was locked out after 5 bad passwords from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-DDF8A311",
+        "EV-21B920B3"
+      ]
+    },
+    {
+      "text": "External probe from 198.51.100.218 against dc-01: 30 packets over tcp/http.",
+      "evidence_ids": [
+        "EV-163A10D2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "n.khan",
+    "r.das",
+    "j.thomas",
+    "10.10.4.202",
+    "203.0.113.183",
+    "198.51.100.218"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.183",
+      "rationale": "External source of the login-service flood against dc-01.",
+      "evidence_ids": [
+        "EV-23658117"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-10AA2D2A820D",
+      "rationale": "Tier 2 should review the dc-01 authentication pattern before closing.",
+      "evidence_ids": [
+        "EV-10AA2D2A",
+        "EV-DDF8A311"
+      ]
+    }
+  ]
+}

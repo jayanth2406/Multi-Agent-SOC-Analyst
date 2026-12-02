@@ -1,0 +1,18 @@
+{"executive_summary": "app-prod-01 has a suspected malicious session from external 198.51.100.134 that sent 6808 bytes over tcp/http, and triage rated it a true positive at High. The same host shows a large periodic outbound flow to 203.0.113.28, an 11607-byte outbound session to 198.51.100.141, and endpoint events where svc_deploy ran systemd-udevd and ps processes. Tier-2 should isolate app-prod-01, block both external destinations, and reset svc_deploy credentials while the host is examined.",
+"severity": "High",
+"severity_justification": "Kept at High as triage set: malicious-session traffic plus outbound transfers and unusual svc_deploy process activity on a High-tier server.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "Suspected malicious session to app-prod-01: 198.51.100.134 sent 6808 bytes over tcp/http (trigger alert).", "evidence_ids": ["EV-5F96B0F9"]},
+{"text": "Large or periodic outbound flow from app-prod-01 to external 203.0.113.28, 6 packets.", "evidence_ids": ["EV-F6D57F1E"]},
+{"text": "Outbound port 62356 from app-prod-01: 11607 bytes sent to external 198.51.100.141.", "evidence_ids": ["EV-253B3326"]},
+{"text": "EDR flagged ps on app-prod-01 under the svc_deploy account, and a systemd-udevd behaviour rule hit by svc_deploy.", "evidence_ids": ["EV-DD55EA1D", "EV-113422D8"]}
+],
+"affected_assets": ["app-prod-01", "svc_deploy"],
+"actions": [
+{"action": "isolate_host", "target": "app-prod-01", "rationale": "Malicious-session traffic with outbound transfers from a High-tier server; isolate until the host is cleared.", "evidence_ids": ["EV-5F96B0F9"]},
+{"action": "block_ip", "target": "198.51.100.134", "rationale": "External source of the suspected malicious session; block at the perimeter.", "evidence_ids": ["EV-5F96B0F9"]},
+{"action": "block_ip", "target": "198.51.100.141", "rationale": "External destination of the 11607-byte outbound session from app-prod-01.", "evidence_ids": ["EV-253B3326"]},
+{"action": "reset_credentials", "target": "svc_deploy", "rationale": "Service account running the unusual process events on app-prod-01; reset after confirming the deploy schedule.", "evidence_ids": ["EV-DD55EA1D"]},
+{"action": "escalate_tier2", "target": "ALR-5F96B0F945B4", "rationale": "Tier-2 to examine the ps and systemd-udevd activity on app-prod-01 and the outbound transfers.", "evidence_ids": ["EV-5F96B0F9"]}
+]}

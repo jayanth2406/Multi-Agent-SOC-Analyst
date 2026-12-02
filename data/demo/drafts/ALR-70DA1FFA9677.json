@@ -1,0 +1,71 @@
+{
+  "executive_summary": "ws-fin-101 (10.10.3.101) exchanged traffic with external IP 203.0.113.73 on port 8080, and triage confirms a true positive for command and control or exfiltration (C6, confidence 1.0). The same host also shows sshd and grep activity under a.mehta, password guessing toward ws-eng-201, and an injection-style request to web-prod-01. Isolate ws-fin-101, block 203.0.113.73, and escalate to Tier 2 for a credential review of a.mehta.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High and the disposition is a confirmed true positive. Outbound C2-style traffic together with exploitation attempts and endpoint activity under a user account supports High.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "ws-fin-101 exchanged 6 packets with 203.0.113.73 on tcp/port 8080, mostly outbound, which matches the C6 command-and-control pattern.",
+      "evidence_ids": [
+        "EV-70DA1FFA"
+      ]
+    },
+    {
+      "text": "Endpoint events show sshd and grep activity on ws-fin-101 under a.mehta, and the endpoint agent flagged sshd for the same user.",
+      "evidence_ids": [
+        "EV-46BD189D",
+        "EV-85F721C0",
+        "EV-6B2996E7"
+      ]
+    },
+    {
+      "text": "10.10.3.101 also sent an IDS-flagged request to web-prod-01 over ssl and ran password guessing against ws-eng-201 over ftp, which points to lateral movement attempts.",
+      "evidence_ids": [
+        "EV-398399A5",
+        "EV-CB50B227"
+      ]
+    },
+    {
+      "text": "Outbound sessions from 10.10.3.101 to 198.51.100.6 and 203.0.113.131 add to the external contact pattern on this host.",
+      "evidence_ids": [
+        "EV-EC33C70C",
+        "EV-BA10BD2F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "10.10.3.101",
+    "web-prod-01",
+    "ws-eng-201",
+    "a.mehta"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-fin-101",
+      "rationale": "Confirmed C2-style traffic to an external IP with endpoint and lateral-movement indicators on the same host.",
+      "evidence_ids": [
+        "EV-70DA1FFA",
+        "EV-85F721C0"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.73",
+      "rationale": "External IP in the C6 command-and-control pattern.",
+      "evidence_ids": [
+        "EV-70DA1FFA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-70DA1FFA9677",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-70DA1FFA",
+        "EV-398399A5"
+      ]
+    }
+  ]
+}

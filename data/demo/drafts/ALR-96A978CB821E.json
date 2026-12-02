@@ -1,0 +1,46 @@
+{
+ "executive_summary": "A service-port flood from 198.51.100.112 hit app-prod-01 (10.10.2.20) for 0.002 seconds, and triage closed it as a false positive. The same host has a remote-access-malware-like session with 203.0.113.62, beaconing from 10.10.2.20 to 203.0.113.10, and an outbound connection to 203.0.113.60. Confidence that the trigger alone is benign is moderate. Escalate to Tier 2 with low severity to review the other outbound activity.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational; the other outbound and malware-like activity on a High-tier server justifies Low.",
+ "confidence": 0.5,
+ "key_findings": [
+  {
+   "text": "Trigger: service port 38681 on app-prod-01 under heavy load from 198.51.100.112, 8 packets in 0.002 seconds.",
+   "evidence_ids": [
+    "EV-96A978CB"
+   ]
+  },
+  {
+   "text": "A session on app-prod-01 looks like remote-access malware, with peer 203.0.113.62.",
+   "evidence_ids": [
+    "EV-16EFC6ED"
+   ]
+  },
+  {
+   "text": "Possible beaconing from internal 10.10.2.20 to external 203.0.113.10, 6 packets.",
+   "evidence_ids": [
+    "EV-A6AC6AC4"
+   ]
+  },
+  {
+   "text": "Outbound traffic from app-prod-01 to 203.0.113.60 on port 51622.",
+   "evidence_ids": [
+    "EV-CF65FD5C"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-96A978CB821E",
+   "rationale": "Triage closed this as FP, but the malware-like session and beaconing on app-prod-01 need a Tier-2 check.",
+   "evidence_ids": [
+    "EV-96A978CB",
+    "EV-16EFC6ED"
+   ]
+  }
+ ]
+}

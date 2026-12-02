@@ -1,0 +1,55 @@
+{
+  "executive_summary": "Port scan detected alert ALR-565B33C6B1CA concerns vpn-01: Possible service discovery against vpn-01: 198.51.100.138 -> 10.10.2.50, tcp/port 1070, 2 pkts. Triage rated it Low severity with disposition TP (C1 Reconnaissance), and 16 related events in the same entity history were reviewed. Confidence is high: triage reported 1.0 confidence, and no external reputation data was available to confirm the assessment. Recommended action: escalate to Tier-2 with this report and apply containment: block ip 198.51.100.138.",
+  "severity": "Low",
+  "severity_justification": "Triage severity Low with disposition TP; asset tier High; safeguards ['asset_tier']. Set to Low because the triage severity stands because the disposition is a true positive.",
+  "confidence": 0.95,
+  "key_findings": [
+    {
+      "text": "Port scan detected trigger: Possible service discovery against vpn-01: 198.51.100.138 -> 10.10.2.50, tcp/port 1070, 2 pkts. Triage category C1 (Reconnaissance) with disposition TP.",
+      "evidence_ids": [
+        "EV-565B33C6"
+      ]
+    },
+    {
+      "text": "16 related events were found in the same entities' history (network). Closest matches: EV-C32B335A Port sweep suspected: 203.0.113.202 touched vpn-01 port 44501 with 2 packets (2 bytes); EV-208CAC61 Port sweep suspected: 198.51.100.56 touched vpn-01 port 32781 with 2 packets (0 bytes).",
+      "evidence_ids": [
+        "EV-C32B335A",
+        "EV-208CAC61"
+      ]
+    },
+    {
+      "text": "Entities in scope: hosts vpn-01; internal IPs 10.10.2.50; external IPs 198.51.100.138.",
+      "evidence_ids": [
+        "EV-565B33C6"
+      ]
+    },
+    {
+      "text": "Mapped to MITRE T1046 Network Service Discovery by default category mapping. External reputation is not available in the configured feeds, so the verdict rests on local telemetry.",
+      "evidence_ids": [
+        "EV-565B33C6"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "vpn-01",
+    "10.10.2.50"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.138",
+      "rationale": "Containment default for this category. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-565B33C6"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-565B33C6B1CA",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Disposition TP supports this step.",
+      "evidence_ids": [
+        "EV-565B33C6"
+      ]
+    }
+  ]
+}

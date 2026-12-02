@@ -1,0 +1,16 @@
+{"executive_summary": "A short port scan from 10.10.3.102 hit ws-eng-201 (10.10.4.201) on tcp port 2, and ws-eng-201 then showed a malware signature from 198.51.100.13 and possible beaconing to external address 203.0.113.161. An ftp login flood from 10.10.3.102 and a credential-guessing pattern from 203.0.113.177 also targeted the same host. Confidence is moderate because the beaconing and malware signature point to a possible compromise, but no process-level evidence is in the dossier. Block the beacon destination and hand ws-eng-201 to Tier 2.",
+"severity": "Medium",
+"severity_justification": "Raised from Low because ws-eng-201 shows a malware signature and beacon-like outbound traffic in addition to the scan.",
+"confidence": 0.7,
+"key_findings": [
+{"text": "10.10.3.102 scanned ws-eng-201 (10.10.4.201) with 2 packets on tcp/radius at 2026-11-14 18:23 UTC.", "evidence_ids": ["EV-9A33EFB8"]},
+{"text": "A malware signature matched traffic from 198.51.100.13 to ws-eng-201 over http.", "evidence_ids": ["EV-03E7E143"]},
+{"text": "ws-eng-201 showed a possible beacon or data transfer to external address 203.0.113.161.", "evidence_ids": ["EV-FE1AA174"]},
+{"text": "A login-service flood of 24 packets over about 9 seconds on ftp came from 10.10.3.102 toward ws-eng-201.", "evidence_ids": ["EV-D4CE192B"]},
+{"text": "A credential-guessing pattern on ftp came from 203.0.113.177 against ws-eng-201.", "evidence_ids": ["EV-7C16CA70"]}
+],
+"affected_assets": ["ws-eng-201"],
+"actions": [
+{"action": "block_ip", "target": "203.0.113.161", "rationale": "External destination of the possible beacon from ws-eng-201; blocking it cuts a possible command channel without disconnecting the host.", "evidence_ids": ["EV-FE1AA174"]},
+{"action": "escalate_tier2", "target": "ALR-9A33EFB8D59D", "rationale": "Tier 2 should check ws-eng-201 for the process behind the beacon and review the malware signature from 198.51.100.13.", "evidence_ids": ["EV-9A33EFB8", "EV-03E7E143"]}
+]}

@@ -1,0 +1,56 @@
+{
+  "executive_summary": "Attack traffic from external 203.0.113.132 reached db-prod-01 (10.10.1.20) on port 5060 at 22:54 UTC on 2026-11-06, sending 1360 bytes with no reply. Triage marked it a true positive at full confidence, and six related network events hit the same host earlier, including malformed ftp-data input and repeated ssh logins from 198.51.100.100. Block the source and hand over to Tier 2 to confirm whether db-prod-01 was successfully targeted.",
+  "severity": "Medium",
+  "severity_justification": "Matches triage Medium: an exploit attempt on a Critical asset, but 0 bytes were returned and no compromise is confirmed in the dossier.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "Triage classed it as C4 exploitation, true positive at confidence 1.0, on a Critical asset.",
+      "evidence_ids": [
+        "EV-D0D54E6B"
+      ]
+    },
+    {
+      "text": "Source 203.0.113.132 sent 1360 bytes with 0 bytes returned, so no response from the host was seen.",
+      "evidence_ids": [
+        "EV-D0D54E6B"
+      ]
+    },
+    {
+      "text": "Earlier malformed input from 203.0.113.178 and repeated ssh logins from 198.51.100.100 reached db-prod-01.",
+      "evidence_ids": [
+        "EV-4ACB5E22",
+        "EV-D02C2D86"
+      ]
+    },
+    {
+      "text": "Threat intel has no public reputation for 203.0.113.132.",
+      "evidence_ids": [
+        "EV-D0D54E6B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "10.10.1.20",
+    "203.0.113.132"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.132",
+      "rationale": "Block the external source of the exploit attempt.",
+      "evidence_ids": [
+        "EV-D0D54E6B"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D0D54E6B09C1",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-D0D54E6B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{"executive_summary": "Internal host 10.10.4.201 sent attack-like traffic to web-prod-01 (10.10.2.10) on port 80, with 1684 bytes in and 10168 bytes back. Triage classed the alert as a user-error benign true positive with full confidence, and the trigger exchange on its own shows no exploit signature. Close it as benign and keep the other events on web-prod-01 and app-prod-01 under their own alerts.",
+"severity": "Informational",
+"severity_justification": "Left at Informational because triage classed the alert as a benign true positive and the trigger exchange has no exploit signature.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "Attack traffic was suspected toward 10.10.2.10 from 10.10.4.201 on service port 80, with 1684 bytes in and 10168 bytes back.", "evidence_ids": ["EV-77BF08E4"]},
+{"text": "Triage verdict is BTP (user error) with confidence 1.0, and the safeguards that pulled it in were asset_tier and repeat_source.", "evidence_ids": ["EV-77BF08E4"]},
+{"text": "A web or service attack indicator on app-prod-01 came from client 10.10.4.201 over http, with a 421-byte response.", "evidence_ids": ["EV-C8C2499F"]},
+{"text": "Possible password guessing against web-prod-01 over ftp came from 10.10.3.104.", "evidence_ids": ["EV-EA9D2EDE"]}
+],
+"affected_assets": ["web-prod-01"],
+"actions": [
+{"action": "close_benign", "target": "ALR-77BF08E4D40C", "rationale": "The trigger is a user-error pattern that triage marked benign with full confidence, and the trigger exchange has no exploit indicator; the other events involving 10.10.4.201 and 10.10.3.104 are not attributed to this alert.", "evidence_ids": ["EV-77BF08E4"]}
+]}

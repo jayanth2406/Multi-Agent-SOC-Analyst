@@ -1,0 +1,14 @@
+{"executive_summary": "it.support opened an rdp session to ws-eng-202 from 10.10.4.201 after one failed try, and triage rated it BTP at 0.95. The account also has ssh and rdp sessions to several other hosts and two rejected kerberos logons from the same source. VirusTotal lists the account name as suspicious while OTX returned unknown, and the trigger itself has no external address, so this closes as benign with a request for the account owner to confirm the session pattern.",
+"severity": "Informational",
+"severity_justification": "Triage set Informational and the trigger has no external address; the VirusTotal flag alone does not justify raising it.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "New rdp session for it.support on ws-eng-202 from 10.10.4.201 after one failed try (trigger).", "evidence_ids": ["EV-599512C7"]},
+{"text": "it.support opened an ssh session to web-prod-02 from 10.10.3.102 after 6 failed tries.", "evidence_ids": ["EV-A4118C9F"]},
+{"text": "Two kerberos logons to dc-01 were rejected from 10.10.4.201 within 2 minutes.", "evidence_ids": ["EV-659F4B51"]},
+{"text": "it.support rdp sessions reached ws-mkt-301 from the same source 10.10.4.201. VirusTotal rates the account name suspicious; OTX is unknown.", "evidence_ids": ["EV-C9A2E6BC"]}
+],
+"affected_assets": ["ws-eng-202", "ws-mkt-301", "web-prod-02", "dc-01", "it.support"],
+"actions": [
+{"action": "close_benign", "target": "ALR-599512C79D9B", "rationale": "Triage marked this BTP. The session is from an internal address to a workstation, and the VirusTotal flag is noted for the account owner to confirm.", "evidence_ids": ["EV-599512C7"]}
+]}

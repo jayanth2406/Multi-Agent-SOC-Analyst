@@ -1,0 +1,16 @@
+{"executive_summary": "An exploit signature matched on udp/dns for traffic from external address 198.51.100.172 toward test-vm-01 (10.10.9.20), lasting 0.0 seconds, on 2026-11-04. The test VM also sent malware-like traffic to ws-fin-101 (10.10.3.101) over http, sent a suspicious request to port 445 on 10.10.1.20, and ran a suspicious execution under the svc_deploy account. Confidence is moderate because reputation for 198.51.100.172 is unknown, but the internal activity is enough to justify isolating test-vm-01 and blocking the external source.",
+"severity": "Medium",
+"severity_justification": "Raised one level from Low because the same host shows malware-like traffic to a finance workstation and a suspicious svc_deploy execution, which the Low triage rating does not weigh.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Exploit signature matched on udp/dns from 198.51.100.172 toward test-vm-01 at 19:54 UTC on 2026-11-04, lasting 0.0 seconds.", "evidence_ids": ["EV-28D7421A"]},
+{"text": "test-vm-01 (10.10.9.20) exchanged malware-like traffic with ws-fin-101 (10.10.3.101) over http, 18 packets.", "evidence_ids": ["EV-57F36A88"]},
+{"text": "A suspicious request pattern hit port 445 on 10.10.1.20 from 10.10.9.20.", "evidence_ids": ["EV-E8E539D7"]},
+{"text": "A suspicious execution ran on test-vm-01 under user svc_deploy at 23:32 UTC on 2026-11-04.", "evidence_ids": ["EV-63AE5C44"]}
+],
+"affected_assets": ["test-vm-01", "ws-fin-101", "svc_deploy"],
+"actions": [
+{"action": "isolate_host", "target": "test-vm-01", "rationale": "The host is the source of malware-like traffic toward ws-fin-101 and of a scan toward 10.10.1.20. Isolate it until the svc_deploy execution is reviewed.", "evidence_ids": ["EV-57F36A88", "EV-63AE5C44"]},
+{"action": "block_ip", "target": "198.51.100.172", "rationale": "External source of the flagged exploit signature. Blocking it costs nothing for internal users.", "evidence_ids": ["EV-28D7421A"]},
+{"action": "escalate_tier2", "target": "ALR-28D7421A6A2C", "rationale": "The svc_deploy execution and the lateral traffic need a Tier 2 review of how the account and the VM were used.", "evidence_ids": ["EV-63AE5C44", "EV-57F36A88"]}
+]}

@@ -1,0 +1,55 @@
+{
+  "executive_summary": "dc-01 locked out r.das after six bad passwords from 10.10.5.31, which triage marked as user error (BTP) at 0.8 confidence. The related history is wider than one account: 48 auth and network events show failures across several accounts and sources, including external IPs and kerberos lockouts for s.iyer and n.khan. That pattern is not a single user mistyping a password, so Tier 2 should check it before closing. Confidence is moderate.",
+  "severity": "Low",
+  "severity_justification": "Triage rated this Informational and benign. The failure pattern across accounts and sources is more than one user error, so Low with escalation is the safer choice.",
+  "confidence": 0.55,
+  "key_findings": [
+    {
+      "text": "Trigger: r.das was locked out on dc-01 after 6 failed attempts within 8 minutes, from 10.10.5.31.",
+      "evidence_ids": [
+        "EV-EE48B080"
+      ]
+    },
+    {
+      "text": "Kerberos logins to dc-01 failed 54 times over 18 minutes from 203.0.113.70, and 203.0.113.215 made 30 failed sign-ins against three accounts.",
+      "evidence_ids": [
+        "EV-E18265CD",
+        "EV-D1C3FFEB"
+      ]
+    },
+    {
+      "text": "s.iyer and n.khan were each locked out after 5 failures, from 10.10.3.102 and 10.10.4.202.",
+      "evidence_ids": [
+        "EV-C5C96383",
+        "EV-A0074AE9"
+      ]
+    },
+    {
+      "text": "A login failure burst from 10.10.3.101 hit dc-01, and RDP failures reached mail-01 and app-prod-01 from external IPs.",
+      "evidence_ids": [
+        "EV-AD371D1A",
+        "EV-04FDA106",
+        "EV-983FE4AB"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01 (10.10.1.10)",
+    "r.das",
+    "s.iyer",
+    "n.khan",
+    "mail-01",
+    "app-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EE48B080B437",
+      "rationale": "Tier 2 should check the dc-01 failure pattern across accounts and sources before closing.",
+      "evidence_ids": [
+        "EV-EE48B080",
+        "EV-E18265CD"
+      ]
+    }
+  ]
+}

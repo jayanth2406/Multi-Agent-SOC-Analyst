@@ -1,0 +1,63 @@
+{
+  "executive_summary": "Rapid FTP logins from 203.0.113.199 were seen against app-prod-01, and the wider history shows exploit traffic from internal host 10.10.4.202, a 2,000,000 packet-per-second HTTP flood from 198.51.100.12 and an exploit-like payload from 198.51.100.168. Triage rated this as a true positive. Confidence is high that app-prod-01 is under active attack. Block the external sources and escalate to Tier 2 at medium severity.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low, but several exploit and flood sources hit the High-tier application server, so Medium is one level higher.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: brute-force FTP logins from 203.0.113.199 against app-prod-01.",
+      "evidence_ids": [
+        "EV-7E8BB52C"
+      ]
+    },
+    {
+      "text": "Exploit signature matched on TCP/SSL from 10.10.4.202 to app-prod-01, 1.338 seconds.",
+      "evidence_ids": [
+        "EV-9F489AF8"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 198.51.100.168 to app-prod-01 over FTP, 1174 bytes sent.",
+      "evidence_ids": [
+        "EV-767269A5"
+      ]
+    },
+    {
+      "text": "High packet rate toward app-prod-01 from 198.51.100.12 at 2,000,000 packets per second.",
+      "evidence_ids": [
+        "EV-71DFFD76"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.199",
+      "rationale": "External source of the brute-force FTP logins against app-prod-01.",
+      "evidence_ids": [
+        "EV-7E8BB52C"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.168",
+      "rationale": "External source of the exploit-like payload against app-prod-01.",
+      "evidence_ids": [
+        "EV-767269A5"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7E8BB52C6992",
+      "rationale": "Hand over to Tier 2 to check internal source 10.10.4.202 and the flood from 198.51.100.12.",
+      "evidence_ids": [
+        "EV-9F489AF8",
+        "EV-71DFFD76"
+      ]
+    }
+  ]
+}

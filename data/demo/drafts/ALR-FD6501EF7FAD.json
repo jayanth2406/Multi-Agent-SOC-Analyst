@@ -1,0 +1,35 @@
+{
+  "executive_summary": "A burst of 8 packets to port 111 on web-prod-02 from 203.0.113.68 was flagged as a denial-of-service pattern. Triage marked it a false positive at full confidence, and the trigger is a very short burst with no sustained load on its own. Other exploit-signature and probe events in the web-prod-02 history come from different sources and are not tied to this trigger in the dossier. Close this alert as benign.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with FP confidence 1.0. The burst lasted 0.005 seconds.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "8 packets to port 111 on web-prod-02 from 203.0.113.68 in 0.005 seconds, consistent with the FP verdict.",
+      "evidence_ids": [
+        "EV-FD6501EF"
+      ]
+    },
+    {
+      "text": "web-prod-02 has other exploit-signature events from different sources, not linked to 203.0.113.68 in the dossier.",
+      "evidence_ids": [
+        "EV-AA6E8C3A",
+        "EV-01A97A18"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "203.0.113.68"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-FD6501EF7FAD",
+      "rationale": "Triage FP; short single-source burst with no sustained follow-on activity tied to it.",
+      "evidence_ids": [
+        "EV-FD6501EF"
+      ]
+    }
+  ]
+}

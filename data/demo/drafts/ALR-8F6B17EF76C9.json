@@ -1,0 +1,77 @@
+{
+  "executive_summary": "k.rao opened a remote session on ws-eng-201 from 203.0.113.35 after six failed tries, and the same account shows repeated lockouts on dc-01 and mail-01 from other sources. Triage rates it a true positive with full confidence, so treat it as account compromise until shown otherwise. Reset k.rao's credentials, disable the account while it is reviewed, and hand the case to Tier-2.",
+  "severity": "High",
+  "severity_justification": "Triage severity is High with confidence 1.0. A successful remote session follows repeated failures, the account is locked out on two servers, and a process ran under the account on ws-hr-104.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "k.rao opened a remote session on ws-eng-201 via ssh from 203.0.113.35 after six failed tries.",
+      "evidence_ids": [
+        "EV-8F6B17EF"
+      ]
+    },
+    {
+      "text": "k.rao was locked out on dc-01 after six failures from 10.10.3.104, and could not log in to mail-01 after 24 failed kerberos attempts from 203.0.113.71.",
+      "evidence_ids": [
+        "EV-BCD6DED7",
+        "EV-DC115871",
+        "EV-37927AB7"
+      ]
+    },
+    {
+      "text": "A successful remote sign-in as k.rao to ws-fin-101 came from 10.10.5.31 after four earlier failures.",
+      "evidence_ids": [
+        "EV-2F4FC9EE"
+      ]
+    },
+    {
+      "text": "A process (cat) was started by k.rao on ws-hr-104.",
+      "evidence_ids": [
+        "EV-CB183631"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "ws-fin-101",
+    "ws-hr-104",
+    "dc-01",
+    "mail-01",
+    "k.rao"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "k.rao",
+      "rationale": "Containment default; repeated failures followed by a successful remote session.",
+      "evidence_ids": [
+        "EV-8F6B17EF"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "k.rao",
+      "rationale": "Hold the account until Tier-2 confirms whether the sessions are legitimate.",
+      "evidence_ids": [
+        "EV-8F6B17EF",
+        "EV-2F4FC9EE"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.35",
+      "rationale": "External source of the remote session that followed six failures.",
+      "evidence_ids": [
+        "EV-8F6B17EF"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8F6B17EF76C9",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-8F6B17EF"
+      ]
+    }
+  ]
+}

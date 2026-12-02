@@ -1,0 +1,62 @@
+{
+  "executive_summary": "External address 198.51.100.234 ran a login-service flood against ws-eng-202 over ssh, and triage rated it a true positive at full confidence and Low severity. The ws-eng-202 history shows repeated lockouts of n.khan from 10.10.4.202 and kerberos failures against dc-01 from the same host, so the case is raised to Medium. Block 198.51.100.234, reset n.khan's credentials, and escalate to Tier-2 to check whether any login succeeded. The impact on the workstation is not yet confirmed.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Low at TP confidence 1.0. Raised one step because of repeated lockouts of n.khan from ws-eng-202 and related kerberos failures on dc-01.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Login-service flood from 198.51.100.234 toward ws-eng-202 over ssh, 2 packets in under a second.",
+      "evidence_ids": [
+        "EV-FFD078F2"
+      ]
+    },
+    {
+      "text": "Lockouts of n.khan from 10.10.4.202 after six failures over kerberos.",
+      "evidence_ids": [
+        "EV-9F590BC7",
+        "EV-058F41CA"
+      ]
+    },
+    {
+      "text": "Four failed sign-ins from 10.10.4.202 against dc-01 for n.khan and other accounts.",
+      "evidence_ids": [
+        "EV-362DEF67",
+        "EV-4DE392A2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "n.khan",
+    "198.51.100.234",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.234",
+      "rationale": "Block the external source of the ssh login flood.",
+      "evidence_ids": [
+        "EV-FFD078F2"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "n.khan",
+      "rationale": "Repeated lockouts on this account from ws-eng-202; reset before the account is re-enabled.",
+      "evidence_ids": [
+        "EV-9F590BC7",
+        "EV-058F41CA"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FFD078F2EC10",
+      "rationale": "Check whether any login succeeded during the flood and scope the kerberos failures on dc-01.",
+      "evidence_ids": [
+        "EV-FFD078F2",
+        "EV-362DEF67"
+      ]
+    }
+  ]
+}

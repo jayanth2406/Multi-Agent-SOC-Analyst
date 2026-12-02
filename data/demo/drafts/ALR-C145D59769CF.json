@@ -1,0 +1,52 @@
+{
+ "executive_summary": "Alert ALR-C145D59769CF reports that logon anomaly for it.support: rdp session to ws-fin-102 from 10.10.4.201, 1 host(s) within 28 minutes against ws-fin-102, timed 2026-11-09 14:30:55 UTC. Triage rated it Informational on a High asset with disposition BTP at confidence 0.95, and 20 related events in the same entity history were correlated. Recommended response: close as benign per the triage verdict, with the related events noted for review.",
+ "severity": "Informational",
+ "severity_justification": "Kept at triage severity Informational because triage dismissed the alert as BTP; the dossier does not justify a higher rating.",
+ "confidence": 0.95,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-09 14:30:55 UTC: Logon anomaly for it.support: rdp session to ws-fin-102 from 10.10.4.201, 1 host(s) within 28 minutes.",
+   "evidence_ids": [
+    "EV-C145D597"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-09 09:40:53 UTC: New remote session: it.support on ws-eng-202 via rdp (10.10.4.201), 1 failed tries first.",
+   "evidence_ids": [
+    "EV-599512C7"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-09 10:10:04 UTC: 10.10.4.201 produced 2 rejected kerberos logons at dc-01 in 2 minutes.",
+   "evidence_ids": [
+    "EV-659F4B51"
+   ]
+  },
+  {
+   "text": "Related auth event at 2026-11-09 10:26:18 UTC: 2 failed logins to dc-01 via kerberos from 10.10.4.201, across 1 account(s).",
+   "evidence_ids": [
+    "EV-B255CD51"
+   ]
+  },
+  {
+   "text": "Triage set disposition BTP at confidence 0.95; 20 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-C145D597"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-fin-102",
+  "it.support"
+ ],
+ "actions": [
+  {
+   "action": "close_benign",
+   "target": "ALR-C145D59769CF",
+   "rationale": "Close per the BTP triage verdict on ws-fin-102; the trigger was not corroborated as malicious by its own evidence, but Tier 2 should review the related events listed above before the case is final.",
+   "evidence_ids": [
+    "EV-C145D597"
+   ]
+  }
+ ]
+}

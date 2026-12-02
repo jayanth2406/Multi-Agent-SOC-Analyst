@@ -1,0 +1,71 @@
+{
+  "executive_summary": "Internal host 10.10.4.201 sent sustained low-rate tcp traffic to web-prod-02 (10.10.2.11), and triage rated it a Medium true positive for denial of service. In the preceding few hours, several other sources also hit web-prod-02, including a flood from 203.0.113.234, a malware-like exchange with internal host 10.10.3.101, and rapid ftp logins from 198.51.100.15. The rate from 10.10.4.201 is low, but the overall pattern against web-prod-02 is sustained. Block the two external sources and escalate to Tier-2 to check 10.10.4.201 and 10.10.3.101.",
+  "severity": "Medium",
+  "severity_justification": "Matches triage Medium: the single source's rate is low, but several sources hit web-prod-02 in the same window.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "10.10.4.201 sent sustained tcp traffic to web-prod-02 at 0.5 packets per second.",
+      "evidence_ids": [
+        "EV-349A0716"
+      ]
+    },
+    {
+      "text": "203.0.113.234 flooded 10.10.2.11 with packets.",
+      "evidence_ids": [
+        "EV-D6FD948D"
+      ]
+    },
+    {
+      "text": "Malware-like traffic was observed between 10.10.3.101 and web-prod-02 over http, 16 packets.",
+      "evidence_ids": [
+        "EV-E3670727"
+      ]
+    },
+    {
+      "text": "198.51.100.15 made rapid-fire ftp logins against web-prod-02.",
+      "evidence_ids": [
+        "EV-31A8CB92"
+      ]
+    },
+    {
+      "text": "198.51.100.228 sent a suspicious request pattern against an unknown service on 10.10.2.11.",
+      "evidence_ids": [
+        "EV-0FBD885F"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11",
+    "10.10.4.201",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.234",
+      "rationale": "Block the external flood source.",
+      "evidence_ids": [
+        "EV-D6FD948D"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.15",
+      "rationale": "Block the rapid-fire ftp login source.",
+      "evidence_ids": [
+        "EV-31A8CB92"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-349A0716D8E2",
+      "rationale": "Tier-2 to check internal hosts 10.10.4.201 and 10.10.3.101 for the malware-like traffic.",
+      "evidence_ids": [
+        "EV-349A0716",
+        "EV-E3670727"
+      ]
+    }
+  ]
+}

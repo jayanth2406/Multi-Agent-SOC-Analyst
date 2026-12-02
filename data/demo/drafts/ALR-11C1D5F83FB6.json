@@ -1,0 +1,52 @@
+{
+  "executive_summary": "An external host at 198.51.100.56 sent a short burst of FTP login traffic toward ws-eng-201 (10.10.4.201) on 2026-11-09, and the same workstation saw repeated probes, scans and outbound sessions to several other external addresses over the following days. The trigger itself is small, but the pattern is persistent and the workstation is also linked to a suspected malware indicator and a session that fits a worm or backdoor profile. Block 198.51.100.56 at the perimeter and escalate to Tier-2 to check ws-eng-201 for compromise.",
+  "severity": "Low",
+  "severity_justification": "Triage rated it Low; the brute-force burst is small, but the repeated probing and the malware-indicator hit on the same host justify keeping it at Low rather than Informational.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Login-service flood toward ws-eng-201 from 198.51.100.56 was two packets on FTP, and the same source is the only external address tied to this trigger.",
+      "evidence_ids": [
+        "EV-11C1D5F8",
+        "EV-A42DAEF2"
+      ]
+    },
+    {
+      "text": "ws-eng-201 was targeted by repeated FTP login traffic from several external sources, including 198.51.100.236 with 43 packets and 10.10.3.101 with 54 packets.",
+      "evidence_ids": [
+        "EV-1D0266A4",
+        "EV-86578BDC"
+      ]
+    },
+    {
+      "text": "A malicious-software indicator on the wire involved ws-eng-201 and 203.0.113.86 with 18 TCP packets.",
+      "evidence_ids": [
+        "EV-FDACB6BE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-201",
+    "10.10.4.201",
+    "198.51.100.56"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.56",
+      "rationale": "Containment default for this category; the source has no public reputation but is the trigger source.",
+      "evidence_ids": [
+        "EV-11C1D5F8"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-11C1D5F83FB6",
+      "rationale": "Persistent probing and a malware-indicator hit on ws-eng-201 need a Tier-2 host check.",
+      "evidence_ids": [
+        "EV-FDACB6BE",
+        "EV-11C1D5F8"
+      ]
+    }
+  ]
+}

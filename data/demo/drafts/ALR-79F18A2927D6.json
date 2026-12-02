@@ -1,0 +1,18 @@
+{"executive_summary": "Workstation ws-eng-202 (10.10.4.202) talked to external address 198.51.100.151 for 0.997 seconds with no bytes uploaded. The same host has a suspected malicious session with 198.51.100.208 that sent 4648 bytes, a 42-packet threat-pattern exchange with 198.51.100.14, and a worm-or-backdoor-style session from 198.51.100.121. This is consistent with a compromised workstation communicating with several external hosts, so isolate ws-eng-202, block the external peers, and escalate to Tier 2.",
+"severity": "High",
+"severity_justification": "Kept at triage High because the workstation holds several concurrent external sessions that match malicious or worm-like traffic patterns.",
+"confidence": 0.85,
+"key_findings": [
+{"text": "ws-eng-202 talked to 198.51.100.151 for 0.997 seconds with 0 bytes uploaded.", "evidence_ids": ["EV-79F18A29"]},
+{"text": "Suspected malicious session to ws-eng-202: 198.51.100.208 sent 4648 bytes.", "evidence_ids": ["EV-9AB95091"]},
+{"text": "A threat pattern matched 42 packets between 198.51.100.14 and ws-eng-202 on an unknown service.", "evidence_ids": ["EV-428AACCA"]},
+{"text": "ws-eng-202 exchanged 7 packets with 198.51.100.107 on tcp/8080, mostly outbound.", "evidence_ids": ["EV-4602D69A"]},
+{"text": "A session to ws-eng-202 from 198.51.100.121 fits a worm or backdoor profile, with 536 bytes transferred.", "evidence_ids": ["EV-D8626800"]}
+],
+"affected_assets": ["ws-eng-202"],
+"actions": [
+{"action": "isolate_host", "target": "ws-eng-202", "rationale": "The host has several concurrent external sessions that match malicious and worm-like profiles; isolation stops them while the host is imaged.", "evidence_ids": ["EV-79F18A29", "EV-9AB95091", "EV-D8626800"]},
+{"action": "block_ip", "target": "198.51.100.151", "rationale": "External peer of the 0.997-second session flagged for command-and-control traffic.", "evidence_ids": ["EV-79F18A29"]},
+{"action": "block_ip", "target": "198.51.100.208", "rationale": "External source of the 4648-byte suspected malicious session; blocking it cuts that channel.", "evidence_ids": ["EV-9AB95091"]},
+{"action": "escalate_tier2", "target": "ALR-79F18A2927D6", "rationale": "Tier 2 should review the 42-packet exchange with 198.51.100.14 and the worm-like session from 198.51.100.121 to decide on further blocks.", "evidence_ids": ["EV-428AACCA", "EV-D8626800"]}
+]}

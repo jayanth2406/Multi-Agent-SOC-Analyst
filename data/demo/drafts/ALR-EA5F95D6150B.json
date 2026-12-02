@@ -1,0 +1,82 @@
+{
+  "executive_summary": "The svc_deploy service account logged on to web-prod-01 over kerberos from external address 203.0.113.1. The same account also appears in a smb logon to ws-eng-202 from 203.0.113.5 and in other unexpected activity on app-prod-01 and dev-lab-01. There is also heavy failed-login activity against several hosts. We are fairly confident this is a compromised service credential. Reset the svc_deploy credentials, disable the account while that is done, block the source, and escalate to Tier 2. Disabling it may break deployments, so coordinate with the owning team.",
+  "severity": "High",
+  "severity_justification": "Triage rated this High with a true-positive disposition. A service account used from an external address, across several hosts, is a high-impact account compromise.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "svc_deploy logged on to web-prod-01 over kerberos from the external address 203.0.113.1.",
+      "evidence_ids": [
+        "EV-EA5F95D6"
+      ]
+    },
+    {
+      "text": "ws-eng-202 accepted an smb logon for svc_deploy from the external address 203.0.113.5.",
+      "evidence_ids": [
+        "EV-6B51D8DD"
+      ]
+    },
+    {
+      "text": "svc_deploy triggered unexpected openat activity on app-prod-01 and dev-lab-01.",
+      "evidence_ids": [
+        "EV-FFF860DC",
+        "EV-57CC3EF8"
+      ]
+    },
+    {
+      "text": "Heavy failed-login activity was seen on web-prod-01, dc-01 and app-prod-01 in the window before the trigger.",
+      "evidence_ids": [
+        "EV-29AE662D",
+        "EV-B7EEFB81",
+        "EV-5C86515B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "ws-eng-202",
+    "app-prod-01",
+    "dev-lab-01",
+    "dc-01",
+    "svc_deploy account",
+    "203.0.113.1",
+    "203.0.113.5"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "svc_deploy",
+      "rationale": "The service account was used from external addresses and its credentials should be treated as exposed.",
+      "evidence_ids": [
+        "EV-EA5F95D6",
+        "EV-6B51D8DD"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "svc_deploy",
+      "rationale": "Disables the account while credentials are reset. This may break deployments, so the owning team must be told first.",
+      "evidence_ids": [
+        "EV-EA5F95D6"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.1",
+      "rationale": "Source of the external kerberos logon for svc_deploy. No public reputation data is available.",
+      "evidence_ids": [
+        "EV-EA5F95D6"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-EA5F95D6150B",
+      "rationale": "Tier 2 should confirm what svc_deploy did on each host and whether the deployments are affected.",
+      "evidence_ids": [
+        "EV-EA5F95D6",
+        "EV-FFF860DC",
+        "EV-6B51D8DD"
+      ]
+    }
+  ]
+}

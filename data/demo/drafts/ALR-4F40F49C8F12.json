@@ -1,0 +1,76 @@
+{
+  "executive_summary": "A suspected malicious session from 198.51.100.218 to web-prod-02 (10.10.2.11), 2,024 bytes over port 860, was triaged as a true positive at full confidence. The same day the host shows an sh process started by svc_deploy, an EDR alert for a bash run by j.thomas, a 5,278-byte upload to 198.51.100.226, and a 442 packet-per-second burst from 203.0.113.203. Isolate web-prod-02, block the source, reset svc_deploy, and escalate now.",
+  "severity": "High",
+  "severity_justification": "Matches triage High: a possible malware session and shell activity on a high-tier web server.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "2,024 bytes sent from 198.51.100.218 to web-prod-02 over TCP 860, classed as C5 malware (T1059).",
+      "evidence_ids": [
+        "EV-4F40F49C"
+      ]
+    },
+    {
+      "text": "EDR alert: j.thomas ran bash on web-prod-02 (stat), and svc_deploy started an sh process that exited straight away.",
+      "evidence_ids": [
+        "EV-3FDCCE86",
+        "EV-217ABCE6"
+      ]
+    },
+    {
+      "text": "web-prod-02 uploaded 5,278 bytes to external 198.51.100.226 in 0.17 s, and 198.51.100.181 held an FTP login session of nearly 10 s.",
+      "evidence_ids": [
+        "EV-79BDCEBD",
+        "EV-4B73CD83"
+      ]
+    },
+    {
+      "text": "Abnormal HTTP volume of 442.5 packets per second from 203.0.113.203, and an injection-style request from 203.0.113.251 on DNS.",
+      "evidence_ids": [
+        "EV-728ACA13",
+        "EV-B13ACB6A"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02 (10.10.2.11)",
+    "198.51.100.218 (external)",
+    "j.thomas",
+    "svc_deploy"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "web-prod-02",
+      "rationale": "Shell activity under two accounts plus a possible malware session on a high-tier server.",
+      "evidence_ids": [
+        "EV-4F40F49C",
+        "EV-217ABCE6"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.218",
+      "rationale": "External source of the malicious session.",
+      "evidence_ids": [
+        "EV-4F40F49C"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "svc_deploy",
+      "rationale": "Deploy account started an unexpected shell on the host.",
+      "evidence_ids": [
+        "EV-217ABCE6"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-4F40F49C8F12",
+      "rationale": "Hand over the shell and upload timeline to Tier 2.",
+      "evidence_ids": [
+        "EV-3FDCCE86"
+      ]
+    }
+  ]
+}

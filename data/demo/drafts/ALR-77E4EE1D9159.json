@@ -1,0 +1,14 @@
+{"executive_summary": "Internal host 10.10.4.201 had an exploit signature match on tcp/http against web-prod-02 (10.10.2.11) lasting 7.558 seconds. Triage classed it as a benign true positive at 0.986 confidence, but web-prod-02 also shows a possible beaconing flow to external host 203.0.113.184 and a large outbound flow to the same address, which is more than the trigger alone. Escalate to Tier 2 to review web-prod-02 for command-and-control before the alert is closed.",
+"severity": "Low",
+"severity_justification": "Moved up one level from triage Informational because web-prod-02 shows possible beaconing to an external host alongside the exploit signature.",
+"confidence": 0.6,
+"key_findings": [
+{"text": "Exploit signature matched on tcp/http with 10.10.4.201 talking to web-prod-02 for 7.558 seconds.", "evidence_ids": ["EV-77E4EE1D"]},
+{"text": "Possible beaconing or data transfer from internal 10.10.2.11 (web-prod-02) to an external host was flagged.", "evidence_ids": ["EV-81CFA03E"]},
+{"text": "A large or periodic outbound flow from web-prod-02 to external host 203.0.113.184 was logged.", "evidence_ids": ["EV-0B71D8EF"]},
+{"text": "Outbound port 8080 from web-prod-02 to destination 203.0.113.82 carried 207 bytes leaving the network.", "evidence_ids": ["EV-F03055B5"]}
+],
+"affected_assets": ["web-prod-02"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-77E4EE1D9159", "rationale": "Tier 2 should review web-prod-02 outbound sessions to 203.0.113.184 and 203.0.113.82 for beaconing, since the trigger alone was dismissed as benign but the host shows outbound patterns.", "evidence_ids": ["EV-81CFA03E", "EV-0B71D8EF", "EV-77E4EE1D"]}
+]}

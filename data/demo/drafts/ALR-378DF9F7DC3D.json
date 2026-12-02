@@ -1,0 +1,43 @@
+{
+  "executive_summary": "A port scan from 203.0.113.13 reached dev-lab-02 (10.10.9.11) on tcp/1163 with 2 packets, classed as reconnaissance and a true positive at full confidence. The related history shows 203.0.113.13 later doing rapid ssh logins against ws-eng-202. Block the source address and escalate, since the same source moved on to a second internal host.",
+  "severity": "Medium",
+  "severity_justification": "Triage rates it Low on a low-tier lab host, but the same source later attacked ws-eng-202 over ssh.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Port scan from 203.0.113.13 to dev-lab-02 on tcp/1163, 2 packets (T1046).",
+      "evidence_ids": [
+        "EV-378DF9F7"
+      ]
+    },
+    {
+      "text": "203.0.113.13 then ran rapid-fire ssh logins against ws-eng-202, 53 packets so far, on 2026-11-12.",
+      "evidence_ids": [
+        "EV-CDA54C46"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-02 (10.10.9.11)",
+    "ws-eng-202"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.13",
+      "rationale": "Block the external scanning source, as the category default.",
+      "evidence_ids": [
+        "EV-378DF9F7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-378DF9F7DC3D",
+      "rationale": "Hand over to Tier 2 with the ssh activity against ws-eng-202.",
+      "evidence_ids": [
+        "EV-378DF9F7",
+        "EV-CDA54C46"
+      ]
+    }
+  ]
+}

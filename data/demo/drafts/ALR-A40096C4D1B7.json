@@ -1,0 +1,43 @@
+{
+  "executive_summary": "Rapid-fire FTP logins against ws-eng-202 came from internal host 10.10.3.104, with 24 packets seen so far, and triage rates this as a true-positive credential attack at full confidence. The correlated history is broad, touching many internal hosts and accounts, so the scope of this activity is not yet clear. Escalate to Tier 2 to confirm the source and check the affected accounts.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low, and the trigger is an internal brute-force attempt that has not yet produced a confirmed login, so the rating is held at Low.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "10.10.3.104 made 24 rapid FTP login attempts against ws-eng-202, the trigger for the C2 credential-attack alert.",
+      "evidence_ids": [
+        "EV-A40096C4",
+        "EV-004B70FD"
+      ]
+    },
+    {
+      "text": "The correlated history is wide, with many internal and external addresses and several accounts involved, so the scope needs confirming.",
+      "evidence_ids": [
+        "EV-0356C512",
+        "EV-04EFEDDB"
+      ]
+    },
+    {
+      "text": "The source is internal and there is no external indicator, so blocking is not recommended for this alert.",
+      "evidence_ids": [
+        "EV-A40096C4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.3.104",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A40096C4D1B7",
+      "rationale": "Hand over to a Tier-2 analyst to confirm the source and check for successful logins.",
+      "evidence_ids": [
+        "EV-A40096C4"
+      ]
+    }
+  ]
+}

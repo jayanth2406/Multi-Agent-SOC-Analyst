@@ -1,0 +1,43 @@
+{
+  "executive_summary": "Triage marked an exploit-signature match from internal 10.10.3.101 to web-prod-01 over tcp/http as authorised activity at confidence 1.0. The dossier lists 24 related events across web-prod-01, web-prod-02, mail-01 and test-vm-01, including malformed ssl input from internal 10.10.4.201 and 10.10.4.202 and large volume spikes against web-prod-01. Because the activity spans several hosts, raise it to Low and escalate for Tier-2 review rather than closing it.",
+  "severity": "Low",
+  "severity_justification": "Raised one level above triage Informational because the activity spans several hosts and has many related events.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Triage classed it as B2 user error, BTP at confidence 1.0, with asset_tier and repeat_source safeguards.",
+      "evidence_ids": [
+        "EV-D3006DBE"
+      ]
+    },
+    {
+      "text": "Malformed ssl input reached web-prod-01 from internal 10.10.4.202 and 10.10.4.201.",
+      "evidence_ids": [
+        "EV-E7E833E5",
+        "EV-EC1C058C"
+      ]
+    },
+    {
+      "text": "Abnormal volume spikes against web-prod-01 came from external 198.51.100.203 and 203.0.113.172.",
+      "evidence_ids": [
+        "EV-8EF52535",
+        "EV-F3BF23A4"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "10.10.3.101"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-D3006DBE05AB",
+      "rationale": "Hand over to a Tier-2 analyst to confirm the authorised-activity verdict.",
+      "evidence_ids": [
+        "EV-D3006DBE"
+      ]
+    }
+  ]
+}

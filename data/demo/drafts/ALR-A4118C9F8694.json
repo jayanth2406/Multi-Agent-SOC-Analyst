@@ -1,0 +1,58 @@
+{
+  "executive_summary": "A new remote SSH session for it.support opened on web-prod-02 from internal host 10.10.3.102 after six failed attempts. Triage rates this as a true positive at full confidence with Critical severity, because a support account logged in after repeated failures. Reset the credentials for it.support, disable the account and escalate to Tier 2 now.",
+  "severity": "Critical",
+  "severity_justification": "Triage severity is Critical with a TP disposition at confidence 1.0, and the account is a support account with access to a High asset tier host.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "A new SSH remote session for it.support opened on web-prod-02 from 10.10.3.102 after six failed tries, the trigger for the C3 alert.",
+      "evidence_ids": [
+        "EV-A4118C9F"
+      ]
+    },
+    {
+      "text": "The account is tied to repeated failures and a successful logon, which matches a valid-account compromise pattern.",
+      "evidence_ids": [
+        "EV-016C0E61",
+        "EV-060C9537"
+      ]
+    },
+    {
+      "text": "The same account and source appear across several related events in the correlated history, so the scope of access is still open.",
+      "evidence_ids": [
+        "EV-0CC25215"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.3.102",
+    "it.support"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "it.support",
+      "rationale": "Containment default for a C3 account compromise with a TP disposition.",
+      "evidence_ids": [
+        "EV-A4118C9F"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "it.support",
+      "rationale": "Stop further access by the account while the logon is investigated.",
+      "evidence_ids": [
+        "EV-A4118C9F"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A4118C9F8694",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-A4118C9F"
+      ]
+    }
+  ]
+}

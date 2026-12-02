@@ -1,0 +1,70 @@
+{
+  "executive_summary": "ws-eng-202 (10.10.4.202) exchanged seven packets with 198.51.100.89 on tcp/8080, mostly outbound. The same host had a behaviour rule hit under n.khan's session and earlier scan activity, and it sent a small upload to 198.51.100.86 and held a long session open to 203.0.113.36. The outbound pattern and the host-level rule hit support a command-and-control or exfiltration reading, so the TP call holds at High. Isolate ws-eng-202, block 198.51.100.89, and escalate to Tier 2 to confirm what ran on the host.",
+  "severity": "High",
+  "severity_justification": "Matches triage High. A mostly outbound channel to an external address plus a rule hit on a user workstation is a strong indicator of compromise.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Seven packets exchanged with 198.51.100.89 on tcp/8080, mostly outbound (triage category C6, TP).",
+      "evidence_ids": [
+        "EV-249E7CFB"
+      ]
+    },
+    {
+      "text": "Endpoint behaviour rule hit on ws-eng-202 under n.khan's session (fstat on file descriptor 3).",
+      "evidence_ids": [
+        "EV-1B312F60"
+      ]
+    },
+    {
+      "text": "Further outbound contact: 6 bytes uploaded to 198.51.100.86, a 1580-byte tcp/80 session from 203.0.113.23, and a tcp session to 203.0.113.36 held open for 78.365s.",
+      "evidence_ids": [
+        "EV-28C6A8C1",
+        "EV-3DC8BE1A",
+        "EV-3B595D7F"
+      ]
+    },
+    {
+      "text": "Earlier probing of the same host: ssh password guessing from 10.10.3.102 and a port sweep by 203.0.113.84.",
+      "evidence_ids": [
+        "EV-60377EB2",
+        "EV-9109039E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202",
+    "10.10.4.202",
+    "n.khan",
+    "198.51.100.89",
+    "198.51.100.86",
+    "203.0.113.36"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "ws-eng-202",
+      "rationale": "Contain the workstation while the endpoint is examined. It is the only host in the outbound pattern.",
+      "evidence_ids": [
+        "EV-249E7CFB",
+        "EV-1B312F60"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.89",
+      "rationale": "Destination of the tcp/8080 exchange. External address with no public reputation available.",
+      "evidence_ids": [
+        "EV-249E7CFB"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-249E7CFB7499",
+      "rationale": "Tier 2 to confirm the process behind the outbound channel and the n.khan session.",
+      "evidence_ids": [
+        "EV-249E7CFB"
+      ]
+    }
+  ]
+}

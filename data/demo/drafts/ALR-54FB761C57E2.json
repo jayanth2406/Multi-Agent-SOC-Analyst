@@ -1,0 +1,60 @@
+{
+  "executive_summary": "203.0.113.242 sent three ftp login packets to dev-lab-01 (10.10.9.10) in a brute-force pattern, which triage rated a true positive at Low. dev-lab-01 has other suspicious activity in the same period, including possible beaconing to 203.0.113.180, an injection-style request from 198.51.100.51 and a large outbound flow to 203.0.113.248. Block 203.0.113.242 and escalate to Tier 2 to review dev-lab-01.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Low on a Low-tier lab host, and the external activity supports keeping Low.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Login-service flood toward dev-lab-01 from 203.0.113.242, 3 packets over ftp; this is the trigger.",
+      "evidence_ids": [
+        "EV-54FB761C"
+      ]
+    },
+    {
+      "text": "Possible beaconing from dev-lab-01 to external 203.0.113.180, 6 packets.",
+      "evidence_ids": [
+        "EV-7D2B1BEC"
+      ]
+    },
+    {
+      "text": "Injection-style request from 198.51.100.51 to dev-lab-01 on port 27000.",
+      "evidence_ids": [
+        "EV-460788B5"
+      ]
+    },
+    {
+      "text": "Injection-style request from 198.51.100.178 to dev-lab-01 on port 5060.",
+      "evidence_ids": [
+        "EV-F44A68E8"
+      ]
+    },
+    {
+      "text": "Large or periodic outbound flow from dev-lab-01 to 203.0.113.248, 6 packets.",
+      "evidence_ids": [
+        "EV-13B282E6"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dev-lab-01 (10.10.9.10)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.242",
+      "rationale": "Contain the external source of the ftp login flood against dev-lab-01.",
+      "evidence_ids": [
+        "EV-54FB761C"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-54FB761C57E2",
+      "rationale": "Review dev-lab-01 for the beaconing and outbound flow.",
+      "evidence_ids": [
+        "EV-54FB761C",
+        "EV-7D2B1BEC"
+      ]
+    }
+  ]
+}

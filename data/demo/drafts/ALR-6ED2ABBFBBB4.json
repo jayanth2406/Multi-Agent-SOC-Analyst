@@ -1,0 +1,41 @@
+{
+  "executive_summary": "An exploit signature on http from external 198.51.100.63 hit db-prod-01 (10.10.1.20), and triage marked it a false positive because the asset tier is Critical. The same database server shows probes from 198.51.100.237, a port probe from internal 10.10.5.31, and an IDS exploit hit from 10.10.3.101, so the activity is not isolated. Escalate to Tier 2 to confirm the exploit was not successful against a Critical database.",
+  "severity": "Low",
+  "severity_justification": "Triage marked this as a false positive with full confidence, which is a benign disposition. The Critical asset tier and the surrounding probes justify Tier 2 review, so Low matches a benign label with an escalation.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "An exploit signature matched on tcp/http from 198.51.100.63 toward db-prod-01 for 46 seconds.",
+      "evidence_ids": [
+        "EV-6ED2ABBF"
+      ]
+    },
+    {
+      "text": "An IDS signature hit suggested exploitation of db-prod-01 over dns by 10.10.3.101.",
+      "evidence_ids": [
+        "EV-DA7D4E1E"
+      ]
+    },
+    {
+      "text": "Host 198.51.100.237 probed db-prod-01 on port 8180 with 2 packets.",
+      "evidence_ids": [
+        "EV-A83B026D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01",
+    "10.10.1.20"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6ED2ABBFBBB4",
+      "rationale": "Triage marked this a false positive, but the Critical database has an exploit signature and several probes in the same window. Tier 2 should confirm before closing.",
+      "evidence_ids": [
+        "EV-6ED2ABBF",
+        "EV-DA7D4E1E"
+      ]
+    }
+  ]
+}

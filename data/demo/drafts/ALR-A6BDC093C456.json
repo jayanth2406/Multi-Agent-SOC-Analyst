@@ -1,0 +1,40 @@
+{
+  "executive_summary": "Triage marked alert ALR-A6BDC093C456 as a false positive: an EDR fstat event from n.khan on ws-eng-202 with no malicious evidence on the alert itself. The same host has SSH brute-force and port-sweep hits in the same window, which are not linked to this alert. Because of that surrounding activity, the alert goes to Tier-2 for a quick check rather than being closed outright.",
+  "severity": "Low",
+  "severity_justification": "Triage rates it Informational. Raised one level to Low because the same host has brute-force and recon events in the same window, though none is tied to this alert.",
+  "confidence": 0.7,
+  "key_findings": [
+    {
+      "text": "The alert itself is an EDR fstat event by n.khan on ws-eng-202 with no corroborating malicious evidence, per triage.",
+      "evidence_ids": [
+        "EV-A6BDC093"
+      ]
+    },
+    {
+      "text": "Brute-force signature on SSH against ws-eng-202 from 203.0.113.149.",
+      "evidence_ids": [
+        "EV-2168FB25"
+      ]
+    },
+    {
+      "text": "Port sweep against ws-eng-202 from 198.51.100.210 on port 17.",
+      "evidence_ids": [
+        "EV-34E916B5"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-eng-202 (10.10.4.202)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-A6BDC093C456",
+      "rationale": "Tier-2 to confirm n.khan's activity and review the SSH brute-force and recon events on ws-eng-202.",
+      "evidence_ids": [
+        "EV-A6BDC093",
+        "EV-2168FB25"
+      ]
+    }
+  ]
+}

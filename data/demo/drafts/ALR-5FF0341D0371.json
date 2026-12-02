@@ -1,0 +1,14 @@
+{"executive_summary": "backup-01 talked to external 203.0.113.50 for 0.031 seconds and uploaded 19897 bytes, and triage rated it BTP at 0.95 as authorised backup activity. The same destination appears in an earlier beaconing flag and an 8928-byte outbound session from backup-01 during the same night. No malicious indicator is tied to 203.0.113.50 and the dossier shows a backup host making backup-sized uploads, so this closes as benign with a request that the backup owner confirms the destination.",
+"severity": "Informational",
+"severity_justification": "Triage set Informational and the dossier holds no malicious indicator for 203.0.113.50.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "External communication from backup-01 to 203.0.113.50 for 0.031 seconds, 19897 bytes uploaded (trigger alert).", "evidence_ids": ["EV-5FF0341D"]},
+{"text": "Possible beaconing or data transfer from internal 10.10.2.40 (backup-01) to external 203.0.113.50, 16 packets.", "evidence_ids": ["EV-FA868681"]},
+{"text": "backup-01 sent 8928 bytes to external 203.0.113.50 later the same night.", "evidence_ids": ["EV-8DA8B059"]},
+{"text": "Unusual outbound traffic from backup-01 to 203.0.113.50 on http.", "evidence_ids": ["EV-25391487"]}
+],
+"affected_assets": ["backup-01"],
+"actions": [
+{"action": "close_benign", "target": "ALR-5FF0341D0371", "rationale": "Triage marked this BTP. The uploads go from a backup host to one destination with no malicious indicator, and the backup owner should confirm 203.0.113.50 as the expected target.", "evidence_ids": ["EV-5FF0341D"]}
+]}

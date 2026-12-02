@@ -1,0 +1,98 @@
+{
+  "executive_summary": "Account r.das shows a likely compromise: its SMB logon to ws-hr-104 from 10.10.4.201 was followed by SSH access to mail-01 within 46 minutes. The same source IP was then used by admin accounts adm.rahul and adm.priya for SMB and RDP logons to db-prod-01, web-prod-01, web-prod-02 and app-prod-01 on 2026-11-14. Confidence is high, so disable and reset r.das, reset the two admin accounts, and hand the case to Tier-2 to scope the lateral movement from 10.10.4.201.",
+  "severity": "Critical",
+  "severity_justification": "Triage rated this Critical and disposition TP. Valid-account use spread across at least three servers and two privileged accounts from one internal source.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "Triage category C3 (account compromise and lateral movement), disposition TP. r.das reached 3 hosts including mail-01 within 46 minutes over SSH.",
+      "evidence_ids": [
+        "EV-96EA6D16",
+        "EV-905B0167"
+      ]
+    },
+    {
+      "text": "r.das SMB logon to ws-hr-104 from 10.10.4.201 is followed by EDR activity on ws-hr-104 and a suspicious r.das execution on ws-mkt-301.",
+      "evidence_ids": [
+        "EV-96EA6D16",
+        "EV-56093E9E",
+        "EV-943F2A03"
+      ]
+    },
+    {
+      "text": "adm.rahul and adm.priya logged on to db-prod-01, web-prod-01, web-prod-02 and app-prod-01 from 10.10.4.201 over SMB and RDP between 18:38 and 22:47 UTC, some after failed attempts.",
+      "evidence_ids": [
+        "EV-71BD4A19",
+        "EV-5908E09A",
+        "EV-6B126C2B",
+        "EV-ABBFBDC0",
+        "EV-CE0F605A",
+        "EV-BBCEF852",
+        "EV-2AEC9A3F"
+      ]
+    },
+    {
+      "text": "10.10.4.201 also shows an unusual SMB logon for s.iyer on dc-01, and r.das signed in at mail-01 from 10.10.4.202 after 10 earlier failures.",
+      "evidence_ids": [
+        "EV-9FDCEE83",
+        "EV-5AFBE843"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-hr-104",
+    "mail-01",
+    "ws-mkt-301",
+    "db-prod-01",
+    "web-prod-01",
+    "web-prod-02",
+    "app-prod-01",
+    "dc-01",
+    "10.10.4.201"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "r.das",
+      "rationale": "Containment default for this category; r.das credentials were used for the lateral movement.",
+      "evidence_ids": [
+        "EV-96EA6D16",
+        "EV-905B0167"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "r.das",
+      "rationale": "Containment default for this category; stop further use of the account while it is investigated.",
+      "evidence_ids": [
+        "EV-96EA6D16"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "adm.rahul",
+      "rationale": "Privileged account logged on from the same compromised source IP.",
+      "evidence_ids": [
+        "EV-71BD4A19",
+        "EV-2AEC9A3F"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "adm.priya",
+      "rationale": "Privileged account logged on from the same compromised source IP.",
+      "evidence_ids": [
+        "EV-6B126C2B",
+        "EV-CE0F605A"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-96EA6D16C1A3",
+      "rationale": "Hand over to a Tier-2 analyst to scope the lateral movement from 10.10.4.201.",
+      "evidence_ids": [
+        "EV-96EA6D16"
+      ]
+    }
+  ]
+}

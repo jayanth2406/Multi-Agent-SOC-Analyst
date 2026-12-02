@@ -1,0 +1,50 @@
+{
+ "executive_summary": "lab.tester opened an ssh session to ws-hr-104 from 10.10.4.201, reaching five hosts within 40 minutes, and triage marked it benign true positive. The same source had an it.support lockout, RDP to ws-mkt-301, and Kerberos failures on dc-01, and lab.tester was locked out on mail-01 from 198.51.100.146. Confidence that this is benign is low-to-moderate given the overlap with other alerts. Escalate to Tier 2 with low severity and review it alongside the lab.tester alert ALR-938DA8EC8287.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational; the overlap with the lab.tester and it.support activity from the same source justifies Low.",
+ "confidence": 0.55,
+ "key_findings": [
+  {
+   "text": "Trigger: lab.tester ssh session to ws-hr-104 from 10.10.4.201, touching 5 hosts within 40 minutes.",
+   "evidence_ids": [
+    "EV-95FBA47E"
+   ]
+  },
+  {
+   "text": "it.support opened an RDP session on ws-mkt-301 from 10.10.4.201, and that account was locked out after 25 bad passwords from the same origin.",
+   "evidence_ids": [
+    "EV-7A45BCF0",
+    "EV-07639971"
+   ]
+  },
+  {
+   "text": "lab.tester was locked out on mail-01 after 12 tries from 198.51.100.146.",
+   "evidence_ids": [
+    "EV-4A2136A0"
+   ]
+  },
+  {
+   "text": "Kerberos logins from 10.10.4.201 to dc-01 kept failing.",
+   "evidence_ids": [
+    "EV-710C51AB"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "ws-hr-104",
+  "ws-mkt-301",
+  "mail-01",
+  "dc-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-95FBA47E4543",
+   "rationale": "Review with ALR-938DA8EC8287; the same source and account show overlapping activity.",
+   "evidence_ids": [
+    "EV-95FBA47E",
+    "EV-07639971"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "executive_summary": "web-prod-01 (10.10.2.10) received sustained TCP traffic from internal host 10.10.9.11 at 0.1 packets/s, which triage rated a true-positive denial-of-service risk. The wider history shows a much higher-rate flood of 25316.5 packets/s from external IP 198.51.100.204 against the same host. Password guessing and scanning from several other sources, plus malware-pattern traffic from 10.10.9.11, also need review. Block the external flood source and escalate to Tier 2 to review the internal source.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated this Medium with TP at 1.0 confidence. The external flood and the scanning sources support that rating, but the dossier does not show an outage.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: sustained TCP traffic from internal 10.10.9.11 to web-prod-01 (10.10.2.10) at 0.1 packets/s.",
+      "evidence_ids": [
+        "EV-ED159F4F"
+      ]
+    },
+    {
+      "text": "Possible DoS against web-prod-01 from external IP 198.51.100.204 at 25316.5 packets per second.",
+      "evidence_ids": [
+        "EV-58A53C49"
+      ]
+    },
+    {
+      "text": "Internal 10.10.9.11 also shows a malware-pattern indicator with 10.10.2.20 (20 packets) and service discovery against siem-01.",
+      "evidence_ids": [
+        "EV-B1FEAA81",
+        "EV-136674A5"
+      ]
+    },
+    {
+      "text": "Password guessing against web-prod-01 over ftp from 10.10.4.202, and an injection or overflow attempt from 203.0.113.30 on port 179.",
+      "evidence_ids": [
+        "EV-695EDB27",
+        "EV-D8A403B9"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01 (10.10.2.10)",
+    "10.10.9.11 (internal source)",
+    "10.10.2.20 (app-prod-01)",
+    "siem-01 (10.10.1.30)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.204",
+      "rationale": "Block the external flood source against web-prod-01.",
+      "evidence_ids": [
+        "EV-58A53C49"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-ED159F4F23DC",
+      "rationale": "Tier 2 should review internal source 10.10.9.11 and its malware-pattern and scanning events.",
+      "evidence_ids": [
+        "EV-ED159F4F",
+        "EV-B1FEAA81"
+      ]
+    }
+  ]
+}

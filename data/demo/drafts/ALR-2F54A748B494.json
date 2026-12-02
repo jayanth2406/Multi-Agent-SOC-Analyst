@@ -1,0 +1,14 @@
+{"executive_summary": "ws-fin-102 exchanged 20 packets with 198.51.100.186 over tcp ftp-data on 2026-11-15 at 10:17 UTC, mostly outbound. Triage marked it as a false positive with confidence 1.0, but the same external address sent an exploit-like payload of 264 bytes to mail-01 on dns at 11:24 UTC, and the host's history includes a 434-packet threat pattern match and a suspected malicious session. Because the source address appears in an exploit event against another server, this should not be closed as benign on the triage verdict alone. Escalate to Tier 2 for review of ws-fin-102 and of 198.51.100.186.",
+"severity": "Low",
+"severity_justification": "Raised from Informational to Low because the same external address appears in an exploit-like payload against mail-01 and the host has several threat-pattern matches.",
+"confidence": 0.5,
+"key_findings": [
+{"text": "Check ws-fin-102: 20 packets exchanged with 198.51.100.186 (tcp/ftp-data), mostly outbound, at 10:17 UTC on 2026-11-15.", "evidence_ids": ["EV-2F54A748"]},
+{"text": "Exploit-like payload from 198.51.100.186 to mail-01 (10.10.2.30) on dns: 264 bytes sent, 0 returned.", "evidence_ids": ["EV-1C31B76D"]},
+{"text": "Threat pattern match: 434 packets between 203.0.113.138 and ws-fin-102 over http, 482261 bytes returned.", "evidence_ids": ["EV-F0388E3C"]},
+{"text": "Suspected malicious session to ws-fin-102: 198.51.100.227 sent 1402 bytes over tcp/http.", "evidence_ids": ["EV-906CEE5E"]}
+],
+"affected_assets": ["ws-fin-102", "mail-01", "s.iyer"],
+"actions": [
+{"action": "escalate_tier2", "target": "ALR-2F54A748B494", "rationale": "Triage marked this as FP, but the same external address sent an exploit-like payload to mail-01 and the host has several threat-pattern matches, which is evidence beyond the trigger. Tier 2 should review before closure.", "evidence_ids": ["EV-1C31B76D", "EV-2F54A748"]}
+]}

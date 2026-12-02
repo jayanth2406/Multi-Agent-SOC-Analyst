@@ -1,0 +1,72 @@
+{
+  "executive_summary": "app-prod-01 (10.10.2.20) took a brute-force burst on ftp from 198.51.100.178, rated a Low true positive on a High-tier asset. Other external sources were also making login attempts against the same server, including 198.51.100.201 with 23 bad-password events and 198.51.100.225 with 37 authentication errors that include the s.iyer account. The activity looks like a coordinated credential attack from several external addresses. Block the three sources and escalate to Tier-2 to check for any successful logon.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Low on a High-tier asset; raised to Medium because several external sources ran credential attacks against app-prod-01 in the same window, one of them touching s.iyer.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "198.51.100.178 sent 24 login-service packets to app-prod-01 over ftp in about 8 seconds.",
+      "evidence_ids": [
+        "EV-34AAE1A1"
+      ]
+    },
+    {
+      "text": "198.51.100.201 produced 23 bad-password events against app-prod-01 within 19 minutes.",
+      "evidence_ids": [
+        "EV-2482B574"
+      ]
+    },
+    {
+      "text": "198.51.100.225 caused 37 authentication errors on app-prod-01, including attempts on the s.iyer account.",
+      "evidence_ids": [
+        "EV-1FAEE4F0"
+      ]
+    },
+    {
+      "text": "198.51.100.160 made 15 failed rdp logins against app-prod-01 across four accounts.",
+      "evidence_ids": [
+        "EV-9BC4F00B"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "s.iyer"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.178",
+      "rationale": "Block the ftp brute-force source.",
+      "evidence_ids": [
+        "EV-34AAE1A1"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.201",
+      "rationale": "Block the bad-password source.",
+      "evidence_ids": [
+        "EV-2482B574"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.225",
+      "rationale": "Block the source of the authentication errors.",
+      "evidence_ids": [
+        "EV-1FAEE4F0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-34AAE1A16FD7",
+      "rationale": "Tier-2 to check app-prod-01 for any successful logon from these sources.",
+      "evidence_ids": [
+        "EV-34AAE1A1",
+        "EV-9BC4F00B"
+      ]
+    }
+  ]
+}

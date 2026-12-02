@@ -1,0 +1,50 @@
+{
+  "executive_summary": "A short port-84 probe from 10.10.3.102 to 10.10.3.101 was flagged as reconnaissance. Triage confirmed it as a true positive with full confidence, but at Low severity. The same source also reached several other internal hosts and external addresses in the same period, so Tier 2 should review it.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low. The probe got no response, but the source made several other connection attempts, so Low is kept with a Tier 2 review.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "10.10.3.102 probed port 84 on 10.10.3.101 with no response.",
+      "evidence_ids": [
+        "EV-8139E5A5"
+      ]
+    },
+    {
+      "text": "Probe traffic from 10.10.3.101 hit ws-eng-202 on a separate port.",
+      "evidence_ids": [
+        "EV-7199D58F"
+      ]
+    },
+    {
+      "text": "10.10.3.102 sent 872 bytes to app-prod-01 over TCP/SSL matching an attack signature.",
+      "evidence_ids": [
+        "EV-6C2F7439"
+      ]
+    },
+    {
+      "text": "10.10.3.102 was also the source of an IDS signature hit against web-prod-02.",
+      "evidence_ids": [
+        "EV-068AD037"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "ws-fin-101",
+    "ws-eng-202",
+    "app-prod-01",
+    "web-prod-02"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "10.10.3.102",
+      "rationale": "Review this source host, which made several probes and attack-signature connections.",
+      "evidence_ids": [
+        "EV-8139E5A5",
+        "EV-6C2F7439",
+        "EV-068AD037"
+      ]
+    }
+  ]
+}

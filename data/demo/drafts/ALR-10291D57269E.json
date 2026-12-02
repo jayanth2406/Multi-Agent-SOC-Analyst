@@ -1,0 +1,61 @@
+{
+  "executive_summary": "Triage classed this as a benign true positive at 0.95 for it.support opening an RDP session on ws-hr-104 from 10.10.4.201 after one failed try. The same account reached ws-mkt-301, ws-hr-104 and ws-fin-102 by RDP between 09:40 and 13:33 UTC, and an external source at 203.0.113.79 locked out it.support on mail-01 after 38 failures. Severity is raised to Low: block 203.0.113.79 and have Tier 2 confirm the it.support activity across these hosts.",
+  "severity": "Low",
+  "severity_justification": "Raised from Informational to Low because one account reached three hosts in one morning and an external source is attacking the same account.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "New RDP session to ws-hr-104 by it.support from 10.10.4.201, after one failed try.",
+      "evidence_ids": [
+        "EV-10291D57"
+      ]
+    },
+    {
+      "text": "it.support reached ws-mkt-301 by RDP at 09:40 UTC and ws-hr-104 at 12:10 UTC.",
+      "evidence_ids": [
+        "EV-3A456852",
+        "EV-747C00AE"
+      ]
+    },
+    {
+      "text": "Remote logon by it.support to ws-fin-102 from 10.10.4.201 over RDP at 13:33 UTC.",
+      "evidence_ids": [
+        "EV-FD9ECC15"
+      ]
+    },
+    {
+      "text": "Account it.support was locked out on mail-01 after 38 failures from external 203.0.113.79.",
+      "evidence_ids": [
+        "EV-7C674906"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "it.support",
+    "ws-hr-104",
+    "ws-mkt-301",
+    "ws-fin-102",
+    "mail-01",
+    "10.10.4.201",
+    "203.0.113.79"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.79",
+      "rationale": "External source that locked out it.support after 38 failures.",
+      "evidence_ids": [
+        "EV-7C674906"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-10291D57269E",
+      "rationale": "Tier 2 should confirm the it.support RDP sessions were expected.",
+      "evidence_ids": [
+        "EV-10291D57",
+        "EV-FD9ECC15"
+      ]
+    }
+  ]
+}

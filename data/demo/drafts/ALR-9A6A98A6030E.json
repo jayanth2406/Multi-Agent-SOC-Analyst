@@ -1,0 +1,17 @@
+{"executive_summary": "app-prod-01 (10.10.2.20) opened a session to external address 198.51.100.20 lasting about one second with no upload, and the host shows a remote-access malware-like session to 203.0.113.184 plus a suspicious execution by the lab.tester account. Reconnaissance and credential-guessing traffic against the same host came earlier that day. Confidence is high that app-prod-01 is compromised or under active command-and-control. Isolate app-prod-01, block both external peers, and escalate to Tier 2 for immediate response.",
+"severity": "Critical",
+"severity_justification": "Kept at Critical as triaged: a production application server shows command-and-control-style sessions and a suspicious execution by a lab account.",
+"confidence": 0.9,
+"key_findings": [
+{"text": "app-prod-01 talked to external address 198.51.100.20 for 1.045 seconds with no bytes uploaded, on 2026-11-10 at 06:38 UTC.", "evidence_ids": ["EV-9A6A98A6"]},
+{"text": "app-prod-01 was part of a session that looks like remote-access malware with peer 203.0.113.184.", "evidence_ids": ["EV-18684A74"]},
+{"text": "A suspicious execution on app-prod-01 ran security_file_open by stat under the lab.tester account.", "evidence_ids": ["EV-9ACE2E8F"]},
+{"text": "An IDS hit flagged possible exploitation of app-prod-01 over http from 10.10.9.20.", "evidence_ids": ["EV-1591B9C4"]}
+],
+"affected_assets": ["app-prod-01", "lab.tester"],
+"actions": [
+{"action": "isolate_host", "target": "app-prod-01", "rationale": "The host shows an outbound command-and-control-style session and a suspicious execution, so it is isolated from the network to stop any further control traffic.", "evidence_ids": ["EV-9A6A98A6", "EV-18684A74"]},
+{"action": "block_ip", "target": "198.51.100.20", "rationale": "External peer of the one-second session from app-prod-01; reputation is unknown but the session pattern is suspicious.", "evidence_ids": ["EV-9A6A98A6"]},
+{"action": "block_ip", "target": "203.0.113.184", "rationale": "External peer of the remote-access malware-like session on app-prod-01.", "evidence_ids": ["EV-18684A74"]},
+{"action": "escalate_tier2", "target": "ALR-9A6A98A6030E", "rationale": "Tier 2 should take the isolated host for memory and process review and confirm whether the lab.tester execution is linked to the session.", "evidence_ids": ["EV-9A6A98A6", "EV-9ACE2E8F"]}
+]}

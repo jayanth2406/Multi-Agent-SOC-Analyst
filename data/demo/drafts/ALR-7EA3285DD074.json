@@ -1,0 +1,62 @@
+{
+  "executive_summary": "A port 20828 probe from 203.0.113.212 hit mail-01 (10.10.2.30), and the wider history shows several external sources sending attack-pattern traffic to the same DNS and FTP services. The probe itself is short, but the mail host is High-tier and under sustained attention. Confidence is high that this is reconnaissance. Block 203.0.113.212 and 203.0.113.5, and hand the alert to Tier 2.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low. The probes are short and no successful access is shown, so Low is kept.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: port 20828 probe against mail-01 from 203.0.113.212.",
+      "evidence_ids": [
+        "EV-7EA3285D"
+      ]
+    },
+    {
+      "text": "203.0.113.5 flooded mail-01 with 13 packets over 98 seconds.",
+      "evidence_ids": [
+        "EV-55C27AF7"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 198.51.100.153 to mail-01 over DNS, 114 bytes sent.",
+      "evidence_ids": [
+        "EV-375AC7CA"
+      ]
+    },
+    {
+      "text": "IDS hit for possible exploitation of mail-01 over DNS by internal host 10.10.4.201.",
+      "evidence_ids": [
+        "EV-F884A596"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "mail-01",
+    "10.10.2.30"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.212",
+      "rationale": "Source of the port 20828 probe against mail-01.",
+      "evidence_ids": [
+        "EV-7EA3285D"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.5",
+      "rationale": "Source of the 98-second flood against mail-01.",
+      "evidence_ids": [
+        "EV-55C27AF7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7EA3285DD074",
+      "rationale": "Hand over to Tier 2 to check internal source 10.10.4.201 and the DNS exploit traffic.",
+      "evidence_ids": [
+        "EV-F884A596"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+ "executive_summary": "An http attack attempt from 198.51.100.202 reached db-prod-01 (10.10.1.20) and triage closed it as a false positive. The same host has 10 related network events in the window, including an IDS exploitation hit and repeated SSH connection attempts from other external sources. Confidence that the trigger is benign is low-to-moderate because of that surrounding activity. Escalate to Tier 2 to review db-prod-01 before closing.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational as a false positive, but the surrounding exploitation attempts on a critical database host justify one level up.",
+ "confidence": 0.5,
+ "key_findings": [
+  {
+   "text": "db-prod-01 has repeated suspicious activity: an IDS exploitation hit from 198.51.100.79 and SSH connection attempts from 203.0.113.57.",
+   "evidence_ids": [
+    "EV-62E55D32",
+    "EV-665DB976"
+   ]
+  },
+  {
+   "text": "The trigger itself was 447 bytes in and 265 bytes back over http from 198.51.100.202; the dossier has no reputation data for that IP.",
+   "evidence_ids": [
+    "EV-93801010"
+   ]
+  },
+  {
+   "text": "Other suspicious http requests against 10.10.1.20 came from 203.0.113.9 and 203.0.113.100, and a recon hit came from 203.0.113.231.",
+   "evidence_ids": [
+    "EV-515E10FD",
+    "EV-9F499D34",
+    "EV-0EC72325"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "db-prod-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-93801010AAE2",
+   "rationale": "Triage closed this as FP, but the surrounding exploitation attempts on db-prod-01 need a Tier-2 check before closing.",
+   "evidence_ids": [
+    "EV-93801010",
+    "EV-62E55D32"
+   ]
+  }
+ ]
+}

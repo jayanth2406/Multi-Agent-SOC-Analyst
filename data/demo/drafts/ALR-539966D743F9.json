@@ -1,0 +1,58 @@
+{
+  "executive_summary": "Triage classed the siem-01 port scan from internal host 10.10.1.50 as benign authorised activity. The same source probed web-prod-01, db-prod-01, dc-01, mail-01, backup-01 and dev-lab hosts within about 25 minutes, which does not match a single authorised scan. Escalate to Tier 2 to confirm whether 10.10.1.50 is an approved scanner before closing.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Informational as BTP, but one internal source sweeping many servers justifies Low until authorisation is confirmed.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Port scan on siem-01 from 10.10.1.50 to 10.10.1.30 on tcp/3918; this is the trigger.",
+      "evidence_ids": [
+        "EV-539966D7"
+      ]
+    },
+    {
+      "text": "Reconnaissance from 10.10.1.50 against web-prod-01 and dev-lab-01 in the same window.",
+      "evidence_ids": [
+        "EV-E8929404",
+        "EV-05683EC2"
+      ]
+    },
+    {
+      "text": "Probes from 10.10.1.50 against db-prod-01 and dc-01.",
+      "evidence_ids": [
+        "EV-EE085157",
+        "EV-780DC506"
+      ]
+    },
+    {
+      "text": "Probes from 10.10.1.50 against mail-01, backup-01 and dev-lab-02.",
+      "evidence_ids": [
+        "EV-450C7214",
+        "EV-2DE96BFE",
+        "EV-27F3658E"
+      ]
+    },
+    {
+      "text": "siem-01 also drew reconnaissance from internal host 10.10.3.104 on 2026-11-02.",
+      "evidence_ids": [
+        "EV-917B4893"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "siem-01 (10.10.1.30)",
+    "10.10.1.50 (internal source)"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-539966D743F9",
+      "rationale": "Confirm whether 10.10.1.50 is an approved scanner; the sweep across servers is not explained by this alert alone.",
+      "evidence_ids": [
+        "EV-539966D7",
+        "EV-E8929404",
+        "EV-780DC506"
+      ]
+    }
+  ]
+}

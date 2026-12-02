@@ -1,0 +1,18 @@
+{"executive_summary": "dc-01 (10.10.1.10) took 51 failed logons from external address 198.51.100.146, including the r.das account, and external source 198.51.100.185 locked out k.rao after 39 failed attempts. Other external sources ran ftp and kerberos guessing against the same domain controller, and r.das then logged on to three hosts including mail-01. Confidence is high that the domain controller is under a credential attack, and the lockout of k.rao shows at least one account was targeted successfully enough to lock. Block both external sources, reset the k.rao credentials, and escalate the domain controller to Tier 2.",
+"severity": "High",
+"severity_justification": "Raised from Medium because the target is the domain controller and an external source locked out a named account after 39 attempts.",
+"confidence": 0.8,
+"key_findings": [
+{"text": "51 failed logons hit dc-01 from external address 198.51.100.146, with r.das among the accounts, on 2026-11-15 at 07:55 UTC.", "evidence_ids": ["EV-A132B8FC"]},
+{"text": "k.rao was locked out after 39 failed attempts from external address 198.51.100.185.", "evidence_ids": ["EV-C74B0422"]},
+{"text": "Possible password guessing against dc-01 over ftp came from 198.51.100.166.", "evidence_ids": ["EV-EAD24F88"]},
+{"text": "r.das reached three hosts including mail-01 over ssh within 46 minutes.", "evidence_ids": ["EV-905B0167"]},
+{"text": "Repeated kerberos failures against dc-01 came from 10.10.3.102, 23 in ten minutes.", "evidence_ids": ["EV-EF3AF02A"]}
+],
+"affected_assets": ["dc-01", "r.das", "k.rao"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.146", "rationale": "External source of the 51 failed logons against dc-01; reputation is unknown.", "evidence_ids": ["EV-A132B8FC"]},
+{"action": "block_ip", "target": "198.51.100.185", "rationale": "External source of the 39-attempt lockout of k.rao on dc-01.", "evidence_ids": ["EV-C74B0422"]},
+{"action": "reset_credentials", "target": "k.rao", "rationale": "The account was locked out by an external source, so its credentials are reset as a precaution.", "evidence_ids": ["EV-C74B0422"]},
+{"action": "escalate_tier2", "target": "ALR-A132B8FC1F5D", "rationale": "Tier 2 should review dc-01 for successful logons by r.das and k.rao after the failures and check the ssh logons from r.das to mail-01.", "evidence_ids": ["EV-A132B8FC", "EV-905B0167"]}
+]}

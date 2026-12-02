@@ -1,0 +1,43 @@
+{
+  "executive_summary": "An exploit signature matched on udp/dns, with 198.51.100.125 talking to web-prod-01 for effectively zero seconds. The source is external and the history on web-prod-01 is small, with one suspicious dns request pattern from 203.0.113.218 earlier the same day. The activity is brief and low severity, but it targets a High-tier web host. Block the source and escalate for routine Tier-2 review.",
+  "severity": "Low",
+  "severity_justification": "Triage rated Low. Kept at Low because the exploit signature is brief, although the target is High tier.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Exploit signature matched on udp/dns from 198.51.100.125 to web-prod-01 (10.10.2.10).",
+      "evidence_ids": [
+        "EV-8F439118"
+      ]
+    },
+    {
+      "text": "Earlier suspicious request pattern against dns on 10.10.2.10 from 203.0.113.218.",
+      "evidence_ids": [
+        "EV-6E9A07E2"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.125",
+      "rationale": "Block the external source of the exploit signature.",
+      "evidence_ids": [
+        "EV-8F439118"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-8F439118C40E",
+      "rationale": "Routine Tier-2 review of the dns activity on web-prod-01.",
+      "evidence_ids": [
+        "EV-8F439118",
+        "EV-6E9A07E2"
+      ]
+    }
+  ]
+}

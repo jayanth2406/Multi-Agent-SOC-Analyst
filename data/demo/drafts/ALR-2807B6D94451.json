@@ -1,0 +1,68 @@
+{
+  "executive_summary": "app-prod-01 (10.10.2.20) exchanged 207 bytes with external 203.0.113.182 for 0.076 seconds, which is an outbound upload pattern. The same host had a shell started by svc_deploy, a known-bad traffic shape with 198.51.100.72, and an exploit-like payload from 203.0.113.240 that sent 37,242 bytes over smtp. The outbound contact and the shell together fit command-and-control or exfiltration, so the Critical TP call holds. Isolate app-prod-01, block 203.0.113.182, and escalate to Tier 2 now.",
+  "severity": "Critical",
+  "severity_justification": "Matches triage Critical. An outbound upload from a production host, a service-account shell, and a large exploit-like smtp transfer on the same host.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Outbound contact from app-prod-01 to 203.0.113.182, 207 bytes uploaded in 0.076s (triage category C6, TP).",
+      "evidence_ids": [
+        "EV-2807B6D9"
+      ]
+    },
+    {
+      "text": "A sh process was started by svc_deploy on app-prod-01 with dup2 calls.",
+      "evidence_ids": [
+        "EV-2A252B2A"
+      ]
+    },
+    {
+      "text": "Known-bad traffic shape with 198.51.100.72 on port 31924, and an exploit-like payload from 203.0.113.240 on smtp with 37242 bytes sent.",
+      "evidence_ids": [
+        "EV-9FA1DFFE",
+        "EV-EC849400"
+      ]
+    },
+    {
+      "text": "app-prod-01 talked to 198.51.100.20 for 1.045s with no bytes uploaded.",
+      "evidence_ids": [
+        "EV-9A6A98A6"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "svc_deploy",
+    "203.0.113.182",
+    "203.0.113.240",
+    "198.51.100.72"
+  ],
+  "actions": [
+    {
+      "action": "isolate_host",
+      "target": "app-prod-01",
+      "rationale": "Production host with an outbound upload and a service-account shell. Contain while the host is examined.",
+      "evidence_ids": [
+        "EV-2807B6D9",
+        "EV-2A252B2A"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.182",
+      "rationale": "Destination of the outbound upload. External address.",
+      "evidence_ids": [
+        "EV-2807B6D9"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-2807B6D94451",
+      "rationale": "Tier 2 to review the svc_deploy shell and the smtp transfer.",
+      "evidence_ids": [
+        "EV-2807B6D9"
+      ]
+    }
+  ]
+}

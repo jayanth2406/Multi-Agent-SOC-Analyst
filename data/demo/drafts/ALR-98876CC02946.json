@@ -1,0 +1,62 @@
+{
+  "executive_summary": "app-prod-01 shows a low-rate tcp flow from 198.51.100.250 at 0.1 packets per second, which triage rated a TP Medium denial-of-service on a High-tier host. The same source was also hammering ssh on 10.10.4.202, and the host has large outbound flows to 198.51.100.183 (122 packets) and 198.51.100.88. Block 198.51.100.250 as the baseline step and escalate so Tier-2 can check those outbound flows and the internal reconnaissance from 10.10.1.50.",
+  "severity": "Medium",
+  "severity_justification": "Triage rated Medium and disposition TP. Concurrent outbound flows and internal probing on a High-tier host support keeping Medium.",
+  "confidence": 0.75,
+  "key_findings": [
+    {
+      "text": "The trigger is sustained tcp traffic from 198.51.100.250 toward 10.10.2.20 at 0.1 packets per second.",
+      "evidence_ids": [
+        "EV-98876CC0"
+      ]
+    },
+    {
+      "text": "198.51.100.250 was hammering ssh on 10.10.4.202 with 2 packets and no bytes sent back.",
+      "evidence_ids": [
+        "EV-33451124"
+      ]
+    },
+    {
+      "text": "app-prod-01 sent large outbound flows to external 198.51.100.183 (122 packets) and to 198.51.100.88 (7 packets).",
+      "evidence_ids": [
+        "EV-8DB307C9",
+        "EV-550FE3EF"
+      ]
+    },
+    {
+      "text": "Malware-like traffic between 10.10.4.202 and app-prod-01 on port 80 ran for 30 packets, and reconnaissance from 10.10.1.50 targeted app-prod-01 in the hours after the trigger.",
+      "evidence_ids": [
+        "EV-3DD4B07B",
+        "EV-C9401B04",
+        "EV-D6A66F57"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "10.10.4.202",
+    "198.51.100.250",
+    "198.51.100.183"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.250",
+      "rationale": "Containment default for this category; block the source of the trigger flow.",
+      "evidence_ids": [
+        "EV-98876CC0"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-98876CC02946",
+      "rationale": "Hand over to a Tier-2 analyst to check the outbound flows and internal reconnaissance.",
+      "evidence_ids": [
+        "EV-98876CC0",
+        "EV-8DB307C9",
+        "EV-3DD4B07B"
+      ]
+    }
+  ]
+}

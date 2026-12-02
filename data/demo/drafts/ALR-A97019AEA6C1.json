@@ -1,0 +1,52 @@
+{
+ "executive_summary": "A 36-byte HTTP request from 10.10.3.104 reached app-prod-01 (10.10.2.20) and returned no bytes, so the trigger itself looks weak. Triage marked it benign only because the asset-tier and repeat-source safeguards fired. The same source, 10.10.3.104, appears in other recon and egress events elsewhere in the environment, so the alert is not clean enough to close. Escalate to Tier 2 to check that host's activity before closing.",
+ "severity": "Low",
+ "severity_justification": "Triage rated it Informational and BTP with confidence 1.0. Raised one level to Low because the internal source is active elsewhere in the same window.",
+ "confidence": 0.6,
+ "key_findings": [
+  {
+   "text": "The trigger is a single HTTP request to app-prod-01 with 36 bytes in and 0 bytes back, flagged only by the asset-tier and repeat-source safeguards.",
+   "evidence_ids": [
+    "EV-A97019AE"
+   ]
+  },
+  {
+   "text": "10.10.3.104 also appears in recon and egress events: EV-B2BD5C89 (knocking on port 6112 at 10.10.1.30), EV-FE469BDF (recon of 10.10.9.11) and EV-99C927AB (tcp session to 203.0.113.213).",
+   "evidence_ids": [
+    "EV-B2BD5C89",
+    "EV-FE469BDF",
+    "EV-99C927AB"
+   ]
+  },
+  {
+   "text": "app-prod-01 has a heavy external history in the same window, including a malware-pattern flow from 203.0.113.122 (EV-2D6CEFF0) and a login-service flood from 203.0.113.16 (EV-0CA91EE7).",
+   "evidence_ids": [
+    "EV-2D6CEFF0",
+    "EV-0CA91EE7"
+   ]
+  },
+  {
+   "text": "svc_deploy has an unexpected systemd activity event on app-prod-01 (EV-63AE6929), which is not explained by the trigger.",
+   "evidence_ids": [
+    "EV-63AE6929"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "app-prod-01",
+  "10.10.2.20",
+  "10.10.3.104"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-A97019AEA6C1",
+   "rationale": "Benign triage is not safe to close while the internal source shows recon and egress activity elsewhere.",
+   "evidence_ids": [
+    "EV-A97019AE",
+    "EV-B2BD5C89",
+    "EV-99C927AB"
+   ]
+  }
+ ]
+}

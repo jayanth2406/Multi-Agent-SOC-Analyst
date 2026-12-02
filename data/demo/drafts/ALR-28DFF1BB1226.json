@@ -1,0 +1,18 @@
+{"executive_summary": "web-prod-02 (10.10.2.11, High asset tier) received sustained tcp traffic from 198.51.100.149 at 0.2 packets per second, flagged as a denial-of-service risk on 2026-11-03. Earlier that day the same server was involved in three sessions that looked like remote-access malware, with peers 10.10.4.202, 198.51.100.226 and 198.51.100.154, and it received abnormal http volume with 10.10.4.202 as top talker. Confidence is moderate because the flood rate is low and reputation for 198.51.100.149 is unknown. Block the sources and escalate the remote-access sessions to Tier 2.",
+"severity": "Medium",
+"severity_justification": "Kept at Medium, matching triage, because the flood rate is low, although the asset tier is High and the remote-access sessions raise the stakes.",
+"confidence": 0.65,
+"key_findings": [
+{"text": "Sustained tcp traffic from 198.51.100.149 toward 10.10.2.11 at 0.2 packets per second at 21:57 UTC on 2026-11-03.", "evidence_ids": ["EV-28DFF1BB"]},
+{"text": "web-prod-02 was involved in a session that looked like remote-access malware with peer 10.10.4.202.", "evidence_ids": ["EV-6C3468F2"]},
+{"text": "web-prod-02 was involved in a remote-access malware-like session with peer 198.51.100.226.", "evidence_ids": ["EV-D31F890F"]},
+{"text": "web-prod-02 was involved in a remote-access malware-like session with peer 198.51.100.154 at 21:35 UTC.", "evidence_ids": ["EV-BBE7855F"]},
+{"text": "web-prod-02 received abnormal http volume with top talker 10.10.4.202.", "evidence_ids": ["EV-EE25C515"]}
+],
+"affected_assets": ["web-prod-02"],
+"actions": [
+{"action": "block_ip", "target": "198.51.100.149", "rationale": "External source of the sustained flood toward web-prod-02.", "evidence_ids": ["EV-28DFF1BB"]},
+{"action": "block_ip", "target": "198.51.100.226", "rationale": "Named as the peer of one of the remote-access malware-like sessions on web-prod-02.", "evidence_ids": ["EV-D31F890F"]},
+{"action": "block_ip", "target": "198.51.100.154", "rationale": "Named as the peer of another remote-access malware-like session on web-prod-02.", "evidence_ids": ["EV-BBE7855F"]},
+{"action": "escalate_tier2", "target": "ALR-28DFF1BB1226", "rationale": "The remote-access sessions on a High tier server need review of the process and the internal peer 10.10.4.202 before any further containment.", "evidence_ids": ["EV-6C3468F2", "EV-28DFF1BB"]}
+]}

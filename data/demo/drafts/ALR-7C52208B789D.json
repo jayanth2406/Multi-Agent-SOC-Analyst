@@ -1,0 +1,61 @@
+{
+  "executive_summary": "web-prod-01 took 49 failed logins from 198.51.100.184, including lab.tester, and also saw IDS exploit hits and injection-like requests from internal hosts 10.10.3.101, 10.10.3.104 and 10.10.5.31. The web host is a Critical-tier asset, and the wider history shows a 34-attempt Kerberos spray against dc-01 from 198.51.100.230. Confidence is high that this is an active credential attack. Block 198.51.100.184, and have Tier 2 check the internal sources of the exploit traffic.",
+  "severity": "Medium",
+  "severity_justification": "Triage severity is Medium. The Critical asset tier is offset by the attack being a failed-login burst with no confirmed successful logon, so Medium is kept.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "Trigger: 49 failed logins against web-prod-01 from 198.51.100.184, with lab.tester among the accounts.",
+      "evidence_ids": [
+        "EV-7C52208B"
+      ]
+    },
+    {
+      "text": "IDS hit for possible exploitation of web-prod-01 by 10.10.3.101 over SSL, 29 packets.",
+      "evidence_ids": [
+        "EV-398399A5"
+      ]
+    },
+    {
+      "text": "Exploit-like payload from 10.10.3.104 to web-prod-01 over HTTP, 1115 bytes sent.",
+      "evidence_ids": [
+        "EV-863AE6EB"
+      ]
+    },
+    {
+      "text": "34 failed Kerberos logins to dc-01 from 198.51.100.230 across five accounts.",
+      "evidence_ids": [
+        "EV-0720098E"
+      ]
+    },
+    {
+      "text": "Attack traffic toward web-prod-01 from internal source 10.10.5.31, 2996 bytes in and 11165 bytes out.",
+      "evidence_ids": [
+        "EV-A5D09C66"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "lab.tester",
+    "dc-01"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.184",
+      "rationale": "External source of the 49 failed logins against the Critical-tier web host.",
+      "evidence_ids": [
+        "EV-7C52208B"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-7C52208B789D",
+      "rationale": "Hand over to Tier 2 to check the internal sources 10.10.3.101, 10.10.3.104 and 10.10.5.31 that sent exploit-like traffic to web-prod-01.",
+      "evidence_ids": [
+        "EV-A5D09C66"
+      ]
+    }
+  ]
+}

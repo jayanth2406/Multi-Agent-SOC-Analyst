@@ -1,0 +1,40 @@
+{
+  "executive_summary": "Attack traffic was sent from 10.10.9.10 to web-prod-01 on port 520 with 104 bytes in and no reply. Triage confirmed it as an exploit attempt with full confidence, but the response was zero bytes and the rate was low. The same source also sent exploit traffic and password guessing to other hosts, so Tier 2 should review the source.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Low and the single attempt got no response, so Low is kept, but the repeated activity from the same source needs a Tier 2 look.",
+  "confidence": 0.8,
+  "key_findings": [
+    {
+      "text": "The trigger came from internal source 10.10.9.10 to web-prod-01 with 104 bytes in and 0 bytes back.",
+      "evidence_ids": [
+        "EV-80BD3ED0"
+      ]
+    },
+    {
+      "text": "10.10.3.102 sent 7,672 bytes to web-prod-01 over TCP/SSL matching an attack signature.",
+      "evidence_ids": [
+        "EV-A0D6A1E0"
+      ]
+    },
+    {
+      "text": "Password guessing against web-prod-01 FTP came from 10.10.3.104.",
+      "evidence_ids": [
+        "EV-EA9D2EDE"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "web-prod-01",
+      "rationale": "Review the attack-signature traffic to web-prod-01 and the source 10.10.9.10 before closing.",
+      "evidence_ids": [
+        "EV-80BD3ED0",
+        "EV-A0D6A1E0"
+      ]
+    }
+  ]
+}

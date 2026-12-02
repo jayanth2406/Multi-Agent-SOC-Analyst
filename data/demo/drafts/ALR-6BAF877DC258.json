@@ -1,0 +1,50 @@
+{
+  "executive_summary": "A sustained TCP flood against web-prod-01 (10.10.2.10) from external 203.0.113.19 is a confirmed denial-of-service attempt. The same host shows a larger set of attacks in the same window, including a brute-force signature on ftp, flood traffic from 203.0.113.15, and exploit-like payloads from internal hosts. Block 203.0.113.19 at the perimeter and hand the case to Tier 2 to review the other sources.",
+  "severity": "Medium",
+  "severity_justification": "Triage confirmed the alert as a true positive with full confidence and rated it Medium. The asset tier is High and the attack history is broad, so Medium holds without a Critical rating.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Sustained TCP traffic of 1.3 packets per second from 203.0.113.19 hit web-prod-01 at 10:05Z on 2026-11-11.",
+      "evidence_ids": [
+        "EV-6BAF877D"
+      ]
+    },
+    {
+      "text": "203.0.113.15 flooded web-prod-01 with 34 packets in under 0.02 seconds.",
+      "evidence_ids": [
+        "EV-5ACD726D"
+      ]
+    },
+    {
+      "text": "A brute-force signature on ftp targeted web-prod-01 from internal host 10.10.4.202.",
+      "evidence_ids": [
+        "EV-E7EE594C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "10.10.2.10",
+    "203.0.113.19"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "203.0.113.19",
+      "rationale": "Containment default for this category. The source is an external address that is confirmed as the flood source.",
+      "evidence_ids": [
+        "EV-6BAF877D"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-6BAF877DC258",
+      "rationale": "Hand over to a Tier 2 analyst with this report, since several other sources are active against web-prod-01.",
+      "evidence_ids": [
+        "EV-6BAF877D",
+        "EV-5ACD726D"
+      ]
+    }
+  ]
+}

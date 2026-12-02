@@ -1,0 +1,41 @@
+{
+  "executive_summary": "web-prod-02 sent 4,728 bytes to external host 198.51.100.213 over tcp/62816, which triage flagged as a malware traffic pattern. Triage classed it as a false positive at full confidence, and the external address has no public reputation in the threat-intel feeds. Close it as benign and keep the host under routine monitoring.",
+  "severity": "Informational",
+  "severity_justification": "Triage severity is Informational with an FP disposition, and no threat-intel indicator confirms the destination as malicious.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "web-prod-02 sent 4,728 bytes to 198.51.100.213 on tcp/62816, the trigger for the C5 malware-pattern alert.",
+      "evidence_ids": [
+        "EV-A3CDCAF5"
+      ]
+    },
+    {
+      "text": "Triage rated this as a false positive at 1.0 confidence and applied the asset_tier safeguard only.",
+      "evidence_ids": [
+        "EV-176704B8"
+      ]
+    },
+    {
+      "text": "The destination has no public reputation in the configured feeds, and the related history contains no confirmed malicious indicator.",
+      "evidence_ids": [
+        "EV-21749D3B",
+        "EV-418BA61E"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-02",
+    "10.10.2.11"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-A3CDCAF5B546",
+      "rationale": "Triage dismissed this as a false positive with no corroborating malicious evidence.",
+      "evidence_ids": [
+        "EV-A3CDCAF5"
+      ]
+    }
+  ]
+}

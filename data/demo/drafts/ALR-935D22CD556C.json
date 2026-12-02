@@ -1,0 +1,101 @@
+{
+  "executive_summary": "a.mehta's account made smb sessions to web-prod-01 from 10.10.4.202 across six hosts in 40 minutes. The same night, rdp logons from 10.10.4.202 as adm.rahul, adm.priya and r.das reached mail-01, web-prod-01, web-prod-02 and app-prod-01 within about 35 minutes. Triage rated it a true positive at Critical severity with full confidence, which points to credential misuse and lateral movement across privileged accounts. Reset and disable a.mehta, reset adm.rahul and adm.priya, and escalate to Tier-2 now.",
+  "severity": "Critical",
+  "severity_justification": "Triage Critical with confidence 1.0. Privileged accounts logged on to four servers from one source within about 35 minutes, and a.mehta's session on ws-fin-102 came from 203.0.113.61 after failures.",
+  "confidence": 0.9,
+  "key_findings": [
+    {
+      "text": "a.mehta's smb session to web-prod-01 from 10.10.4.202 reached six hosts within 40 minutes.",
+      "evidence_ids": [
+        "EV-935D22CD"
+      ]
+    },
+    {
+      "text": "a.mehta signed in remotely to ws-fin-102 via kerberos from 203.0.113.61 after two failed tries.",
+      "evidence_ids": [
+        "EV-3F9C59D4"
+      ]
+    },
+    {
+      "text": "rdp logons from 10.10.4.202 as adm.rahul and adm.priya reached mail-01, web-prod-02 and app-prod-01.",
+      "evidence_ids": [
+        "EV-10B53765",
+        "EV-1CDF786E",
+        "EV-C973D2BA",
+        "EV-C2CEBEF7"
+      ]
+    },
+    {
+      "text": "adm.priya logged on to web-prod-01 over rdp from 10.10.4.202 after one failed attempt.",
+      "evidence_ids": [
+        "EV-41AFF9F3"
+      ]
+    },
+    {
+      "text": "r.das had a successful sign-in at mail-01 from 10.10.4.202 after ten earlier failures.",
+      "evidence_ids": [
+        "EV-5AFBE843"
+      ]
+    },
+    {
+      "text": "The endpoint agent flagged sshd (cap_capable) on ws-fin-101 as out of place for a.mehta.",
+      "evidence_ids": [
+        "EV-D347883D"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "web-prod-01",
+    "web-prod-02",
+    "mail-01",
+    "app-prod-01",
+    "ws-fin-101",
+    "ws-fin-102",
+    "a.mehta",
+    "adm.rahul",
+    "adm.priya"
+  ],
+  "actions": [
+    {
+      "action": "reset_credentials",
+      "target": "a.mehta",
+      "rationale": "Containment default for a lateral-movement true positive.",
+      "evidence_ids": [
+        "EV-935D22CD"
+      ]
+    },
+    {
+      "action": "disable_user",
+      "target": "a.mehta",
+      "rationale": "Hold the account until Tier-2 confirms the sessions are legitimate.",
+      "evidence_ids": [
+        "EV-935D22CD",
+        "EV-3F9C59D4"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "adm.rahul",
+      "rationale": "Privileged account used for rdp logons from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-10B53765"
+      ]
+    },
+    {
+      "action": "reset_credentials",
+      "target": "adm.priya",
+      "rationale": "Privileged account used for rdp logons from 10.10.4.202.",
+      "evidence_ids": [
+        "EV-C2CEBEF7"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-935D22CD556C",
+      "rationale": "Hand over to a Tier-2 analyst with this report. Treat as an active incident.",
+      "evidence_ids": [
+        "EV-935D22CD"
+      ]
+    }
+  ]
+}

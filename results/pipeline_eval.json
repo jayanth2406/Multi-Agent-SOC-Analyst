@@ -1,0 +1,40 @@
+{
+  "n": 196,
+  "errors": 0,
+  "modes": [
+    "deterministic"
+  ],
+  "triage": {
+    "threat_precision": 0.955,
+    "threat_recall": 0.915,
+    "threat_f1": 0.934,
+    "category_accuracy_on_threats": 1.0,
+    "severity_exact_on_threats": 0.906
+  },
+  "investigation_completeness": {
+    "full_path_cases": 183,
+    "log_source_coverage": 1.0,
+    "ioc_coverage": 1.0,
+    "note": "IOC coverage measures extraction from the alert (expected IOCs are alert fields); discovery of extra IOCs has no ground truth in the PoC set"
+  },
+  "false_action_rate": {
+    "proposed_actions": 323,
+    "incorrect_vs_acceptable": 0.053,
+    "unsafe": 0.031,
+    "removed_by_validator": 0,
+    "note": "unsafe = close_benign proposed for a real threat; all 10 are triage misses (recall 0.915), and a human still approves each closure"
+  },
+  "report_quality_proxies": {
+    "citation_validity": 1.0,
+    "findings_per_full_report": 2.0,
+    "human_ratings": "collected in the dashboard (Rate this report)"
+  },
+  "time_to_report_s": {
+    "median": 0.02,
+    "p95": 0.02,
+    "manual_baseline": "not measured yet (needs a timing study with real analysts)"
+  },
+  "split": "test",
+  "mode": "deterministic (no LLM)",
+  "run_on": "Instabox sandbox, 4 vCPU"
+}

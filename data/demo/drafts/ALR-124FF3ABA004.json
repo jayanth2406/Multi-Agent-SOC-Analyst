@@ -1,0 +1,42 @@
+{
+  "executive_summary": "Between 21:58 and 22:47 UTC on 2026-11-14, the admin accounts adm.priya and adm.rahul made a series of RDP and remote sign-ins from 10.10.4.201 and 10.10.4.202 to app-prod-01, mail-01, web-prod-01 and web-prod-02. Triage classed the activity as authorised (BTP) at 0.95 confidence and the admin-account pattern fits planned maintenance. The only failure signal is a handful of earlier failed attempts before some successful sessions. Close as benign, but confirm the admin session plan with the owners of app-prod-01 and the web tier.",
+  "severity": "Informational",
+  "severity_justification": "Triage rated it Informational as authorised admin activity; the failures are few and no malicious execution is recorded.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "adm.priya and adm.rahul logged on over RDP to app-prod-01, mail-01, web-prod-01 and web-prod-02 from 10.10.4.201 and 10.10.4.202 within about 50 minutes.",
+      "evidence_ids": [
+        "EV-124FF3AB",
+        "EV-C2CEBEF7",
+        "EV-CE0F605A",
+        "EV-F545F539"
+      ]
+    },
+    {
+      "text": "Some sessions followed one to ten earlier failed attempts, which is the only failure signal in the window.",
+      "evidence_ids": [
+        "EV-5AFBE843",
+        "EV-41AFF9F3"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "mail-01",
+    "web-prod-01",
+    "web-prod-02",
+    "adm.priya",
+    "adm.rahul"
+  ],
+  "actions": [
+    {
+      "action": "close_benign",
+      "target": "ALR-124FF3ABA004",
+      "rationale": "Triage dismissed this as BTP; the admin sessions fit a maintenance pattern with no malicious evidence.",
+      "evidence_ids": [
+        "EV-124FF3AB"
+      ]
+    }
+  ]
+}

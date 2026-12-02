@@ -1,0 +1,51 @@
+{
+ "executive_summary": "On 2026-11-12 06:10:14 UTC, availability risk for 10.10.1.10: sustained tcp traffic from 10.10.9.10 at 0.2 pkt/s on dc-01. Triage rated it High on a Critical asset with disposition TP at confidence 1.00, and 26 related events in the same entity history were correlated. Recommended response: keep the host under watch while Tier 2 confirms scope; hand off to Tier 2 with this report.",
+ "severity": "High",
+ "severity_justification": "Kept at triage severity High: a TP verdict with 26 correlated events supports that rating.",
+ "confidence": 1.0,
+ "key_findings": [
+  {
+   "text": "Trigger alert at 2026-11-12 06:10:14 UTC: Availability risk for 10.10.1.10: sustained tcp traffic from 10.10.9.10 at 0.2 pkt/s.",
+   "evidence_ids": [
+    "EV-BC86A57F"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 00:11:00 UTC: Rate threshold exceeded on port 17088 at dc-01: 10.10.9.10, 8 packets, 528 bytes.",
+   "evidence_ids": [
+    "EV-24AD1032"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 00:36:27 UTC: Web or service attack indicator on test-vm-01. Client 10.10.9.10, service ftp, response 1738 bytes.",
+   "evidence_ids": [
+    "EV-AD8D0460"
+   ]
+  },
+  {
+   "text": "Related network event at 2026-11-12 00:48:47 UTC: dc-01 is receiving abnormal volume (8130.1 pkt/s) on http; top talker 198.51.100.221.",
+   "evidence_ids": [
+    "EV-52952B65"
+   ]
+  },
+  {
+   "text": "Triage set disposition TP at confidence 1.00; 26 related events were correlated for the same entities.",
+   "evidence_ids": [
+    "EV-BC86A57F"
+   ]
+  }
+ ],
+ "affected_assets": [
+  "dc-01"
+ ],
+ "actions": [
+  {
+   "action": "escalate_tier2",
+   "target": "ALR-BC86A57FEEE8",
+   "rationale": "Hand over to Tier 2 with the correlated timeline for review of the related events.",
+   "evidence_ids": [
+    "EV-BC86A57F"
+   ]
+  }
+ ]
+}

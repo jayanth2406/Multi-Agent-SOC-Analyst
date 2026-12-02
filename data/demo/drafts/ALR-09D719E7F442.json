@@ -1,0 +1,52 @@
+{
+  "executive_summary": "app-prod-01 exchanged 16 packets with 198.51.100.243 on tcp/65046, mostly outbound, and triage called it a false positive. The correlated history adds outbound sessions from app-prod-01 to 203.0.113.236 and 198.51.100.111, a lab.tester process on the host, and malware-like traffic with 10.10.9.20. Those points do not prove compromise, so escalate to Tier-2 at low severity rather than closing.",
+  "severity": "Low",
+  "severity_justification": "Triage severity is Informational; raised one level because the correlated outbound and endpoint events are not explained by the trigger alone.",
+  "confidence": 0.5,
+  "key_findings": [
+    {
+      "text": "The trigger is 16 packets, mostly outbound, between app-prod-01 (10.10.2.20) and 198.51.100.243 on tcp/65046.",
+      "evidence_ids": [
+        "EV-09D719E7"
+      ]
+    },
+    {
+      "text": "An endpoint event shows a suspicious execution on app-prod-01 by user lab.tester, using a security_file_open call.",
+      "evidence_ids": [
+        "EV-11AC822A"
+      ]
+    },
+    {
+      "text": "Outbound traffic from app-prod-01 went to 203.0.113.236 on port 3051 and to 198.51.100.111 on port 4299.",
+      "evidence_ids": [
+        "EV-079377F2",
+        "EV-6FE461F4"
+      ]
+    },
+    {
+      "text": "Malware-like traffic was seen between 10.10.9.20 and app-prod-01 on http, 16 packets.",
+      "evidence_ids": [
+        "EV-9C261AEB"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "app-prod-01",
+    "10.10.2.20",
+    "198.51.100.243"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-09D719E7F442",
+      "rationale": "Correlated endpoint and outbound events on the same host need an analyst check; triage FP alone does not explain them.",
+      "evidence_ids": [
+        "EV-09D719E7",
+        "EV-11AC822A",
+        "EV-079377F2",
+        "EV-6FE461F4",
+        "EV-9C261AEB"
+      ]
+    }
+  ]
+}

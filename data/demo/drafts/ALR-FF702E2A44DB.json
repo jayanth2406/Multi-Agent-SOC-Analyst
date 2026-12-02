@@ -1,0 +1,52 @@
+{
+  "executive_summary": "n.khan was locked out on dc-01 after six wrong passwords from 10.10.4.202, and triage rated the trigger a benign true positive at 0.8 confidence. The same domain controller shows kerberos failures from several internal hosts (10.10.5.31, 10.10.3.101, 10.10.3.102, 10.10.3.104) and 37 bad-password events for adm.priya from external 198.51.100.239. The pattern looks like failures spread across accounts rather than a single user error. The alert is escalated at Low so Tier-2 can check for password spraying before any closure, and no containment is proposed yet.",
+  "severity": "Low",
+  "severity_justification": "Triage is Informational with BTP at confidence 0.8. Raised one step to Low because the domain controller history shows failures spread across several accounts and sources.",
+  "confidence": 0.6,
+  "key_findings": [
+    {
+      "text": "Lockout of n.khan on dc-01 after six failures from 10.10.4.202 over kerberos, after which sign-in was disabled.",
+      "evidence_ids": [
+        "EV-FF702E2A",
+        "EV-4F341AC1"
+      ]
+    },
+    {
+      "text": "Repeated kerberos failures against dc-01 from internal 10.10.5.31.",
+      "evidence_ids": [
+        "EV-989E82D1"
+      ]
+    },
+    {
+      "text": "Kerberos failures against dc-01 from 10.10.3.102 and 10.10.3.101 in the same window.",
+      "evidence_ids": [
+        "EV-72FF9208",
+        "EV-68512EC5"
+      ]
+    },
+    {
+      "text": "37 bad-password events for adm.priya on dc-01 from external 198.51.100.239.",
+      "evidence_ids": [
+        "EV-B6680BB1"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "dc-01",
+    "n.khan",
+    "adm.priya",
+    "10.10.4.202"
+  ],
+  "actions": [
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-FF702E2A44DB",
+      "rationale": "Check dc-01 for password spraying across accounts before closing the lockout as user error.",
+      "evidence_ids": [
+        "EV-FF702E2A",
+        "EV-B6680BB1",
+        "EV-989E82D1"
+      ]
+    }
+  ]
+}

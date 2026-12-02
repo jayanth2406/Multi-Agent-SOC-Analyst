@@ -1,0 +1,71 @@
+{
+  "executive_summary": "The db-prod-01 (10.10.1.20) ssh service took a two-packet login flood from 198.51.100.58. In the same window, several other external sources hit ssh, exploit signatures and short probes against it, and an internal host logged rapid ssh logins too. Triage rated it a true positive with full confidence on a Critical asset. Block the repeat external sources, and escalate to Tier-2 to check whether any login succeeded.",
+  "severity": "High",
+  "severity_justification": "Raised one level from Medium. The asset is Critical and at least five external sources hit ssh or exploit signatures against it in the same window.",
+  "confidence": 0.85,
+  "key_findings": [
+    {
+      "text": "Login-service flood from 198.51.100.58 toward db-prod-01 over ssh, 2 packets in 0.0 seconds.",
+      "evidence_ids": [
+        "EV-9075B11B"
+      ]
+    },
+    {
+      "text": "Rapid-fire ssh logins against db-prod-01 from 203.0.113.165, and a brute-force signature on ssh from 203.0.113.208.",
+      "evidence_ids": [
+        "EV-BBB3D518",
+        "EV-15C98C31"
+      ]
+    },
+    {
+      "text": "IDS signature hits for possible exploitation of db-prod-01 by 198.51.100.137 and by 203.0.113.119.",
+      "evidence_ids": [
+        "EV-03537683",
+        "EV-6167D5D4"
+      ]
+    },
+    {
+      "text": "An internal source, 10.10.9.10, logged 54 packets of rapid ssh logins against db-prod-01.",
+      "evidence_ids": [
+        "EV-07EC809C"
+      ]
+    }
+  ],
+  "affected_assets": [
+    "db-prod-01 (10.10.1.20)"
+  ],
+  "actions": [
+    {
+      "action": "block_ip",
+      "target": "198.51.100.58",
+      "rationale": "Source of the triggering login flood.",
+      "evidence_ids": [
+        "EV-9075B11B"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "203.0.113.208",
+      "rationale": "Brute-force signature on ssh against db-prod-01.",
+      "evidence_ids": [
+        "EV-15C98C31"
+      ]
+    },
+    {
+      "action": "block_ip",
+      "target": "198.51.100.137",
+      "rationale": "IDS exploitation signature against db-prod-01.",
+      "evidence_ids": [
+        "EV-03537683"
+      ]
+    },
+    {
+      "action": "escalate_tier2",
+      "target": "ALR-9075B11BF1FE",
+      "rationale": "Hand over to a Tier-2 analyst with this report.",
+      "evidence_ids": [
+        "EV-9075B11B"
+      ]
+    }
+  ]
+}

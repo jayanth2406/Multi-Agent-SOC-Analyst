@@ -1,0 +1,18 @@
+{"executive_summary": "dev-lab-01 (10.10.9.10) made a port scan of backup-01 (10.10.2.40) on port 1095, and it also shows a session that looks like remote-access malware with peer 203.0.113.34 and a backdoor-like session from 198.51.100.183 that carried about 18 KB. Exploit-like payloads from 203.0.113.228 and 198.51.100.232 reached the lab host the same day, and the host sent an exploit-like payload to test-vm-01. Confidence is moderate to high that the lab host is compromised and used for scanning, because the malware-like sessions and the scan come from the same host. Isolate dev-lab-01, block the two malware peers, and escalate to Tier 2.",
+"severity": "Medium",
+"severity_justification": "Raised from Low by one level because the lab host shows malware-like sessions and a backdoor-like transfer in addition to the scan.",
+"confidence": 0.75,
+"key_findings": [
+{"text": "10.10.9.10 kept knocking on port 1095 at backup-01 (10.10.2.40) on 2026-11-06 at 16:22 UTC.", "evidence_ids": ["EV-A114B4C9"]},
+{"text": "dev-lab-01 was part of a session that looks like remote-access malware with peer 203.0.113.34.", "evidence_ids": ["EV-F6FE1797"]},
+{"text": "A session to dev-lab-01 from 198.51.100.183 fits a worm or backdoor profile and transferred 18058 bytes.", "evidence_ids": ["EV-8B743E06"]},
+{"text": "An exploit-like payload of 2028 bytes reached dev-lab-01 on port 445 from 203.0.113.228.", "evidence_ids": ["EV-47DF7AEE"]},
+{"text": "Two packets were exchanged between dev-lab-01 and external address 203.0.113.169 on tcp/port 53719, mostly outbound.", "evidence_ids": ["EV-8A759621"]}
+],
+"affected_assets": ["dev-lab-01", "backup-01", "test-vm-01"],
+"actions": [
+{"action": "isolate_host", "target": "dev-lab-01", "rationale": "The lab host shows a remote-access malware session and a backdoor-like transfer, so it is isolated to cut the command channel.", "evidence_ids": ["EV-F6FE1797", "EV-8B743E06"]},
+{"action": "block_ip", "target": "203.0.113.34", "rationale": "Peer of the remote-access malware-like session on dev-lab-01.", "evidence_ids": ["EV-F6FE1797"]},
+{"action": "block_ip", "target": "198.51.100.183", "rationale": "Source of the backdoor-like 18 KB session to dev-lab-01.", "evidence_ids": ["EV-8B743E06"]},
+{"action": "escalate_tier2", "target": "ALR-A114B4C9A2A7", "rationale": "Tier 2 should check dev-lab-01 for the malware process, confirm whether the scan of backup-01 came from it, and review the payload from 203.0.113.228.", "evidence_ids": ["EV-A114B4C9", "EV-47DF7AEE"]}
+]}
