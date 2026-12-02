@@ -1,6 +1,6 @@
 # Proof-of-concept alert set
 
-The Semester 7 Triage proof of concept is trained and scored on a labelled set of 995 alerts, built by `scripts/build_poc_alerts.py` from the public datasets. This page explains how to build it, what is in it, and every labelling assumption the generator makes, so reviewers can challenge them.
+The Triage agent is trained and scored on labelled alert sets built by `scripts/build_poc_alerts.py` from public datasets. The Semester 7 proof of concept used a set of 995 alerts (`data/poc_alerts`, frozen). The default set since 2026-12-02 is the 6,537-alert large set (`data/poc_alerts_large`, see the last section). This page explains how to build them, what is in them, and every labelling assumption the generator makes, so reviewers can challenge them. Sections up to "Known follow-ups" describe the 995-alert build; the large set uses the same generator with `--scale 7`.
 
 It implements requirements DR-4 to DR-8 in [the requirements specification](requirements-specification.md).
 
@@ -15,11 +15,13 @@ It implements requirements DR-4 to DR-8 in [the requirements specification](requ
    data/raw/lanl/redteam.txt.gz      optional: LANL red-team events
    ```
 
+   `scripts/fetch_raw_datasets.py` downloads the UNSW-NB15 and BETH copies from Hugging Face (needs `uv sync --extra data`). The CICIDS2017 and LANL files are placed by hand; the large set used the Hugging Face copy `c01dsnap/CIC-IDS2017`.
+
 2. Build and check:
 
    ```
-   python scripts/build_poc_alerts.py
-   python scripts/check_poc_alerts.py data/poc_alerts
+   uv run python scripts/build_poc_alerts.py
+   uv run python scripts/check_poc_alerts.py data/poc_alerts
    ```
 
 The build is deterministic for a given seed (`--seed`, default 2026) and records the SHA-256 of every input file in `manifest.json`.
@@ -71,9 +73,49 @@ These are judgement calls. Each is applied the same way to every alert, but the 
 ## Known follow-ups
 
 - **Requirements fix (done).** The requirements once listed `close_benign` as a default action for Low alerts. Low alerts are always real threats (stage 1 attempts), so the requirements now say `escalate_tier2`, or `block_ip` for a confirmed-malicious external source. The answer key never accepted `close_benign` for a threat.
-- **Privacy guard in Semester 8.** The privacy guard drops reserved IP ranges before any external lookup, and the documentation ranges used here are reserved. The threat-intel replay snapshot will need to treat RFC 5737 addresses as "external for simulation" so these alerts still get a verdict.
-- **Asset inventory.** `data/poc/asset_inventory.yaml` is a minimal draft (19 hosts, 13 accounts, 7 approved activities) so severity can be scored. It should grow into the full inventory listed under "To be done" in the requirements.
+- **Privacy guard (built).** The privacy guard drops reserved IP ranges before any external lookup, and the documentation ranges used here are reserved. Alerts in this set therefore get `no_public_reputation` from the threat-intel step, not a feed verdict. The replay snapshot holds real public IOCs from OTX and VirusTotal instead.
+- **Asset inventory.** `data/poc/asset_inventory.yaml` is a minimal draft (19 hosts, 13 accounts, 7 approved activities) so severity can be scored. It has not grown into the full inventory listed under "To be done" in the requirements.
 
 ## Testing without the real data
 
 `tests/fixtures/make_raw_fixture.py` writes a few thousand made-up rows in the real column formats, plus a marker file. The generator refuses to write fixture-based output to `data/poc_alerts`, and the manifest and checker both flag it. `tests/test_poc_alerts.py` builds from the fixture, runs every check, confirms the build is deterministic and tests the rubric against the five worked examples in the requirements.
+
+## Large set: `data/poc_alerts_large` (the default since 2026-12-02)
+
+Built by the same generator from the same raw files with `--scale 7` (every builder's target count x7) and the LANL red-team file present.
+For scale > 1 the false-positive pools are widened (a larger share of the "looks like an attack" benign rows, more rows per source group), so false positives
+grow with the rest instead of running dry. The original 995-alert set (`data/poc_alerts`, `models/triage_poc.joblib`) is kept unchanged as the frozen Semester-7 PoC.
+
+```
+uv run python scripts/build_poc_alerts.py --scale 7 --out data/poc_alerts_large     # needs the raw files, see "Building it"
+uv run python scripts/check_poc_alerts.py data/poc_alerts_large                      # leakage checks: all passed
+uv run python scripts/triage_experiment.py --split val                               # choices on validation (defaults point at the large set)
+uv run python scripts/triage_experiment.py --split test                              # once
+```
+
+| | Original PoC | Large set |
+| --- | --- | --- |
+| Alerts (train / val / test) | 995 (597 / 202 / 196) | **6,537 (3,925 / 1,304 / 1,308)** |
+| Threats / approved / false positives | 595 / 220 / 180 (60% / 22% / 18%) | 3,737 / 1,540 / 1,260 (57% / 24% / 19%) |
+| Real LANL alerts | 0 | 104 (from the real red-team compromise events) |
+| Synthetic (scripted auth) | 24% | 20% |
+| Source of rows | UNSW-NB15, CICIDS2017, BETH | same, plus LANL; CICIDS2017 from the Hugging Face copy `c01dsnap/CIC-IDS2017` (same file names) |
+
+Two source pools are still small and cap the set: `tp_remote` (104 real LANL-derived rows of 385 wanted) and `tp_edr` (238 BETH rows of 385 wanted).
+Prevalence is still unrealistic (57% threats); a realistic mix is dataset v2 ([dataset-v2-plan.md](dataset-v2-plan.md)).
+
+### Results (test split scored once; thresholds chosen on validation)
+
+| Hybrid Triage agent | Original (196 test alerts) | Large (1,308 test alerts) |
+| --- | --- | --- |
+| Threat recall (target 0.95) | 0.915 (0.86-0.96) | **0.967 (0.954-0.979)** |
+| Threat precision (target 0.80) | 0.955 | **0.990 (0.983-0.996)** |
+| Disposition macro F1 | 0.91 | 0.970 |
+| False-positive recall | 0.86 | 0.964 |
+| Category accuracy | 1.00 | 0.994 |
+| Rules only: precision / recall | 0.74 / 1.00 | 0.72 / 0.99 |
+| Full pipeline (deterministic agents): incorrect / unsafe actions | 5.3% / 3.1% | **1.7% / 1.2%** |
+| Full pipeline: time to report (median) | 0.02 s | 0.05 s |
+
+More training data (3,925 vs 597 alerts) is the main reason; the test split is 6.7x larger, so the intervals are much tighter. The rules-only baseline stays far behind on precision (0.72).
+Raw files: `results/large/`, `results/pipeline_eval_large.json`.

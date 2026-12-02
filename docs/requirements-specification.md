@@ -1,6 +1,6 @@
 # Multi-Agent SOC Analyst — Requirements Specification
 
-Nov 24, 2026
+Nov 24, 2026. Status note, 2026-12-02: the requirements below are the original targets and have not been renumbered. What is built, and where the implementation differs (single console user, no parallel agent branches, SQLite telemetry replay, Next.js instead of Streamlit), is in [spec-compliance.md](spec-compliance.md) and the "Implementation status" section of [system-architecture.md](system-architecture.md).
 
 This specification starts with the alert taxonomy and severity rubric, because they decide which alerts exist, how bad each is, and how deeply each is investigated. Functional and non-functional requirements follow.
 
@@ -157,7 +157,7 @@ Four are decided and one is deferred.
 | --- | --- | --- |
 | Categories | Decided | Keep all 10 |
 | Accuracy scoring | Decided | Report TP, BTP and FP separately, plus the two-class split |
-| Asset inventory | Deferred | See **To be done** below |
+| Asset inventory | Deferred | A minimal draft exists (`data/poc/asset_inventory.yaml`); the full inventory is still under **To be done** below |
 | Medium alerts | Decided | Always full investigation |
 | Modifiers | Decided | Spread and ongoing, capped at one level in total |
 
@@ -292,15 +292,15 @@ The report-quality rubric scores five things from 1 to 5: correctness, completen
 
 - 4–5 students over two semesters (3 + 12 credits).
 - Free tiers only: AbuseIPDB 1,000 checks/day, VirusTotal 500 lookups/day at 4/minute, free LLM tiers with daily token caps.
-- Laptops and Colab for compute; no paid cloud.
-- Python, FastAPI, LangGraph, SQLite and Streamlit (React later), as decided in the architecture design.
+- Laptops for development and one free Instabox sandbox (4 vCPU, 8 GiB, no GPU) for model serving, tests and evaluation runs; no paid cloud, no fine-tuning.
+- Python, FastAPI, LangGraph and SQLite. The dashboard was planned as Streamlit with React later; it was built directly in Next.js (React).
 - Actions are simulated only.
 
 **Assumptions**
 
 - Public datasets with a scenario overlay are close enough to real SOC data to show the approach works; the report will say where they are not.
 - Alerts arrive already structured (JSON), not as free-text emails or tickets.
-- One fictional organisation, one analyst role and no user login beyond a reviewer ID.
+- One fictional organisation, one console user ("Analyst") and no login.
 - The free LLM tiers stay available through Semester 8; if one disappears, the system falls back to another provider or a local model (NFR-REL-1).
 
 ## Traceability
@@ -330,4 +330,4 @@ The severity rubric needs an inventory of the fictional organisation before it c
 - approved scanners, admin accounts and maintenance windows, so B1 alerts can be recognised;
 - which dataset entities and scenario-overlay entities each entry maps to.
 
-Owner and deadline: to be assigned.
+Status: a minimal draft covers 19 hosts, 13 accounts and 7 approved activities, enough to score severity for the alert set. The full inventory above was not built. Owner and deadline: to be assigned.

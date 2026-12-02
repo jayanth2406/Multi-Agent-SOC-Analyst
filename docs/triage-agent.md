@@ -4,22 +4,23 @@ The Semester 7 proof of concept: one agent that triages each alert using the tax
 
 ## Run it
 
-1. Build the alert set (see [poc-alert-set.md](poc-alert-set.md)).
+1. Build the alert set (see [poc-alert-set.md](poc-alert-set.md)). The default set, `data/poc_alerts_large`, is committed.
 2. Train and compare, which also saves the model the agent loads:
 
    ```
-   python scripts/triage_experiment.py
+   uv run python scripts/triage_experiment.py                # validation split
+   uv run python scripts/triage_experiment.py --split test   # the one-time final score
    ```
 
-   This writes `models/triage_poc.joblib`, `results/triage_poc_val.json` and the per-alert error list.
+   By default this reads `data/poc_alerts_large` and writes `models/triage_poc_large.joblib`, `results/triage_poc_val.json` and the per-alert error list. For the frozen 995-alert set pass `--data data/poc_alerts --model-out models/triage_poc.joblib`; the committed results for the large set are in `results/large/`.
 
 3. Start the API and send an alert:
 
    ```
-   uvicorn backend.main:app --reload
+   uv run uvicorn backend.main:app --reload
    ```
 
-   `POST /api/v1/triage` takes one alert, and `POST /api/v1/triage/batch` takes a list. Alerts use the format of `data/poc_alerts/alerts_*.jsonl`. The older field names `source_ip` and `destination_ip` are also accepted.
+   `POST /api/v1/triage` takes one alert, and `POST /api/v1/triage/batch` takes a list. Alerts use the format of `data/poc_alerts_large/alerts_*.jsonl`. The older field names `source_ip` and `destination_ip` are also accepted.
 
 ## How it decides
 
@@ -33,7 +34,7 @@ The Semester 7 proof of concept: one agent that triages each alert using the tax
    - the confidence is below a threshold chosen on validation; or
    - the same source IP or account has appeared in 5 or more alerts in 24 hours.
 
-   The malicious-IOC safeguard needs threat intelligence and arrives in Semester 8. Each decision lists it under `safeguards_not_checked`.
+   The malicious-IOC safeguard needs threat intelligence, which runs after triage, so Triage does not check it. Each decision lists it under `safeguards_not_checked`.
 
 Every decision includes typed IOCs (internal IPs kept apart from external ones), the log sources a full investigation should query, and a reasoning summary in plain English.
 
@@ -56,4 +57,5 @@ Because the agent and the experiment share one code path, the experiment's "hybr
 - **Single-event and single-flow alerts.** Some attacks look ordinary as one event or one flow: a `close` event from a malicious process, or one flow of a DoS. Triage alone can't catch these; finding the rest of the attack is the log-correlation agent's job.
 - **Approved activity on important servers still gets a full investigation.** The asset-tier safeguard applies to every alert, so an approved backup from a High-tier server is routed full. That follows the requirements as written; the team may want to exempt matched approved activity.
 - **Thresholds are not final.** The dismiss cutoff and the confidence threshold are both chosen on validation, which flatters the validation scores. The test split is scored once, at the end.
-- **Not yet in the full pipeline.** The LangGraph pipeline (`/alerts/investigate`) still uses the older keyword agent in `backend/agents/triage.py`. Moving it onto this agent is Semester 8 orchestration work.
+- **In the full pipeline since 2026-12-02.** The LangGraph coordinator (`backend/orchestration/coordinator.py`) calls this agent; the old keyword agent was deleted. Light, dismissed, safeguard-free alerts get a closure proposal; everything else goes to the LLM investigation agents. In practice most alerts go full: the hybrid's confidence threshold (0.99) and the asset-tier safeguard fire often, so the light path is rare (share routed to full: 0.83 on the original test split in [PoC_Results_Triage_Agent.md](PoC_Results_Triage_Agent.md), 0.78 on the large set).
+- **No decision model.** Zero-shot small decision models were tried as a second opinion, rescued none of the missed threats and were removed; see [decision-models.md](decision-models.md).

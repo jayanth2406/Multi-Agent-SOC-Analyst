@@ -1,0 +1,64 @@
+# Run the whole SOC analyst anywhere Docker runs:
+#
+#   docker compose up --build        # API (:8000) + dashboard (:3000), deterministic agents, no keys needed
+#
+# Optional LLM agents: copy .env.example to .env and fill LLM_API_KEY / LLM_API_URL (any OpenAI-compatible endpoint).
+#
+# Full-data evaluation (downloads ~8.5 GB, needs ~20 GB disk; see docs/fulldata.md):
+#
+#   docker compose --profile fulldata run --rm fulldata                 # all datasets, sequentially
+#   docker compose --profile fulldata run --rm -e DATASETS=beth fulldata   # one dataset
+#   docker compose --profile fulldata run --rm fulldata sh -c "python -m scripts.fulldata.fetch beth --raw-dir /data/raw && python -m scripts.fulldata.run_eval beth --raw-dir /data/raw --out results/fulldata.sqlite"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+    volumes:
+      - soc-state:/app/state            # cases, audit trail, ratings, manual-baseline data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./dashboard
+      args:
+        NEXT_PUBLIC_API_URL: "http://localhost:8000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  fulldata:
+    # Same image as the API plus the optional extras (pandas, pyarrow, huggingface_hub, ...). Not started by `up`.
+    build:
+      context: .
+      args:
+        EXTRAS: "fulldata"
+    profiles: ["fulldata"]
+    # No ports: this is a batch job, not a server. Image HEALTHCHECK is for the API, so turn it off here.
+    healthcheck:
+      disable: true
+    restart: "no"
+    environment:
+      DATASETS: "${DATASETS:-all}"      # all | cicids2017 | unsw_nb15 | beth | lanl
+    volumes:
+      - fulldata-raw:/data/raw          # downloaded Hugging Face datasets; persistent so downloads resume
+      - ./results:/app/results          # results/fulldata.sqlite lands on the host
+    command:
+      - sh
+      - -c
+      - >-
+        python -m scripts.fulldata.fetch $${DATASETS} --raw-dir /data/raw &&
+        python -m scripts.fulldata.run_eval $${DATASETS} --raw-dir /data/raw --out results/fulldata.sqlite
+
+volumes:
+  soc-state:
+  fulldata-raw:

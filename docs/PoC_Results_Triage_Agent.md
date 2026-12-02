@@ -1,5 +1,7 @@
 # Semester 7 PoC Results: Triage Agent
 
+Frozen result on the original 995-alert set. The default set is now the 6,537-alert large set, where recall reached 0.967 and precision 0.990 (test split, scored once); see [poc-alert-set.md](poc-alert-set.md). The numbers below are kept unchanged.
+
 Nov 25, 2026 · @Qwer
 
 ## Summary

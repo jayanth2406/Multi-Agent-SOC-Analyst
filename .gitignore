@@ -11,6 +11,9 @@ plans/
 locals/
 *.db
 *.sqlite
+# committed on purpose: the replayable OTX/VirusTotal snapshot and the full-data evaluation results
+!data/intel/live_snapshot.sqlite
+!results/fulldata.sqlite
 *.db-journal
 audit_trail.jsonl
 

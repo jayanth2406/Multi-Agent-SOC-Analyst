@@ -1,0 +1,24 @@
+.git
+.venv
+venv
+**/__pycache__
+*.pyc
+.pytest_cache
+locals
+dashboard
+tests
+reports
+docs
+# scripts/ is excluded except the full-data evaluation package (used by the `fulldata` compose service)
+scripts/*
+!scripts/fulldata
+data/raw
+data/poc_alerts
+data/poc_alerts_5k
+# results/fulldata.sqlite is committed and baked in; runs write the same file through a bind mount
+*.db
+*.sqlite
+!data/intel/live_snapshot.sqlite
+!results/fulldata.sqlite
+.env
+.env.*
