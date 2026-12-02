@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "tests" / "fixtures"))
 import build_poc_alerts  # noqa: E402
 import check_poc_alerts  # noqa: E402
 import make_raw_fixture  # noqa: E402
-from poc_rubric import severity  # noqa: E402
+from backend.triage.rubric import severity  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -85,7 +85,7 @@ def test_approved_activity_matcher_finds_every_b1(raw, tmp_path):
     import json
 
     from build_poc_alerts import Inventory
-    from triage_features import Context
+    from backend.triage.features import Context
 
     data = build(raw, tmp_path / "set")
     ctx = Context(Inventory(ROOT / "data" / "poc" / "asset_inventory.yaml"))

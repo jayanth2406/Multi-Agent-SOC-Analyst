@@ -1,0 +1,34 @@
+[project]
+name = "multi-agent-soc-analyst"
+version = "0.2.0"
+description = "Multi-agent SOC analyst: alert triage, log correlation, threat intel, reporting, human-in-the-loop approval."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "joblib>=1.3",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "langgraph>=0.2",
+]
+
+[project.optional-dependencies]
+data = ["pandas>=2.0", "datasets>=2.19", "huggingface_hub>=0.23"]
+# Full-data evaluation (scripts/fulldata): download Hugging Face datasets and run triage over every alert.
+fulldata = ["pandas>=2.0", "pyarrow>=14.0", "huggingface_hub>=0.23", "requests>=2.31", "tqdm>=4.66"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv]
+package = false
