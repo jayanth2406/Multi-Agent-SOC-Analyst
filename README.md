@@ -196,7 +196,7 @@ scripts/          dataset build and checks, triage experiment, pipeline evaluati
                   run.sh / run.ps1, fulldata/ (full-data evaluation)
 tests/            pytest suite and the browser end-to-end test (tests/e2e)
 docs/             design and results documents (below)
-reports/          weekly reports
+reports/          eight-week project report
 ```
 
 ## Documents
@@ -215,4 +215,4 @@ reports/          weekly reports
 | [docs/dataset-v2-plan.md](docs/dataset-v2-plan.md) | Plan for a more realistic alert set (not built) |
 | [docs/future-work.md](docs/future-work.md) | Ideas that are not part of the deliverable |
 | [docs/lit-review/reading-list.md](docs/lit-review/reading-list.md) | Literature reading list |
-| [reports/](reports/) | Weekly reports |
+| [reports/README.md](reports/README.md) | Eight-week report covering the prototype, investigation pipeline, dashboard and evaluation |

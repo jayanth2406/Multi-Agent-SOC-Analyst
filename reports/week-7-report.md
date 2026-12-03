@@ -1,59 +1,7 @@
-# Week 7 Report — System 1 Decision Model Investigation & Benchmark De-Biasing
+# Week 7 — Larger alert set and public dataset benchmarks
 
-## Objective
-Investigate the root cause of the initial 100% accuracy score achieved by the System 1 baseline, identify synthetic data leakage and template memorization, and formally define modern non-autoregressive **System 1 Decision Models** (Laya, Clef, Jev) in the context of autonomous SOC alert triage.
+We expanded the original alert build to **6,537 examples**, including 104 derived from Los Alamos National Laboratory red-team records. On the 1,308-alert test split, the hybrid reached **96.7% threat recall** and **99.0% precision**. The rules-only baseline reached about **72% precision**. The larger set still has a much higher share of threats than we would expect in an operational queue.
 
----
+We also tested triage on larger public datasets. The UNSW-NB15 test split gave about 90% precision. The model flagged every CICIDS2017 test flow after the validation process disabled dismissals. On the LANL authentication slice, the fitted model reached about 2% precision. These results make it clear how much the score depends on the input data and how the splits are made. We also tried a small model as a second opinion. It recovered none of the original ten missed threats, so we dropped it from the system.
 
-## 1. Dissecting the 100% Accuracy Anomaly (Template Memorization)
-
-A 100% accuracy score on an evaluation benchmark is a recognized indicator of data leakage or evaluation triviality. A code audit of `scripts/prepare_datasets.py` revealed the exact mechanism:
-
-```python
-# Shared Template Pool in scripts/prepare_datasets.py:
-"Cobalt Strike beacon shellcode injection detected in memory of powershell.exe on {host}."
-"Kerberos Pre-Authentication failure burst on domain controller {host} for account {user} from {src_ip}."
-```
-
-1. **Shared Synthetic Phrasing**:
-   Although the alert corpus was partitioned into training (70%) and testing/golden benchmark (15%), **both sets sampled from the exact same parameterized sentence templates**.
-2. **Feature Memorization via TF-IDF**:
-   The TF-IDF vectorizer extracted unigrams and bigrams (`('cobalt', 'strike')`, `('beacon', 'shellcode')`, `('pam_unix', 'failure')`).
-   The logistic regression model assigned high linear weights to these specific n-grams.
-   When evaluated on test incidents, the model matched the identical token combinations. It did not perform contextual cybersecurity reasoning; it memorized template tokens.
-
----
-
-## 2. Empirical Stress-Testing on Unseen Real-World Phrasing
-
-When the TF-IDF model was evaluated on realistic alerts not present in its training templates, it failed:
-
-```python
-# Alert: "Routine Nessus vulnerability assessment scan triggered alert on port 8080"
-# Expected: likely_false_positive (Authorized Administrative Scan)
-# Prediction: likely_true_positive (Category: ambiguous_admin_false_positive)
-# Confidence: 0.28 -> FAILED
-```
-
-Because the token `"vulnerability"` appeared in attack descriptions in the training set, the linear model misclassified an approved scan as an active intrusion with an uncalibrated confidence of **0.28**.
-
----
-
-## 3. Defining the System 1 Decision Model Paradigm (Laya, Clef, Jev)
-
-To overcome the fragility of bag-of-words classifiers without incurring the high latency and cost of autoregressive LLMs, the SOC architecture integrates the **System 1 Decision Model** paradigm:
-
-* **Non-Autoregressive Forward Pass**: Rather than generating conversational text token-by-token (which takes seconds and risks JSON formatting errors), decision models take unstructured state (telemetry, Syslog, JSON) alongside typed schemas and resolve them in a single forward pass (**10–40 ms**).
-* **Typed Decision Primitives**:
-  * `choice`: Selects from a closed enumeration with calibrated probabilities.
-  * `score`: Assigns an ordinal score.
-  * `noul`: Outputs a mathematically calibrated boolean probability $P(\text{true})$.
-* **Industry Frameworks**:
-  * **Jev (TypeSafe AI)**: Commercial System 1 API for low-latency agent routing and guardrails.
-  * **Laya (ConvAI Innovations)**: Open-weights model based on ModernBERT-large (~421M params, Apache 2.0) running typed decision heads via RLCD.
-  * **Clef (Cloudflare)**: Edge-native decision architecture for ultra-fast classification on edge nodes.
-
----
-
-## Next Increment (Week 8)
-Download and integrate a small open-weights neural decision model (**<100M parameters**) from Hugging Face, implement typed decision primitives (`noul`, `choice`), and benchmark it against novel out-of-distribution security alerts.
+[Large alert set](../docs/poc-alert-set.md) · [Full-data benchmark](../docs/fulldata.md) · [Decision-model experiment](../docs/decision-models.md)
